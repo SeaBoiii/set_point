@@ -7853,6 +7853,7 @@
         "id": "home",
         "name": "Home",
         "area": "Haebangchon, the third floor",
+        "for": "Your computer, and a lie-down",
         "pin": [
           500,
           300
@@ -7881,6 +7882,7 @@
         "id": "mall",
         "name": "The Mall",
         "area": "Dongdaemun, eleven floors",
+        "for": "Clothes, lingerie and haircuts",
         "pin": [
           690,
           100
@@ -7906,6 +7908,7 @@
         "id": "euljiro",
         "name": "Euljiro",
         "area": "Lathes by day, beer by night",
+        "for": "Tough clothes, beer, your booth",
         "pin": [
           500,
           80
@@ -7923,6 +7926,7 @@
         "id": "seongsu",
         "name": "Seongsu",
         "area": "Red brick, and coffee",
+        "for": "Dresses, and long coffee",
         "pin": [
           890,
           260
@@ -7948,6 +7952,7 @@
         "id": "hongdae",
         "name": "Hongdae",
         "area": "Noise, mostly students",
+        "for": "Songs, and clothes for in between",
         "pin": [
           270,
           180
@@ -7973,6 +7978,7 @@
         "id": "park",
         "name": "The River Park",
         "area": "Mangwon, all along the water",
+        "for": "Run, sit, or cook noodles",
         "pin": [
           130,
           420
@@ -7994,6 +8000,7 @@
         "id": "gym",
         "name": "The Gym",
         "area": "Huam-dong, under the hill",
+        "for": "Raise your T, your E, or both",
         "pin": [
           330,
           330
@@ -8019,6 +8026,7 @@
         "id": "bath",
         "name": "The Baths",
         "area": "Yongsan, by the station",
+        "for": "Hot rooms, cold pools, naps",
         "pin": [
           430,
           470
@@ -8044,6 +8052,7 @@
         "id": "nineteen",
         "name": "Nineteen",
         "area": "Itaewon, up one flight",
+        "for": "Adults only. Boxes and bottles",
         "pin": [
           650,
           345
@@ -8073,6 +8082,7 @@
         "id": "club",
         "name": "Phase",
         "area": "Itaewon, down two flights",
+        "for": "Dancing, loud or slow",
         "pin": [
           650,
           500
@@ -8102,6 +8112,7 @@
         "id": "wall",
         "name": "Taeo's Wall",
         "area": "Mullae, an old metalworks",
+        "for": "Climbing, and Taeo",
         "pin": [
           150,
           725
@@ -8125,6 +8136,7 @@
         "id": "market",
         "name": "Mum's Market",
         "area": "Mangwon, all one street",
+        "for": "Mum, food and work",
         "pin": [
           114,
           262
@@ -8148,6 +8160,7 @@
         "id": "clinic",
         "name": "Onsaem",
         "area": "Yeouido, the ninth floor",
+        "for": "Easy money, and Dr Baek",
         "pin": [
           270,
           600
@@ -8170,6 +8183,7 @@
         "id": "pier",
         "name": "Nine's Ferry",
         "area": "Yeouinaru pier",
+        "for": "Nine, and her boat",
         "pin": [
           420,
           690

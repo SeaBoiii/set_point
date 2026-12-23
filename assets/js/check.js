@@ -138,6 +138,7 @@ function checkCity(story) {
     if (!(x >= 0 && x <= 1000 && y >= 0 && y <= 800)) wrong.push(`${place.name} isn't on the map. Its pin goes from 0 to 1000 across, and 0 to 800 down.`);
     for (const part of PARTS.filter((one) => openAt(place, one))) if (!hasScenery(sightOf(place, part))) wrong.push(`${place.name} looks like “${sightOf(place, part)}”, which hasn't been painted.`);
     if (!place.about || !place.quiet?.length) wrong.push(`${place.name} needs a line about it, and one for when nothing happens there.`);
+    if (!place.for) wrong.push(`${place.name} doesn't say what it's for. That goes under its picture.`);
     if (!offers(story, place.id).length) wrong.push(`There's nothing to do at ${place.name}.`);
     for (const { who } of place.who || []) if (!hasPortrait(who)) wrong.push(`“${who}” is at ${place.name}, and has no portrait.`);
   }

@@ -13,9 +13,7 @@
 
 const WIDTH = 1500;
 const HEIGHT = 1000;
-/** The part of the map that always has to show. Pins are placed in this space. */
-export const MAP = { width: 1000, height: 800 };
-const PAPER = "#f1e8d6";
+const MAP_AT = [-250, -100]; // the pins in the story go from the left and the top of the city, inside the painting of it
 
 const PLACES = {
   skyline: { name: "Seoul, from the river", focus: [750, 520], inks: { band: "#f3ede0", ink: "#1f2a2c", accent: "#b13f12", muted: "#5d6b69" } },
@@ -40,7 +38,7 @@ const PLACES = {
   pier: { name: "Nine's ferry, Yeouinaru", weather: "mist", focus: [770, 460], inks: { band: "#e3ebea", ink: "#1c2b33", accent: "#a4400f", muted: "#51666d" } },
   stairs: { name: "Haebangchon steps, night", focus: [750, 480], inks: { band: "#14202c", ink: "#eef4ef", accent: "#ff9c6b", muted: "#93a9ad" } },
   stairs_snow: { name: "Haebangchon steps, first snow", weather: "snow", focus: [750, 480], inks: { band: "#e8ebf3", ink: "#202a3a", accent: "#a33f14", muted: "#566176" } },
-  map: { name: "Seoul, folded out", focus: [450, 400], inks: { band: "#f4ecdc", ink: "#26211f", accent: "#a33c12", muted: "#685d54" } },
+  map: { name: "Seoul, folded out", focus: [750, 500], inks: { band: "#f4ecdc", ink: "#26211f", accent: "#a33c12", muted: "#685d54" } },
   mall: { name: "The mall, Dongdaemun", focus: [750, 480], inks: { band: "#2a2440", ink: "#f8f2ff", accent: "#ffb27a", muted: "#b3a8c9" } },
   euljiro: { name: "Euljiro, after six", focus: [770, 520], inks: { band: "#23202c", ink: "#f8efe2", accent: "#ffa05e", muted: "#aea2ab" } },
   seongsu: { name: "Seongsu, red brick", focus: [750, 500], inks: { band: "#f6e7da", ink: "#33211c", accent: "#a33a16", muted: "#76594c" } },
@@ -68,11 +66,6 @@ const round = (value) => Math.round(value * 10) / 10;
 
 /** The part of the picture to show in a box of this shape, keeping `focus` in it. */
 export function framing(id, width, height) {
-  if (id === "map") {
-    // All of the map has to show, and the paper goes on past its edges.
-    const size = Math.max(MAP.width / width, MAP.height / height);
-    return `${round((MAP.width - width * size) / 2)} ${round((MAP.height - height * size) / 2)} ${round(width * size)} ${round(height * size)}`;
-  }
   const [fx, fy] = PLACES[id].focus;
   const ratio = width / height;
   const [w, h] = ratio > WIDTH / HEIGHT ? [WIDTH, WIDTH / ratio] : [HEIGHT * ratio, HEIGHT];
@@ -80,22 +73,18 @@ export function framing(id, width, height) {
   return `${at(fx, w, WIDTH)} ${at(fy, h, HEIGHT)} ${round(w)} ${round(h)}`;
 }
 
-// The map's edges fade into the paper that it lies on. The same place can be on
-// the page twice, so each copy gets ids of its own.
-let copies = 0;
-function sheet(files) {
-  const mark = `map${(copies += 1)}`;
-  const fade = (id, turn) => `<linearGradient id="${mark}${id}"${turn}><stop offset="0" stop-color="#000"/><stop offset=".05" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>`;
-  const all = 'x="-250" y="-100" width="1500" height="1000"';
-  return `<defs>${fade("x", "")}${fade("y", ' x2="0" y2="1"')}<mask id="${mark}a" maskUnits="userSpaceOnUse" ${all}><rect ${all} fill="url(#${mark}x)"/></mask><mask id="${mark}b" maskUnits="userSpaceOnUse" ${all}><rect ${all} fill="url(#${mark}y)"/></mask></defs>
-    <rect x="-3000" y="-3000" width="7000" height="7000" fill="${PAPER}"/><g mask="url(#${mark}a)"><g mask="url(#${mark}b)">${files.map((file) => `<image href="${file}" ${all}/>`).join("")}</g></g>`;
-}
-
 function picture(id, width, height, files) {
   if (!hasScenery(id)) return "";
-  const art = id === "map" ? sheet(files) : files.map((file) => `<image href="${file}" width="${WIDTH}" height="${HEIGHT}"/>`).join("");
+  const art = files.map((file) => `<image href="${file}" width="${WIDTH}" height="${HEIGHT}"/>`).join("");
   return `<svg data-bg="${id}" viewBox="${framing(id, width, height)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${art}</svg>`;
 }
 /** For the stage. The small copy is underneath, and shows until the big one's in. */
 export const place = (id, width = 3, height = 2) => picture(id, width, height, [sketch(id), painting(id)]);
 export const sceneryThumb = (id) => picture(id, 3, 2, [sketch(id)]);
+
+/** The piece of the map round one point, with a pin in it. */
+export function locate(x, y) {
+  const [left, top] = [Math.max(MAP_AT[0], Math.min(MAP_AT[0] + WIDTH - 420, x - 210)), Math.max(MAP_AT[1], Math.min(MAP_AT[1] + HEIGHT - 420, y - 230))];
+  return `<svg viewBox="${left} ${top} 420 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><image href="${painting("map")}" x="${MAP_AT[0]}" y="${MAP_AT[1]}" width="${WIDTH}" height="${HEIGHT}"/>
+    <ellipse cx="${x}" cy="${y}" rx="22" ry="8" fill="#1f2a2c" opacity=".35"/><path d="M${x} ${y}c-10 -34 -46 -52 -46 -88a46 46 0 0 1 92 0c0 36 -36 54 -46 88z" fill="#a33c12" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round"/><circle cx="${x}" cy="${y - 88}" r="17" fill="#fffaf0"/></svg>`;
+}

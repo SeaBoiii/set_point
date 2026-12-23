@@ -1,19 +1,20 @@
-// A day off: the map with its pins, and what there is to do once you're there.
+// A day off: everywhere there is to go, and what there is to do once you're there.
 // It fills the picture and the band. The pages that open over them are in
 // closet.js, computer.js and hearts.js, and the rules are in city.js.
 
-import { PARTS, PART_NAMES, allows, openAt, shopsAt } from "./city.js";
+import { PARTS, PART_NAMES, allows, openAt, shopsAt, sightOf } from "./city.js";
 import { DATED, heartOf, isKnown, partnerOf, tieOf, wants } from "./romance.js";
 import { barsTo, itemOf, won } from "./wardrobe.js";
 import { isFree, passes } from "./engine.js";
 import { ICONS, icon } from "./art/icons.js";
-import { MAP, framing } from "./art/scenery.js";
+import { locate, sceneryThumb } from "./art/scenery.js";
 import { avatar } from "./art/portraits.js";
 import { h, $, rich } from "./dom.js";
 import { lifts, reason } from "./closet.js";
 import { hearts } from "./hearts.js";
 
 const NEXT = { d: "On to the evening", e: "On to the night", n: "Home, and to bed" };
+const COUNT = { 3: "Three", 6: "Six", 9: "Nine" };
 const roll = (sides) => Math.floor(Math.random() * sides);
 
 /** T, E, both or neither: what something's likely to raise. */
@@ -27,9 +28,9 @@ export class Outing {
     this.player = player;
     this.layer = layer;
     this.said = null;
-    this.pin = null;
-    new ResizeObserver(() => this.#place()).observe(layer);
-    layer.addEventListener("click", (event) => event.target === layer && this.#point(null));
+    this.at = null; // the place they're thinking of going to
+    // The places end where the band starts.
+    new ResizeObserver(([{ target }]) => target.offsetHeight && $("#app").style.setProperty("--deck", `${target.offsetHeight}px`)).observe($("#band"));
   }
 
   get game() { return this.player.game; }
@@ -51,7 +52,7 @@ export class Outing {
     if (place) return { title: place.name, note: when, text: said || place.quiet[state.clock % place.quiet.length] };
     if (!left) return { title: "Seoul", note: "The days are over", text: said || "That's both days gone. All over the city, somebody's putting the chairs up." };
     const start = { d: "Where to?", e: "It's evening. Where to?", n: "It's late, and hardly anything's shut. Where to?" }[part];
-    return { title: "Seoul", note: when, text: said || (state.clock ? start : `${story.scenes[state.scene].free * PARTS.length} outings, and nobody's waiting for you. Where to?`) };
+    return { title: "Seoul", note: when, text: said || (state.clock ? start : `${COUNT[story.scenes[state.scene].free * PARTS.length] || "Some"} outings, and nobody's waiting for you. Where to?`) };
   }
 
   /** The parts of the days off, gone and to come, and the purse. */
@@ -63,98 +64,114 @@ export class Outing {
       h("b", won(purse)), left ? null : h("span.unseen", PART_NAMES[part]));
   }
 
-  /* ------------------------------------------------------------------- map */
+  /* ---------------------------------------------------------------- places */
 
-  /** Put the pins up, or take them down. */
+  /** Lay out everywhere there is to go, or put it all away. */
   show(free) {
     const open = Boolean(free && !free.place);
+    const fresh = open && this.layer.hidden;
     this.layer.hidden = !open;
-    $("#app").classList.toggle("is-map", open);
+    $("#app").classList.toggle("is-city", open);
     if (!open) {
-      this.pin = null;
+      this.at = null;
       return;
     }
-    const { story, state } = this;
-    if (!free.left) this.pin = null;
-    const places = story.city.places.filter((place) => passes(place.if, state));
-    this.layer.replaceChildren(...places.map((place) => {
-      const shut = !openAt(place, free.part);
-      const loves = this.#company(place, free.part).filter(({ who }) => tieOf(state, who) >= DATED);
-      return h("button.pin", {
-        type: "button", class: `${shut || !free.left ? "is-shut" : ""} ${state.tally[`been.${place.id}`] ? "" : "is-new"}`, disabled: !free.left,
-        dataset: { pin: place.id, x: place.pin[0], y: place.pin[1] }, ariaPressed: String(this.pin === place.id),
-        ariaLabel: `${place.name}. ${place.area}${shut ? ". Shut" : ""}${loves.length ? `. ${loves.map(({ who }) => this.#name(who)).join(" and ")} might be there` : ""}`,
-        onclick: () => this.#point(place, free),
-      }, h("i", { svg: icon(ICONS[place.id] ? place.id : "pin") }), h("span", place.short || place.name.replace(/^The /, "")), loves.length ? h("em", { svg: icon("heart") }) : null);
-    }));
-    this.#place();
+    if (!free.left) this.at = null;
+    const places = this.story.city.places.filter((place) => passes(place.if, this.state));
+    const now = places.filter((place) => openAt(place, free.part));
+    const shut = places.filter((place) => !now.includes(place));
+    // "New" says something only once most of them aren't.
+    const fresher = places.filter((place) => place.id !== "home" && !this.state.tally[`been.${place.id}`]);
+    const isNew = (place) => fresher.length * 2 <= places.length && fresher.includes(place);
+    this.layer.replaceChildren(...[
+      h("ul.spots", now.map((place) => this.#spot(place, free, isNew(place)))),
+      shut.length ? h("h2.city__shut", "Shut just now") : null,
+      shut.length ? h("ul.spots.is-shut", shut.map((place) => this.#spot(place, free))) : null,
+    ].filter(Boolean));
+    if (fresh) this.layer.scrollTop = 0;
   }
 
-  #place() {
-    const { clientWidth: width, clientHeight: height } = this.layer;
-    if (!width || !height) return;
-    const [x, y, wide, high] = framing("map", width, height).split(" ").map(Number);
-    const scale = width / wide;
-    this.layer.classList.toggle("is-tight", scale * MAP.width < 620);
-    // Without room beside the city, the two tubes lie down along the top.
-    $("#app").classList.toggle("is-slim", (width - scale * MAP.width) / 2 < 40);
-    for (const pin of this.layer.children) {
-      pin.style.left = `${((pin.dataset.x - x) / wide) * width}px`;
-      pin.style.top = `${((pin.dataset.y - y) / high) * height}px`;
-    }
+  #spot(place, free, isNew = false) {
+    const { state } = this;
+    const open = openAt(place, free.part);
+    const about = open ? this.#company(place, free.part) : [];
+    const loves = about.filter(({ who }) => tieOf(state, who) >= DATED);
+    return h("li", h("button.spot", {
+      type: "button", disabled: !free.left, dataset: { spot: place.id }, ariaPressed: String(this.at === place.id),
+      ariaLabel: `${place.name}. ${place.for}${open ? "" : `. ${this.#hours(place)}`}${about.length ? `. ${about.map(({ who }) => this.#name(who)).join(" and ")} might be there` : ""}`,
+      onclick: () => this.#point(place, free),
+    },
+    h("span.spot__art", { svg: sceneryThumb(sightOf(place, open ? free.part : PARTS.find((part) => openAt(place, part)))) },
+      open ? (isNew ? h("em", "New") : null) : h("em", this.#hours(place)),
+      about.length ? h("span.spot__who", about.map(({ who }) => h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${this.#colour(who)}`, class: loves.some((one) => one.who === who) ? "is-love" : "" }))) : null),
+    h("b", place.name), h("small", place.for)));
   }
 
-  /** Choose a pin, or none. Choosing the same one again goes there. */
+  /** "Opens in the evening" */
+  #hours(place) {
+    const [first] = PARTS.filter((part) => openAt(place, part));
+    return { d: "Opens in the daytime", e: "Opens in the evening", n: "Opens at night" }[first];
+  }
+
+  /** Choose a place, or none. Choosing the same one again goes there. */
   #point(place, free) {
-    if (place && this.pin === place.id && openAt(place, free.part)) {
+    if (place && this.at === place.id && openAt(place, free.part)) {
       this.#go(place);
       return;
     }
-    this.pin = place?.id || null;
-    for (const pin of this.layer.children) pin.ariaPressed = String(pin.dataset.pin === this.pin);
+    this.at = place?.id || null;
+    for (const spot of this.layer.querySelectorAll(".spot")) spot.ariaPressed = String(spot.dataset.spot === this.at);
+    const { scrollTop } = this.layer;
     this.player.redraw();
+    this.layer.scrollTop = scrollTop;
+    const chosen = this.at && this.layer.querySelector(`[data-spot="${this.at}"]`);
+    chosen?.focus({ preventScroll: true });
+    // The details take up some of the room, once they're there.
+    requestAnimationFrame(() => chosen?.scrollIntoView({ block: "nearest", behavior: this.player.still ? "auto" : "smooth" }));
   }
 
   #go(place) {
-    this.pin = null;
+    this.at = null;
     this.player.deed("go", place.id, roll(5040));
   }
 
   #name(who) { return this.story.characters.find(({ id }) => id === who)?.name || who; }
+
+  #colour(who) { return this.story.characters.find(({ id }) => id === who)?.color; }
 
   /** Who'd be there, that the reader knows. */
   #company(place, part) {
     return (place.who || []).filter(({ who, when, if: only }) => (!when || when.includes(part)) && passes(only, this.state) && (!partnerOf(this.story, who) || isKnown(partnerOf(this.story, who), this.state)));
   }
 
-  /** The place they're pointing at. */
+  /** The place they're thinking of: where it is, and what they'd find. */
   card({ part }) {
-    const place = this.story.city.places.find(({ id }) => id === this.pin);
+    const place = this.story.city.places.find(({ id }) => id === this.at);
     if (!place) return null;
     const { state, story } = this;
     const shops = shopsAt(story, place, part).filter((shop) => !shop.post && passes(shop.if, state));
     const jobs = story.wardrobe.jobs.filter((job) => allows(job, place, part) && passes(job.if, state) && !state.shifts[job.id] && !barsTo(job.needs, state.meters.level).length);
     const open = openAt(place, part);
-    const when = PARTS.filter((one) => openAt(place, one)).map((one) => PART_NAMES[one].toLowerCase());
     return h("div.where",
+      h("div.where__map", { svg: locate(...place.pin), ariaHidden: "true" }),
       h("h2", place.name, h("small", place.area)),
-      h("p", rich(open ? place.about : `It's shut. Open ${when.length > 1 ? "daytime and evening" : when[0] === "daytime" ? "in the daytime" : when[0] === "night" ? "at night" : "in the evening"}.`)),
+      h("p.where__about", open ? "" : `${this.#hours(place)}. `, rich(place.about)),
       open ? h("ul.where__tags",
-        this.#company(place, part).map(({ who }) => h("li.is-face", h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${story.characters.find(({ id }) => id === who)?.color}` }), this.#name(who))),
+        this.#company(place, part).map(({ who }) => h("li.is-face", h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${this.#colour(who)}` }), this.#name(who))),
         shops.map((shop) => h("li", h("b", { lang: "ko", style: `--sign:${shop.color}`, ariaHidden: "true" }, shop.sign), shop.name)),
         jobs.length ? h("li", h("b.is-won", { ariaHidden: "true" }, "₩"), jobs.length > 1 ? `${jobs.length} jobs` : "Work") : null) : null);
   }
 
-  /** The buttons under the map. */
+  /** The buttons under the places. */
   errands(free) {
     const { state, story, player } = this;
-    const place = story.city.places.find(({ id }) => id === this.pin);
+    const place = story.city.places.find(({ id }) => id === this.at);
     const next = player.chapters.get(story.scenes[story.scenes[state.scene].next]?.label);
     const seeing = (story.romance?.people || []).filter((person) => isKnown(person, state) && (tieOf(state, person.who) || !wants(story, state, person, "date").length));
     if (place) {
       return [
         openAt(place, free.part) ? { icon: "go", text: `Go ${place.id === "home" ? "home" : `to ${place.name.replace(/^The /, "the ")}`}.`, run: () => this.#go(place), main: true } : null,
-        { icon: "pin", text: "Somewhere else.", run: () => this.#point(null) },
+        { icon: "back", text: "Not there.", run: () => this.#point(null) },
       ].filter(Boolean);
     }
     return [

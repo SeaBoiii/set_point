@@ -36,7 +36,7 @@ class Player {
     }));
     $("#stage").append(h("div.tubes", this.tubes.t, this.tubes.e));
     this.panel = new Panel($("#panel"), this);
-    this.outing = new Outing(this, $("#map"));
+    this.outing = new Outing(this, $("#city"));
     this.playing = false;
     this.auto = false;
     this.skipping = false;
