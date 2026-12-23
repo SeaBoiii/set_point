@@ -1,0 +1,34 @@
+# Set Point
+
+A visual novel: static site, vanilla ES modules, no build step, no dependencies. README.md has the rules of the game, the story format, the controls and the file map.
+
+## Working on it
+
+- `python3 server.py` serves the game at :8000 and the editor at :8000/editor.html.
+- Run `node tools/check.mjs` and `node --test` before committing. Both also gate the deploy.
+- `data/story.json` is the only source of the story, the clothes, the shops and the jobs. Edit it with the editor, or directly.
+- Pushing to `main` publishes to GitHub Pages. Work on a branch.
+- `engine.js`, `check.js`, `body.js`, `wardrobe.js` and `art/` must stay free of the DOM: Node runs them too.
+- Add any new file the player loads to `FILES` in `sw.js`, or offline play breaks. Bump `CACHE` there when you change one.
+- New Korean text needs `python3 tools/fonts.py`.
+
+## Choices already made
+
+- The owner chose the implant, the three starts (male, female, androgynous), future Korea, and clothes that work like equipment: buffs, money from work, and shops and clothes that turn you away for being too far one way.
+- Everything is drawn in code, for now. The owner may want painted art later, as in Crosswinds in Sapa.
+- T is *quick* and E is *long*: that's how a choice is scored. Acting before thinking raises T. Staying with something raises E. Eating, sleeping, telling the truth and letting people in raise both. Hiding, avoiding and numbing lower both. Never score a choice by whether it's manly or girly. Only the shops think like that, and the joke's on them.
+- No level is the good one, and no ending is the bad one. The levels never decide what Garam is: the word that they give Haneul does. Narration never calls Garam *he* or *she*.
+- Changes to the body are honest and plain, and never sexual. Everyone's an adult. The body page tells readers to ask a doctor.
+- Clothes count only while they're on. `state.base` is the body, `state.meters.level` is the body and the clothes, and everything that asks about a level gets the second.
+- Clothes come off by themselves only when the chapter changes, and the reader is told.
+- Back rereads. It undoes shopping and dressing only when it leaves the scene that they were done in.
+- Hair is hair. It doesn't move the levels.
+- Every character, shop and company is fictional. The places in Seoul are real.
+
+## The writing
+
+Second person, present tense, dry and warm. Short lines: each is one tap. British spelling, but *estrogen*. A joke, then the thing itself. The calendar is real for 2058: the implant goes in on Monday 26 August, Chuseok is Wednesday 2 October, and it closes at noon on Monday 18 November.
+
+## The look
+
+Flat drawings with ink lines. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.

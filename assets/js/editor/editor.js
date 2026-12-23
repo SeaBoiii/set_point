@@ -121,10 +121,11 @@ class Editor {
   /** What the condition boxes suggest. */
   #conditions() {
     const { story } = this.model;
-    const names = [...[...flagsSet(story)].sort(), ...measures(story).map(([meter, id]) => `${meter}.${id} >= 50`), ...["t", "e", "both", "low", "even"].map((corner) => `corner.${corner}`)];
+    const names = [...[...flagsSet(story)].sort(), ...measures(story).map(([meter, id]) => `${meter}.${id} >= 50`), ...["t", "e", "both", "low", "even"].map((corner) => `corner.${corner}`), ...(story.wardrobe?.items || []).map(({ id }) => `worn.${id}`), "purse >= 50000"];
     let options = $("#conditions");
     if (!options) document.body.append((options = h("datalist", { id: "conditions" })));
     if (options.childElementCount !== names.length) options.replaceChildren(...names.map((value) => h("option", { value })));
+    if (!$("#clothes")) document.body.append(h("datalist", { id: "clothes" }, (story.wardrobe?.items || []).map(({ id, name }) => h("option", { value: id }, name))));
   }
 
   // ------------------------------------------------------------- navigation
@@ -273,7 +274,7 @@ class Editor {
     this.tools = {
       undo: button("Undo", () => this.undo(), { title: `${CTRL}Z` }),
       redo: button("Redo", () => this.redo(), { title: `${CTRL}Shift+Z` }),
-      story: button("People and chapters", () => this.settings()),
+      story: button("People, clothes, chapters", () => this.settings()),
       open: button("Open a file", () => this.openFile()),
       download: button("Download", () => this.download()),
       discard: button("Discard changes", () => this.discard()),
@@ -334,7 +335,7 @@ class Editor {
   }
 
   settings() {
-    this.#show("People and chapters", storySettings(this), { wide: true });
+    this.#show("People, clothes, chapters", storySettings(this), { wide: true });
   }
 
   // ---------------------------------------------------------------- dialogs

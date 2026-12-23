@@ -132,6 +132,19 @@ export function measures(story) {
     [meter, id, levels[id] || story.characters.find((c) => c.id === id)?.name || id]));
 }
 
+/** Things to wear, as their ids, separated by spaces. */
+export function clothes(story, value, onInput) {
+  const problem = h("p.field__problem", { role: "alert" });
+  const known = new Set((story.wardrobe?.items || []).map(({ id }) => id));
+  const input = flags(value, (ids) => {
+    const wrong = ids.filter((id) => !known.has(id));
+    problem.textContent = wrong.length ? `There's nothing called ${wrong.join(" or ")} in the wardrobe.` : "";
+    onInput(ids);
+  });
+  input.setAttribute("list", "clothes");
+  return h("div", input, problem);
+}
+
 /** A number for the two levels, and for everyone who can get closer or further away. */
 export function effects(story, value, onInput) {
   const table = structuredClone(value || {});

@@ -6,8 +6,9 @@ import { Game, conditionNames, parseCondition, parseScript, passes } from "../as
 import { checkStory } from "../assets/js/check.js";
 import { bodyOf, cornerOf, describe, shapeOf } from "../assets/js/body.js";
 import { chart } from "../assets/js/art/chart.js";
-import { portrait } from "../assets/js/art/portraits.js";
-import { loadStory, playthrough, random, root } from "./lib.mjs";
+import { piece, portrait } from "../assets/js/art/portraits.js";
+import { SLOTS, barsTo, fits, itemOf, shopOf, wage } from "../assets/js/wardrobe.js";
+import { loadStory, outing, playthrough, random, root } from "./lib.mjs";
 
 const story = () => ({
   characters: [{ id: "taeo", name: "Taeo" }, { id: "nari", name: "Nari" }],
@@ -29,6 +30,31 @@ const story = () => ({
     three: { enter: [{ if: "seen.two", effects: { level: { t: 100 } }, set: ["!quick"] }], text: "The end.", ending: { hint: "Be quick.", line: "It closed.", bg: "flat" } },
   },
 });
+/** The same story, with somewhere to work and somewhere to spend it. */
+const dressedUp = () => {
+  const open = story();
+  open.meters.level = { t: 40, e: 40 };
+  open.scenes.one = { label: "One", text: "A day off.", free: 2, next: "two" };
+  open.scenes.two = { label: "Two", bg: "flat", text: "Two.\n[if worn.beret] A beret.\n[if purse > 50000] Rich.", next: "three" };
+  open.wardrobe = {
+    purse: 30000,
+    tailor: { fee: 5000 },
+    hair: { fee: 5000, cuts: { short: "Short", mid: "Middling", long: "Long" } },
+    shops: [{ id: "all", name: "All", door: {} }, { id: "iron", name: "Iron", door: { e: [0, 42] }, shut: "No." }],
+    jobs: [
+      { id: "haul", name: "Haul", bg: "flat", pay: 40000, effects: { level: { t: 1 }, bond: { taeo: 1 } }, lines: ["One.", "Two."] },
+      { id: "calm", name: "Calm", bg: "flat", pay: 50000, needs: { e: [44, 100] }, no: "Not you.", lines: ["Three."] },
+    ],
+    items: [
+      { id: "tee", slot: "top", name: "T-shirt" },
+      { id: "knit", slot: "top", name: "Knit", shop: "all", price: 20000, lift: { t: -1, e: 4 } },
+      { id: "beret", slot: "head", name: "Beret", shop: "all", price: 1000, lift: { e: 1 } },
+      { id: "party", slot: "top", name: "Party", shop: "all", price: 4000, lift: { t: -2, e: 5 }, needs: { e: [44, 100] }, loose: "Too big." },
+      { id: "chain", slot: "neck", name: "Chain", shop: "iron", price: 1000, lift: { t: 2 } },
+    ],
+  };
+  return open;
+};
 const state = { flags: { a: 1, b: 1 }, seen: { "x-1": 1 }, meters: { level: { t: 60, e: 30 }, bond: { taeo: 40, nari: 55 } } };
 
 test("conditions", () => {
@@ -159,6 +185,139 @@ test("saves bring back the log, wherever they were made", () => {
   }
 });
 
+test("clothes move the levels only while they're on", () => {
+  const game = new Game(dressedUp()).start();
+  const levels = () => game.state.meters.level;
+  assert.equal(game.do("wear", "knit"), null, "it isn't theirs yet");
+  assert.match(game.do("buy", "knit").text, /₩20,000/);
+  assert.deepEqual([levels(), game.state.worn, game.state.purse], [{ t: 39, e: 44 }, { top: "knit" }, 10000]);
+  assert.equal(game.do("buy", "knit"), null, "one's enough");
+  game.do("wear", "tee");
+  assert.deepEqual(levels(), { t: 40, e: 40 });
+  game.do("wear", "knit");
+  game.do("off", "top");
+  assert.deepEqual([levels(), game.state.worn], [{ t: 40, e: 40 }, { top: "tee" }]);
+
+  // At the end of the scale, nothing's lost by dressing up and down.
+  const high = dressedUp();
+  high.meters.level.e = 99;
+  const full = new Game(high).start();
+  full.do("buy", "knit");
+  assert.equal(full.state.meters.level.e, 100);
+  full.do("off", "top");
+  assert.equal(full.state.meters.level.e, 99);
+});
+
+test("doors, zips and jobs go by the levels, clothes and all", () => {
+  const game = new Game(dressedUp()).start();
+  const iron = shopOf(game.story, "iron");
+  assert.ok(game.open(iron));
+  assert.equal(game.do("work", "calm"), null, "not calm enough");
+  assert.ok(game.do("buy", "party"));
+  assert.equal(game.state.worn.top, "tee", "it's bought, but it doesn't fit");
+  assert.equal(game.do("wear", "party"), null);
+  game.do("buy", "knit");
+  assert.ok(!game.open(iron), "the cardigan shuts that door");
+  assert.equal(game.do("buy", "chain"), null);
+  assert.ok(game.do("work", "calm"), "and gets them this job");
+  assert.ok(game.do("wear", "party"), "and into this dress");
+  assert.equal(game.state.meters.level.e, 45);
+  game.do("off", "top");
+  assert.ok(game.do("buy", "chain"));
+
+  // Nari lets it out, and it fits whatever the levels are.
+  assert.ok(!fits(game.story, game.state, "party"));
+  assert.ok(game.do("alter", "party"));
+  assert.equal(game.do("alter", "party"), null);
+  assert.ok(game.do("wear", "party"));
+  assert.deepEqual(barsTo({ apart: 5 }, { t: 40, e: 50 }), [{ id: "apart", way: "over", limit: 5, at: 10 }]);
+});
+
+test("a day off stays put until it's over, and pays by the shift", () => {
+  const game = new Game(dressedUp()).start();
+  assert.ok(game.view.free);
+  assert.deepEqual([0, 1, 2, 3, undefined].map((hits) => wage({ pay: 40000 }, hits)), [28000, 34000, 40000, 50000, 40000]);
+  const first = game.do("work", "haul", 3);
+  assert.deepEqual([first.pay, first.line], [50000, "One."]);
+  assert.equal(game.do("work", "haul").line, "Two.");
+  assert.equal(game.do("work", "haul"), null, "two days, two shifts");
+  assert.deepEqual([game.state.purse, game.state.meters.level.t, game.state.meters.bond.taeo], [120000, 42, 32]);
+  assert.ok(game.do("hair", "long").state.flags.hair_long);
+  assert.equal(game.do("hair", "long"), null);
+  game.do("buy", "beret");
+  game.advance();
+  assert.ok(!game.view.free);
+  assert.deepEqual(game.state.play.beats.map(({ text }) => text), ["Two.", "A beret.", "Rich."]);
+  assert.equal(game.do("work", "haul"), null, "the day's over");
+  assert.equal(game.do("buy", "knit"), null, "and the shops are shut");
+  assert.ok(game.do("off", "head"), "but they can still get changed");
+});
+
+test("back rereads a day off without undoing it", () => {
+  const open = dressedUp();
+  open.scenes.one.text = "A day off.\nTwo of them.\nGo on, then.";
+  const game = new Game(open).start();
+  game.advance();
+  assert.equal(game.do("work", "haul"), null, "the day hasn't begun");
+  game.advance();
+  assert.ok(game.do("work", "haul") && game.do("buy", "beret"));
+  game.back();
+  game.back();
+  assert.deepEqual([game.state.i, game.state.shifts, game.state.purse, game.state.worn.head], [0, 1, 69000, "beret"]);
+  assert.ok(game.do("off", "head"));
+  for (const steps of [0, 1, 1, 1]) {
+    for (let step = 0; step < steps; step += 1) game.advance();
+    const copy = new Game(open);
+    assert.ok(copy.load(JSON.parse(JSON.stringify(game.save()))));
+    assert.deepEqual([copy.save(), copy.history.length], [game.save(), game.history.length]);
+  }
+  while (game.back());
+  assert.deepEqual([game.state.purse, game.state.owned.beret], [69000, 1], "the first scene's as far as it goes");
+});
+
+test("what stops fitting comes off when the chapter changes", () => {
+  const open = dressedUp();
+  open.scenes.two.enter = [{ effects: { level: { e: -30 } } }];
+  open.scenes.two.next = "later";
+  open.scenes.later = { label: "Three", text: "Later.", next: "three" };
+  const game = new Game(open).start();
+  for (const [verb, id] of [["buy", "knit"], ["buy", "party"], ["wear", "party"], ["buy", "beret"]]) assert.ok(game.do(verb, id), `${verb} ${id}`);
+  game.advance();
+  while (game.state.scene === "two") game.advance();
+  assert.deepEqual([game.state.worn, game.state.shed], [{ top: "tee", head: "beret" }, ["party"]]);
+});
+
+test("everything in the wardrobe can be drawn, on anyone", () => {
+  const { wardrobe } = loadStory();
+  for (const item of wardrobe.items) {
+    assert.ok(SLOTS[item.slot]);
+    const bare = piece({ id: "", slot: item.slot });
+    for (const [from, t, e] of [["start_m", 90, 5], ["start_f", 5, 90], ["start_a", 50, 50]]) {
+      const drawing = piece(item, bodyOf({ flags: { [from]: 1 }, meters: { level: { t, e } }, worn: {} }));
+      assert.ok(!/NaN|undefined|Infinity/.test(drawing), item.id);
+      if (item.id !== "tee") assert.notEqual(drawing.length, bare.length, `${item.id} shows`);
+    }
+  }
+});
+
+test("saves bring back what was bought, worn and earned", () => {
+  const real = loadStory();
+  for (let seed = 1; seed <= 25; seed += 1) {
+    const roll = random(seed);
+    const seen = {};
+    const { game } = playthrough(real, (choices) => choices[Math.floor(roll() * choices.length)], outing(real, () => 0, roll, seen));
+    assert.ok(Object.keys(seen.bought || {}).length, "they went shopping");
+    if (seed % 2) game.rewind(Math.floor(roll() * game.history.length));
+    const copy = new Game(real);
+    assert.ok(copy.load(JSON.parse(JSON.stringify(game.save()))));
+    assert.deepEqual(copy.save(), game.save());
+    assert.deepEqual(copy.transcript(), game.transcript());
+    assert.equal(copy.history.length, game.history.length);
+    // Nobody's wearing anything that they don't own.
+    for (const [slot, id] of Object.entries(game.state.worn)) assert.ok(game.state.owned[id] && itemOf(real, id).slot === slot, `${slot}: ${id}`);
+  }
+});
+
 test("a save from an edited story still opens at the right scene", () => {
   const game = new Game(story()).start();
   game.advance();
@@ -182,5 +341,11 @@ test("the checker finds what would break a story", () => {
   broken.scenes.two.text = "[if a &] Hm.\n@bg moon\nTaeo (furious): “No.”";
   broken.scenes.two.next = [{ to: "three", if: "quick" }];
   const messages = checkStory(broken).filter(({ level }) => level === "error").map(({ message }) => message).join("\n");
+  const undressed = dressedUp();
+  assert.deepEqual(checkStory(undressed).filter(({ level }) => level === "error"), []);
+  undressed.wardrobe.items.push({ id: "cape", slot: "top", name: "Cape", shop: "iron", price: 0, needs: { e: [60, 100] } });
+  undressed.wardrobe.jobs[1].no = "";
+  const holes = checkStory(undressed).filter(({ level }) => level === "error").map(({ message }) => message).join("\n");
+  for (const expected of [/hasn't been drawn/, /no price/, /can't be worn by anyone who can get into the shop/, /when it's too big/, /when they won't have you/]) assert.match(holes, expected);
   for (const expected of [/nowhere/, /missing/, /moon/, /furious/, /Every way out/]) assert.match(messages, expected);
 });

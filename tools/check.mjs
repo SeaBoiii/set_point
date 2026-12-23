@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { SCENERY, scenery } from "../assets/js/art/scenery.js";
 import { LEVEL_INKS, cornerOf } from "../assets/js/body.js";
-import { loadStory, playthrough, random } from "./lib.mjs";
+import { loadStory, outing, playthrough, random } from "./lib.mjs";
 
 const options = process.argv.slice(2);
 const story = loadStory(options.find((option) => !option.startsWith("--")));
@@ -62,6 +62,7 @@ for (const file of wanted) {
   for (const [, link] of source.matchAll(links)) wanted.add(new URL(link, new URL(file, "http://x/")).pathname.slice(1));
 }
 
+const out = {};
 if (!failed) {
   // Each reader has a start, a way of choosing, and something they want to do
   // at the end. A quarter of them change their minds half way through.
@@ -85,6 +86,9 @@ if (!failed) {
     const second = roll() < 0.25 ? manners[Math.floor(roll() * manners.length)] : first;
     const loyal = 0.5 + roll() * 0.5;
     const closes = roll() < 0.6;
+    // Two in three go shopping, for things that pull the way they lean.
+    const taste = ({ lift = {} }) => (first === manners[4] ? 0 : first({ effects: { level: { t: 0, e: 0, ...lift } } }));
+    const rest = story.wardrobe && roll() < 0.67 ? outing(story, taste, roll, out) : undefined;
     let taken = 0;
     const { game, ending, beats } = playthrough(story, (choices) => {
       taken += 1;
@@ -94,7 +98,7 @@ if (!failed) {
       const score = taken < 13 ? first : second;
       if (roll() > loyal || score === manners[4]) return choices[Math.floor(roll() * choices.length)];
       return choices.map((choice) => [score(choice) + roll() * 0.5, choice]).sort((a, b) => b[0] - a[0])[0][1];
-    });
+    }, rest);
     endings[ending][start] += 1;
     const corner = cornerOf(game.state.meters.level);
     corners[corner] = (corners[corner] || 0) + 1;
@@ -108,6 +112,16 @@ if (!failed) {
     console.log(`  ${starts.map((start) => String(counts[start]).padStart(5)).join(" ")}  ${story.scenes[id].title} (${id})`);
     for (const start of starts) if (!counts[start]) fail(`${id}: no playthrough reached this ending from ${start}`);
   }
+}
+
+if (!failed && story.wardrobe) {
+  const table = (group, list) => list.map(({ id, name }) => `${name} ${out[group]?.[id] || 0}`).join(", ");
+  const { items, jobs, shops } = story.wardrobe;
+  console.log(`\nBought: ${table("bought", items.filter(({ shop }) => shop))}.`);
+  console.log(`Worked: ${table("worked", jobs)}.`);
+  console.log(`Doors that were shut: ${shops.map(({ id, name }) => `${name} ${Math.round((100 * (out.shut?.[id] || 0)) / ((out.shut?.[id] || 0) + (out.open?.[id] || 0)))}%`).join(", ")}.`);
+  for (const { id, name, shop } of items) if (shop && !out.wore?.[id] && !out.bought?.[id]) fail(`${name} (${id}): nobody ever bought it`);
+  for (const { id, name } of jobs) if (!out.worked?.[id]) fail(`${name} (${id}): nobody ever did this job`);
 }
 
 console.log(failed ? "\nSomething needs fixing." : "\nAll good.");

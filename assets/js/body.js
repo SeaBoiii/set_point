@@ -17,7 +17,7 @@ const PER_T = { jaw: 0.46, shoulder: 0.42, neck: 0.42, brow: 0.48, lip: -0.22, e
 const PER_E = { jaw: -0.36, shoulder: -0.12, neck: -0.2, brow: -0.18, lip: 0.36, eye: 0.3, chest: 0.12, skin: 0.4 };
 
 /** Everything the drawing needs to know, from a game's state. */
-export function bodyOf({ meters, flags }) {
+export function bodyOf({ meters, flags, worn }) {
   const { t = 20, e = 20 } = meters.level || {};
   const frame = flags.start_m ? "m" : flags.start_f ? "f" : "a";
   return {
@@ -26,7 +26,7 @@ export function bodyOf({ meters, flags }) {
     chest: Boolean(flags.chest),
     beard: Boolean(flags.beard),
     hair: flags.hair_short ? "short" : flags.hair_long ? "long" : flags.hair_mid ? "mid" : { m: "short", f: "long", a: "mid" }[frame],
-    clothes: ["sharp", "drape", "split", "hide"].find((cut) => flags[`fit_${cut}`]) || "tee",
+    worn: worn || {},
   };
 }
 

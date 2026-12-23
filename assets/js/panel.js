@@ -1,5 +1,5 @@
 // Everything that opens over the story: log, you, people, saves, printouts,
-// settings and help. One dialog, with tabs.
+// settings and help, with clothes, shops and work from closet.js. One dialog, with tabs.
 
 import { YOU } from "./engine.js";
 import { bodyOf, cornerOf, describe, keeps } from "./body.js";
@@ -8,6 +8,7 @@ import { byChapter, chart } from "./art/chart.js";
 import { sceneryThumb, hasScenery } from "./art/scenery.js";
 import { h, $, rich } from "./dom.js";
 import { store } from "./store.js";
+import { Closet, lifts } from "./closet.js";
 
 export const thumbnail = (bg) =>
   hasScenery(bg) ? h("div.thumb", { svg: sceneryThumb(bg) }) : h("div.thumb");
@@ -54,9 +55,13 @@ export class Panel {
   constructor(dialog, player) {
     this.dialog = dialog;
     this.player = player;
+    this.closet = new Closet(player, this);
     this.tabs = [
       ["log", "Log", () => this.#log()],
       ["you", "You", () => this.#you()],
+      ["clothes", "Clothes", () => this.closet.clothes()],
+      ["shops", "Shops", () => this.closet.shops()],
+      ["work", "Work", () => this.closet.work()],
       ["people", "People", () => this.#people()],
       ["saves", "Saves", () => this.#saves()],
       ["printouts", "Printouts", () => this.#printouts()],
@@ -66,7 +71,10 @@ export class Panel {
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
-    dialog.addEventListener("close", () => player.resume());
+    dialog.addEventListener("close", () => {
+      this.closet.leave();
+      player.resume();
+    });
   }
 
   get isOpen() { return this.dialog.open; }
@@ -74,7 +82,10 @@ export class Panel {
   /** Open at a tab. Opening the tab that is already showing closes the panel. */
   open(tab = "you") {
     const inGame = this.player.playing;
-    const tabs = this.tabs.filter(([id]) => inGame || !["log", "you", "people"].includes(id));
+    const { wardrobe } = this.player.story;
+    const free = inGame && this.player.game.view.free;
+    const here = { log: inGame, you: inGame, people: inGame, clothes: inGame && wardrobe, shops: free, work: free };
+    const tabs = this.tabs.filter(([id]) => here[id] ?? true);
     if (!tabs.some(([id]) => id === tab)) tab = tabs[0][0];
     if (this.isOpen && this.tab === tab) return this.dialog.close();
     this.tab = tab;
@@ -110,6 +121,11 @@ export class Panel {
     }
     return undefined;
   }
+
+  /** Put something else in the page that's open. */
+  body(node) { $(".panel__body", this.dialog).replaceChildren(node); }
+
+  top() { $(".panel__body", this.dialog).scrollTop = 0; }
 
   #leave() {
     this.dialog.close();
@@ -153,7 +169,8 @@ export class Panel {
         h("h2", headline),
         h("dl", [["t", "Testosterone", "Quick"], ["e", "Estrogen", "Long"]].map(([id, name, nature]) =>
           h("div", { class: `level is-${id}`, style: `--value:${body[id]}` },
-            h("dt", name, h("small", nature)), h("dd", h("i"), h("span", String(body[id]))))))),
+            h("dt", name, h("small", nature)), h("dd", h("i"), h("span", String(body[id])))))),
+        state.lift.t || state.lift.e ? h("p.you__lift", "What you've got on: ", lifts(state.lift)) : null),
       h("div.you__chart", h("h3", "So far"), h("div", { svg: chart(state.trace, { mode: document.documentElement.dataset.band, width: Math.min(640, innerWidth - 40), height: 200, size: 15 }) }),
         h("details", h("summary", "As numbers"), h("table", h("thead", h("tr", ["", "T", "E"].map((name) => h("th", { scope: "col" }, name)))),
           h("tbody", byChapter(state.trace).map(([label, t, e]) => h("tr", h("th", { scope: "row" }, label), h("td", String(t)), h("td", String(e)))))))),
@@ -273,12 +290,13 @@ export class Panel {
     const keys = [
       ["Go on", "Space", "Enter", "→"], ["Go back a line", "←", "Backspace"],
       ["Choose", "1–6"], ["Move between choices", "↑", "↓"],
-      ["Log", "L"], ["Your body", "B"], ["People", "P"], ["Saves", "S"], ["Printouts", "C"],
+      ["Log", "L"], ["Your body", "B"], ["Clothes", "W"], ["People", "P"], ["Saves", "S"], ["Printouts", "C"],
       ["Auto", "A"], ["Skip what you've read", "F"],
       ["Hide the text", "H"], ["Sound", "M"], ["Menu", "Esc"], ["This page", "?"],
     ];
     return [
       h("p.panel__note", "Read a line, go on to the next. When there's a choice, make it: whatever would be a relief. The tube on the left is testosterone, and the one on the right is estrogen. Neither is the good one. You can go back as far as you like, from the log or line by line."),
+      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Between chapters there are two days off, for working and shopping. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in.") : null,
       h("div.help",
         h("section.help__touch", h("h3", "Touch"),
           h("dl", [["Tap", "Go on"], ["Swipe right", "Go back a line"], ["Swipe up on the picture", "Log"], ["Swipe down on the text", "Hide it, to see the picture"]]

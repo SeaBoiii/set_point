@@ -115,6 +115,726 @@
     }
   },
   "start": "p_rain",
+  "wardrobe": {
+    "purse": 30000,
+    "tailor": {
+      "fee": 12000,
+      "if": "seen.w4_stall"
+    },
+    "hair": {
+      "fee": 15000,
+      "if": "seen.w4_hair",
+      "cuts": {
+        "short": "Short",
+        "mid": "In the middle",
+        "long": "Long"
+      }
+    },
+    "shops": [
+      {
+        "id": "printer",
+        "name": "The Printer",
+        "sign": "옷 24시",
+        "place": "Dongdaemun, over the market",
+        "color": "#3d6496",
+        "about": "It prints what you point at. It's never once looked up.",
+        "door": {}
+      },
+      {
+        "id": "musoe",
+        "name": "Musoe",
+        "sign": "무쇠",
+        "place": "Euljiro, between the lathes",
+        "color": "#8a4a22",
+        "about": "Cast iron, it means. Everything's on chains, and so is the door.",
+        "door": {
+          "e": [
+            0,
+            44
+          ]
+        },
+        "shut": "The shutter comes down as far as your chin. *Not with an E like that,* says the reader. *Try next door, love.*"
+      },
+      {
+        "id": "dahong",
+        "name": "Dahong",
+        "sign": "다홍",
+        "place": "Seongsu, behind the florist",
+        "color": "#b52f45",
+        "about": "Scarlet, it means. It opens before you've decided, and it smells of pears.",
+        "door": {
+          "t": [
+            0,
+            44
+          ]
+        },
+        "shut": "The door reads you, and plays a short sad tune. *We're so sorry! At your T, nothing in here would love you back.*"
+      },
+      {
+        "id": "zero",
+        "name": "Zero",
+        "sign": "영",
+        "place": "Hongdae, a wall of little doors",
+        "color": "#4b5c69",
+        "about": "It adds you up, finds no difference, and lights every window.",
+        "door": {
+          "apart": 12
+        },
+        "shut": "It reads both of your numbers, and gives you your coin back. *Too far apart,* it says. *Please meet in the middle.*"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "stops",
+        "name": "Read the stops",
+        "place": "The booth, Euljiro",
+        "bg": "studio",
+        "pay": 40000,
+        "about": "Forty-three stations. Mr Oh's on the other side of the glass.",
+        "lines": [
+          "You do Line 2 twice round. Mr Oh wants Sindorim again, *with less hope in it*.",
+          "They've changed one sign at Seongsu, so you say all of Seongsu again. It's still on your left.",
+          "You read the one about umbrellas. Nobody's ever listened to the one about umbrellas. You give it everything."
+        ]
+      },
+      {
+        "id": "hill",
+        "name": "Carry things up the hill",
+        "place": "Haebangchon, all of it",
+        "bg": "stairs",
+        "pay": 44000,
+        "effects": {
+          "level": {
+            "t": 1
+          }
+        },
+        "about": "A hundred and eight steps. The fridges are extra.",
+        "lines": [
+          "Four boxes of cabbages, one of them for your own landlady. She doesn't recognise you from behind.",
+          "A piano stool. You ask where the piano is. Everybody goes quiet.",
+          "Somebody's whole kitchen, one drawer at a time. You find a spoon in your pocket at midnight."
+        ]
+      },
+      {
+        "id": "pins",
+        "name": "Hold the pins",
+        "place": "Nari's stall",
+        "bg": "stall",
+        "pay": 40000,
+        "who": "nari",
+        "if": "seen.w4_stall",
+        "effects": {
+          "level": {
+            "e": 1
+          },
+          "bond": {
+            "nari": 1
+          }
+        },
+        "about": "You're a cushion, says Nari. A well-paid one.",
+        "lines": [
+          "You unpick a wedding dress. It takes the whole shift, and you find out about the wedding.",
+          "Forty hems. She checks one of them, and nods, and doesn't check the others.",
+          "She lets you cut. Your hand's steadier than either of you expected."
+        ]
+      },
+      {
+        "id": "holds",
+        "name": "Set the wall",
+        "place": "Taeo's hall, Mullae",
+        "bg": "wall",
+        "pay": 42000,
+        "who": "taeo",
+        "if": "seen.w4_wall",
+        "effects": {
+          "level": {
+            "t": 1
+          },
+          "bond": {
+            "taeo": 1
+          }
+        },
+        "about": "You screw on the holds. Then you climb it, to see who you've annoyed.",
+        "lines": [
+          "You set a green one. A nine-year-old does it in socks.",
+          "Taeo falls off your purple one four times. He writes your name next to it, quite small.",
+          "You wash two hundred holds in the bath. The bath's never going to be the same."
+        ]
+      },
+      {
+        "id": "dishes",
+        "name": "Mum's stall, all day",
+        "place": "Mangwon market",
+        "bg": "table",
+        "pay": 36000,
+        "who": "mum",
+        "if": "seen.w6_table",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          },
+          "bond": {
+            "mum": 1
+          }
+        },
+        "about": "Forty kinds of side dish. She pays you in money, and then in lunch.",
+        "lines": [
+          "You sell nineteen boxes of radish, and get told about nineteen knees.",
+          "A man asks which one's the daughter. “That one's the *staff*,” says Mum.",
+          "She lets you season the spinach. She tastes it. She adds nothing, and says nothing, and turns the radio up."
+        ]
+      },
+      {
+        "id": "form",
+        "name": "Saem's long questionnaire",
+        "place": "Onsaem, the ninth floor",
+        "bg": "clinic",
+        "pay": 62000,
+        "effects": {
+          "level": {
+            "t": -2,
+            "e": -2
+          }
+        },
+        "about": "Four hundred questions, out of ten. It's very good money.",
+        "lines": [
+          "*How strongly do you agree with the following chair?* By the end you've put five for everything.",
+          "They ask how you feel, two hundred ways. You find that it's possible to run out.",
+          "You're asked to rate your mother. You put seven, and go home the long way, and don't ring her."
+        ]
+      },
+      {
+        "id": "pianos",
+        "name": "Other people's pianos",
+        "place": "Anywhere with stairs",
+        "bg": "platform",
+        "pay": 78000,
+        "needs": {
+          "t": [
+            46,
+            100
+          ]
+        },
+        "effects": {
+          "level": {
+            "t": 1
+          }
+        },
+        "about": "Two men, one strap. They're a man short.",
+        "no": "They look at your arms, and then, quite kindly, at the door.",
+        "lines": [
+          "Ninth floor, no lift, and she plays it to you when it's in. Something slow. You stand there steaming.",
+          "It gets stuck on a landing at Hapjeong. You have a sandwich on it.",
+          "“You've done this before,” they say. You haven't. Your back seems to have."
+        ]
+      },
+      {
+        "id": "night",
+        "name": "Read to the ones who can't sleep",
+        "place": "The night line, from home",
+        "bg": "flat",
+        "pay": 78000,
+        "needs": {
+          "e": [
+            46,
+            100
+          ]
+        },
+        "effects": {
+          "level": {
+            "e": 1
+          }
+        },
+        "about": "One till five. They ring, and you read until they stop saying “still here”.",
+        "no": "They play you your own voice back. You'd both be up till four.",
+        "lines": [
+          "A lorry driver, a new father, and a woman who only wants the shipping forecast. You make one up.",
+          "You read somebody a recipe for ox-bone soup. It takes eleven hours. They get as far as the water.",
+          "“You sound as if you're lying down,” he says. You are. So's the cat from downstairs."
+        ]
+      },
+      {
+        "id": "bingo",
+        "name": "Call the bingo",
+        "place": "Mangwon market, upstairs",
+        "bg": "board",
+        "pay": 94000,
+        "needs": {
+          "t": [
+            44,
+            100
+          ],
+          "e": [
+            44,
+            100
+          ]
+        },
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "about": "Two hundred grandmothers. It takes lungs, and it takes patience.",
+        "no": "The last one had both. It still ended with an ambulance.",
+        "lines": [
+          "Somebody shouts “house” on *two fat ducks*. There's an inquiry. You are the inquiry.",
+          "A Mrs Gu wins a rice cooker for the third week running. You look at her. She looks at you. You pay out.",
+          "They want you back. They've voted. It wasn't close, and one of them cried."
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "tee",
+        "slot": "top",
+        "name": "Line 2 T-shirt",
+        "about": "Washed until it's soft. It came with you."
+      },
+      {
+        "id": "sharp",
+        "slot": "top",
+        "name": "The navy one",
+        "lift": {
+          "t": 3,
+          "e": -1
+        },
+        "about": "Nari's. It gets there before you do."
+      },
+      {
+        "id": "drape",
+        "slot": "top",
+        "name": "The celadon one",
+        "lift": {
+          "t": -1,
+          "e": 3
+        },
+        "about": "Nari's. It gets there after you do."
+      },
+      {
+        "id": "split",
+        "slot": "top",
+        "name": "One side each",
+        "lift": {
+          "t": 2,
+          "e": 2
+        },
+        "about": "Nari's. It looks like a handshake."
+      },
+      {
+        "id": "hide",
+        "slot": "top",
+        "name": "Somebody's hood",
+        "lift": {
+          "t": -2,
+          "e": -2
+        },
+        "about": "It was left behind. You could be nobody."
+      },
+      {
+        "id": "biker",
+        "slot": "top",
+        "name": "Mum's motorbike jacket",
+        "lift": {
+          "t": 3,
+          "e": 3
+        },
+        "about": "It came in a box that said RADISH. It still smells of going somewhere."
+      },
+      {
+        "id": "stripes",
+        "slot": "top",
+        "name": "Striped top",
+        "shop": "printer",
+        "price": 18000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "Everyone's got this one. It doesn't mind."
+      },
+      {
+        "id": "rugby",
+        "slot": "top",
+        "name": "Rugby shirt",
+        "shop": "printer",
+        "price": 28000,
+        "lift": {
+          "t": 2
+        },
+        "about": "Somebody else's school. Somebody else's mud."
+      },
+      {
+        "id": "knit",
+        "slot": "top",
+        "name": "Strawberry cardigan",
+        "shop": "printer",
+        "price": 28000,
+        "lift": {
+          "e": 2
+        },
+        "about": "There are four strawberries. None of them's sorry."
+      },
+      {
+        "id": "cap",
+        "slot": "head",
+        "name": "Line 2 cap",
+        "shop": "printer",
+        "price": 12000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Goes with the T-shirt. That's not a recommendation."
+      },
+      {
+        "id": "beret",
+        "slot": "head",
+        "name": "Beret",
+        "shop": "printer",
+        "price": 12000,
+        "lift": {
+          "e": 1
+        },
+        "about": "You'll have opinions about bread."
+      },
+      {
+        "id": "frames",
+        "slot": "face",
+        "name": "Orange glasses",
+        "shop": "printer",
+        "price": 14000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "There's no glass in them. You see better anyway."
+      },
+      {
+        "id": "plaster",
+        "slot": "face",
+        "name": "A plaster",
+        "shop": "printer",
+        "price": 3000,
+        "lift": {
+          "t": 1
+        },
+        "about": "You haven't cut yourself. It's the principle."
+      },
+      {
+        "id": "scarf",
+        "slot": "neck",
+        "name": "Long scarf",
+        "shop": "printer",
+        "price": 15000,
+        "lift": {
+          "e": 1
+        },
+        "about": "It goes round twice, and then it goes round a door handle."
+      },
+      {
+        "id": "welder",
+        "slot": "top",
+        "name": "Welder's jacket",
+        "shop": "musoe",
+        "price": 58000,
+        "lift": {
+          "t": 4,
+          "e": -1
+        },
+        "about": "Waxed, lined and scorched. It weighs what a dog weighs.",
+        "needs": {
+          "t": [
+            36,
+            100
+          ]
+        },
+        "loose": "It wears you. Your hands don't come out of the ends."
+      },
+      {
+        "id": "black",
+        "slot": "top",
+        "name": "The black suit",
+        "shop": "musoe",
+        "price": 92000,
+        "lift": {
+          "t": 5,
+          "e": -2
+        },
+        "about": "People hold the lift.",
+        "needs": {
+          "t": [
+            50,
+            100
+          ],
+          "e": [
+            0,
+            62
+          ]
+        },
+        "loose": "It stands up perfectly well by itself. You're in there somewhere.",
+        "tight": "It won't do up across the front, and it isn't going to discuss it."
+      },
+      {
+        "id": "beanie",
+        "slot": "head",
+        "name": "Dock hat",
+        "shop": "musoe",
+        "price": 15000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Smells of rope. You've checked, and it isn't rope."
+      },
+      {
+        "id": "shades",
+        "slot": "face",
+        "name": "Dark glasses",
+        "shop": "musoe",
+        "price": 28000,
+        "lift": {
+          "t": 2
+        },
+        "about": "You walk into a bollard. You look *very* good doing it."
+      },
+      {
+        "id": "chain",
+        "slot": "neck",
+        "name": "Chain and padlock",
+        "shop": "musoe",
+        "price": 26000,
+        "lift": {
+          "t": 2
+        },
+        "about": "There's no key. You did ask."
+      },
+      {
+        "id": "tie",
+        "slot": "neck",
+        "name": "Somebody's tie",
+        "shop": "musoe",
+        "price": 16000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Already tied. You put it on like a medal."
+      },
+      {
+        "id": "cuff",
+        "slot": "ear",
+        "name": "Ear cuffs",
+        "shop": "musoe",
+        "price": 20000,
+        "lift": {
+          "t": 1
+        },
+        "about": "No hole needed. They hold on by spite."
+      },
+      {
+        "id": "bow",
+        "slot": "top",
+        "name": "Blouse with a bow",
+        "shop": "dahong",
+        "price": 38000,
+        "lift": {
+          "t": -1,
+          "e": 3
+        },
+        "about": "You're a present. It's not clear who for.",
+        "needs": {
+          "e": [
+            30,
+            100
+          ]
+        },
+        "loose": "On you, it ties like a parcel."
+      },
+      {
+        "id": "collar",
+        "slot": "top",
+        "name": "Dress with a collar",
+        "shop": "dahong",
+        "price": 62000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "Lace, on bottle green. You sit up straighter to go under it.",
+        "needs": {
+          "e": [
+            40,
+            100
+          ],
+          "t": [
+            0,
+            70
+          ]
+        },
+        "loose": "The collar's got more presence than you have.",
+        "tight": "It goes over your head, and then there are your shoulders."
+      },
+      {
+        "id": "party",
+        "slot": "top",
+        "name": "The party dress",
+        "shop": "dahong",
+        "price": 96000,
+        "lift": {
+          "t": -2,
+          "e": 5
+        },
+        "about": "It's got sleeves like two good ideas.",
+        "needs": {
+          "e": [
+            50,
+            100
+          ],
+          "t": [
+            0,
+            60
+          ]
+        },
+        "loose": "It wants somebody to arrive in it. You'd only be standing there.",
+        "tight": "The zip gets as far as your shoulder blades, and stops to think."
+      },
+      {
+        "id": "ribbon",
+        "slot": "head",
+        "name": "Red ribbon",
+        "shop": "dahong",
+        "price": 14000,
+        "lift": {
+          "t": -1,
+          "e": 2
+        },
+        "about": "It takes you four goes. After that it's your best friend."
+      },
+      {
+        "id": "tint",
+        "slot": "face",
+        "name": "Dahong's own red",
+        "shop": "dahong",
+        "price": 18000,
+        "lift": {
+          "t": -1,
+          "e": 2
+        },
+        "about": "It's for lips. By lunch it's mostly on the cup."
+      },
+      {
+        "id": "drops",
+        "slot": "ear",
+        "name": "Pearl drops",
+        "shop": "dahong",
+        "price": 26000,
+        "lift": {
+          "e": 2
+        },
+        "about": "They're always half a second behind you."
+      },
+      {
+        "id": "pearls",
+        "slot": "neck",
+        "name": "A string of pearls",
+        "shop": "dahong",
+        "price": 46000,
+        "lift": {
+          "e": 2
+        },
+        "about": "They're warm by the time you've paid.",
+        "needs": {
+          "e": [
+            36,
+            100
+          ]
+        },
+        "loose": "They look at the ceiling until you take them off."
+      },
+      {
+        "id": "shell",
+        "slot": "top",
+        "name": "Shell, grey",
+        "shop": "zero",
+        "price": 64000,
+        "lift": {
+          "t": 2,
+          "e": 2
+        },
+        "about": "Waterproof, windproof, and it won't be drawn."
+      },
+      {
+        "id": "vest",
+        "slot": "top",
+        "name": "Great-grandmother's waistcoat",
+        "shop": "zero",
+        "price": 98000,
+        "lift": {
+          "t": 4,
+          "e": 4
+        },
+        "about": "Her shape, in his cloth, with fur. The ribbon's your own colours.",
+        "needs": {
+          "t": [
+            36,
+            100
+          ],
+          "e": [
+            36,
+            100
+          ]
+        },
+        "loose": "It's lined for somebody who's got a fire going."
+      },
+      {
+        "id": "flower",
+        "slot": "head",
+        "name": "A mugunghwa",
+        "shop": "zero",
+        "price": 16000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "It's the national flower. It isn't on duty."
+      },
+      {
+        "id": "gems",
+        "slot": "face",
+        "name": "Little stones",
+        "shop": "zero",
+        "price": 14000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "Orange on your left, green on your right. You keep finding them in the bed."
+      },
+      {
+        "id": "tassels",
+        "slot": "ear",
+        "name": "Two tassels",
+        "shop": "zero",
+        "price": 30000,
+        "lift": {
+          "t": 1,
+          "e": 2
+        },
+        "about": "They don't match. They've talked about it."
+      },
+      {
+        "id": "phones",
+        "slot": "neck",
+        "name": "Headphones",
+        "shop": "zero",
+        "price": 48000,
+        "lift": {
+          "t": 2,
+          "e": 1
+        },
+        "about": "They aren't on. That's how you stop people asking."
+      }
+    ]
+  },
   "scenes": {
     "p_rain": {
       "label": "Prologue",
@@ -656,6 +1376,20 @@
         }
       ],
       "text": "@stage you\nYou've got into the habit of not looking. Tonight you look.\n[if level.t < 28 & level.e < 28] There isn't much news. Somebody has left you out in the rain, and the colour's run.\n[if level.t >= 28 & level.t > level.e] Something's happening round your jaw and your neck, as if whoever drew you had gone over it again and pressed harder.\n[if level.e >= 28 & level.e >= level.t] Your skin's stopped looking like paper. There's light getting in, and staying in.\n[if level.t >= 32 & level.e >= 32] There's a spot on your chin. You haven't had a spot since you were nineteen. You could kiss it.\nUnder your collarbone there are two tiny lights, orange and green, if you know where to look.\n[if level.t >= 28 | level.e >= 28] You (soft): “Hello,” you say, to see who answers.\n[if level.t < 28 & level.e < 28] You (tired): You turn the light off, so as not to be a nuisance.",
+      "next": "d_three"
+    },
+    "d_three": {
+      "label": "Week Two",
+      "title": "Two Days Off",
+      "place": "Haebangchon · week three",
+      "bg": "flat_day",
+      "free": 2,
+      "enter": [
+        {
+          "pay": 20000
+        }
+      ],
+      "text": "Between readings, Saem wants you rested. It doesn't say how.\n@stage you\nThe trial pays on Mondays. Twenty thousand won. You look at it for a bit, in case there's more behind it.\n@stage you taeo:amused\nTaeo (amused): “Work,” says Taeo, and puts a list on the fridge. He puts another one underneath. “Or shops. I've only ever seen you in that T-shirt.”\nYou tell him what Dr Baek says. Saem listens to how things feel, and it turns out that clothes feel like something.\nTaeo (surprised): “So if you put something loud on, you'd go *up*?”\nYou: “A bit. Until I took it off.”\nTaeo (away): He looks down at his own trousers for some time.\nThe shops can read you too. They do it at the door. It's the law, for your convenience.",
       "next": "w4_morning"
     },
     "w4_morning": {
@@ -688,7 +1422,10 @@
           "set": [
             "fit_sharp"
           ],
-          "reply": "Nari (warm): “Oh, *good*,” she says, and snaps the chalk line down your back like a bowstring.\n@stage you.sharp nari:amused\nIt's navy, and it stands up by itself. There's one row of orange stitching on the shoulder, where only you'll know.\nYou find that you're taking up exactly as much of the mirror as you want."
+          "reply": "Nari (warm): “Oh, *good*,” she says, and snaps the chalk line down your back like a bowstring.\n@stage you.sharp nari:amused\nIt's navy, and it stands up by itself. There's one row of orange stitching on the shoulder, where only you'll know.\nYou find that you're taking up exactly as much of the mirror as you want.",
+          "gives": [
+            "sharp"
+          ]
         },
         {
           "text": "“Something that keeps moving after I've stopped.”",
@@ -705,7 +1442,10 @@
           "set": [
             "fit_drape"
           ],
-          "reply": "Nari (soft): “Oh, *good*,” she says, and pulls down a bolt of something the colour of old celadon.\n@stage you.drape nari:soft\nIt crosses over in front, like your great-grandmother's jacket, and ties with a long orange ribbon. You turn, and the ribbon arrives a moment later.\nYou turn again. It isn't for checking anything. You just want to."
+          "reply": "Nari (soft): “Oh, *good*,” she says, and pulls down a bolt of something the colour of old celadon.\n@stage you.drape nari:soft\nIt crosses over in front, like your great-grandmother's jacket, and ties with a long orange ribbon. You turn, and the ribbon arrives a moment later.\nYou turn again. It isn't for checking anything. You just want to.",
+          "gives": [
+            "drape"
+          ]
         },
         {
           "text": "“Can you do both? One side each?”",
@@ -722,7 +1462,10 @@
           "set": [
             "fit_split"
           ],
-          "reply": "Nari (surprised): She puts down the chalk. “Nobody ever *asks* me that,” she says. “They come in and ask me to choose.”\n@stage you.split nari:laugh\nIt takes her two hours, and she sings. Navy and square on the left, celadon and crossed on the right, and one bright seam down the middle where they meet.\nIt ought to look like an argument. It looks like a handshake."
+          "reply": "Nari (surprised): She puts down the chalk. “Nobody ever *asks* me that,” she says. “They come in and ask me to choose.”\n@stage you.split nari:laugh\nIt takes her two hours, and she sings. Navy and square on the left, celadon and crossed on the right, and one bright seam down the middle where they meet.\nIt ought to look like an argument. It looks like a handshake.",
+          "gives": [
+            "split"
+          ]
         },
         {
           "text": "“Something nobody has to look at.”",
@@ -739,7 +1482,10 @@
           "set": [
             "fit_hide"
           ],
-          "reply": "Nari (away): “I don't make those,” she says. After a moment she goes to the back, and brings you something with a hood. “Somebody left this. Pay me when you come back for the other one.”\n@stage you.hide nari:guarded\nIt's warm. You could be anyone in there. You could be nobody."
+          "reply": "Nari (away): “I don't make those,” she says. After a moment she goes to the back, and brings you something with a hood. “Somebody left this. Pay me when you come back for the other one.”\n@stage you.hide nari:guarded\nIt's warm. You could be anyone in there. You could be nobody.",
+          "gives": [
+            "hide"
+          ]
         }
       ]
     },
@@ -987,6 +1733,20 @@
         }
       ],
       "text": "@stage you\n[if level.t < 30 & level.e < 30] You brush your teeth, with your eyes on the tap.\n[if level.t >= 30 & level.t > level.e] You turn your head one way, then the other. There's more of it than there was. There's a corner to your jaw that you could hang a cup on.\n[if level.e >= 30 & level.e >= level.t] You turn your head one way, then the other. Somebody's been round all your edges with a thumb. Your eyes seem to have more room to be in.\n[if start_m & level.e > level.t & level.e >= 40] You look like your mother in the photograph where she's laughing at the sea. You've no idea why that should make you want to sit down.\n[if start_f & level.t > level.e & level.t >= 40] You look like the uncle nobody talks about, the good-looking one. You've no idea why that should make you want to laugh.\n[if start_a & (level.t >= 40 | level.e >= 40)] All your life, you've been a question. It's odd to see somebody start to write the answer in, even in pencil. You're not sure you asked them to.\n[if start_m & level.t > level.e & level.t >= 40] You know this one. He's been away. He's come back bigger than you remember.\n[if start_f & level.e >= level.t & level.e >= 40] You know this one. She's been away. She's come back with more to say.\nYour phone says *Synchronising*. So do you, for a second, to see how it feels.\nYou (soft): “Synchronising,” you tell the mirror.",
+      "next": "d_five"
+    },
+    "d_five": {
+      "label": "Week Four",
+      "title": "Two Days Off",
+      "place": "Haebangchon · week five",
+      "bg": "flat_day",
+      "free": 2,
+      "enter": [
+        {
+          "pay": 20000
+        }
+      ],
+      "text": "Two days with nobody's name on them.\n@stage you\nThere's a card from Nari under the door. She's drawn a zip that won't do up. Underneath it says *ANYTHING CAN BE LET OUT*, and a price.\n[if worn.hide] You read it with your hood up. It's possible that she means you.\n[if worn.party | worn.collar | worn.bow] Downstairs, your landlady's stopped sweeping to look at you. “*Well*,” she says, and starts again, faster.\n[if worn.welder | worn.black] Downstairs, your landlady's stopped sweeping to look at you. She asks if you've come about the boiler.\n[if worn.vest | worn.shell] Downstairs, your landlady's stopped sweeping to look at you. She starts to say one thing, and then another. “Good *morning*,” she says.\nThere's twenty thousand from the trial, and the whole of Saturday.",
       "next": "w6_shop"
     },
     "w6_shop": {
@@ -994,7 +1754,7 @@
       "title": "River and Sky",
       "place": "Above the side-dish shop, Mangwon market",
       "bg": "table",
-      "text": "Your mother sells side dishes: forty kinds, in steel trays, under a green awning. On the morning of Chuseok she sells out by nine, and then she cooks for the family.\nYour parents wanted good plain Korean names. They called you Garam, which is an old word for river, and your brother Haneul, which is sky. Then they spent twenty years worrying about floods.\n@stage mum\nMum: “You're late,” says your mother. “Wash your hands.”\nThen she looks at you properly. The ladle stops.\n[if level.t >= 38 & level.t > level.e] She looks at your neck, and your jaw, and your hands, one at a time, like somebody checking a delivery.\n[if level.e >= 38 & level.e >= level.t] She looks at your skin, and your mouth, and the way you're standing, one at a time, like somebody checking a delivery.\n[if level.t < 38 & level.e < 38] She looks at how your clothes hang, and at the shadows under your eyes. She's seen those for months. They still get her every time.\nMum (soft): “You've got colour,” she says, and turns round to the stove very fast.\n@stage mum haneul:surprised\nYour brother comes up the stairs with a crate of pears. He's bleached his hair again. He opens his mouth to say hello, and nothing comes out of it.\n[if start_m] You know what's stuck. In Korean, he doesn't call you by your name. He calls you what you *are* to him. *Hyung*: a man's older brother. He's said it ten thousand times.\n[if start_f] You know what's stuck. In Korean, he doesn't call you by your name. He calls you what you *are* to him. *Nuna*: a man's older sister. He's said it ten thousand times.\n[if start_a] You know what's stuck. In Korean, you don't call an older sibling by their name. It's *hyung* for a brother, or *nuna* for a sister. Haneul solved you when he was four. He's called you *Boss* ever since.\nHaneul (away): “...Pears,” says Haneul.",
+      "text": "Your mother sells side dishes: forty kinds, in steel trays, under a green awning. On the morning of Chuseok she sells out by nine, and then she cooks for the family.\nYour parents wanted good plain Korean names. They called you Garam, which is an old word for river, and your brother Haneul, which is sky. Then they spent twenty years worrying about floods.\n@stage mum\nMum: “You're late,” says your mother. “Wash your hands.”\nThen she looks at you properly. The ladle stops.\n[if level.t >= 38 & level.t > level.e] She looks at your neck, and your jaw, and your hands, one at a time, like somebody checking a delivery.\n[if level.e >= 38 & level.e >= level.t] She looks at your skin, and your mouth, and the way you're standing, one at a time, like somebody checking a delivery.\n[if level.t < 38 & level.e < 38] She looks at how your clothes hang, and at the shadows under your eyes. She's seen those for months. They still get her every time.\nMum (soft): “You've got colour,” she says, and turns round to the stove very fast.\n[if worn.party | worn.collar | worn.bow | worn.knit | worn.drape] She comes back, takes hold of your sleeve, and turns it over to see the seam. “Hm,” she says. “Somebody knew what they were doing.” It's the highest thing she says.\n[if worn.black | worn.welder | worn.rugby | worn.sharp] She comes back, and does your top button up. She undoes it. She does it up.\n[if worn.hide] She comes back, and takes your hood down, with one finger. She doesn't say anything about it.\n@stage mum haneul:surprised\nYour brother comes up the stairs with a crate of pears. He's bleached his hair again. He opens his mouth to say hello, and nothing comes out of it.\n[if start_m] You know what's stuck. In Korean, he doesn't call you by your name. He calls you what you *are* to him. *Hyung*: a man's older brother. He's said it ten thousand times.\n[if start_f] You know what's stuck. In Korean, he doesn't call you by your name. He calls you what you *are* to him. *Nuna*: a man's older sister. He's said it ten thousand times.\n[if start_a] You know what's stuck. In Korean, you don't call an older sibling by their name. It's *hyung* for a brother, or *nuna* for a sister. Haneul solved you when he was four. He's called you *Boss* ever since.\nHaneul (away): “...Pears,” says Haneul.",
       "next": "w6_table"
     },
     "w6_table": {
@@ -1002,7 +1762,7 @@
       "title": "So Which Is It Now?",
       "place": "Above the shop · Chuseok",
       "bg": "table",
-      "text": "There are eleven people round a table for six. There's an aunt. There's always an aunt.\n@stage mum haneul:guarded\nAunt: “Doesn't Garam look *different*,” says your aunt, to the pancakes.\nNo one says anything. Somebody's child asks for the fish.\nAunt: “I'm only saying what everyone's thinking.” She points her chopsticks at you, up and down, like a person painting a fence. “So which is it now?”",
+      "text": "There are eleven people round a table for six. There's an aunt. There's always an aunt.\n@stage mum haneul:guarded\nAunt: “Doesn't Garam look *different*,” says your aunt, to the pancakes.\n[if worn.pearls | worn.drops] Aunt: “Are those *pearls*?” says your aunt, who's got hers on.\n[if worn.tie | worn.black] Aunt: “Is that a *tie*?” says your aunt, whose husband was told to wear one.\n[if worn.gems | worn.tassels | worn.flower] There's a small child across from you who hasn't blinked since the soup. “*Sparkly*,” it says.\nNo one says anything. Somebody's child asks for the fish.\nAunt: “I'm only saying what everyone's thinking.” She points her chopsticks at you, up and down, like a person painting a fence. “So which is it now?”",
       "choices": [
         {
           "text": "“Ask me again when you've finished chewing.”",
@@ -1249,10 +2009,30 @@
       "skip": [
         {
           "if": "word_none",
-          "to": "w8_door"
+          "to": "d_seven"
         }
       ],
       "text": "@stage haneul:soft\nHaneul: “In March,” he says, “I started telling you something. In the hospital. And then you fell asleep.”\n[if wish_story] You go very still. You've been carrying the beginning of this around for seven months.\n[if !wish_story] You: “I remember. There was a bus.”\nHaneul: “There was a bus. I'd got on the wrong one.” He puts his chin on his knees. “I've left university. I'm going to Jeju, to dive with the haenyeo. The sea women. No tanks. You hold your breath, and you go down and get things.”\nYou: “The sea *women*.”\nHaneul (amused): “There are nineteen of them left, and the youngest's seventy-one. I asked if they'd take a man. They had a meeting. They said I could come if I could hold my breath *and* my tongue.”\nHaneul (warm): “Mum doesn't know. You're the only one who's going to get it. Being in the wrong word, and going anyway.”\nYou look at the moon, and ask it for something. You don't tell him what. It's about him.",
+      "next": "d_seven"
+    },
+    "d_seven": {
+      "label": "Week Six",
+      "title": "Two Days Off",
+      "place": "Haebangchon · week seven",
+      "bg": "flat_day",
+      "free": 2,
+      "enter": [
+        {
+          "pay": 20000
+        },
+        {
+          "if": "bond.mum >= 26",
+          "gets": [
+            "biker"
+          ]
+        }
+      ],
+      "text": "Everyone in Seoul's eating leftovers.\n@stage you\n[if bond.mum >= 26] There's a box outside the door that says RADISH. It isn't radish. It's a motorbike jacket, forty years old, with a badge on it from somewhere you've never heard her mention.\n[if bond.mum >= 26] Mum [text]: Dont go fast\n[if bond.mum < 26] There's a box outside the door that says RADISH. It's radish.\nThe trial's paid you. Next week's week eight. Everyone keeps telling you that in the same voice.",
       "next": "w8_door"
     },
     "w8_door": {
@@ -1425,7 +2205,7 @@
       "title": "Forty-Four Stations",
       "place": "The basement in Euljiro",
       "bg": "studio",
-      "text": "The Metro wants Mid-River again, in a longer version. You put your headphones on and say it.\nThere's a long silence on the line.\n[if turned_t & !start_m] Mr Oh: “Garam,” says Mr Oh. “Who've you got in there with you?”\n[if turned_t & start_m] Mr Oh: “Garam,” says Mr Oh. “Have you moved the microphone? You sound like you're under the *building*.”\n[if turned_e & !turned_t] Mr Oh: “It's the same voice,” says Mr Oh slowly. “I've got it on the screen. It's the same note. It just didn't use to sound as if it could *hear* me.”\n[if !turned_t & !turned_e & (level.t >= 32 | level.e >= 32)] Mr Oh: “That's you,” says Mr Oh. “But you sound as if you've come up from downstairs to say it.”\n[if level.t < 32 & level.e < 32] Mr Oh: “It's lovely,” says Mr Oh. “It's identical. Garam... are you eating?”\nHe plays you the old one, then the new one. It's the same station. You'd never put the two of them at the same table.\nMr Oh: “They'll want them to match,” he says. “All forty-four. So what do we do about the other one?”",
+      "text": "The Metro wants Mid-River again, in a longer version. You put your headphones on and say it.\n[if worn.phones] You have to take one pair off first. Mr Oh doesn't mention it.\nThere's a long silence on the line.\n[if turned_t & !start_m] Mr Oh: “Garam,” says Mr Oh. “Who've you got in there with you?”\n[if turned_t & start_m] Mr Oh: “Garam,” says Mr Oh. “Have you moved the microphone? You sound like you're under the *building*.”\n[if turned_e & !turned_t] Mr Oh: “It's the same voice,” says Mr Oh slowly. “I've got it on the screen. It's the same note. It just didn't use to sound as if it could *hear* me.”\n[if !turned_t & !turned_e & (level.t >= 32 | level.e >= 32)] Mr Oh: “That's you,” says Mr Oh. “But you sound as if you've come up from downstairs to say it.”\n[if level.t < 32 & level.e < 32] Mr Oh: “It's lovely,” says Mr Oh. “It's identical. Garam... are you eating?”\nHe plays you the old one, then the new one. It's the same station. You'd never put the two of them at the same table.\nMr Oh: “They'll want them to match,” he says. “All forty-four. So what do we do about the other one?”",
       "choices": [
         {
           "text": "“Do them all again. All forty-four. Tonight.”",
@@ -1518,7 +2298,7 @@
       "choices": [
         {
           "text": "Take his hand. Don't discuss it.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 4
@@ -1534,7 +2314,7 @@
         },
         {
           "text": "“Read me all of it. From the beginning.”",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "e": 4
@@ -1550,7 +2330,7 @@
         },
         {
           "text": "Lean on him. Laugh about the lift.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 3,
@@ -1567,7 +2347,7 @@
         },
         {
           "text": "“You're a good friend, Taeo.”",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "bond": {
               "taeo": 2
@@ -1586,7 +2366,7 @@
       "choices": [
         {
           "text": "Kiss her on the cheek. Quickly, before Gangbyeon.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 4
@@ -1602,7 +2382,7 @@
         },
         {
           "text": "“What are they? My numbers?”",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "e": 4
@@ -1618,7 +2398,7 @@
         },
         {
           "text": "Offer her your shoulder. She's still got half a hem to do.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 3,
@@ -1635,7 +2415,7 @@
         },
         {
           "text": "“I think I'd like to be your friend.”",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "bond": {
               "nari": 3
@@ -1654,7 +2434,7 @@
       "choices": [
         {
           "text": "Get off. Now, before they shut.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 4
@@ -1667,7 +2447,7 @@
         },
         {
           "text": "Stay on. Say the next stop along with yourself.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "e": 4
@@ -1680,7 +2460,7 @@
         },
         {
           "text": "Lie down on the seat. Watch the lights go over.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": 2,
@@ -1691,7 +2471,7 @@
         },
         {
           "text": "Look at your phone until it's over.",
-          "next": "w10_board",
+          "next": "d_nine",
           "effects": {
             "level": {
               "t": -2,
@@ -1702,12 +2482,26 @@
         }
       ]
     },
+    "d_nine": {
+      "label": "Week Eight",
+      "title": "Two Days Off",
+      "place": "Haebangchon · week nine",
+      "bg": "flat_day",
+      "free": 2,
+      "enter": [
+        {
+          "pay": 20000
+        }
+      ],
+      "text": "You've got two days, and a body that's stopped asking permission.\n@stage you\nYou go through the wardrobe. Some of it's been waiting for you. Some of it looks at you as if you've got the wrong house.\n[if worn.pearls | worn.chain | worn.tie | worn.scarf] There's a mark on your neck, from what you've had round it. You find that you'd miss it.\nTaeo's added to the list on the fridge. PIANOS?? it says. BINGO??? It's two different pens. He's been thinking about you all week.",
+      "next": "w10_board"
+    },
     "w10_board": {
       "label": "Week Ten",
       "title": "Floor Sixty",
       "place": "Onsaem Tower, Yeouido · 28 October",
       "bg": "board",
-      "text": "The company sends a car. It's the sort of car that has a smell.\nOn the sixtieth floor there's one table, one window and one Director. You can see Incheon out of it. The window, that is.\n@stage cha:warm\nCha: “I ride Line 2,” says Director Cha. “Every morning, purely for the pleasure of it. I'd know you anywhere.”\nIt's a good line. Somebody's ironed it.\nCha: On the glass there are two sliders. “When the trial ends, Saem picks one set point, and holds you to it for life. Very elegant. Very *medical*.” The Director touches the glass, and the sliders move. “Saem Select doesn't lock. You decide in the morning, like shoes. Something quick for the interview. Something long for the exam.”\nCha (serious): “A hospital's been in touch, about its nurses. The Army has, naturally. And parents. You've no idea how many parents.”\nYou: “Whose parents?”\nCha (amused): “Quiet boys',” says the Director. “Loud girls'.”\nA pen comes across the table, very slowly, with a finger on it.\nCha (warm): “All it needs is a voice. One that people already do what it tells them.”",
+      "text": "The company sends a car. It's the sort of car that has a smell.\nOn the sixtieth floor there's one table, one window and one Director. You can see Incheon out of it. The window, that is.\n@stage cha:warm\nCha: “I ride Line 2,” says Director Cha. “Every morning, purely for the pleasure of it. I'd know you anywhere.”\nIt's a good line. Somebody's ironed it.\n[if worn.tee] You're the only T-shirt on the sixtieth floor. It's got the Director's train on it.\n[if worn.black] The Director looks at your suit. Then, just for a moment, the Director looks at the Director's.\n[if worn.party] You're the only party dress on the sixtieth floor. You've arrived in it. It couldn't be happier.\n[if worn.chain | worn.plaster] Two people in the lift moved their bags to the other shoulder. You've been thinking about it for sixty floors.\nCha: On the glass there are two sliders. “When the trial ends, Saem picks one set point, and holds you to it for life. Very elegant. Very *medical*.” The Director touches the glass, and the sliders move. “Saem Select doesn't lock. You decide in the morning, like shoes. Something quick for the interview. Something long for the exam.”\nCha (serious): “A hospital's been in touch, about its nurses. The Army has, naturally. And parents. You've no idea how many parents.”\nYou: “Whose parents?”\nCha (amused): “Quiet boys',” says the Director. “Loud girls'.”\nA pen comes across the table, very slowly, with a finger on it.\nCha (warm): “All it needs is a voice. One that people already do what it tells them.”",
       "choices": [
         {
           "text": "Send the pen back. Hard enough to go off the end.",
@@ -1928,7 +2722,7 @@
           "to": "w10_haneul"
         }
       ],
-      "text": "On your way out, you ask Dr Baek about Nine. She can't tell you where another participant is. She can tell you that somebody's had thirty-nine warnings for using the app to chat, and that the company's switched them off. She can also tell you that it's a nice day for a boat.\nThe boat's called the *Nine*. You feel a bit stupid.\n@stage nine\nThere's somebody up on deck in a captain's jacket, painting a rail. Further along the rail, there's a heron.\nNine: “Say something,” says the captain, not turning round.\nYou: “This stop is Yeouinaru.”\nNine (laugh): “*Seven!*” says Nine.\nYou'd wondered for ten weeks, man or woman. You're standing right in front of the answer, and you still don't know. Then you notice that you've stopped wondering. It's like putting down a bag.\nNine (amused): “Nobody asks me, either,” says Nine, who's sixty-three, and has seen you do it. “They stop at about sixty. I thought I'd mind! It was like being let off school.”\nYou hold your phones side by side, with the two charts on them. They've got the same sort of days in them. Somebody shouted at something. Somebody sat, and waited for something.\nBut wherever yours has gone orange, Nine's has gone green. And the other way about, all the way along, like a pair of gloves.\nYou: “What's that big green one?”\nNine (warm): “That's the heron.”\nYou: “You *shouted* at it.”\nNine: “At the top of my voice. Best I'd felt in years. And up it went.” Nine looks at the green for a while. “Forty-five per cent,” says Nine, when you've explained. “I've always been in the forty-five per cent.”",
+      "text": "On your way out, you ask Dr Baek about Nine. She can't tell you where another participant is. She can tell you that somebody's had thirty-nine warnings for using the app to chat, and that the company's switched them off. She can also tell you that it's a nice day for a boat.\nThe boat's called the *Nine*. You feel a bit stupid.\n@stage nine\nThere's somebody up on deck in a captain's jacket, painting a rail. Further along the rail, there's a heron.\nNine: “Say something,” says the captain, not turning round.\nYou: “This stop is Yeouinaru.”\nNine (laugh): “*Seven!*” says Nine.\nYou'd wondered for ten weeks, man or woman. You're standing right in front of the answer, and you still don't know. Then you notice that you've stopped wondering. It's like putting down a bag.\n[if worn.biker] Nine (surprised): “I know that badge,” says Nine, looking at your jacket. “There was a girl who had that. She took a corner at Gangneung in twenty-nineteen that people *still* talk about.” You think of your mother, and forty kinds of side dish.\n[if worn.beanie] Nine: “Now that,” says Nine, looking at your head, “is a hat.”\nNine (amused): “Nobody asks me, either,” says Nine, who's sixty-three, and has seen you do it. “They stop at about sixty. I thought I'd mind! It was like being let off school.”\nYou hold your phones side by side, with the two charts on them. They've got the same sort of days in them. Somebody shouted at something. Somebody sat, and waited for something.\nBut wherever yours has gone orange, Nine's has gone green. And the other way about, all the way along, like a pair of gloves.\nYou: “What's that big green one?”\nNine (warm): “That's the heron.”\nYou: “You *shouted* at it.”\nNine: “At the top of my voice. Best I'd felt in years. And up it went.” Nine looks at the green for a while. “Forty-five per cent,” says Nine, when you've explained. “I've always been in the forty-five per cent.”",
       "next": "w10_deck"
     },
     "w10_deck": {
@@ -2019,11 +2813,11 @@
       "title": "Lights Down",
       "place": "Taeo's hall, after closing",
       "bg": "wall_night",
-      "text": "He's shut early. There's one lamp on, and a new problem up on the big wall, with a card at the bottom of it.\n@stage taeo\nTaeo: “You have to name them,” says Taeo. He's gone red already. “It's a rule.”\nThe card says *Garam*.\nTaeo (guarded): “It goes up the left. Then it changes its mind, and goes up the right. And there's a bit in the middle where it looks as if there's nothing there.” He rubs chalk off his hand, and onto his face. “And there is.”\nTaeo (serious): “I've been practising something. Can I say it? I liked you in the *winter*. When there was nothing on the chart. I didn't say so, because you were ill, and I thought it'd be one more thing you had to be polite about.”\nTaeo (soft): “So if it goes up. Or down. Or I don't know, sideways. I'd just like that to be in the minutes.”",
+      "text": "He's shut early. There's one lamp on, and a new problem up on the big wall, with a card at the bottom of it.\n@stage taeo\nTaeo: “You have to name them,” says Taeo. He's gone red already. “It's a rule.”\n[if worn.tee] You've got the T-shirt on. He looks at it as if it were a house that he used to live in.\nThe card says *Garam*.\nTaeo (guarded): “It goes up the left. Then it changes its mind, and goes up the right. And there's a bit in the middle where it looks as if there's nothing there.” He rubs chalk off his hand, and onto his face. “And there is.”\nTaeo (serious): “I've been practising something. Can I say it? I liked you in the *winter*. When there was nothing on the chart. I didn't say so, because you were ill, and I thought it'd be one more thing you had to be polite about.”\nTaeo (soft): “So if it goes up. Or down. Or I don't know, sideways. I'd just like that to be in the minutes.”",
       "choices": [
         {
           "text": "Kiss him somewhere around “minutes”.",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 4
@@ -2039,7 +2833,7 @@
         },
         {
           "text": "“Say it again. I wasn't being polite. I was getting it all down.”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "e": 4
@@ -2055,7 +2849,7 @@
         },
         {
           "text": "“Come on, then. Let's climb me.”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 3,
@@ -2072,7 +2866,7 @@
         },
         {
           "text": "“What if I don't like what I turn into?”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": -1,
@@ -2098,7 +2892,7 @@
       "choices": [
         {
           "text": "Put it on. Pull her into it as well.",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 4
@@ -2114,7 +2908,7 @@
         },
         {
           "text": "“Show me all of them. Every seam.”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "e": 4
@@ -2130,7 +2924,7 @@
         },
         {
           "text": "Turn the radio on, and ask the coat to dance.",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 3,
@@ -2147,7 +2941,7 @@
         },
         {
           "text": "“What if there's less of me, though? What if I come in?”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": -1,
@@ -2173,7 +2967,7 @@
       "choices": [
         {
           "text": "“Budge up. Time me.”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 4
@@ -2186,7 +2980,7 @@
         },
         {
           "text": "“You're breathing in too much. Let it all out first. Then listen.”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "e": 4
@@ -2199,7 +2993,7 @@
         },
         {
           "text": "Tip the bowl over his head.",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": 3,
@@ -2213,7 +3007,7 @@
         },
         {
           "text": "“I'm a bit cold. Shall we go?”",
-          "next": "w12_sunday",
+          "next": "d_eleven",
           "effects": {
             "level": {
               "t": -1,
@@ -2223,6 +3017,20 @@
           "reply": "Haneul (away): “Yeah,” he says. “Yeah, course.” He tips the water out on the reeds, a bit at a time, to make it last."
         }
       ]
+    },
+    "d_eleven": {
+      "label": "Week Ten",
+      "title": "Two Days Off",
+      "place": "Haebangchon · week eleven",
+      "bg": "flat_day",
+      "free": 2,
+      "enter": [
+        {
+          "pay": 20000
+        }
+      ],
+      "text": "It's the last weekend but one. The gingko's down, all over the hill, and the whole street smells of it.\n@stage you\nYou lay everything out on the bed. Every single thing was somebody you were for a day.\n[if purse >= 90000] There's a good deal of money, too. You've been saving it for whoever turns up.\n[if purse < 30000] There isn't a good deal of money. You're wearing it.\nOn Monday week, it closes. You might as well be dressed.",
+      "next": "w12_sunday"
     },
     "w12_sunday": {
       "label": "Week Twelve",

@@ -17,12 +17,16 @@ export function random(seed) {
   };
 }
 
-/** Play to an ending. `pick(choices, game)` returns the choice to take. */
-export function playthrough(story, pick) {
+/**
+ * Play to an ending. `pick(choices, game)` returns the choice to take, and
+ * `rest(game)` does what it likes with a day off.
+ */
+export function playthrough(story, pick, rest) {
   const game = new Game(story).start();
   let beats = 1;
   for (let steps = 0; steps < 5000; steps += 1) {
-    const { choices, end } = game.view;
+    const { choices, end, free } = game.view;
+    if (free) rest?.(game);
     if (end) {
       if (!game.scene.ending) throw new Error(`The story stopped at “${game.state.scene}”, which isn't an ending`);
       return { game, beats, ending: game.state.scene };
@@ -32,4 +36,31 @@ export function playthrough(story, pick) {
     if (game.view.beat) beats += 1;
   }
   throw new Error("The story never ended");
+}
+
+/**
+ * A day off, spent at random but on purpose: some work, then whatever they can
+ * get into, afford and do up, if it's to their taste. `seen` counts what happened.
+ */
+export function outing(story, taste, roll, seen) {
+  const count = (group, id) => { ((seen[group] ||= {})[id] ||= 0); seen[group][id] += 1; };
+  const { items, jobs, shops } = story.wardrobe;
+  const some = (list) => list[Math.floor(roll() * list.length)];
+  return (game) => {
+    for (let tries = 0; game.state.shifts > 0 && tries < 12; tries += 1) {
+      const job = some(jobs);
+      count(game.do("work", job.id, Math.floor(roll() * 4)) ? "worked" : "refused", job.id);
+    }
+    for (const shop of shops) count(game.open(shop) ? "open" : "shut", shop.id);
+    const wants = (item) => taste(item) + roll() * 2;
+    const liked = items.filter((item) => item.shop && !game.state.owned[item.id]).map((item) => [wants(item), item]).sort((a, b) => b[0] - a[0]);
+    for (const [, { id }] of liked.slice(0, 4)) if (game.do("buy", id)) count("bought", id);
+    for (const id of Object.keys(game.state.owned)) {
+      const item = items.find((one) => one.id === id);
+      const now = items.find((one) => one.id === game.state.worn[item.slot]);
+      if (now && wants(item) <= taste(now)) continue;
+      if (roll() < 0.2) game.do("alter", id);
+      if (game.do("wear", id)) count("wore", id);
+    }
+  };
 }

@@ -4,6 +4,7 @@ import { avatar, hasPortrait } from "../art/portraits.js";
 import { h } from "../dom.js";
 import { field, text, area, button, sceneInput, measures } from "./fields.js";
 import { put } from "./inspector.js";
+import { wardrobeSettings } from "./wardrobe.js";
 
 export function storySettings(editor) {
   const { model } = editor;
@@ -21,6 +22,7 @@ export function storySettings(editor) {
   const draw = () => {
     const { story } = model;
     const top = body.scrollTop;
+    const unfolded = [...body.querySelectorAll("details")].map((node) => node.open);
     body.replaceChildren(
       h("section.part", h("h2", "The story"),
         field("Title", text(story.title, (value) => edit("title", () => { story.title = value; }))),
@@ -45,6 +47,8 @@ export function storySettings(editor) {
           oninput: (event) => edit(`${meter}${id}`, () => { story.meters[meter][id] = Math.max(0, Math.min(100, Number(event.target.value) || 0)); }),
         }))))),
 
+      wardrobeSettings(editor, { edit, reshape }),
+
       h("section.part", h("h2", "Other voices"),
         field("One name per line", area((story.extras || []).join("\n"), (value) => edit("extras", () => put(story, "extras", value.split("\n").map((name) => name.trim()).filter(Boolean)))), "People who speak, but who the reader can't get close to.")),
 
@@ -64,6 +68,7 @@ export function storySettings(editor) {
           field("Line under it", text(chapter.note, (value) => edit(`chapter${i}note`, () => put(chapter, "note", value))))))),
         h("div.row", button("Add a chapter", () => reshape(() => { (story.chapters ||= []).push({ label: `Chapter ${story.chapters.length + 1}`, title: "" }); })))),
     );
+    body.querySelectorAll("details").forEach((node, i) => { node.open = Boolean(unfolded[i]); });
     body.scrollTop = top;
   };
   draw();

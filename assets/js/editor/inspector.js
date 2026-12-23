@@ -4,7 +4,7 @@
 import { EXPRESSION_NAMES, outfitsOf } from "../art/portraits.js";
 import { SCENERY, sceneryThumb, hasScenery, scenery } from "../art/scenery.js";
 import { h } from "../dom.js";
-import { field, text, area, button, condition, sceneInput, flags, effects } from "./fields.js";
+import { field, text, area, button, condition, sceneInput, flags, clothes, effects } from "./fields.js";
 
 /** Set or clear a property, so that empty ones don't pile up in the file. */
 export function put(target, key, value) {
@@ -199,7 +199,8 @@ export class Inspector {
         h("header", h("h3", choices.length ? "Without asking" : "Goes to"), jumps.length > 1 || choices.length ? this.#order(jumps, i, "this exit") : button("Delete", () => this.reshape(() => { delete scene.next; }), { class: "is-quiet" })),
         this.#target(jump.to, (to) => this.reshape(() => { jump.to = to; keepJumps(jumps); })),
         field("Only if", condition(jump.if, (value) => this.edit(`next${i}`, () => { put(jump, "if", value); keepJumps(jumps); })), i < jumps.length - 1 ? "The first one that holds is taken." : null, { quiet: true })))) : null,
-      scene.ending ? null : h("div.row",
+      this.story.wardrobe && !scene.ending && !choices.length ? h("div.pair", field("Days off, before going on", text(scene.free, (value) => this.edit("free", () => put(scene, "free", Math.max(0, Math.min(3, Math.round(Number(value)) || 0)) || "")), { type: "number", min: 0, max: 3, placeholder: "0" }), "Each one's a shift, if they want it. The shops are open too.")) : null,
+      scene.ending || scene.free ? null : h("div.row",
         button("Add a choice", () => this.reshape(() => { scene.choices = [...choices, { text: "", next: "" }]; })),
         button(jumps.length ? "Add another exit" : "Go straight on", () => this.reshape(() => { scene.next = jumps.length ? [{ to: "", if: "" }, ...jumps] : [{ to: "" }]; }))));
   }
@@ -216,6 +217,7 @@ export class Inspector {
         effects(story, choice.effects, (value) => this.edit(`effects${i}`, () => put(choice, "effects", value))),
         field("Whose face is beside it", h("select", { onchange: (event) => this.edit(`who${i}`, () => put(choice, "who", event.target.value)) }, [["", "Nobody's"], ...story.characters.map((c) => [c.id, c.name])].map(([value, name]) => h("option", { value, selected: value === (choice.who || "") }, name)))),
         field("Remember", flags(choice.set, (value) => this.edit(`set${i}`, () => put(choice, "set", value))), "Words to check for later, such as word_hyung. Put ! in front of one to forget it."),
+        story.wardrobe ? field("Give, and put straight on", clothes(story, choice.gives, (value) => this.edit(`gives${i}`, () => put(choice, "gives", value)))) : null,
         field("Offer only if", condition(choice.if, (value) => this.edit(`if${i}`, () => put(choice, "if", value))))));
   }
 
@@ -232,6 +234,9 @@ export class Inspector {
         h("header", h("h3", "Change something"), this.#order(enter, i, "this rule")),
         field("If", condition(rule.if, (value) => this.edit(`enter${i}`, () => put(rule, "if", value)))),
         field("Remember", flags(rule.set, (value) => this.edit(`enterset${i}`, () => put(rule, "set", value)))),
+        this.story.wardrobe ? h("div.pair",
+          field("Pay", text(rule.pay, (value) => this.edit(`enterpay${i}`, () => put(rule, "pay", Number(value) || "")), { type: "number", step: 1000 })),
+          field("Give", clothes(this.story, rule.gets, (value) => this.edit(`entergets${i}`, () => put(rule, "gets", value))))) : null,
         effects(this.story, rule.effects, (value) => this.edit(`entereffects${i}`, () => put(rule, "effects", value))))),
       h("div.row",
         button("Go somewhere else if…", () => this.reshape(() => { scene.skip = [...skip, { to: "", if: "" }]; })),
@@ -294,5 +299,6 @@ const HELP = () => h("dl.help",
     ["!start_f   a & b   (a | b) & c", "Not, and, or."],
     ["level.t >= 46   level.t > level.e   bond.nine >= 10", "The two levels, and how close somebody is."],
     ["corner.t   corner.e   corner.both   corner.low   corner.even", "Where the two levels have got to, taken together."],
+    ["worn.beret   purse >= 50000", "What the reader has on, and what they've got in the bank."],
     ["seen.w10_pier", "The reader has been through that scene."],
   ].map(([code, meaning]) => [h("dt", code), h("dd", meaning)]));

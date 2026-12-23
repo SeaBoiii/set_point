@@ -62,8 +62,8 @@ option { background: var(--deep); color: var(--ink); font-family: var(--body); }
 .combo__menu small { color: var(--muted); white-space: nowrap; }
 .combo__menu [aria-selected="true"], .combo__menu li:hover { background: var(--raised); }
 
-.effects { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem .75rem; }
-.effects label { display: grid; grid-template-columns: 1fr 4rem; align-items: center; gap: .5rem; font: 400 .9375rem/1.1 var(--display); color: var(--muted); }
+.effects { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .5rem 1rem; }
+.effects label { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: center; gap: .5rem; font: 400 .9375rem/1.1 var(--display); color: var(--muted); }
 .effects .is-level { color: var(--ink); }
 .effects .is-t input { border-color: var(--persimmon); }
 .effects .is-e input { border-color: var(--celadon); }

@@ -10,6 +10,7 @@ import { h, $, prose, rich, plain } from "./dom.js";
 import { store } from "./store.js";
 import { sound } from "./audio.js";
 import { Panel, printout } from "./panel.js";
+import { itemOf, won } from "./wardrobe.js";
 
 const WORD_MS = { slow: 75, normal: 38, fast: 16, instant: 0 };
 const AUTO_MS = { slow: 340, normal: 240, fast: 160 }; // per word, plus a breath
@@ -112,9 +113,9 @@ class Player {
     // One person, three ways it could go.
     const could = (key, expression, body) => ({ id: YOU, key, expression, outfit: "", body: { frame: "a", voice: false, chest: false, beard: false, ...body } });
     this.stage.show({ bg: "skyline", stage: [
-      could("quick", "amused", { t: 88, e: 18, voice: true, beard: true, hair: "short", clothes: "sharp" }),
-      could("both", "neutral", { t: 40, e: 40, hair: "mid", clothes: "split" }),
-      could("long", "soft", { t: 18, e: 88, chest: true, hair: "long", clothes: "drape" }),
+      could("quick", "amused", { t: 88, e: 18, voice: true, beard: true, hair: "short", worn: { top: "sharp" } }),
+      could("both", "neutral", { t: 40, e: 40, hair: "mid", worn: { top: "split" } }),
+      could("long", "soft", { t: 18, e: 88, chest: true, hair: "long", worn: { top: "drape" } }),
     ] });
     $("#title-tag").textContent = plain(this.story.tagline || "");
 
@@ -140,7 +141,7 @@ class Player {
     this.story = this.game.story = story;
     this.game.scripts.clear();
     try {
-      this.game.start(scene, { flags: [assume.from, ...FIRST[assume.from], ...(assume.flags || [])], meters: { level: LEANS[assume.lean] } });
+      this.game.start(scene, { flags: [assume.from, ...FIRST[assume.from], ...(assume.flags || [])], worn: (assume.flags || []).filter((flag) => /^fit_/.test(flag)).map((flag) => flag.slice(4)), meters: { level: (LEANS[assume.lean] || LEANS.start) } });
     } catch (error) {
       this.#say(error.message);
       return;
@@ -270,7 +271,23 @@ class Player {
     if (this.kept && kept.length > this.kept.length && !this.skipping) {
       for (const name of kept.filter((one) => !this.kept.includes(one))) this.#say(`${name}. That one stays.`, YOU);
     }
+    if (this.kept && state.shed.length && state.shed !== this.shed) {
+      for (const id of state.shed) this.#say(`${itemOf(this.story, id).name}: it won't do up any more`, YOU);
+    }
+    this.shed = state.shed;
     this.kept = kept;
+  }
+
+  /** Dressing, shopping and working, from the menu. See do() in engine.js. */
+  deed(verb, id, n) {
+    const before = this.game.state.meters.level;
+    const done = this.game.do(verb, id, n);
+    if (!done) return null;
+    const after = this.game.state.meters.level;
+    const moved = Object.keys(LEVELS).map((level) => ({ meter: "level", id: level, delta: after[level] - before[level] })).filter(({ delta }) => delta);
+    if (store.settings.effects !== "off") this.#land(moved);
+    this.#render({ settled: true });
+    return done;
   }
 
   #progress() {
@@ -335,20 +352,43 @@ class Player {
     const { view } = this.game;
     const before = $("#band").offsetHeight;
     $("#text").classList.add("is-whole");
-    if (view.choices) {
+    if (view.choices || view.free) {
       this.#choices(view);
       this.#grow(before);
       this.auto = this.auto && false;
       if (this.skipping) this.#stopSkipping();
       this.#states();
     }
-    $("#band").classList.toggle("is-waiting", !view.choices);
+    $("#band").classList.toggle("is-waiting", !view.choices && !view.free);
     this.shownAt = performance.now();
     this.#schedule();
   }
 
-  #choices({ choices }) {
+  /** What there is to do on a day off. */
+  #errands() {
+    const { state } = this.game;
+    const next = this.chapters.get(this.story.scenes[this.game.scene.next]?.label);
+    const days = ["No days left", "One day left", "Two days left", "Three days left"][state.shifts];
+    return [
+      ["Do some work.", () => this.panel.open("work"), days],
+      ["Go shopping.", () => this.panel.open("shops"), won(state.purse)],
+      ["Get dressed.", () => this.panel.open("clothes")],
+      [state.shifts ? "Get on with it." : "Get on with it, then.", () => this.#leave(), next && `${next.label}: ${next.title}`],
+    ].map(([text, run, note], at) => h("button.choice", { type: "button", style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 280 || run() },
+      h("i", { ariaHidden: "true" }, String(at + 1)), h("span", text, note ? h("small", note) : null)));
+  }
+
+  #leave() {
+    this.game.advance();
+    this.#render();
+  }
+
+  #choices({ choices, free }) {
     const box = $("#choices");
+    if (free) {
+      box.replaceChildren(...this.#errands());
+      return;
+    }
     if (!choices) {
       box.replaceChildren();
       return;
@@ -425,7 +465,7 @@ class Player {
     if (app.classList.contains("is-bare")) return this.bare(false);
     if (this.typing) return this.#settled();
     const { view } = this.game;
-    if (view.choices) {
+    if (view.choices || view.free) {
       if (this.panel.isOpen) return undefined;
       const active = document.activeElement?.closest?.(".choice");
       if (!active && hasKeyboard.matches) $(".choice")?.focus();
@@ -530,7 +570,7 @@ class Player {
     clearTimeout(this.timer);
     if (!(this.auto || this.skipping) || this.typing || this.panel.isOpen || app.dataset.screen !== "story") return;
     const { view } = this.game;
-    if (view.choices) return;
+    if (view.choices || view.free) return;
     if (this.skipping && view.end) {
       this.#stopSkipping();
       return;
@@ -634,7 +674,7 @@ class Player {
     if (event.ctrlKey || event.metaKey || event.altKey || $("#ask").open) return;
     if (event.target.closest?.("input, textarea, select")) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    const tabs = { l: "log", b: "you", p: "people", s: "saves", c: "printouts", "?": "help" };
+    const tabs = { l: "log", b: "you", w: "clothes", p: "people", s: "saves", c: "printouts", "?": "help" };
 
     if (key in tabs) {
       event.preventDefault();
