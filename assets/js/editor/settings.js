@@ -4,6 +4,7 @@ import { avatar, hasPortrait } from "../art/portraits.js";
 import { h } from "../dom.js";
 import { field, text, area, button, sceneInput, measures } from "./fields.js";
 import { put } from "./inspector.js";
+import { townSettings } from "./town.js";
 import { wardrobeSettings } from "./wardrobe.js";
 
 export function storySettings(editor) {
@@ -47,7 +48,8 @@ export function storySettings(editor) {
           oninput: (event) => edit(`${meter}${id}`, () => { story.meters[meter][id] = Math.max(0, Math.min(100, Number(event.target.value) || 0)); }),
         }))))),
 
-      wardrobeSettings(editor, { edit, reshape }),
+      wardrobeSettings(editor, { edit, reshape }) || "",
+      ...(townSettings(editor, { edit }) || []),
 
       h("section.part", h("h2", "Other voices"),
         field("One name per line", area((story.extras || []).join("\n"), (value) => edit("extras", () => put(story, "extras", value.split("\n").map((name) => name.trim()).filter(Boolean)))), "People who speak, but who the reader can't get close to.")),

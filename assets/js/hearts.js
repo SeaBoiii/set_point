@@ -9,7 +9,7 @@ import { icon } from "./art/icons.js";
 import { h, rich } from "./dom.js";
 import { lifts } from "./closet.js";
 
-/** "♥ 32" */
+/** "♥\uFE0E 32" */
 export const hearts = (points) => h("span.hearts", { ariaLabel: `${points} points` }, h("i", { svg: icon("heart") }), String(points));
 
 const button = (text, onclick, props = {}) => h("button", { type: "button", onclick, ...props }, text);
@@ -52,7 +52,9 @@ export class Hearts {
       const beat = play.beats[i];
       return beat ? [beat.who, ...beat.stage.map(({ id }) => id)] : [];
     }));
-    const lovable = (story.romance?.people || []).filter((person) => met.has(person.who) && isKnown(person, state));
+    // A save from an edited story has no history, but it has what came of it.
+    for (const { id } of story.characters) if (heartOf(state, id) || state.meters.bond[id] !== story.meters.bond[id]) met.add(id);
+    const lovable = (story.romance?.people || []).filter((person) => (person.if || met.has(person.who)) && isKnown(person, state));
     const others = story.characters.filter(({ id }) => met.has(id) && !lovable.some(({ who }) => who === id));
     if (!lovable.length && !others.length) return h("p.panel__note", "You haven't met anybody yet.");
     const face = (id, expression) => h("div.person__face", { svg: avatar(id, { expression }) });

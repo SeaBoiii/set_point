@@ -5,6 +5,8 @@ import { EXPRESSION_NAMES, outfitsOf } from "../art/portraits.js";
 import { SCENERY, sceneryThumb, hasScenery, scenery } from "../art/scenery.js";
 import { h } from "../dom.js";
 import { field, text, area, button, condition, sceneInput, flags, clothes, effects } from "./fields.js";
+import { parts } from "./town.js";
+import { limits } from "./wardrobe.js";
 
 /** Set or clear a property, so that empty ones don't pile up in the file. */
 export function put(target, key, value) {
@@ -58,6 +60,7 @@ export class Inspector {
       this.#place(scene),
       this.#script(scene),
       this.#after(id, scene),
+      this.#out(id, scene),
       this.#rules(scene),
       this.#ending(scene),
       this.#foot(id));
@@ -83,7 +86,7 @@ export class Inspector {
         field("Chapter", h("select", { onchange: (event) => this.edit("label", () => { scene.label = event.target.value; }) },
           [...new Set([...(story.chapters || []).map(({ label }) => label), scene.label || ""])].map((label) => h("option", { value: label, selected: label === (scene.label || "") }, label || "None")))),
         field("Name in the file", h("div.joined", h("output.is-code", id), button("Rename", () => this.#rename(id))))),
-      h("p.arrivals", from.length ? "Comes from " : id === story.start ? "The story starts here." : "Nothing leads here yet.",
+      h("p.arrivals", from.length ? "Comes from " : id === story.start ? "The story starts here." : scene.at ? `Might happen at ${[scene.at].flat().map((at) => story.city?.places.find((place) => place.id === at)?.name || at).join(", or ")}.` : scene.with ? `Something you do with ${story.characters.find((c) => c.id === scene.with)?.name || scene.with}.` : "Nothing leads here yet.",
         [...new Set(from.map((exit) => exit.from))].map((other, i) => [i ? ", " : "", h("button.link", { type: "button", onclick: () => this.editor.go(other) }, story.scenes[other].title || other)])));
   }
 
@@ -211,14 +214,40 @@ export class Inspector {
     return h("li.card",
       h("header", h("h3", `Choice ${i + 1}`), this.#order(choices, i, `choice ${i + 1}`)),
       area(choice.text, (value) => this.edit(`choice${i}`, () => { choice.text = value.replace(/\n/g, " "); }), { ariaLabel: "What the reader sees", placeholder: "What the reader sees" }),
-      field("Leads to", this.#target(choice.next, (to) => this.reshape(() => { choice.next = to; }))),
+      field("Leads to", this.#target(choice.next, (to) => this.reshape(() => { choice.next = to; })), this.story.scenes[id].at || this.story.scenes[id].with ? "Leave it empty, and they're back in the city." : null),
       field("What happens first", area(choice.reply, (value) => this.edit(`reply${i}`, () => put(choice, "reply", value)), { placeholder: "Nothing. Written like the scene's text." }), null, { quiet: true }),
       this.#fold(`${id}/${i}`, touched || choice.if || choice.set ? `Changes and conditions (${[touched && `${touched} in numbers`, choice.set && `sets ${choice.set.join(", ")}`, choice.if && "conditional"].filter(Boolean).join(", ")})` : "Changes and conditions", false,
         effects(story, choice.effects, (value) => this.edit(`effects${i}`, () => put(choice, "effects", value))),
         field("Whose face is beside it", h("select", { onchange: (event) => this.edit(`who${i}`, () => put(choice, "who", event.target.value)) }, [["", "Nobody's"], ...story.characters.map((c) => [c.id, c.name])].map(([value, name]) => h("option", { value, selected: value === (choice.who || "") }, name)))),
         field("Remember", flags(choice.set, (value) => this.edit(`set${i}`, () => put(choice, "set", value))), "Words to check for later, such as word_hyung. Put ! in front of one to forget it."),
+        story.wardrobe ? h("div.pair",
+          field("Costs", text(choice.cost, (value) => this.edit(`cost${i}`, () => put(choice, "cost", Number(value) || "")), { type: "number", min: 0, step: 1000, placeholder: "0" })),
+          field("Pays", text(choice.pay, (value) => this.edit(`pay${i}`, () => put(choice, "pay", Number(value) || "")), { type: "number", min: 0, step: 1000, placeholder: "0" }))) : null,
+        story.wardrobe ? field("Put in the bag", clothes(story, choice.gets, (value) => this.edit(`gets${i}`, () => put(choice, "gets", value)))) : null,
+        story.wardrobe ? h("div", h("p.field__label", "Only for somebody with"), limits(choice.needs, (value) => this.edit(`needs${i}`, () => put(choice, "needs", value)))) : null,
+        field("It might not come off", h("select", { onchange: (event) => this.reshape(() => put(choice, "odds", event.target.value)) }, [["", "It always does"], ["t", "Better odds with more T"], ["e", "Better odds with more E"], ["both", "Better odds with more of both"], ["low", "Better odds with less of both"], ...(choice.odds && !["t", "e", "both", "low"].includes(choice.odds) ? [[choice.odds, String(choice.odds)]] : [])].map(([value, name]) => h("option", { value, selected: value === String(choice.odds || "") }, name)))),
+        choice.odds ? field("What happens if it doesn't", area(choice.miss?.reply, (value) => this.edit(`miss${i}`, () => put(choice, "miss", { ...choice.miss, reply: value })))) : null,
+        field("Then open", h("select", { onchange: (event) => this.edit(`opens${i}`, () => put(choice, "opens", event.target.value)) }, [["", "Nothing"], ["clothes", "The clothes"], ["hair", "The mirror, for a haircut"], ["bag", "The bag"], ["people", "The people"], ["town", "The list on the fridge"], ["you", "The body page"]].map(([value, name]) => h("option", { value, selected: value === (choice.opens || "") }, name)))),
         story.wardrobe ? field("Give, and put straight on", clothes(story, choice.gives, (value) => this.edit(`gives${i}`, () => put(choice, "gives", value)))) : null,
         field("Offer only if", condition(choice.if, (value) => this.edit(`if${i}`, () => put(choice, "if", value))))));
+  }
+
+  /** An encounter waits in a place for somebody to walk in on it. */
+  #out(id, scene) {
+    const { city } = this.story;
+    if (!city || scene.ending || (!scene.at && this.editor.model.arrivals(id).length)) return null;
+    const known = new Set(city.places.map((place) => place.id));
+    const problem = h("p.field__problem", { role: "alert" });
+    return this.#fold(`${id}/out`, `Out in the city${scene.at ? "" : " (no)"}`, Boolean(scene.at),
+      field("It might happen at", h("div", flags([scene.at || []].flat(), (value) => {
+        const wrong = value.filter((at) => !known.has(at));
+        problem.textContent = wrong.length ? `There's nowhere called ${wrong.join(" or ")}.` : "";
+        this.edit("at", () => put(scene, "at", value.length === 1 ? value[0] : value));
+      }), problem), `One place, or a few: ${[...known].join(", ")}.`),
+      scene.at ? field("When", parts(scene.when || "den", (value) => this.edit("when", () => put(scene, "when", value)))) : null,
+      scene.at ? h("div.pair",
+        field("Only if", condition(scene.if, (value) => this.edit("if", () => put(scene, "if", value)))),
+        field("How often, next to the others", text(scene.often, (value) => this.edit("often", () => put(scene, "often", Number(value) || "")), { type: "number", min: 1, max: 9, placeholder: "1" }))) : null);
   }
 
   #rules(scene) {
@@ -301,4 +330,6 @@ const HELP = () => h("dl.help",
     ["corner.t   corner.e   corner.both   corner.low   corner.even", "Where the two levels have got to, taken together."],
     ["worn.beret   purse >= 50000", "What the reader has on, and what they've got in the bank."],
     ["seen.w10_pier", "The reader has been through that scene."],
+    ["heart.nari >= 25   tie.nari >= 4", "How far it's got with somebody. A tie of 4 is official, and 5 is married."],
+    ["has.rings   used.candle   did.lift", "What's in the bag, what's been used, and what's been done out in the city."],
   ].map(([code, meaning]) => [h("dt", code), h("dd", meaning)]));

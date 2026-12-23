@@ -22,7 +22,7 @@ const tidy = (needs) => {
 };
 
 /** "From … to …" for each level. */
-function limits(value, onInput) {
+export function limits(value, onInput) {
   const now = structuredClone(value || {});
   const set = (id, at, amount) => {
     now[id] ||= [0, 100];

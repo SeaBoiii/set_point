@@ -308,7 +308,7 @@ class Player {
     if (fresh.length && fresh !== this.fresh) {
       for (const id of fresh) {
         const { text, pay, gets = [] } = this.story.city.list.find((one) => one.id === id);
-        this.#say(`Ticked off: ${plain(text)} ${pay ? won(pay) : gets.map((one) => itemOf(this.story, one).name).join(", ")}`, null, "", "is-tick");
+        this.#say(`${plain(text)} ${pay ? won(pay) : gets.map((one) => itemOf(this.story, one).name).join(", ")}`, null, "", "is-tick");
       }
     }
     if (arrived.length && arrived !== this.arrived) this.#say(`On the mat: ${arrived.map((id) => itemOf(this.story, id).name).join(", ")}`, null, "", "is-post");
@@ -504,7 +504,7 @@ class Player {
     return [
       ...Object.keys(LEVELS).map((id) => signed(id.toUpperCase(), level[id])),
       ...Object.entries(bond).map(([id, delta]) => signed(name(id), delta)),
-      ...Object.entries(heart).map(([id, delta]) => signed(`${name(id)} ♥`, delta)),
+      ...Object.entries(heart).map(([id, delta]) => signed(`${name(id)} ♥\uFE0E`, delta)),
     ].filter(Boolean);
   }
 
@@ -559,8 +559,12 @@ class Player {
   #say(text, who, colour = "", kind = "") {
     const chip = h("p.chip", { class: kind, style: colour ? `--who:${colour}` : "" },
       who ? h("i", { svg: avatar(who, { expression: "warm", body: who === YOU ? this.body : undefined }) }) : null, h("span", text));
-    $("#chips").append(chip);
-    while ($("#chips").children.length > 3) $("#chips").firstElementChild.remove();
+    const chips = $("#chips");
+    // The latest about somebody replaces what was said about them before.
+    if (who) for (const old of chips.querySelectorAll(`[data-who="${who}"]`)) old.remove();
+    if (who) chip.dataset.who = who;
+    chips.append(chip);
+    while (chips.children.length > (innerWidth < 640 ? 2 : 3)) chips.firstElementChild.remove();
     const stay = 2900 + Math.max(0, chip.textContent.length - 30) * 45;
     setTimeout(() => chip.classList.add("is-going"), stay);
     setTimeout(() => chip.remove(), stay + 400);

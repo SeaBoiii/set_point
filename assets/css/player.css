@@ -457,6 +457,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .tube.is-e { right: .75rem; }
   .chips { top: max(.875rem, env(safe-area-inset-top)); left: 2.375rem; }
   .chip { font-size: 1rem; }
+  .chip:not(:has(i)) { font-size: .9375rem; }
 
   .title__name { top: max(6dvh, calc(env(safe-area-inset-top) + 1rem)); font-size: 21vw; }
   .title__band { display: block; padding: 1.25rem 1.25rem max(.75rem, env(safe-area-inset-bottom)); }

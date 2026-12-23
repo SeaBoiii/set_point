@@ -72,7 +72,8 @@
 .choice.is-row i svg { width: 100%; height: 100%; }
 .choice.is-row.is-main span { font: 400 1.375rem/1.2 var(--display); color: var(--accent); }
 .choice.is-row.is-main small { color: var(--muted); }
-.choice.is-row:is(:hover, :active).is-main :is(span, small) { color: var(--band); }
+.choice.is-row.is-main:active :is(span, small) { color: var(--band); }
+@media (hover: hover) { .choice.is-row.is-main:hover :is(span, small) { color: var(--band); } }
 
 .is-tiles, .is-errands { display: grid; grid-template-columns: 1fr 1fr; }
 .is-errands .choice:nth-child(odd):not(:last-child) { border-right: 1px solid var(--line); }
@@ -109,7 +110,7 @@
 .choice:hover .hearts, .choice:active .hearts { color: inherit; }
 .chip:is(.is-tick, .is-post, .is-hit, .is-miss) { padding: .5rem 1.125rem .5rem .875rem; max-width: min(26rem, 74vw); }
 .chip:is(.is-tick, .is-post, .is-hit, .is-miss)::before { content: "✓"; margin-right: -.125rem; font-size: 1.25rem; }
-.chip.is-post::before { content: "✉"; }
+.chip.is-post::before { content: "✉\FE0E"; }
 .chip.is-miss::before { content: "✗"; }
 .chip.is-hit { background: #1f2a2c; color: #fff; }
 

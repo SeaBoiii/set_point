@@ -274,7 +274,7 @@ class Editor {
     this.tools = {
       undo: button("Undo", () => this.undo(), { title: `${CTRL}Z` }),
       redo: button("Redo", () => this.redo(), { title: `${CTRL}Shift+Z` }),
-      story: button("People, clothes, chapters", () => this.settings()),
+      story: button("People, clothes, the city", () => this.settings()),
       open: button("Open a file", () => this.openFile()),
       download: button("Download", () => this.download()),
       discard: button("Discard changes", () => this.discard()),
@@ -335,7 +335,7 @@ class Editor {
   }
 
   settings() {
-    this.#show("People, clothes, chapters", storySettings(this), { wide: true });
+    this.#show("People, clothes, the city", storySettings(this), { wide: true });
   }
 
   // ---------------------------------------------------------------- dialogs

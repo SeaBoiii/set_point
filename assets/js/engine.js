@@ -739,7 +739,7 @@ export class Game {
       // If something was happening on a day off, come back to where it happened.
       this.state = this.#enter({ ...lifted(state, this.story), purse }, save.home?.scene || save.scene);
       Object.assign(this.state, { meters, trace, base: state.base, purse });
-      if (this.scene.free && (save.home || save.clock || save.at)) {
+      if (this.scene.free && (save.home || save.clock || save.at || save.i >= this.state.play.beats.length - 1)) {
         const { play } = this.state;
         Object.assign(this.state, { i: play.beats.length - 1, clock: save.clock || 0, at: save.home?.at || save.at || null, guest: save.home?.guest || save.guest || null, busy: Boolean(save.busy), shifts: { ...save.shifts }, gave: { ...save.gave }, talked: { ...save.talked } });
         if (save.home?.wake) this.state = this.#morning(this.state);

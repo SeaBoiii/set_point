@@ -48,6 +48,21 @@ export function condition(value, onInput) {
   }, { class: "is-code", spellcheck: false, placeholder: "Always", list: "conditions" }), problem);
 }
 
+/** Anything at all, as JSON. It isn't passed on until it reads. */
+export function raw(value, onInput) {
+  const problem = h("p.field__problem", { role: "alert" });
+  return h("div", area(JSON.stringify(value, null, 2), (next) => {
+    try {
+      const parsed = JSON.parse(next);
+      if (!parsed || Array.isArray(parsed) !== Array.isArray(value) || typeof parsed !== typeof value) throw new Error("It has to be the same sort of thing as before");
+      problem.textContent = "";
+      onInput(parsed);
+    } catch (error) {
+      problem.textContent = `Not saved yet. ${error.message}.`;
+    }
+  }, { class: "is-code", spellcheck: false, rows: 8 }), problem);
+}
+
 /** Pick a scene by typing part of its title or id. */
 export function sceneInput(story, value, onPick, { onNew } = {}) {
   const label = (id) => (story.scenes[id] ? `${story.scenes[id].title || id} · ${id}` : id || "");
@@ -129,7 +144,7 @@ export function flags(value, onInput) {
 export function measures(story) {
   const levels = { t: "Testosterone", e: "Estrogen" };
   return Object.entries(story.meters || {}).flatMap(([meter, values]) => Object.keys(values).map((id) =>
-    [meter, id, levels[id] || story.characters.find((c) => c.id === id)?.name || id]));
+    [meter, id, levels[id] || `${story.characters.find((c) => c.id === id)?.name || id}${meter === "heart" ? " ♥\uFE0E" : ""}`]));
 }
 
 /** Things to wear, as their ids, separated by spaces. */

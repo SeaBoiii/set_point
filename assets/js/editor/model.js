@@ -171,11 +171,23 @@ export class Model extends EventTarget {
       for (const choice of scene.choices || []) {
         if (choice.next === from) choice.next = to;
         if (choice.reply) choice.reply = guards(choice.reply);
+        if (choice.miss?.reply) choice.miss.reply = guards(choice.miss.reply);
+        if (choice.miss?.next === from) choice.miss.next = to;
       }
       for (const rule of [...asList(scene.enter), ...asList(scene.skip), ...(Array.isArray(scene.next) ? scene.next : []), ...(scene.choices || [])]) {
         if (rule.if) rule.if = swap(rule.if);
       }
+      if (scene.if) scene.if = swap(scene.if);
     }
+    // The city, the people and the shops ask about scenes too, and some of them name one.
+    const follow = (one) => {
+      for (const [key, value] of Object.entries(one)) {
+        if (value && typeof value === "object") follow(value);
+        else if (key === "if" || key === "type") one[key] = swap(value);
+        else if (value === from && ["scene", "night", "official", "marry"].includes(key)) one[key] = to;
+      }
+    };
+    for (const part of [story.city, story.romance, story.wardrobe]) if (part) follow(part);
   }
 }
 
