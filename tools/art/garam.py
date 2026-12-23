@@ -1,12 +1,13 @@
 # Garam is put together from layers, all in the space of garam.png, 1024 x 1536.
 #
 #   python3 tools/art/garam.py guides <folder>    makes the pictures to attach, from garam.png and bare.png
-#   python3 tools/art/garam.py <folder> [part]    makes assets/art/garam/ from all of the paintings, and
+#   python3 tools/art/garam.py <folder> [part ...]  makes assets/art/garam/ from all of the paintings, and
 #                                                 assets/js/art/layers.js, which says where everything goes.
-#                                                 A part is looks, tops, hair, pieces or things.
+#                                                 A part is looks, tops, overs, hair, pieces or
+#                                                 things, or just a few of them: tops:linen,roll
 #
 # The layers, from the back: a head, which has a neck; a face; a body in one outfit,
-# with a hole where the neck goes; something round the neck; hair; anything else.
+# with a hole where the neck goes; something round the neck; a coat, worn open; hair; anything else.
 # Needs numpy, scipy, Pillow and opencv-python-headless.
 import json
 import re
@@ -38,6 +39,7 @@ CELLS = {
     "pieces_2": (384, 512, .95, 192 - MIDDLE * .95, 20),
     "pieces_3": (512, 512, .75, 256 - MIDDLE * .75, -255),
 }
+CELLS.update(pieces_4=CELLS["pieces_1"], pieces_5=CELLS["pieces_2"], pieces_6=CELLS["pieces_3"])
 
 
 def cell(image, name):
@@ -63,7 +65,7 @@ def guides(folder):
     for look, picture in heads.items():
         cv2.imwrite(f"{folder}/{look}-grid.png", grid([picture] * 8, 4))
     cv2.imwrite(f"{folder}/more-grid.png", grid([heads[look] for look in ("even", "t", "e", "both")] * 2, 4))
-    for name, (wide, tall, *_) in list(CELLS.items())[1:]:
+    for name, (wide, tall, *_) in list(CELLS.items())[1:-3]:
         across = 1536 // wide
         cv2.imwrite(f"{folder}/{name}-grid.png", grid([cell(garam, name)] * (across * 1024 // tall), across))
 
@@ -75,16 +77,22 @@ BETWEEN = {"soft": ("e", "even"), "firm": ("even", "t")}
 MORE = [(look, mood) for mood in ("tired", "away") for look in ("even", "t", "e", "both")]
 SEAM = (416, 452)  # the neck passes from the head to the body between these
 SHOWN = 1280
-OUTFITS = ["gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker"]
+OUTFITS = ["gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker",
+           "durumagi", "slip", "dungarees", "track", "linen", "meadow", "roll", "evening", "smith", "cable"]
+COATS = ["camel", "denim", "puffer", "chalk", "oatmeal", "fluff"]
 CUTS = {"wigs_1": ["short", "crop", "block", "curls", "bob", "mid"], "wigs_2": ["tail", "long", "straight"]}
 PIECES = {
     "pieces_1": [["cap"], ["beanie"], ["beret"], ["froghat"], ["sheep"], ["crown"]],
     "pieces_2": [["ribbon"], ["flower"], ["headband"], ["frames"], ["shades"], ["gems", "cuff"], ["plaster", "drops"], ["tassels"]],
     "pieces_3": [["scarf"], ["chain"], ["tie"], ["pearls"], ["phones"], []],
+    "pieces_4": [["bucket"], ["gat"], ["bandana"], ["cat"], ["muffs"], ["straw"]],
+    "pieces_5": [["round"], ["hearts"], ["catseye"], ["mask"], ["hoops"], ["bolts"], ["clips"], ["moth"]],
+    "pieces_6": [["choker"], ["bowtie"], ["foulard"], ["beads"], ["locket"], ["jabot"]],
 }
 THINGS = {
     "things_1": ["silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather", "cuffs", "dice", "chocolate"],
     "things_2": ["book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings"],
+    "things_3": ["lace", "vests", "ducks", "trunks", "ivory", "corset", "stockings", "squash", "bralette", "sports", "pyjamas", "garters", "duet", "velvet", "lavender", "parcel"],
 }
 folder = Path(sys.argv[1] if sys.argv[1] != "guides" else sys.argv[2])
 
@@ -161,42 +169,70 @@ def clean_edge(picture, deep=6):
     return picture
 
 
-def tops(_=None):
-    """Every outfit: the body, without the head, and with a hole where the neck goes."""
-    garam, spots = read("garam"), {}
-    head_only = garam[:400]
-    for number, name in enumerate(["tee", *OUTFITS]):
-        if name == "tee":
-            picture = garam
-        else:
-            sheet = read(f"tops_{(number - 1) // 2 + 1}")
-            if sheet is None:
-                continue
-            picture = back(sheet, "tops", (number - 1) % 2)
-            sift = cv2.SIFT_create(4000)
-            (ka, da), (kb, db) = (sift.detectAndCompute(people.grey(each), None) for each in (picture[:400], head_only))
-            good = [m for m, n in cv2.BFMatcher().knnMatch(da, db, k=2) if m.distance < .8 * n.distance]
-            a, b = np.float32([ka[m.queryIdx].pt for m in good]), np.float32([kb[m.trainIdx].pt for m in good])
-            move, used = cv2.estimateAffinePartial2D(a, b, ransacReprojThreshold=3)
-            print(f"  {name}: {int(used.sum())}/{len(good)}, scale {np.hypot(*move[:, 0]):.3f}, {move[0, 2]:.0f} {move[1, 2]:.0f}")
-            picture = shift(picture, move)
-        picture = people.cut(picture, False)
-        rows, columns = np.mgrid[:1536, :1024]
-        # The head and neck: all that's above the chin, and any skin joined to it.
-        skin = skin_like(picture) & (np.abs(columns - MIDDLE) < 130) & (rows < 500)
-        neck, _ = label(cv2.erode(skin.astype(np.uint8), np.ones((3, 3))))
-        neck = cv2.dilate((neck == neck[410, int(MIDDLE)]).astype(np.uint8) if neck[410, int(MIDDLE)] else skin.astype(np.uint8), np.ones((7, 7)))
-        cloth = ((picture[..., 3] > 128) & (neck == 0) & (rows > 372)).astype(np.uint8)
-        # No slivers of the edge of the neck: they're too thin to be a collar.
-        thick = cv2.morphologyEx(cloth, cv2.MORPH_OPEN, np.ones((5, 17)))
-        cloth &= cv2.dilate(thick, np.ones((3, 7)))
-        parts, _, stats, _ = cv2.connectedComponentsWithStats(cloth)
-        cloth = np.isin(cv2.connectedComponents(cloth)[1], [i for i in range(1, parts) if stats[i][4] > 1500])
-        cloth = people.blur(cv2.dilate(cloth.astype(np.uint8), np.ones((3, 3))).astype(np.float32), 1)
-        ramp = np.clip((rows - SEAM[0]) / (SEAM[1] - SEAM[0]), 0, 1)
-        picture[..., 3] = (picture[..., 3] * np.maximum(cloth, ramp)).round()
-        spots[name] = save(picture, f"top-{name}")
-    return "tops", spots
+def lined_up(sheet, at, name):
+    """One half of a sheet of clothes, moved until the head lies on the one in garam.png."""
+    picture, head_only = back(sheet, "tops", at), read("garam")[:400]
+    sift = cv2.SIFT_create(4000)
+    (ka, da), (kb, db) = (sift.detectAndCompute(people.grey(each), None) for each in (picture[:400], head_only))
+    good = [m for m, n in cv2.BFMatcher().knnMatch(da, db, k=2) if m.distance < .8 * n.distance]
+    a, b = np.float32([ka[m.queryIdx].pt for m in good]), np.float32([kb[m.trainIdx].pt for m in good])
+    move, used = cv2.estimateAffinePartial2D(a, b, ransacReprojThreshold=3)
+    print(f"  {name}: {int(used.sum())}/{len(good)}, scale {np.hypot(*move[:, 0]):.3f}, {move[0, 2]:.0f} {move[1, 2]:.0f}")
+    return people.cut(shift(picture, move), False)
+
+
+def cloth_of(picture, down=500):
+    """What's cloth: not the head, nor any skin joined to the neck."""
+    rows, columns = np.mgrid[:1536, :1024]
+    skin = skin_like(picture) & (np.abs(columns - MIDDLE) < 130) & (rows < down)
+    neck, _ = label(cv2.erode(skin.astype(np.uint8), np.ones((3, 3))))
+    neck = cv2.dilate((neck == neck[410, int(MIDDLE)]).astype(np.uint8) if neck[410, int(MIDDLE)] else skin.astype(np.uint8), np.ones((7, 7)))
+    cloth = ((picture[..., 3] > 128) & (neck == 0) & (rows > 372)).astype(np.uint8)
+    # No slivers of the edge of the neck: they're too thin to be a collar.
+    thick = cv2.morphologyEx(cloth, cv2.MORPH_OPEN, np.ones((5, 17)))
+    cloth &= cv2.dilate(thick, np.ones((3, 7)))
+    parts, labels, stats, _ = cv2.connectedComponentsWithStats(cloth)
+    return np.isin(labels, [i for i in range(1, parts) if stats[i][4] > 1500]).astype(np.uint8)
+
+
+def tops(name):
+    """One outfit: the body, without the head, and with a hole where the neck goes."""
+    if name == "tee":
+        picture = people.cut(read("garam"), False)
+    else:
+        number = OUTFITS.index(name)
+        sheet = read(f"tops_{number // 2 + 1}")
+        if sheet is None:
+            return name, None
+        picture = lined_up(sheet, number % 2, name)
+    cloth = people.blur(cv2.dilate(cloth_of(picture), np.ones((3, 3))).astype(np.float32), 1)
+    ramp = np.clip((np.mgrid[:1536, :1024][0] - SEAM[0]) / (SEAM[1] - SEAM[0]), 0, 1)
+    picture[..., 3] = (picture[..., 3] * np.maximum(cloth, ramp)).round()
+    return name, save(picture, f"top-{name}")
+
+
+def overs(name):
+    """One coat, open at the front, and the outline that whatever's under it has to stay in."""
+    number = COATS.index(name)
+    sheet = read(f"overs_{number // 2 + 1}")
+    if sheet is None:
+        return name, None
+    picture = lined_up(sheet, number % 2, name)
+    cloth = cloth_of(picture, 760)
+    picture[..., 3] = (picture[..., 3] * people.blur(cv2.dilate(cloth, np.ones((3, 3))).astype(np.float32), 1)).round()
+    solid = (picture[..., 3] > 128).astype(np.uint8)
+    # From one side of the coat to the other, but not the gaps between the arms and the body.
+    across = np.maximum.accumulate(solid, 1) & np.maximum.accumulate(solid[:, ::-1], 1)[:, ::-1]
+    gaps = cv2.connectedComponents(across & (1 - solid))[1]
+    middle = gaps[500:1200, int(MIDDLE) - 40:int(MIDDLE) + 40].ravel()
+    front = gaps == np.bincount(middle, weights=middle > 0).argmax()
+    inside = cv2.morphologyEx((solid | front).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9)))
+    top = np.where(solid.any(1))[0].min()
+    inside[top - 60:top + 40, int(MIDDLE) - 150:int(MIDDLE) + 150] = 1
+    inside = cv2.erode(inside, np.ones((7, 7)))[:SHOWN + 20]
+    outline = max(cv2.findContours(inside, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+    points = cv2.approxPolyDP(outline, 2, True)[:, 0]
+    return name, [*save(picture, f"over-{name}"), "M" + "L".join(f"{x} {y}" for x, y in points) + "Z"]
 
 
 def neck_wide(picture, y):
@@ -364,11 +400,16 @@ WORN = {
     "ribbon": (600, 100, 112), "flower": (384, 200, 86), "headband": (509, 134, 270), "frames": (509, 240, 252), "shades": (509, 242, 248),
     "gems": [(443, 266, 46), (575, 264, 46)], "cuff": (633, 244, 46), "plaster": (510, 270, 74),
     "drops": [(391, 306, 22), (631, 302, 22)], "tassels": [(391, 340, 30), (631, 336, 30)],
+    "bucket": (509, 214, 352), "gat": (509, 172, 560), "bandana": (509, 150, 312), "cat": (509, 128, 300), "muffs": (509, 176, 400), "straw": (509, 190, 600),
+    "round": (509, 242, 236), "hearts": (509, 246, 256), "catseye": (509, 238, 262), "mask": (509, 330, 236),
+    "hoops": [(389, 322, 62), (633, 318, 62)], "bolts": [(391, 298, 24), (631, 294, 24)], "clips": (600, 130, 76), "moth": (390, 190, 72),
 }
-HATS = ["cap", "beanie", "beret", "froghat", "sheep"]
+HATS = ["cap", "beanie", "beret", "froghat", "sheep", "bucket", "gat", "bandana", "straw"]
 SNUG = {"tie": .8, "chain": .92}  # drawn in towards the neck
 # Which part of its cell each thing is in, where a cell has more than one: left, top, right, bottom.
-PART = {"gems": [(50, 240, 125, 275), (145, 240, 215, 275)], "cuff": (228, 195, 352, 305), "plaster": (120, 222, 252, 275), "drops": [(68, 275, 120, 350), (252, 275, 300, 350)], "tassels": [(66, 258, 145, 450), (238, 258, 317, 450)]}
+PART = {"gems": [(50, 240, 125, 275), (145, 240, 215, 275)], "cuff": (228, 195, 352, 305), "plaster": (120, 222, 252, 275), "drops": [(68, 275, 120, 350), (252, 275, 300, 350)], "tassels": [(66, 258, 145, 450), (238, 258, 317, 450)],
+        "hoops": [(30, 230, 160, 480), (224, 230, 354, 480)], "bolts": [(30, 230, 160, 420), (224, 230, 354, 420)]}
+SMALL = ["frames", "shades", "gems", "plaster", "cuff", "drops", "tassels", "round", "hearts", "catseye", "mask", "hoops", "bolts", "clips", "moth"]
 ABOVE = 200  # room over the head
 
 
@@ -396,6 +437,8 @@ def put(part, spot, by_edge):
 
 def pieces(sheet):
     spots, picture = {}, read(sheet)
+    if picture is None:
+        return "", {}
     wide, tall = CELLS[sheet][:2]
     skin = skin_mask()
     # A hat's shadow falls on the face, and on the hair that's nearly always beside it.
@@ -420,7 +463,7 @@ def pieces(sheet):
                 done = np.where(one[..., 3:] > 0, one, done)
             if name in ("headband", "crown"):
                 done[..., :3] *= round_the_head(done)[None, :, None]
-            low = (3, 6) if name in ("frames", "shades", "gems", "plaster", "cuff", "drops", "tassels") else (4, 13)
+            low = (3, 6) if name in SMALL else (4, 13)
             done = shaded(done, above, low, low[1] * .7, .4 if low[1] == 6 else .49)
             left, top, *size = save(done, name)
             spots[name] = [left, top - ABOVE, *size]
@@ -431,7 +474,10 @@ def pieces(sheet):
 
 def things(sheet):
     """Small pictures of what's in the bag: each one centred on its cream paper."""
-    picture = cv2.resize(read(sheet), (1536, 1024), interpolation=cv2.INTER_AREA).astype(np.float32)
+    picture = read(sheet)
+    if picture is None:
+        return "", {}
+    picture = cv2.resize(picture, (1536, 1024), interpolation=cv2.INTER_AREA).astype(np.float32)
     for at, name in enumerate(THINGS[sheet]):
         part = picture[at // 4 * 256:][:256, at % 4 * 384:][:, :384]
         paper = np.median(np.concatenate([part[8:24].reshape(-1, 3), part[-24:-8].reshape(-1, 3)]), axis=0)
@@ -462,25 +508,28 @@ if __name__ == "__main__":
         guides(sys.argv[2])
         sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
-    jobs = [(looks, None), (tops, None)] + [(hair, (sheet, at, name)) for sheet, names in CUTS.items() for at, name in enumerate(names)]
+    # "tops" is all of them, and "tops:linen,roll" is two.
+    wanted = {part: names.split(",") if names else [] for part, _, names in (each.partition(":") for each in sys.argv[2:])}
+    jobs = [(looks, None)] + [(tops, name) for name in ["tee", *OUTFITS]] + [(overs, name) for name in COATS]
+    jobs += [(hair, (sheet, at, name)) for sheet, names in CUTS.items() for at, name in enumerate(names)]
     jobs += [(pieces, sheet) for sheet in PIECES] + [(things, sheet) for sheet in THINGS]
-    wanted = sys.argv[2:]
-    jobs = [job for job in jobs if not wanted or job[0].__name__ in wanted]
+    called = lambda detail: detail[-1] if isinstance(detail, tuple) else detail
+    jobs = [(make, detail) for make, detail in jobs if not wanted or make.__name__ in wanted and (not wanted[make.__name__] or called(detail) in wanted[make.__name__])]
     where = ROOT / "assets/js/art/layers.js"
-    layers = {"looks": {}, "tops": {}, "hair": {}, "pieces": {}}
-    if wanted and where.exists():
+    layers = {"looks": {}, "tops": {}, "overs": {}, "hair": {}, "pieces": {}, "hues": {}}  # hues.py does the last of those
+    if where.exists():
         for line in where.read_text().split("\n"):
             if part := re.match(r"  (\w+): \{$", line):
                 at = part[1]
-            elif spot := re.match(r"    (\w+): (.*),$", line):
+            elif (spot := re.match(r"    (\w+): (.*),$", line)) and (wanted or at == "hues"):
                 layers[at][spot[1]] = json.loads(spot[2])
     with Pool(4) as pool:
-        for (job, _), (name, spots) in zip(jobs, pool.imap(run, jobs)):
-            if job is hair:
-                layers["hair"][name] = spots
-            elif job in (looks, tops):
-                layers[name] = spots
-            elif job is pieces:
+        for (make, _), (name, spots) in zip(jobs, pool.imap(run, jobs)):
+            if make in (tops, overs, hair) and spots:
+                layers[make.__name__][name] = spots
+            elif make is looks:
+                layers["looks"] = spots
+            elif make is pieces:
                 layers["pieces"].update(spots)
     table = ",\n".join(f"  {part}: {{\n" + "".join(f"    {name}: {json.dumps(spot)},\n" for name, spot in spots.items()) + "  }" for part, spots in layers.items())
     where.write_text(f"""// Where each of Garam's painted layers goes in a 1024 x 1280 picture: left, top,

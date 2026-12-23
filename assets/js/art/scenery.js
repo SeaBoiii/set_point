@@ -61,7 +61,7 @@ const MOMENTS = {
   date_yul: ["Forty amateurs, in a laundry", [800, 380], "euljiro"],
   date_taeo: ["The other end of the rope", [760, 420], "wall"],
   date_dori: ["The queue", [760, 520], "park"],
-  date_bada: ["The other way up", [760, 470], "hongdae"],
+  date_bada: ["The other way up", [760, 330], "hongdae"],
   date_minseo: ["Third row, by the radiator", [780, 440], "gym"],
   end_low: ["Mid-River, in the spring", [760, 580], "seongsu"],
   end_high: ["Where the tide comes up to", [780, 560], "park"],

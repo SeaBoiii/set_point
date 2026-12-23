@@ -7,7 +7,7 @@ import { bodyOf, cornerOf, describe, keeps } from "./body.js";
 import { avatar, portrait } from "./art/portraits.js";
 import { byChapter, chart } from "./art/chart.js";
 import { icon } from "./art/icons.js";
-import { sceneryThumb, hasScenery } from "./art/scenery.js";
+import { sceneryThumb, scenery, hasScenery } from "./art/scenery.js";
 import { h, $, rich } from "./dom.js";
 import { store } from "./store.js";
 import { Closet, lifts } from "./closet.js";
@@ -39,9 +39,12 @@ export function printout(scene, print, large = false) {
   }
   const mood = PORTRAIT_OF[cornerOf(print.body)];
   return h("article.printout",
-    h("div.printout__art", thumbnail(bg),
-      cast ? h("span.is-guest", { svg: portrait(cast, { expression: "warm" }) }) : null,
-      h("span", { svg: portrait(YOU, { expression: mood, body: print.body }) })),
+    scenery(bg)?.peopled
+      // Everybody's in the picture already, so there's a photograph of the reader clipped to it.
+      ? h("div.printout__art.is-whole", thumbnail(bg), h("span.printout__you", { svg: avatar(YOU, { expression: mood, body: print.body }) }))
+      : h("div.printout__art", thumbnail(bg),
+        cast ? h("span.is-guest", { svg: portrait(cast, { expression: "warm" }) }) : null,
+        h("span", { svg: portrait(YOU, { expression: mood, body: print.body }) })),
     h("div.printout__text", h("h3", rich(scene.title)), h("p", rich(line))),
     h("div.printout__chart", { svg: chart(print.trace, large && innerWidth > 700 ? { width: 560, height: 200, size: 15 } : { width: 300, height: 150, size: 13 }) }));
 }
