@@ -20,7 +20,7 @@ const PER_E = { jaw: -0.36, shoulder: -0.12, neck: -0.2, brow: -0.18, lip: 0.36,
 const worthOf = (flags, kind) => Object.keys(flags).find((flag) => flag.startsWith(`${kind}_`))?.slice(kind.length + 1);
 
 /** Everything the drawing needs to know, from a game's state. */
-export function bodyOf({ meters, flags, worn }) {
+export function bodyOf({ meters, flags, worn, hues }) {
   const { t = 20, e = 20 } = meters.level || {};
   const frame = flags.start_m ? "m" : flags.start_f ? "f" : "a";
   return {
@@ -31,6 +31,7 @@ export function bodyOf({ meters, flags, worn }) {
     hair: worthOf(flags, "hair") || { m: "short", f: "long", a: "mid" }[frame],
     dye: worthOf(flags, "dye") || "own",
     worn: worn || {},
+    hues: hues || {},
   };
 }
 

@@ -2,7 +2,7 @@
 
 import { SLOTS } from "../wardrobe.js";
 import { isPainted } from "../art/clothes.js";
-import { piece } from "../art/portraits.js";
+import { tile } from "../art/portraits.js";
 import { SCENERY } from "../art/scenery.js";
 import { h } from "../dom.js";
 import { area, button, condition, effects, field, text } from "./fields.js";
@@ -46,7 +46,7 @@ export function wardrobeSettings(editor, { edit, reshape }) {
   const garment = (item) => {
     const set = change(item, item.id);
     return h("div.card.person-card",
-      h("div.person-card__face", isPainted(item) ? { svg: piece(item) } : {}),
+      h("div.person-card__face", isPainted(item) ? { svg: tile(item) } : {}),
       h("div",
         h("div.pair", field("Name", text(item.name, set("name"))), item.shop ? field("Price", number(item.price, set("price"), { min: 0, step: 1000 })) : field("Price", h("p.field__note", "Not for sale. The story gives it."))),
         field("About it", area(item.about, set("about"))),

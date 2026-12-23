@@ -5,6 +5,9 @@
 #   python3 tools/art/people.py grid <folder> more        the same, for the eight extra faces
 #   python3 tools/art/people.py <folder> [id ...]         assets/art/people/<id>.webp, cut out,
 #                                                         and <id>-faces.webp, to lay over it
+#   python3 tools/art/people.py best <folder> [id ...]    <id>-best.webp, from best_<id>.png: the
+#                                                         best clothes, moved until the head lies
+#                                                         on <id>.png, so that the faces still fit
 #
 # The folder holds <id>.png and <id>-faces.png, 1024 x 1536 and 1536 x 1024, and
 # more-faces.png. Prints where everything goes, for CAST in assets/js/art/portraits.js.
@@ -178,6 +181,27 @@ def make(who, folder):
     return f"{who}: eyes: {list(EYES[who])}, face: {face}  {notes}"
 
 
+def make_best(who, folder):
+    """Somebody in their best clothes. The head is matched, and the rest goes where it takes it."""
+    plain, best = (cv2.imread(f"{folder}/{name}.png").astype(np.float32) for name in (who, f"best_{who}"))
+    if best.shape != plain.shape:
+        best = cv2.resize(best, plain.shape[1::-1], interpolation=cv2.INTER_AREA)
+    left, right, level = EYES[who]
+    apart = right - left
+    face = np.zeros(plain.shape[:2], np.uint8)
+    cv2.ellipse(face, (round((left + right) / 2), round(level + apart * .5)), (round(apart * 1.15), round(apart * 1.5)), 0, 0, 360, 255, -1)
+    sift = cv2.SIFT_create(6000, contrastThreshold=.02)
+    ka, da = sift.detectAndCompute(grey(best), cv2.dilate(face, np.ones((121, 121))))
+    kb, db = sift.detectAndCompute(grey(plain), face)
+    good = [m for m, n in cv2.BFMatcher().knnMatch(da, db, k=2) if m.distance < 0.8 * n.distance]
+    a, b = np.float32([ka[m.queryIdx].pt for m in good]), np.float32([kb[m.trainIdx].pt for m in good])
+    move, used = cv2.estimateAffinePartial2D(a, b, ransacReprojThreshold=3)
+    moved = cv2.warpAffine(best, move, plain.shape[1::-1], flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    off = np.abs(blur(moved, 3) - blur(plain, 3)).max(2)[face > 0].mean()
+    Image.fromarray(cut(moved, who in MAGENTA)[:SHOWN], "RGBA").save(OUT / f"{who}-best.webp", quality=84, method=6)
+    return f"{who}: {int(used.sum())}/{len(good)}, size {np.hypot(*move[0, :2]):.3f}, moved {move[0, 2]:.0f} {move[1, 2]:.0f}, face differs by {off:.1f}"
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "grid":
         folder, wanted = sys.argv[2], sys.argv[3:]
@@ -187,6 +211,11 @@ if __name__ == "__main__":
             cv2.imwrite(f"{folder}/{who}-grid.png", np.vstack([np.hstack(heads[:4]), np.hstack(heads[4:])]))
         sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1] == "best":
+        folder = sys.argv[2]
+        with Pool(4) as pool:
+            print(*pool.imap(partial(make_best, folder=folder), sys.argv[3:] or [each.stem[5:] for each in sorted(Path(folder).glob("best_*.png"))]), sep="\n")
+        sys.exit()
     with Pool(4) as pool:
         for line in pool.imap(partial(make, folder=sys.argv[1]), sys.argv[2:] or list(EYES)):
             print(line)

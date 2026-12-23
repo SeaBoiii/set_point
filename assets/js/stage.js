@@ -84,7 +84,8 @@ export class Stage {
   show({ bg = "", image = "", stage = [], speaker = null, body, instant = false }) {
     this.body = body;
     this.#setBackground(bg, image, instant);
-    this.#setCast(stage, instant);
+    // A picture of one moment has everybody in it already.
+    this.#setCast(!image && hasScenery(bg) && scenery(bg).peopled ? [] : stage, instant);
     for (const [id, actor] of this.actors) {
       const quiet = speaker && this.actors.has(speaker) && id !== speaker;
       actor.node.classList.toggle("is-quiet", Boolean(quiet));

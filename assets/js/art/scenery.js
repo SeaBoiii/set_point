@@ -54,6 +54,30 @@ const PLACES = {
   wedding: { name: "A courtyard, with everybody in it", weather: "motes", focus: [750, 500], inks: { band: "#fbf0e0", ink: "#34221f", accent: "#a5371a", muted: "#785a50" } },
 };
 
+// Pictures of one moment. Everybody who's there is painted in already, so nobody
+// else is put in front of them. Each has the inks of the place that it's most like.
+const MOMENTS = {
+  date_nari: ["Nine hundred drawers", [740, 400], "stall"],
+  date_yul: ["Forty amateurs, in a laundry", [800, 380], "euljiro"],
+  date_taeo: ["The other end of the rope", [760, 420], "wall"],
+  date_dori: ["The queue", [760, 520], "park"],
+  date_bada: ["The other way up", [760, 470], "hongdae"],
+  date_minseo: ["Third row, by the radiator", [780, 440], "gym"],
+  end_low: ["Mid-River, in the spring", [760, 580], "seongsu"],
+  end_high: ["Where the tide comes up to", [780, 560], "park"],
+  end_both: ["The roof, with everybody on it", [750, 420], "roof"],
+  end_even: ["The doors on the left", [720, 560], "platform"],
+  end_long: ["The front of the train", [750, 520], "train_dusk"],
+  end_hand: ["The shelf over the basin", [780, 560], "mirror"],
+  end_open: ["Step sixty-four", [740, 520], "stairs"],
+  end_nine: ["Past the last of the islands", [780, 540], "pier"],
+  end_record: ["All of Line 2, listening", [750, 560], "platform"],
+  end_taeo: ["The last hold", [800, 480], "wall"],
+  end_nari: ["The bottom of the tower, in the snow", [760, 430], "stairs_snow"],
+  end_select: ["Two sliders, floor sixty", [780, 400], "board"],
+};
+for (const [id, [name, focus, like]] of Object.entries(MOMENTS)) PLACES[id] = { name, focus, inks: PLACES[like].inks, peopled: true };
+
 export const hasScenery = (id) => Object.hasOwn(PLACES, id);
 export const scenery = (id) => (hasScenery(id) ? { id, ...PLACES[id] } : null);
 export const SCENERY = Object.keys(PLACES).map(scenery);

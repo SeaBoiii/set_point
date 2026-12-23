@@ -1,12 +1,12 @@
-// Everything that opens over the story, in one dialog. The menu has tabs: the
-// log, you, clothes, hair, the bag, people, the town, saves, printouts, settings
-// and help. Shops, the computer, the games and a person's page have a title in
-// place of the tabs. Those are in closet.js, hearts.js and games.js.
+// Everything that opens over the story, in one dialog, with a bar along the
+// bottom where the story's own buttons are. The wardrobe, the shops, the computer,
+// the people and the games are in closet.js, hearts.js and games.js.
 
 import { YOU, passes } from "./engine.js";
 import { bodyOf, cornerOf, describe, keeps } from "./body.js";
 import { avatar, portrait } from "./art/portraits.js";
 import { byChapter, chart } from "./art/chart.js";
+import { icon } from "./art/icons.js";
 import { sceneryThumb, hasScenery } from "./art/scenery.js";
 import { h, $, rich } from "./dom.js";
 import { store } from "./store.js";
@@ -46,25 +46,35 @@ export function printout(scene, print, large = false) {
     h("div.printout__chart", { svg: chart(print.trace, large && innerWidth > 700 ? { width: 560, height: 200, size: 15 } : { width: 300, height: 150, size: 13 }) }));
 }
 
+// The bar along the bottom, and which pages each button leads to. Where there's
+// more than one, they're side by side at the top. The wardrobe has its own way round.
+const BAR = [
+  ["you", "You", ["you"]],
+  ["wardrobe", "Wardrobe", ["clothes", "hair", "bag"]],
+  ["people", "People", ["people", "town"]],
+  ["saves", "Saves", ["saves", "log", "printouts"]],
+  ["settings", "Settings", ["settings", "help"]],
+];
+
 export class Panel {
   constructor(dialog, player) {
     this.dialog = dialog;
     this.player = player;
     this.closet = new Closet(player, this);
     this.hearts = new Hearts(player, this);
-    this.tabs = [
-      ["log", "Log", () => this.#log()],
-      ["you", "You", () => this.#you()],
-      ["clothes", "Clothes", () => this.closet.clothes()],
-      ["hair", "Hair", () => this.closet.hair()],
-      ["bag", "Bag", () => this.closet.bag()],
-      ["people", "People", () => this.hearts.list()],
-      ["town", "Town", () => this.#town()],
-      ["saves", "Saves", () => this.#saves()],
-      ["printouts", "Printouts", () => this.#printouts()],
-      ["settings", "Settings", () => this.#settings()],
-      ["help", "Help", () => this.#help()],
-    ];
+    this.pages = {
+      you: ["You", () => this.#you()],
+      clothes: ["Wardrobe", () => this.closet.room("clothes")],
+      hair: ["Wardrobe", () => this.closet.room("hair")],
+      bag: ["Wardrobe", () => this.closet.room("bag")],
+      people: ["People", () => this.hearts.list()],
+      town: ["Town", () => this.#town()],
+      saves: ["Saves", () => this.#saves()],
+      log: ["Log", () => this.#log()],
+      printouts: ["Printouts", () => this.#printouts()],
+      settings: ["Settings", () => this.#settings()],
+      help: ["Help", () => this.#help()],
+    };
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
@@ -77,77 +87,92 @@ export class Panel {
 
   get isOpen() { return this.dialog.open; }
 
-  /** Open at a tab. Opening the tab that is already showing closes the panel. */
-  open(tab = "you") {
+  /** Which pages there are just now: only a few of them mean anything before the story starts. */
+  get #open() {
     const inGame = this.player.playing;
     const { wardrobe, city } = this.player.story;
     const here = { log: inGame, you: inGame, people: inGame, clothes: inGame && wardrobe, hair: inGame && wardrobe?.hair, bag: inGame && city, town: inGame && city };
-    const tabs = this.tabs.filter(([id]) => here[id] ?? true);
-    if (!tabs.some(([id]) => id === tab)) tab = tabs[0][0];
+    return Object.keys(this.pages).filter((id) => here[id] ?? true);
+  }
+
+  /** Open at a page. Opening the page that is already showing closes the panel. */
+  open(tab = "you") {
+    const open = this.#open;
+    if (!open.includes(tab)) tab = open.includes("you") ? "you" : "saves";
     if (this.isOpen && this.tab === tab) return this.dialog.close();
     this.tab = tab;
     this.page = null;
-
-    const strip = h("div.panel__tabs", { role: "tablist", ariaLabel: "Menu" }, tabs.map(([id, name]) =>
-      h("button.panel__tab", {
-        type: "button", role: "tab", id: `tab-${id}`, ariaSelected: String(id === tab), tabIndex: id === tab ? 0 : -1, autofocus: id === tab,
-        "aria-controls": "panel-body", onclick: () => id !== this.tab && this.open(id),
-      }, name)));
-    strip.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const at = tabs.findIndex(([id]) => id === this.tab);
-      this.open(tabs[(at + step + tabs.length) % tabs.length][0]);
-      $(`#tab-${this.tab}`, this.dialog).focus();
-    });
-
-    const body = h("div.panel__body", { id: "panel-body", role: "tabpanel", tabIndex: 0, "aria-labelledby": `tab-${tab}` },
-      tabs.find(([id]) => id === tab)[2]());
-    this.dialog.ariaLabel = "Menu";
-    this.dialog.replaceChildren(
-      h("div.panel__head", strip, this.#close()),
-      body,
-      h("div.panel__foot",
-        inGame ? h("button", { type: "button", onclick: () => this.#leave() }, "Title screen") : null,
-        h("button", { type: "button", onclick: () => { this.player.toggleSound(); this.refresh(); } }, `Sound: ${store.settings.sound ? "on" : "off"}`),
-        document.fullscreenEnabled ? h("button", { type: "button", onclick: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()) }, "Full screen") : null));
-    if (!this.isOpen) this.dialog.showModal();
-    $(`#tab-${tab}`, this.dialog).scrollIntoView({ block: "nearest", inline: "center" });
+    const [title, render] = this.pages[tab];
+    const beside = BAR.find(([, , ids]) => ids.includes(tab))[2].filter((id) => open.includes(id));
+    const isRoom = title === "Wardrobe";
+    const top = beside.length > 1 && !isRoom
+      ? h("nav.panel__beside", { ariaLabel: "Pages" }, beside.map((id) => h("button", { type: "button", id: `page-${id}`, ariaCurrent: id === tab ? "page" : null, onclick: () => id !== this.tab && this.open(id) }, this.pages[id][0])))
+      : h("h1.panel__name", title);
+    this.#fill(title, top, h("div.panel__body", { id: "panel-body", tabIndex: isRoom ? -1 : 0 }, render()), isRoom ? "is-room" : "");
     if (tab === "log") {
+      const body = $(".panel__body", this.dialog);
       body.scrollTop = body.scrollHeight;
       body.focus({ preventScroll: true });
     }
     return undefined;
   }
 
+  /** The wardrobe has gone from one of its pages to another by itself. */
+  moved(tab) { this.tab = tab; }
+
+  #fill(title, top, body, kind = "") {
+    this.dialog.ariaLabel = title;
+    this.dialog.className = `panel ${kind}`;
+    this.dialog.replaceChildren(h("div.panel__head", top, this.#close()), body, this.#bar());
+    if (!this.isOpen) this.dialog.showModal();
+  }
+
   #close() {
     return h("button.panel__close", { type: "button", onclick: () => this.dialog.close() }, "Close", h("kbd", "Esc"));
+  }
+
+  /** The way round the menu. It stays where the story's own buttons are. */
+  #bar() {
+    const open = this.#open;
+    const go = BAR.map(([sign, name, ids]) => [sign, name, ids.filter((id) => open.includes(id))]).filter(([, , ids]) => ids.length);
+    const bar = h("nav.menu", { ariaLabel: "Menu" },
+      go.map(([sign, name, ids]) => {
+        const here = ids.includes(this.tab);
+        return h("button", { type: "button", id: `menu-${sign}`, ariaCurrent: here ? "page" : null, autofocus: here, onclick: () => (here ? this.top() : this.open(ids[0])) }, h("i", { svg: icon(sign) }), h("span", name));
+      }),
+      h("button.menu__close", { type: "button", onclick: () => this.dialog.close() }, h("i", { svg: icon("close") }), h("span", "Close")));
+    bar.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const all = [...bar.children];
+      all[(all.indexOf(document.activeElement) + step + all.length) % all.length].focus();
+    });
+    return bar;
   }
 
   /* ----------------------------------------------------------------- pages */
 
   /** A page that isn't in the menu: `render` draws it, and draws it again when something changes. */
-  #show(title, render, back = null) {
+  #show(title, render, back = null, kind = "") {
     this.tab = null;
-    this.page = { title, render, back };
+    this.page = { title, render, back, kind };
     const heading = h("h1.panel__name", { id: "panel-name", tabIndex: -1, autofocus: true }, title);
-    this.dialog.ariaLabel = title;
-    this.dialog.replaceChildren(
-      h("div.panel__head", back ? h("button.panel__back", { type: "button", onclick: () => this.open(back) }, "Back") : null, heading, this.#close()),
-      h("div.panel__body", { id: "panel-body" }, render()));
-    if (!this.isOpen) this.dialog.showModal();
+    this.#fill(title, [back ? h("button.panel__back", { type: "button", onclick: back }, "Back") : null, heading], h("div.panel__body", { id: "panel-body" }, render()), kind);
     this.top();
   }
 
-  shop(id) { this.#show(shopOf(this.player.story, id).name, () => this.closet.shop(id)); }
+  shop(id, back = null) {
+    this.closet.look = null;
+    this.#show(shopOf(this.player.story, id).name, () => this.closet.shop(id), back, "is-room");
+  }
 
   computer() { this.#show("The computer", () => this.closet.computer()); }
 
   /** Somebody's page. From the list of people, there's a way back to it. */
   person(who) {
     const { name } = this.player.story.characters.find((c) => c.id === who);
-    this.#show(name, () => this.hearts.page(who), this.isOpen && this.tab === "people" ? "people" : null);
+    this.#show(name, () => this.hearts.page(who), this.isOpen && this.tab === "people" ? () => this.open("people") : null);
   }
 
   /** Play a job, or something to do, if there's a game to it. `done(score)` comes after the page has closed. */
@@ -165,12 +190,15 @@ export class Panel {
     }
     const skip = thing.pay ? `Just do the shift, for ${won(wage(thing))}` : kind === "claw" ? "Close your eyes, and press" : "Just do it";
     const { pad, page } = play(kind, { style: thing.style }, { art: thing.pay ? sceneryThumb(thing.bg) : null, skip }, finish);
-    this.#show(thing.name, () => page);
+    this.#show(thing.name, () => page, null, "is-game");
     this.page.thing = thing;
     pad.focus({ preventScroll: true });
   }
 
-  top() { $(".panel__body", this.dialog).scrollTop = 0; }
+  /** Whatever part of the page it is that scrolls. */
+  get #scroller() { return $("[data-scroll]", this.dialog) || $(".panel__body", this.dialog); }
+
+  top() { this.#scroller.scrollTop = 0; }
 
   #leave() {
     this.dialog.close();
@@ -180,17 +208,11 @@ export class Panel {
   refresh() {
     if (!this.isOpen) return;
     const { tab, page } = this;
-    if (page) {
-      const scroll = $(".panel__body", this.dialog).scrollTop;
-      this.#show(page.title, page.render, page.back);
-      $(".panel__body", this.dialog).scrollTop = scroll;
-      return;
-    }
-    const scroll = $(".panel__body", this.dialog)?.scrollTop;
-    this.tab = null;
-
-    this.open(tab);
-    $(".panel__body", this.dialog).scrollTop = scroll;
+    const { scrollTop } = this.#scroller;
+    this.tab = null; // or opening it would close it
+    if (page) this.#show(page.title, page.render, page.back, page.kind);
+    else this.open(tab);
+    this.#scroller.scrollTop = scrollTop;
   }
 
   /* ------------------------------------------------------------------- log */
@@ -324,6 +346,8 @@ export class Panel {
       choice("sound", "Sound", [[false, "Off"], [true, "On"]], "Rain, trains and a slow tune."),
       choice("motion", "Movement", [["system", "Follow my device"], ["full", "On"], ["reduced", "Off"]]),
       h("div.setting.is-actions",
+        this.player.playing ? h("button", { type: "button", onclick: () => this.#leave() }, "Title screen") : null,
+        document.fullscreenEnabled ? h("button", { type: "button", onclick: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()) }, "Full screen") : null,
         h("button.is-quiet", { type: "button", onclick: () => this.#reset() }, "Erase everything")),
     ];
   }
@@ -346,9 +370,9 @@ export class Panel {
     ];
     return [
       h("p.panel__note", "Read a line, go on to the next. When there's a choice, make it: whatever would be a relief. The tube on the left is testosterone, and the one on the right is estrogen. Neither is the good one. You can go back as far as you like, from the log or line by line."),
-      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in. Your first haircut and your first colour are free, any time, on the Hair page.") : null,
+      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in. Your first haircut and your first colour are free, any time, in the wardrobe.") : null,
       this.player.story.city ? [
-        h("p.panel__note", "Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Point at a place on the map to see what's there. Something might happen when you arrive. After that you can work, shop, dance, lift things or lie down: one big thing a visit, and any number of small ones. Some choices might not come off. They say how likely it is."),
+        h("p.panel__note", "Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Pick a place to see what's there, and who. Something might happen when you arrive. After that you can work, shop, dance, lift things or lie down: one big thing a visit, and any number of small ones. Some choices might not come off. They say how likely it is."),
         h("p.panel__note", "Six people might turn into more. Talking, going out and presents earn hearts, and it goes further if you're their type that day, and if you know who likes to lead. 25 hearts for a night, 60 to make it official, 85 to marry. See as many of them as you like. You can marry one.")] : null,
       h("div.help",
         h("section.help__touch", h("h3", "Touch"),

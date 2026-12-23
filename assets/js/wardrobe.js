@@ -5,7 +5,7 @@
 // decide which doors open and which clothes will do up. The things themselves,
 // the shops and the jobs are in data/story.json, under `wardrobe`.
 
-export const SLOTS = { top: "Clothes", head: "Head", face: "Face", ear: "Ears", neck: "Neck", under: "Underneath" };
+export const SLOTS = { top: "Clothes", over: "Coat", head: "Head", face: "Face", lips: "Lips", ear: "Ears", neck: "Neck", under: "Underneath" };
 /** Not worn, but carried: to use, or to give to somebody. */
 export const BAG = "bag";
 /** What's always there to fall back on. */

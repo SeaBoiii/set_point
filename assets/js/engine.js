@@ -215,7 +215,7 @@ function perform(script, state, bg, stage) {
 
 // ---------------------------------------------------------------------- game
 
-const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post", "ties", "turns", "guest", "talked"];
+const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "hues", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post", "ties", "turns", "guest", "talked"];
 
 export class Game {
   constructor(story) {
@@ -234,7 +234,7 @@ export class Game {
       scene: null, label: "", pick: null, i: 0, meters, flags: {}, seen: {}, path: [], trace: [],
       // What's underneath the clothes, what they add to it, and what's in the wardrobe.
       base: meters.level ? { ...meters.level } : null, lift: { t: 0, e: 0 },
-      owned: { [FIRST]: 1 }, worn: { top: FIRST }, altered: {}, purse: story.wardrobe?.purse || 0, shed: [],
+      owned: { [FIRST]: 1 }, worn: { top: FIRST }, hues: {}, altered: {}, purse: story.wardrobe?.purse || 0, shed: [],
       // The city: how much of the days off has gone, where the reader is, and what they've done there.
       // `home` is the day off to come back to, while something's happening.
       clock: 0, days: 0, at: null, busy: false, home: null, buffs: {}, shifts: {}, gave: {}, tally: {}, done: {}, fresh: [], post: [], arrived: [],
@@ -441,6 +441,7 @@ export class Game {
    * Something the reader does between the lines.
    *
    *   do("wear", "pearls")    do("off", "neck")          anywhere
+   *   do("hue", "knit", "moss")                          anywhere, for things that come in colours
    *   do("go", "park", 512)   do("leave")                on a day off. The number picks who's there.
    *   do("use", "candle")                                on a day off, till bedtime
    *   do("buy", "pearls")     do("knock", "musoe")       at a shop. Knocking is what you do at a shut one.
@@ -484,6 +485,13 @@ export class Game {
     const wear = (from) => level(puton(from, story, id), true);
     if (verb === "wear") return item && SLOTS[item.slot] && state.owned[id] && fits(story, state, id) ? { state: wear(state), text: `Puts on: ${item.name}` } : null;
     if (verb === "off") return Object.hasOwn(SLOTS, id) && state.worn[id] ? { state: level(takeoff(state, story, id), true), text: `Takes off: ${itemOf(story, state.worn[id])?.name}` } : null;
+
+    // Plain things come in any colour, and change when they're told. It doesn't move the levels.
+    if (verb === "hue") {
+      if (!state.owned[id] || (n !== "own" && !item?.hues?.includes(n)) || (state.hues[id] || "own") === n) return null;
+      const { [id]: was, ...hues } = state.hues;
+      return { state: { ...state, hues: n === "own" ? hues : { ...hues, [id]: n } }, text: `Changes the colour: ${item.name}` };
+    }
 
     const { free } = this.view;
     if (verb === "hair" || verb === "dye") return this.#hair(verb, id, free);
@@ -690,6 +698,8 @@ export class Game {
    */
   load(save) {
     if (!save?.scene || !this.story.scenes[save.scene]) return false;
+    // Something might go on another part of the body than it did when this was saved.
+    save = { ...save, worn: Object.fromEntries(Object.entries(save.worn || {}).map(([slot, id]) => [itemOf(this.story, id)?.slot || slot, id])), hues: save.hues || {} };
     const route = [...(save.path || [])];
     try {
       this.start();
@@ -709,7 +719,7 @@ export class Game {
         }
         const here = state.scene === save.scene && state.pick === save.pick && state.i === save.i;
         if (here && !route.length) {
-          const sum = ({ meters, worn, purse }) => JSON.stringify([meters, worn, purse]);
+          const sum = ({ meters, worn, purse }) => JSON.stringify([meters, Object.entries(worn).sort(), purse]);
           if (sum(state) === sum(save)) return true;
           break;
         }
@@ -732,7 +742,7 @@ export class Game {
       for (const meter of Object.keys(blank.meters)) meters[meter] = { ...blank.meters[meter], ...save.meters?.[meter] };
       const trace = [...(save.trace || [])];
       const state = { ...blank, meters, flags: { ...save.flags }, seen: { ...save.seen }, trace };
-      for (const key of ["base", "owned", "worn", "altered", "buffs", "tally", "done", "ties", "turns"]) if (save[key]) state[key] = { ...save[key] };
+      for (const key of ["base", "owned", "worn", "hues", "altered", "buffs", "tally", "done", "ties", "turns"]) if (save[key]) state[key] = { ...save[key] };
       const purse = save.purse ?? state.purse;
       state.post = [...(save.post || [])];
       this.history = [];

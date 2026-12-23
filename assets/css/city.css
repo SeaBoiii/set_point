@@ -123,33 +123,9 @@
 .panel__name { align-self: center; min-height: 3.5rem; padding-top: 1.0625rem; font: 400 1.5rem/1.1 var(--display); flex: 1; outline: none; }
 .panel__back { min-height: 3.5rem; padding: 0 .5rem; margin-left: -.5rem; font: 400 1.125rem/1 var(--display); color: var(--accent); }
 .panel__title { font: 400 1.5rem/1.1 var(--display); margin: 2rem 0 1rem; }
-:is(.lover, .closet__do, .result, .person) button:not(.move), .game .quiet { min-height: 2.75rem; padding: .5rem 1.125rem; font: 400 1.0625rem/1.1 var(--display); background: var(--ink); color: var(--band); }
-:is(.lover, .closet__do, .result, .person) button:not(:disabled):hover { background: var(--accent); color: var(--band); }
-:is(.lover, .closet__do, .game) button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
-.closet__do button:disabled { background: none; color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); }
-.thing__do { display: grid; gap: .375rem; justify-items: end; }
-.thing__art { position: relative; }
-.thing__art b { position: absolute; right: 0; bottom: 0; padding: .1875rem .375rem .125rem; font: 400 1rem/1 var(--display); background: var(--ink); color: var(--band); }
-.closet__shop .purse { margin: 0; }
-.closet__shop strong { white-space: nowrap; }
-
-/* the follicle bar */
-.is-hair .closet__rack h3 { margin-top: 1.25rem; margin-bottom: .625rem; }
-.cuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .625rem; }
-.cut { display: grid; align-content: start; gap: .375rem; padding-bottom: .5rem; font: 400 1rem/1.15 var(--display); text-align: left; }
-.cut span { display: block; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--paper) 72%, var(--muted)); }
-.cut small { color: var(--accent); }
-.cut[aria-pressed="true"] span { box-shadow: inset 0 0 0 4px var(--accent); }
-.cut:hover { color: var(--accent); }
-.dyes { display: flex; flex-wrap: wrap; gap: .5rem; }
-.dye { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .25rem .875rem .25rem .375rem; font: 400 1rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--line); }
-.dye i { width: 2rem; height: 2rem; border-radius: 50%; background: linear-gradient(150deg, rgb(255 255 255 / .35), #0000 45%), var(--dye); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 30%, var(--band)); }
-.dye[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
-.closet__do { position: sticky; bottom: -2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin: 1.5rem 0 -2rem; padding: .875rem 0 1.25rem; background: var(--band); border-top: 1px solid var(--line); }
-.closet__do p { flex: 1 1 8rem; line-height: 1.35; }
-.closet__do b { display: block; font: 400 1.1875rem/1.2 var(--display); }
-.closet__do span { color: var(--muted); font-size: .9375rem; }
-
+:is(.lover, .result, .person) button:not(.move), .game .quiet { min-height: 2.75rem; padding: .5rem 1.125rem; font: 400 1.0625rem/1.1 var(--display); background: var(--ink); color: var(--band); }
+:is(.lover, .result, .person) button:not(:disabled):hover { background: var(--accent); color: var(--band); }
+:is(.lover, .game) button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
 /* somebody's page */
 .lover { display: grid; gap: 1.5rem; max-width: 40rem; }
 .lover h3 { font: 400 1.25rem/1.2 var(--display); margin-bottom: .625rem; }
@@ -315,21 +291,15 @@
   .choice.tile small { font-size: .8125rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .tile:not(.is-no) small:not(:has(.hearts)) { max-height: 2.0625rem; }
   .tile { padding-block: .4375rem; min-height: 3.5rem; }
-  .closet__shop .purse span { display: none; }
   .choice.is-row { min-height: 3rem; }
-  .thing__do { display: flex; flex-wrap: wrap; justify-content: flex-start; }
   .lover__head { grid-template-columns: 8rem minmax(0, 1fr); }
   .lover__face { height: 10.5rem; }
   .lover__head > div + div { padding: .875rem 1rem; }
   .lover__head h2 { font-size: 1.3125rem; }
-  .cuts { grid-template-columns: repeat(3, 1fr); }
-  .cut { font-size: .9375rem; }
   .stamps li { grid-template-columns: 1fr; }
   .screen__page { padding: 1rem; }
-  .screen .mirror { margin: -1rem 0 0; padding-inline: 0; }
   .videos { grid-template-columns: 1fr 1fr; gap: 1rem .75rem; }
   .video { font-size: 1rem; }
-  .is-hair .mirror__glass { aspect-ratio: 1; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {

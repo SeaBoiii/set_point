@@ -6,7 +6,7 @@ import { Game, conditionNames, parseCondition, parseScript, passes } from "../as
 import { checkStory } from "../assets/js/check.js";
 import { bodyOf, cornerOf, describe, shapeOf } from "../assets/js/body.js";
 import { chart } from "../assets/js/art/chart.js";
-import { piece, portrait, lookOf } from "../assets/js/art/portraits.js";
+import { tile, portrait, lookOf } from "../assets/js/art/portraits.js";
 import { outcomes, talkWorth, wants } from "../assets/js/romance.js";
 import { SLOTS, barsTo, fits, itemOf, shopOf, wage } from "../assets/js/wardrobe.js";
 import { loadStory, outing, playthrough, random, root } from "./lib.mjs";
@@ -63,8 +63,8 @@ const dressedUp = () => {
   };
   open.city = {
     places: [
-      { id: "home", name: "Home", pin: [10, 10], bg: "flat", open: "den", about: "Home.", quiet: ["Nothing."], who: [{ who: "taeo", when: "de" }] },
-      { id: "park", name: "Park", pin: [90, 90], bg: { d: "park", e: "bank", n: "park_night" }, open: "de", about: "Grass.", quiet: ["Grass."] },
+      { id: "home", name: "Home", for: "A lie-down", pin: [10, 10], bg: "flat", open: "den", about: "Home.", quiet: ["Nothing."], who: [{ who: "taeo", when: "de" }] },
+      { id: "park", name: "Park", for: "Grass", pin: [90, 90], bg: { d: "park", e: "bank", n: "park_night" }, open: "de", about: "Grass.", quiet: ["Grass."] },
     ],
     acts: [
       { id: "sit", at: "park", name: "Sit", effects: { level: { e: 2 } }, lines: ["You sit."] },
@@ -644,11 +644,10 @@ test("everything in the wardrobe can be shown, on anyone", () => {
   const { wardrobe } = loadStory();
   for (const item of wardrobe.items) {
     assert.ok(SLOTS[item.slot] || item.slot === "bag");
-    const bare = piece({ id: "", slot: item.slot });
     for (const [from, t, e] of [["start_m", 90, 5], ["start_f", 5, 90], ["start_a", 50, 50]]) {
-      const drawing = piece(item, bodyOf({ flags: { [from]: 1 }, meters: { level: { t, e } }, worn: {} }));
+      const drawing = tile(item, bodyOf({ flags: { [from]: 1 }, meters: { level: { t, e } }, worn: {} }));
       assert.ok(!/NaN|undefined|Infinity/.test(drawing), item.id);
-      if (item.id !== "tee") assert.notEqual(drawing.length, bare.length, `${item.id} shows`);
+      assert.match(drawing, /<image href="assets\/art\/garam\//, `${item.id} shows`);
     }
   }
 });

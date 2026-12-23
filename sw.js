@@ -1,14 +1,17 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-6";
+const CACHE = "set-point-7";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",
   "bank", "pier", "stairs", "stairs_snow", "map", "mall", "euljiro", "seongsu", "hongdae",
   "park", "park_night", "gym", "bath", "nineteen", "club", "market", "room", "wedding",
+  "date_nari", "date_yul", "date_taeo", "date_dori", "date_bada", "date_minseo",
+  "end_low", "end_high", "end_both", "end_even", "end_long", "end_hand", "end_open", "end_nine", "end_record", "end_taeo", "end_nari", "end_select",
 ];
 const PEOPLE = ["taeo", "nari", "haneul", "mum", "baek", "nine", "cha", "bada", "ok", "dori", "gu", "yul", "minseo"];
+const DRESSED = ["nari", "yul", "taeo", "dori", "bada", "minseo"];
 const LOOKS = ["low", "e", "soft", "even", "firm", "t", "beard", "both"];
 const TOPS = ["tee", "gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker"];
 const CUTS = ["short", "crop", "block", "curls", "bob", "mid", "tail", "long", "straight"];
@@ -21,8 +24,16 @@ const THINGS = [
   "silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather",
   "cuffs", "dice", "chocolate", "book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings",
 ];
+const LIPS = ["nude", "berry", "brick", "cherry"];
+const HUES = {
+  "top-tee": ["cream", "coal", "sky", "rose"], "top-hide": ["coal", "cream", "moss", "rose"], "top-stripes": ["moss", "rust", "plum"],
+  "top-rugby": ["navy", "plum", "coal"], "top-knit": ["cream", "sky", "moss", "plum"], "top-bow": ["rose", "sky", "coal"],
+  "top-collar": ["plum", "navy", "coal"], "top-party": ["navy", "plum", "moss"], "top-shell": ["coal", "moss", "rose"],
+  cap: ["navy", "moss", "coal"], beanie: ["rust", "cream", "moss"], beret: ["navy", "moss", "coal"], ribbon: ["navy", "coal", "cream"], scarf: ["navy", "plum", "rust"],
+};
 const GARAM = [
-  ...LOOKS.flatMap((look) => [look, `${look}-faces`, `${look}-lips`]),
+  ...LOOKS.flatMap((look) => [look, `${look}-faces`, `${look}-lips`, ...LIPS.map((shade) => `${look}-lips-${shade}`)]),
+  ...Object.entries(HUES).flatMap(([name, hues]) => hues.map((hue) => `${name}-${hue}`)),
   ...TOPS.map((top) => `top-${top}`),
   ...CUTS.flatMap((cut) => DYES.map((dye) => `hair-${cut}-${dye}`)),
   ...PIECES,
@@ -68,6 +79,7 @@ const FILES = [
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
   ...PEOPLE.flatMap((id) => [`assets/art/people/${id}.webp`, `assets/art/people/${id}-faces.webp`]),
+  ...DRESSED.map((id) => `assets/art/people/${id}-best.webp`),
   ...GARAM.map((name) => `assets/art/garam/${name}.webp`),
   ...PLACES.flatMap((id) => [`assets/art/places/small/${id}.webp`, `assets/art/places/${id}.webp`]),
 ];
