@@ -1,7 +1,7 @@
 // The shops, the clothes and the jobs, in the editor's settings.
 
 import { SLOTS } from "../wardrobe.js";
-import { isDrawn } from "../art/clothes.js";
+import { isPainted } from "../art/clothes.js";
 import { piece } from "../art/portraits.js";
 import { SCENERY } from "../art/scenery.js";
 import { h } from "../dom.js";
@@ -46,7 +46,7 @@ export function wardrobeSettings(editor, { edit, reshape }) {
   const garment = (item) => {
     const set = change(item, item.id);
     return h("div.card.person-card",
-      h("div.person-card__face", isDrawn(item) ? { svg: piece(item) } : {}),
+      h("div.person-card__face", isPainted(item) ? { svg: piece(item) } : {}),
       h("div",
         h("div.pair", field("Name", text(item.name, set("name"))), item.shop ? field("Price", number(item.price, set("price"), { min: 0, step: 1000 })) : field("Price", h("p.field__note", "Not for sale. The story gives it."))),
         field("About it", area(item.about, set("about"))),
@@ -94,7 +94,7 @@ export function wardrobeSettings(editor, { edit, reshape }) {
 
   const given = items.filter((item) => !item.shop);
   return h("section.part", h("h2", "Clothes, shops and work"),
-    h("p.part__note", `Clothes move the two levels for as long as they're on. The levels decide which doors open, and what does up. New clothes have to be drawn first, in assets/js/art/clothes.js. They go on: ${Object.values(SLOTS).join(", ").toLowerCase()}.`),
+    h("p.part__note", `Clothes move the two levels for as long as they're on. The levels decide which doors open, and what does up. New clothes have to be painted first: tools/art/garam.py cuts them out. They go on: ${Object.values(SLOTS).join(", ").toLowerCase()}.`),
     h("div.pair",
       field("Money at the start", number(wardrobe.purse, (value) => edit("purse", () => { wardrobe.purse = value || 0; }), { min: 0, step: 1000 })),
       field("Letting something out", number(tailor.fee, (value) => edit("tailor", () => { tailor.fee = value || 0; }), { min: 0, step: 1000 })),

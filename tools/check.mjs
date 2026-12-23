@@ -5,9 +5,9 @@
 // reach from one of the three starts, and on a file that offline play would miss.
 
 import { checkStory } from "../assets/js/check.js";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { PEOPLE, portraitFiles } from "../assets/js/art/portraits.js";
+import { PEOPLE, portraitFiles, wardrobeFiles } from "../assets/js/art/portraits.js";
 import { SCENERY, painting, scenery, sketch } from "../assets/js/art/scenery.js";
 import { LEVEL_INKS, cornerOf } from "../assets/js/body.js";
 import { loadStory, outing, playthrough, random } from "./lib.mjs";
@@ -53,7 +53,7 @@ for (const { id } of SCENERY) {
 const root = new URL("../", import.meta.url);
 const offline = new Set(runInNewContext(`${readFileSync(new URL("sw.js", root), "utf8")}; FILES`, { self: { addEventListener() {} } }));
 for (const file of offline) if (!existsSync(new URL(file, root))) fail(`${file} is missing`);
-const wanted = new Set(["index.html", ...PEOPLE.flatMap(portraitFiles), ...SCENERY.flatMap(({ id }) => [sketch(id), painting(id)])]);
+const wanted = new Set(["index.html", ...PEOPLE.flatMap((id) => portraitFiles(id)), ...wardrobeFiles(), ...SCENERY.flatMap(({ id }) => [sketch(id), painting(id)])]);
 for (const file of wanted) {
   if (!existsSync(new URL(file, root))) {
     if (!offline.has(file)) fail(`${file} is missing`);
@@ -65,6 +65,8 @@ for (const file of wanted) {
   const links = file.endsWith(".js") ? /(?:from|import\()\s*["'](\.[^"']+)["']/g : file.endsWith(".css") ? /url\(["']?([^"')]+\.woff2)/g : /(?:href|"src"|src)(?:=|:\s*)"(?!https?:|data:|#)([^"]+\.\w+)"/g;
   for (const [, link] of source.matchAll(links)) wanted.add(new URL(link, new URL(file, "http://x/")).pathname.slice(1));
 }
+
+for (const folder of ["people", "garam"]) for (const name of readdirSync(new URL(`assets/art/${folder}`, root))) if (!wanted.has(`assets/art/${folder}/${name}`)) fail(`assets/art/${folder}/${name} is never shown`);
 
 const seen = {};
 if (!failed) {

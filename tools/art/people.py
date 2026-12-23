@@ -102,30 +102,30 @@ def cut(image, magenta):
     return (np.dstack([c.clip(0, 1), alpha]) * 255).round().astype("uint8")
 
 
-def lay(who, folder):
-    """Every face of one person: a strip to lay over the painting, and where it goes."""
-    sheet = cv2.imread(f"{folder}/{who}.png").astype(np.float32)
-    head, magenta = box(sheet, who), who in MAGENTA
-    solid = cv2.erode((keyed(head, magenta) <= 30).astype(np.uint8), np.ones((9, 9))) > 0
-    grid = cv2.resize(cv2.imread(f"{folder}/{who}-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
-    found = [(name, cell(grid, at)) for at, name in enumerate(NAMES)]
-    if any(one == who for one, _ in MORE) and Path(f"{folder}/more-faces.png").exists():
-        grid = cv2.resize(cv2.imread(f"{folder}/more-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
-        found += [(name, cell(grid, at)) for at, (one, name) in enumerate(MORE) if one == who]
+def solid_part(head, magenta):
+    return cv2.erode((keyed(head, magenta) <= 30).astype(np.uint8), np.ones((9, 9))) > 0
+
+
+def matched(head, cells, solid):
+    """Expressions, as [(name, picture)], in the place and colours of the painting they go on."""
     faces, notes = [], []
-    for name, face in found:
+    for name, face in cells:
         face, note = place(face.astype(np.float32), head)
         alike = solid & (np.abs(blur(face, 3) - blur(head, 3)).max(2) < 30)
-        faces.append(recolour(face, head, alike))
+        faces.append((name, recolour(face, head, alike)))
         notes.append(f"{name} {note}")
+    return faces, "; ".join(notes)
 
+
+def strip_of(head, faces, eyes, solid):
+    """The faces, four to a row, with only what changes; and where they go in the box."""
     # An oval round the face, from the eyes: from the middle of the forehead to under the chin.
-    left, right, level = EYES[who]
-    x, y, apart = (left + right) / 2 - HEAD[who][0], level - HEAD[who][1], right - left
+    left, right, y = eyes
+    x, apart = (left + right) / 2, right - left
     oval = np.zeros((TALL, WIDE), np.uint8)
     cv2.ellipse(oval, (round(x), round(y + apart * .55)), (round(apart * 1.12), round(apart * 1.62)), 0, 0, 360, 255, -1)
     # In it, whatever changes from face to face, as one smooth shape.
-    change = np.max([np.abs(blur(face, 2.5) - blur(head, 2.5)).max(2) for face in faces], axis=0)
+    change = np.max([np.abs(blur(face, 2.5) - blur(head, 2.5)).max(2) for _, face in faces], axis=0)
     marks = cv2.morphologyEx(((change > 24) & (oval > 0) & solid).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5)))
     points = np.argwhere(marks)[:, ::-1].astype(np.int32)
     shape = np.zeros((TALL, WIDE), np.uint8)
@@ -138,18 +138,35 @@ def lay(who, folder):
     # A blink may land on any expression, so it only covers the eyes.
     lids = np.zeros((TALL, WIDE), np.uint8)
     for eye in (left, right):
-        cv2.ellipse(lids, (round(eye - HEAD[who][0]), round(y)), (round(apart * .36), round(apart * .24)), 0, 0, 360, 255, -1)
+        cv2.ellipse(lids, (round(eye), round(y)), (round(apart * .36), round(apart * .24)), 0, 0, 360, 255, -1)
     lids = blur(lids.astype(np.float32), 3) / 255
 
     rows, columns = np.where(soft > .01)
     l, r, t, b = max(0, columns.min() - 2), min(WIDE, columns.max() + 3), max(0, rows.min() - 2), min(TALL, rows.max() + 3)
     wide, high = r - l, b - t
     strip = np.zeros(((len(faces) + 3) // 4 * high, 4 * wide, 4), np.float32)
-    for at, ((name, _), face) in enumerate(zip(found, faces)):
+    for at, (name, face) in enumerate(faces):
         cover = lids * soft if name == "blink" else soft
         strip[at // 4 * high:][:high, at % 4 * wide:][:, :wide] = np.dstack([face, cover * 255])[t:b, l:r]
-    cv2.imwrite(str(OUT / f"{who}-faces.webp"), strip.round().astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
-    return [int(v) for v in (HEAD[who][0] + l, HEAD[who][1] + t, wide, high)], "; ".join(notes)
+    return strip.round().clip(0, 255).astype(np.uint8), [int(v) for v in (l, t, wide, high)]
+
+
+def lay(who, folder):
+    """Every face of one person: a strip to lay over the painting, and where it goes."""
+    sheet = cv2.imread(f"{folder}/{who}.png").astype(np.float32)
+    head = box(sheet, who)
+    solid = solid_part(head, who in MAGENTA)
+    grid = cv2.resize(cv2.imread(f"{folder}/{who}-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
+    found = [(name, cell(grid, at)) for at, name in enumerate(NAMES)]
+    if any(one == who for one, _ in MORE) and Path(f"{folder}/more-faces.png").exists():
+        grid = cv2.resize(cv2.imread(f"{folder}/more-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
+        found += [(name, cell(grid, at)) for at, (one, name) in enumerate(MORE) if one == who]
+    faces, notes = matched(head, found, solid)
+    left, right, level = EYES[who]
+    x, y = HEAD[who]
+    strip, (l, t, wide, high) = strip_of(head, faces, (left - x, right - x, level - y), solid)
+    cv2.imwrite(str(OUT / f"{who}-faces.webp"), strip, [cv2.IMWRITE_WEBP_QUALITY, 86])
+    return [x + l, y + t, wide, high], notes
 
 
 def make(who, folder):

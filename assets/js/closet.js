@@ -5,10 +5,11 @@ import { YOU, isFree, passes } from "./engine.js";
 import { allows } from "./city.js";
 import { bodyOf } from "./body.js";
 import { BAG, SLOTS, barsTo, dressed, fits, itemOf, liftOf, sells, shopOf, won } from "./wardrobe.js";
-import { avatar, piece, portrait } from "./art/portraits.js";
-import { DYES } from "./art/hair.js";
+import { avatar, piece, portrait, portraitFiles } from "./art/portraits.js";
+import { DYES } from "./art/clothes.js";
 import { VIDEOS } from "./art/icons.js";
 import { h, rich } from "./dom.js";
+import { ready } from "./stage.js";
 
 const NAMES = { t: "T", e: "E" };
 const signed = (delta) => `${delta > 0 ? "+" : "−"}${Math.abs(delta)}`;
@@ -134,9 +135,11 @@ export class Closet {
     const body = bodyOf(state);
     const pays = { hair: !isFree(state, "hair"), dye: !isFree(state, "dye") };
     const there = this.free?.place?.id === hair.at && passes(hair.if, state);
-    const pick = (kind, id) => () => {
+    const pick = (kind, id) => async () => {
       if (body[kind] === id) delete trying[kind];
       else trying[kind] = id;
+      await ready(...portraitFiles(YOU, { body: { ...body, ...trying } }));
+      if (trying !== this.trying) return; // closed it, or changed their mind
       this.panel.refresh();
       this.panel.dialog.querySelector(`[data-key="${kind}-${id}"]`)?.focus({ preventScroll: true });
     };

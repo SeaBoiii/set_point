@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-5";
+const CACHE = "set-point-6";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",
@@ -9,6 +9,25 @@ const PLACES = [
   "park", "park_night", "gym", "bath", "nineteen", "club", "market", "room", "wedding",
 ];
 const PEOPLE = ["taeo", "nari", "haneul", "mum", "baek", "nine", "cha", "bada", "ok", "dori", "gu", "yul", "minseo"];
+const LOOKS = ["low", "e", "soft", "even", "firm", "t", "beard", "both"];
+const TOPS = ["tee", "gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker"];
+const CUTS = ["short", "crop", "block", "curls", "bob", "mid", "tail", "long", "straight"];
+const DYES = ["own", "black", "chestnut", "honey", "silver", "rose", "ink", "wine"];
+const PIECES = [
+  "cap", "beanie", "beret", "froghat", "sheep", "crown", "ribbon", "flower", "headband", "frames", "shades",
+  "gems", "cuff", "plaster", "drops", "tassels", "scarf", "chain", "tie", "pearls", "phones",
+];
+const THINGS = [
+  "silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather",
+  "cuffs", "dice", "chocolate", "book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings",
+];
+const GARAM = [
+  ...LOOKS.flatMap((look) => [look, `${look}-faces`, `${look}-lips`]),
+  ...TOPS.map((top) => `top-${top}`),
+  ...CUTS.flatMap((cut) => DYES.map((dye) => `hair-${cut}-${dye}`)),
+  ...PIECES,
+  ...THINGS.map((thing) => `thing-${thing}`),
+];
 const FILES = [
   "./",
   "index.html",
@@ -35,10 +54,9 @@ const FILES = [
   "assets/js/wardrobe.js",
   "assets/js/art/chart.js",
   "assets/js/art/clothes.js",
-  "assets/js/art/hair.js",
   "assets/js/art/icons.js",
   "assets/js/art/portraits.js",
-  "assets/js/art/rig.js",
+  "assets/js/art/layers.js",
   "assets/js/art/scenery.js",
   "assets/fonts/do-hyeon.woff2",
   "assets/fonts/hahmlet-400.woff2",
@@ -50,6 +68,7 @@ const FILES = [
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
   ...PEOPLE.flatMap((id) => [`assets/art/people/${id}.webp`, `assets/art/people/${id}-faces.webp`]),
+  ...GARAM.map((name) => `assets/art/garam/${name}.webp`),
   ...PLACES.flatMap((id) => [`assets/art/places/small/${id}.webp`, `assets/art/places/${id}.webp`]),
 ];
 

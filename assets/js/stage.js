@@ -32,10 +32,10 @@ const SHOULDERS = 0.5; // how wide somebody is
 const loaded = new Map();
 
 /** Resolves when some pictures can be shown, or after a second on a slow connection. */
-function ready(...files) {
+export function ready(...files) {
   const images = files.map((file) => {
     const image = loaded.get(file) || Object.assign(new Image(), { src: file });
-    if (file.includes("/people/")) loaded.set(file, image);
+    if (!file.includes("/places/")) loaded.set(file, image);
     return image.decode().catch(() => {});
   });
   return Promise.race([Promise.all(images), new Promise((done) => setTimeout(done, 1000))]);
@@ -137,11 +137,8 @@ export class Stage {
         if (!instant && this.lively) {
           const { node } = actor;
           const enter = node.animate([{ opacity: 0, translate: "0 6%" }, { opacity: 1, translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
-          const files = portraitFiles(id);
-          if (files.length) {
-            enter.pause();
-            ready(...files).then(() => enter.play());
-          }
+          enter.pause();
+          ready(...portraitFiles(id, { outfit, body })).then(() => enter.play());
         }
       }
       const look = JSON.stringify([expression, outfit, id === YOU ? body : 0]);
@@ -151,8 +148,12 @@ export class Stage {
       const next = h("div.actor__body", { svg: portrait(id, { expression, outfit, body }) });
       actor.node.append(next);
       const settle = () => old.forEach((node) => node.remove());
-      if (!old.length || instant || !this.lively) settle();
-      else next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "linear" }).finished.then(settle, settle);
+      if (!old.length || instant || !this.lively) return settle();
+      // What's new fades in over the old, once all of it has loaded.
+      const change = next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "linear", fill: "backwards" });
+      change.finished.then(settle, settle);
+      change.pause();
+      ready(...portraitFiles(id, { outfit, body })).then(() => change.play());
     });
     this.order = wanted.map(({ key }) => key);
     this.#arrange();

@@ -4,8 +4,7 @@
 import { YOU, parseCondition, conditionNames, parseScript, exits } from "./engine.js";
 import { hasPortrait, outfitsOf, EXPRESSION_NAMES } from "./art/portraits.js";
 import { hasScenery } from "./art/scenery.js";
-import { isDrawn } from "./art/clothes.js";
-import { CUTS, DYES } from "./art/hair.js";
+import { CUTS, DYES, isPainted } from "./art/clothes.js";
 import { COUNTED, TALLIES } from "./conditions.js";
 import { PARTS, actOf, offers, openAt, placeOf, sightOf } from "./city.js";
 import { MOVES, TIES, WAYS, partnerOf } from "./romance.js";
@@ -88,7 +87,7 @@ function doubts(story, source, flags, used) {
   return found;
 }
 
-/** The shops, the jobs and the clothes: that they're drawn, and that somebody could get to each one. */
+/** The shops, the jobs and the clothes: that they're painted, and that somebody could get to each one. */
 function checkWardrobe(story) {
   const { shops = [], jobs = [], items = [], tailor, hair } = story.wardrobe;
   const wrong = [];
@@ -97,13 +96,13 @@ function checkWardrobe(story) {
   const ids = new Set();
   if (!itemOf(story, FIRST)) wrong.push(`The wardrobe needs “${FIRST}”, which is what's left when everything else comes off.`);
   if (!tailor || !hair) wrong.push("The wardrobe needs a tailor and a hair price.");
-  for (const cut of Object.keys(hair?.cuts || {})) if (!CUTS.includes(cut)) wrong.push(`The haircut “${cut}” hasn't been drawn.`);
+  for (const cut of Object.keys(hair?.cuts || {})) if (!CUTS.includes(cut)) wrong.push(`The haircut “${cut}” hasn't been painted.`);
   for (const dye of Object.keys(hair?.dyes || {})) if (!Object.hasOwn(DYES, dye)) wrong.push(`The hair colour “${dye}” hasn't been mixed.`);
   for (const item of items) {
     if (ids.has(item.id)) wrong.push(`There are two things called “${item.id}”.`);
     ids.add(item.id);
     if (!SLOTS[item.slot] && item.slot !== BAG) wrong.push(`${item.name} goes on “${item.slot}”, which isn't a part of anybody.`);
-    else if (!isDrawn(item)) wrong.push(`${item.name} (${item.id}) hasn't been drawn.`);
+    else if (!isPainted(item)) wrong.push(`${item.name} (${item.id}) hasn't been painted.`);
     const shop = shopOf(story, item.shop);
     if (item.shop && !shop) wrong.push(`${item.name} is sold at “${item.shop}”, which isn't a shop.`);
     if (item.shop && !(item.price > 0)) wrong.push(`${item.name} has no price.`);
@@ -120,7 +119,7 @@ function checkWardrobe(story) {
     if (levels.some((at) => barsTo(shop.door, at).length) && !shop.shut) wrong.push(`${shop.name} needs a line for when its door is shut.`);
   }
   for (const job of jobs) {
-    if (!hasScenery(job.bg)) wrong.push(`${job.name} is at “${job.bg}”, which hasn't been drawn.`);
+    if (!hasScenery(job.bg)) wrong.push(`${job.name} is at “${job.bg}”, which hasn't been painted.`);
     if (!job.lines?.length) wrong.push(`${job.name} has no lines.`);
     if (!(job.pay > 0)) wrong.push(`${job.name} doesn't pay.`);
     if (job.needs && !job.no) wrong.push(`${job.name} needs a line for when they won't have you.`);
@@ -128,7 +127,7 @@ function checkWardrobe(story) {
   return wrong;
 }
 
-/** The city: that every place is drawn, open to somebody, and has something to do in it. */
+/** The city: that every place is painted, open to somebody, and has something to do in it. */
 function checkCity(story) {
   const { places = [], acts = [], list: tasks = [] } = story.city;
   const { shops = [], jobs = [], tailor, hair } = story.wardrobe || {};
@@ -137,7 +136,7 @@ function checkCity(story) {
     if (places.filter(({ id }) => id === place.id).length > 1) wrong.push(`There are two places called “${place.id}”.`);
     const [x, y] = place.pin || [];
     if (!(x >= 0 && x <= 1000 && y >= 0 && y <= 800)) wrong.push(`${place.name} isn't on the map. Its pin goes from 0 to 1000 across, and 0 to 800 down.`);
-    for (const part of PARTS.filter((one) => openAt(place, one))) if (!hasScenery(sightOf(place, part))) wrong.push(`${place.name} looks like “${sightOf(place, part)}”, which hasn't been drawn.`);
+    for (const part of PARTS.filter((one) => openAt(place, one))) if (!hasScenery(sightOf(place, part))) wrong.push(`${place.name} looks like “${sightOf(place, part)}”, which hasn't been painted.`);
     if (!place.about || !place.quiet?.length) wrong.push(`${place.name} needs a line about it, and one for when nothing happens there.`);
     if (!offers(story, place.id).length) wrong.push(`There's nothing to do at ${place.name}.`);
     for (const { who } of place.who || []) if (!hasPortrait(who)) wrong.push(`“${who}” is at ${place.name}, and has no portrait.`);
@@ -224,7 +223,7 @@ export function checkStory(story) {
       for (const beat of beats) {
         condition(beat.if, where);
         if (beat.kind === "unknown") say("error", `${where} has a direction I don't know: “${beat.text}”.`);
-        if (beat.kind === "bg" && !hasScenery(beat.bg)) say("error", `${where} uses a place called “${beat.bg}”, which hasn't been drawn.`);
+        if (beat.kind === "bg" && !hasScenery(beat.bg)) say("error", `${where} uses a place called “${beat.bg}”, which hasn't been painted.`);
         if (beat.kind === "stage") {
           for (const actor of beat.stage) {
             if ((actor.id !== YOU && !people.has(actor.id)) || !hasPortrait(actor.id)) say("error", `${where} puts “${actor.id}” on stage, who has no portrait.`);
@@ -239,7 +238,7 @@ export function checkStory(story) {
       return beats;
     };
 
-    if (scene.bg && !hasScenery(scene.bg)) say("error", `The place “${scene.bg}” hasn't been drawn.`);
+    if (scene.bg && !hasScenery(scene.bg)) say("error", `The place “${scene.bg}” hasn't been painted.`);
     script(scene.text, "The text");
     list(scene.enter).forEach((entry, i) => {
       condition(entry.if, `Arrival rule ${i + 1}`);
@@ -287,7 +286,7 @@ export function checkStory(story) {
       if (!jumps.length || scene.choices?.length) say("error", "A day off goes straight on to one other scene. It can't have choices of its own.");
     }
     if (scene.ending) {
-      if (scene.ending.bg && !hasScenery(scene.ending.bg)) say("error", `The printout's place “${scene.ending.bg}” hasn't been drawn.`);
+      if (scene.ending.bg && !hasScenery(scene.ending.bg)) say("error", `The printout's place “${scene.ending.bg}” hasn't been painted.`);
       if (!scene.ending.hint) say("warning", "This ending has no hint for its blank printout.");
       if (jumps.length || scene.choices?.length) say("error", "An ending can't lead anywhere.");
     }

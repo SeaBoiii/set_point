@@ -1,114 +1,28 @@
-// The people. The ones in PAINTED are paintings, with a painted face laid over
-// for each expression. The rest are drawn in code, on the rig in rig.js.
+// The people. Everybody is painted, with a painted face laid over for each
+// expression. Garam comes in layers, because Garam changes.
 //
 //   portrait("taeo", { expression: "guarded" })          -> SVG, 800 x 1000
 //   portrait("you", { expression: "soft", body })        -> Garam, as they are now
 //
-// `body` comes from bodyOf() in ../body.js. Everyone else has one fixed shape.
+// `body` comes from bodyOf() in ../body.js.
 
 import { YOU } from "../engine.js";
 import { shapeOf } from "../body.js";
-import { CLOTHES, PIECES, THINGS, TOPS, glasses } from "./clothes.js";
-import { DYES, HAIR } from "./hair.js";
-import { EXPRESSIONS, SKIN, frame, head, line, mix, neck } from "./rig.js";
+import { CUTS, DYES, THINGS, TOPS } from "./clothes.js";
+import { LAYERS } from "./layers.js";
 
-export const EXPRESSION_NAMES = Object.keys(EXPRESSIONS);
+export const EXPRESSION_NAMES = ["neutral", "warm", "laugh", "amused", "guarded", "hurt", "tired", "serious", "surprised", "away", "soft"];
 
-/** The size of a drawing, and how much of its height a head takes up. */
+/** The size of a picture, and how much of its height a head takes up. */
 export const FIGURE = { width: 800, height: 1000, head: 0.33 };
 
 const n = (v) => Math.round(v * 10) / 10;
-const both = (fn) => [-1, 1].map(fn).join("");
+const mix = (a, b, at) => {
+  const [x, y] = [a, b].map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+  return `#${x.map((v, i) => Math.round(v + (y[i] - v) * at).toString(16).padStart(2, "0")).join("")}`;
+};
 
 /* --------------------------------------------------------------------- cast */
-
-const lines = (skin, strength) => `<g opacity="${strength}">${line("M-26 74Q-42 84 -45 102M26 74Q42 84 45 102", skin.deep, 3)}${line("M-78 16L-90 10M-78 22L-92 22M78 16L90 10M78 22L92 22", skin.deep, 2.4)}${line("M-34 -92Q0 -98 34 -92M-26 -78Q0 -83 26 -78", skin.deep, 2.4, 'opacity=".7"')}</g>`;
-
-const CAST = {
-  taeo: {
-    skin: SKIN.sun, iris: "#5b3a26", brow: "#251a1c", lash: 0.2, hair: "bun", tones: ["#33262a", "#1c1418", "#7a5b58"], clothes: "climber", ink: "#c2502d",
-    look: { jaw: 0.84, shoulder: 0.98, neck: 0.9, brow: 0.86, lip: 0.4, eye: 0.44, chest: 0, stubble: 0.34, apple: 0.8, flat: 0 },
-    over: () => line("M-62 -44L-52 -24", SKIN.sun.base, 4),
-  },
-  nari: {
-    skin: SKIN.porcelain, iris: "#4a3a55", brow: "#3a2836", lash: 0.85, hair: "fringe", tones: ["#3a2c40", "#221827", "#8f79a0"], clothes: "tailor", ink: "#b7791a",
-    look: { jaw: 0.12, shoulder: 0.18, neck: 0.12, brow: 0.3, lip: 0.95, eye: 0.82, chest: 0.6, stubble: 0, apple: 0, flat: 0 },
-    over: () => `${line("M104 40V62", "#e7bd5b", 3)}<path d="M104 60l9 20h-18Z" fill="#6fd9ba" stroke="#3a5c50" stroke-width="2"/>`,
-  },
-  haneul: {
-    skin: SKIN.warm, iris: "#4b3020", brow: "#5d4033", lash: 0.35, hair: "bleach", tones: ["#f1d79b", "#b98c4a", "#fff4cf"], clothes: "varsity", ink: "#6a57a3",
-    look: { jaw: 0.42, shoulder: 0.6, neck: 0.56, brow: 0.5, lip: 0.45, eye: 0.62, chest: 0, stubble: 0, apple: 0.6, flat: 0 },
-    over: () => both((s) => `<circle cx="${s * 110}" cy="44" r="4" fill="#dfe4ea" stroke="#7b8a90" stroke-width="1.500"/>`),
-  },
-  mum: {
-    skin: SKIN.aged, iris: "#41281f", brow: "#4a3230", lash: 0.35, hair: "perm", tones: ["#4a3338", "#2b1c21", "#86686c"], clothes: "market", ink: "#b9566b",
-    look: { jaw: 0.4, shoulder: 0.34, neck: 0.36, brow: 0.36, lip: 0.6, eye: 0.42, chest: 0.6, stubble: 0, apple: 0, flat: 0 },
-    marks: lines(SKIN.aged, 0.75),
-  },
-  baek: {
-    skin: SKIN.porcelain, iris: "#39343c", brow: "#4c4549", lash: 0.45, hair: "nape", tones: ["#4b474f", "#2c2930", "#c9c6cc"], clothes: "coat", ink: "#2c7a80",
-    look: { jaw: 0.3, shoulder: 0.32, neck: 0.24, brow: 0.32, lip: 0.55, eye: 0.44, chest: 0.4, stubble: 0, apple: 0, flat: 0 },
-    marks: lines(SKIN.porcelain, 0.5), over: () => glasses("#3a4a4f"),
-  },
-  cha: {
-    skin: SKIN.warm, iris: "#5a6468", brow: "#2f2a30", lash: 0.25, hair: "slick", tones: ["#3b3640", "#211e26", "#7b7684"], clothes: "suit", ink: "#6d6a78",
-    look: { jaw: 0.56, shoulder: 0.66, neck: 0.56, brow: 0.42, lip: 0.36, eye: 0.36, chest: 0, stubble: 0, apple: 0.6, flat: 0 },
-  },
-  nine: {
-    skin: SKIN.aged, iris: "#4b3a30", brow: "#a19a98", lash: 0.3, hair: "tufts", tones: ["#d6d5d3", "#8f8d92", "#ffffff"], clothes: "captain", ink: "#23374f",
-    look: { jaw: 0.52, shoulder: 0.46, neck: 0.46, brow: 0.42, lip: 0.46, eye: 0.4, chest: 0.4, stubble: 0, apple: 0, flat: 0 },
-    marks: lines(SKIN.aged, 1),
-  },
-};
-
-// The people you meet out in the city.
-Object.assign(CAST, {
-  bada: {
-    skin: SKIN.warm, iris: "#3f5f8f", brow: "#4d3b66", lash: 0.6, hair: "short", tones: ["#b7a0d6", "#6f5a96", "#f2e8ff"], clothes: "denim", ink: "#7a3f86",
-    look: { jaw: 0.4, shoulder: 0.44, neck: 0.4, brow: 0.46, lip: 0.62, eye: 0.7, chest: 0.2, stubble: 0, apple: 0, flat: 0 },
-    over: () => `${both((s) => `<circle cx="${s * 106}" cy="38" r="5" fill="#e7bd5b" stroke="#7a5a1c" stroke-width="1.500"/>`)}<circle cx="106" cy="20" r="3.600" fill="#e7bd5b" stroke="#7a5a1c" stroke-width="1.500"/>`,
-  },
-  ok: {
-    skin: SKIN.aged, iris: "#4b3a30", brow: "#8a7f82", lash: 0.35, hair: "bun", tones: ["#bfb9bd", "#827b84", "#ffffff"], clothes: "cardigan", ink: "#8c2f5d",
-    look: { jaw: 0.3, shoulder: 0.26, neck: 0.26, brow: 0.32, lip: 0.78, eye: 0.5, chest: 0.5, stubble: 0, apple: 0, flat: 0 },
-    marks: lines(SKIN.aged, 0.8), over: () => glasses("#8c2f5d", 7),
-  },
-  dori: {
-    skin: SKIN.sun, iris: "#4b3020", brow: "#2b1f20", lash: 0.4, hair: "tufts", tones: ["#2b2530", "#17131b", "#75687e"], clothes: "duck", ink: "#a86a1f",
-    look: { jaw: 0.66, shoulder: 1.14, neck: 0.98, brow: 0.62, lip: 0.6, eye: 0.6, chest: 0.24, stubble: 0, apple: 0, flat: 0 },
-    over: () => both((s) => `<circle cx="${s * 106}" cy="42" r="8" fill="none" stroke="#d9b45c" stroke-width="4"/>`),
-  },
-  gu: {
-    skin: SKIN.aged, iris: "#41281f", brow: "#b0a6a4", lash: 0.2, hair: "perm", tones: ["#e4e0de", "#a39c9e", "#ffffff"], clothes: "carrot", ink: "#3d6e52",
-    look: { jaw: 0.36, shoulder: 0.2, neck: 0.3, brow: 0.3, lip: 0.5, eye: 0.34, chest: 0.4, stubble: 0, apple: 0, flat: 0 },
-    marks: lines(SKIN.aged, 1.2), hat: "sheep",
-  },
-  minseo: {
-    skin: SKIN.warm, iris: "#5b3a26", brow: "#2d1f22", lash: 0.66, hair: "tail", tones: ["#2f2529", "#181115", "#8d737c"], clothes: "tracksuit", ink: "#a02c42",
-    look: { jaw: 0.24, shoulder: 0.46, neck: 0.32, brow: 0.46, lip: 0.72, eye: 0.7, chest: 0.4, stubble: 0, apple: 0, flat: 0 },
-    over: () => `<g transform="translate(52 44) rotate(-16)"><rect x="-19" y="-7" width="38" height="14" rx="7" fill="#efd9b6" stroke="#a37a52" stroke-width="1.800"/><rect x="-7" y="-7" width="14" height="14" fill="#e2c295"/></g>`,
-  },
-  yul: {
-    skin: SKIN.porcelain, iris: "#3d3a44", brow: "#2a2226", lash: 0.34, hair: "block", tones: ["#4a3330", "#261817", "#b08d80"], clothes: "camel", ink: "#6b4f2f",
-    look: { jaw: 0.74, shoulder: 0.84, neck: 0.7, brow: 0.72, lip: 0.44, eye: 0.42, chest: 0, stubble: 0, apple: 0.8, flat: 0 },
-  },
-});
-
-// What stays the same whoever Garam becomes: eyes, a mole, one silver ring.
-const GARAM = {
-  skin: SKIN.warm, iris: "#8a5428", brow: "#2c1d23", tones: DYES.own, ink: "#5f7f74",
-  marks: `<circle cx="-62" cy="36" r="3.600" fill="#5d2c22"/>`,
-  under: () => `<circle cx="-107" cy="43" r="8" fill="none" stroke="#6d7a82" stroke-width="5.500"/><circle cx="-107" cy="43" r="8" fill="none" stroke="#dfe6ea" stroke-width="3"/>`,
-};
-
-export const PEOPLE = [YOU, ...Object.keys(CAST)];
-export const hasPortrait = (id) => id === YOU || Object.hasOwn(CAST, id);
-export const inkOf = (id) => (id === YOU ? GARAM : CAST[id])?.ink;
-
-/** What the script can dress somebody in, whatever the reader has put on. */
-export const outfitsOf = (id) => (id === YOU ? TOPS : []);
-
-/* ---------------------------------------------------------------- paintings */
 
 // Made by tools/art/people.py, which prints `eyes` (left, right, how far down)
 // and `face` (left, top, width, height), in the 1024 x 1280 painting. `at` is how
@@ -128,6 +42,12 @@ const PAINTED = {
   yul: { eyes: [466, 563, 291], face: [391, 207, 247, 291], at: 294 },
   minseo: { eyes: [450, 550, 335], face: [389, 226, 238, 296], at: 312 },
 };
+export const PEOPLE = [YOU, ...Object.keys(PAINTED)];
+export const hasPortrait = (id) => PEOPLE.includes(id);
+
+/** What the script can dress somebody in, whatever the reader has put on. */
+export const outfitsOf = (id) => (id === YOU ? TOPS : []);
+
 const SHEET = { width: 1024, height: 1280, zoom: 0.84 };
 
 // Four to a row in the painting of somebody's faces, then the ones in `more`.
@@ -137,9 +57,25 @@ const NEAREST = { away: "guarded", tired: "serious", hurt: "serious" };
 const NO_BLINK = ["laugh", "surprised"];
 
 const file = (id, part = "") => `assets/art/people/${id}${part}.webp`;
+const garam = (name) => `assets/art/garam/${name}.webp`;
 
 /** The files that have to be in before somebody can be shown. */
-export const portraitFiles = (id) => (PAINTED[id] ? [file(id), ...(PAINTED[id].face ? [file(id, "-faces")] : [])] : []);
+export function portraitFiles(id, options = {}) {
+  if (PAINTED[id]) return [file(id), file(id, "-faces")];
+  if (id !== YOU) return [];
+  const { worn, look, hair } = dressUp(options);
+  const pieces = ["neck", "face", "ear", "head"].map((slot) => worn[slot]).filter((name) => LAYERS.pieces[name]);
+  return [look, `${look}-faces`, ...(worn.face === "tint" ? [`${look}-lips`] : []), `top-${worn.top}`, hair, ...pieces].map(garam);
+}
+
+/** Every picture that Garam could ever need. */
+export const wardrobeFiles = () => [
+  ...Object.keys(LAYERS.looks).flatMap((look) => [look, `${look}-faces`, `${look}-lips`]),
+  ...TOPS.map((top) => `top-${top}`),
+  ...CUTS.flatMap((cut) => Object.keys(DYES).map((dye) => `hair-${cut}-${dye}`)),
+  ...Object.keys(LAYERS.pieces),
+  ...THINGS.map((thing) => `thing-${thing}`),
+].map(garam);
 
 function face(id, name) {
   const { face: spot, more = [] } = PAINTED[id];
@@ -158,45 +94,73 @@ function paint(id, { expression = "neutral" }, box) {
   </g></svg>`;
 }
 
-/* ------------------------------------------------------------------- render */
+/* ------------------------------------------------------------------- Garam */
 
+// Garam is painted in layers, so that hair, clothes and the face can all change
+// on their own: see tools/art/garam.py. The face goes by degrees, from the most
+// that E can do to the most that T can. The shoulders widen all the way along.
 const PLAIN = { frame: "a", t: 20, e: 20, hair: "mid", worn: {} };
-let uid = 0;
+const GARAM_AT = { x: 509.5, y: 228, zoom: 0.88, at: 304 };
+const DEGREES = [["e", 0.12], ["soft", 0.3], ["even", 0.52], ["firm", 0.74]];
 
-function draw(id, { expression = "neutral", outfit = "", body = PLAIN }, box) {
-  const ex = EXPRESSIONS[expression] || EXPRESSIONS.neutral;
-  const key = `f${(uid += 1)}`;
-  const mine = id === YOU;
-  // In a hospital gown, or being measured, the rest of the wardrobe stays at home.
-  const told = mine && TOPS.includes(outfit);
-  const worn = !mine ? { top: CAST[id].clothes } : told ? { top: outfit } : { ...body.worn };
-  if (!CLOTHES[worn.top]) worn.top = "tee";
-  const face = mine ? GARAM : CAST[id];
-  const look = mine ? shapeOf(body) : face.look;
-  // With nothing in either tube, some colour goes too.
-  let skin = look.flat ? Object.fromEntries(Object.entries(face.skin).map(([part, hex]) => [part, part === "line" ? hex : mix(hex, "#c9bdb8", look.flat * 0.34)])) : face.skin;
-  if (worn.face === "tint") {
-    skin = { ...skin, lip: "#c4203c" };
-    look.lip = Math.max(look.lip, 0.8);
-  }
-  const tones = mine ? DYES[body.dye] || DYES.own : face.tones;
-  const hair = (HAIR[mine ? body.hair : face.hair] || HAIR.mid)(tones, key);
-  const f = frame(look);
-  const dressed = { ...face, lash: mine ? 0.12 + look.eye * 0.8 : face.lash, skin, hair: mine ? DYES.own[1] : face.tones[1] };
-  // A shorter face sits a little lower on the neck.
-  const turn = `translate(0 ${n((1 - Math.min(1, look.jaw)) * 11)}) rotate(${ex.head} 0 170)`;
-  const throat = neck(dressed, look, key);
-  const p = { skin, key, neck: throat, t: body.t, e: body.e };
-  if (face.hat) worn.head = face.hat;
-  const on = (slot, part) => PIECES[worn[slot]]?.[part]?.(f, p) || "";
-  return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(400 326)">
-    ${hair.dye || ""}<g transform="${turn}">${on("head", "back")}${hair.back}</g>
-    ${throat}${CLOTHES[worn.top](f, look, p)}${on("neck", "front")}
-    <g transform="${turn}">${head(dressed, look, ex, key, hair.cast)}${on("face", "front")}${face.under ? face.under() : ""}${hair.front}${face.over ? face.over() : ""}${on("face", "over")}${on("ear", "front")}${on("head", "front")}</g>
+const CAP = ["2", 510, 75, 60, "#d9632b"];
+const BEHIND = { curls: [402, 618, 300], bob: [398, 622, 400], mid: [386, 640, 408], long: [396, 624, 520], straight: [396, 624, 520] }; // hair behind the neck: from, to, down to
+
+/** Which of the painted heads somebody's levels come to. */
+export function lookOf(body) {
+  const shape = shapeOf(body);
+  if (body.t >= 54 && body.e >= 54) return "both";
+  if (shape.flat > 0.62) return "low";
+  if (shape.stubble > 0.25 && shape.jaw > 0.52) return "beard";
+  return DEGREES.find(([, most]) => shape.jaw < most)?.[0] || "t";
+}
+
+const layer = (name, [x, y, w, h], more = "") => `<image href="${garam(name)}" x="${x}" y="${y}" width="${w}" height="${h}" decoding="sync"${more}/>`;
+
+/** What Garam has on, and the files it takes to show it. */
+function dressUp({ outfit = "", body = PLAIN }) {
+  const told = TOPS.includes(outfit);
+  const worn = told ? { top: outfit } : { ...body.worn };
+  if (!LAYERS.tops[worn.top]) worn.top = "tee";
+  const look = lookOf(body);
+  const cut = LAYERS.hair[body.hair] ? body.hair : "mid";
+  return { worn, look, hair: `hair-${cut}-${DYES[body.dye] ? body.dye : "own"}`, cut };
+}
+
+/** The hair that shows on either side of the neck, with its ends uneven. */
+function behind(cut, dye) {
+  if (!BEHIND[cut]) return "";
+  const [from, to, down] = BEHIND[cut];
+  const [base, deep] = DYES[dye] || DYES.own;
+  const strands = Array.from({ length: Math.ceil((to - from) / 9) }, (_, i) => from + 4 + i * 9);
+  const ends = strands.map((x, i) => `L${x} ${down - ((i * 7) % 5) * 2}L${x + 4} ${down - 7 - ((i * 5) % 4) * 2}`).join("");
+  return `<path d="M${from} 200V${down - 30}${ends}L${to} ${down - 30}V200Z" fill="${mix(deep, "#140c12", 0.25)}"/><path d="${strands.map((x, i) => `M${x} 210Q${x + (i % 3) * 2 - 2} ${(210 + down) / 2} ${x} ${down - 18}`).join("")}" fill="none" stroke="${base}" stroke-width="1.6" opacity="0.3"/>`;
+}
+
+function layers(options, box) {
+  const { expression = "neutral", body = PLAIN } = options;
+  const { worn, look, hair, cut } = dressUp(options);
+  const { head, face, lips, moods } = LAYERS.looks[look];
+  const { x, y, zoom, at } = GARAM_AT;
+  const wide = 0.94 + 0.16 * shapeOf(body).shoulder;
+  // One cell of a sheet with four to a row.
+  const part = (name, [left, top, w, h], cell, count) => `<svg x="${left}" y="${top}" width="${w}" height="${h}" viewBox="${(cell % 4) * w} ${Math.floor(cell / 4) * h} ${w} ${h}">${layer(name, [0, 0, 4 * w, Math.ceil(count / 4) * h])}</svg>`;
+  const mood = moods.includes(expression) ? expression : NEAREST[expression] && look !== "low" ? NEAREST[expression] : "";
+  const show = (name) => part(`${look}-faces`, face, moods.indexOf(name), moods.length);
+  const tint = (name) => (worn.face === "tint" ? part(`${look}-lips`, lips, moods.indexOf(name) + 1, 12) : "");
+  const piece = (slot) => (LAYERS.pieces[worn[slot]] ? layer(worn[slot], LAYERS.pieces[worn[slot]]) : "");
+  // Hair goes flat under a hat, and none of it shows above the edge.
+  const hat = LAYERS.pieces[worn.head]?.[4];
+  return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${n(400 - x * zoom)} ${n(at - y * zoom)}) scale(${zoom})">
+    ${behind(cut, body.dye)}${layer(look, head)}${mood ? show(mood) : ""}${tint(mood)}${NO_BLINK.includes(mood) ? "" : `<g class="blink">${show("blink")}</g>`}
+    ${layer(`top-${worn.top}`, LAYERS.tops[worn.top], ` transform="translate(${n(x * (1 - wide))} 0) scale(${n(wide * 100) / 100} 1)"`)}${piece("neck")}
+    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}${piece("head")}${worn.head === "cap" ? label(CAP) : ""}
   </g></svg>`;
 }
 
-const show = (id, options, box) => (!hasPortrait(id) ? "" : (PAINTED[id] ? paint : draw)(id, options, box));
+/* ------------------------------------------------------------------- render */
+
+const show = (id, options, box) => (!hasPortrait(id) ? "" : id === YOU ? layers(options, box) : paint(id, options, box));
 
 export const portrait = (id, options = {}) => show(id, options, `0 0 ${FIGURE.width} ${FIGURE.height}`);
 
@@ -206,5 +170,12 @@ export const avatar = (id, options = {}) => show(id, options, "210 116 380 380")
 // Where to look, to see one thing that Garam's wearing.
 const CLOSE = { top: "120 440 560 560", head: "240 70 320 320", face: "270 210 260 260", ear: "230 260 340 340", neck: "210 400 380 380" };
 
-/** One thing from the wardrobe, on Garam as they are now: a close look at it. */
-export const piece = ({ id, slot }, body = PLAIN) => (THINGS[id] ? `<svg viewBox="0 0 200 200" aria-hidden="true">${THINGS[id]}</svg>` : draw(YOU, { expression: "warm", body: { ...body, worn: { ...body.worn, [slot]: id } } }, CLOSE[slot]));
+// What it says on some of them: the words, across, down, size and colour.
+const LABELS = { coffee: ["커피", 96, 99, 27, "#5a3a2c"], tea: ["보리차", 96, 101, 15, "#7c4a1c"], shake: ["힘!", 92, 128, 44, "#f0c548"] };
+const label = ([words, x, y, size, color]) => `<text x="${x}" y="${y}" font-family="Do Hyeon, sans-serif" font-size="${size}" fill="${color}" text-anchor="middle">${words}</text>`;
+
+/** One thing from the wardrobe: a picture of it, or a close look at it on Garam as they are now. */
+export function piece({ id, slot }, body = PLAIN) {
+  if (!THINGS.includes(id)) return show(YOU, { expression: "warm", body: { ...body, worn: { ...body.worn, [slot]: id } } }, CLOSE[slot]);
+  return `<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${garam(`thing-${id}`)}" width="192" height="192"/>${LABELS[id] ? label(LABELS[id]) : ""}</svg>`;
+}
