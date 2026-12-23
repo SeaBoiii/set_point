@@ -796,5 +796,5 @@ async function boot() {
 boot();
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js");
+  navigator.serviceWorker.register("sw.js").catch(() => {});
 }
