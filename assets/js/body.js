@@ -16,6 +16,9 @@ const FRAMES = {
 const PER_T = { jaw: 0.46, shoulder: 0.42, neck: 0.42, brow: 0.48, lip: -0.22, eye: -0.2, chest: -0.05, skin: -0.34 };
 const PER_E = { jaw: -0.36, shoulder: -0.12, neck: -0.2, brow: -0.18, lip: 0.36, eye: 0.3, chest: 0.12, skin: 0.4 };
 
+// A cut and a colour are flags: hair_long, dye_rose. There's one of each at a time.
+const worthOf = (flags, kind) => Object.keys(flags).find((flag) => flag.startsWith(`${kind}_`))?.slice(kind.length + 1);
+
 /** Everything the drawing needs to know, from a game's state. */
 export function bodyOf({ meters, flags, worn }) {
   const { t = 20, e = 20 } = meters.level || {};
@@ -25,7 +28,8 @@ export function bodyOf({ meters, flags, worn }) {
     voice: Boolean(flags.voice_low),
     chest: Boolean(flags.chest),
     beard: Boolean(flags.beard),
-    hair: flags.hair_short ? "short" : flags.hair_long ? "long" : flags.hair_mid ? "mid" : { m: "short", f: "long", a: "mid" }[frame],
+    hair: worthOf(flags, "hair") || { m: "short", f: "long", a: "mid" }[frame],
+    dye: worthOf(flags, "dye") || "own",
     worn: worn || {},
   };
 }
@@ -34,6 +38,7 @@ export function bodyOf({ meters, flags, worn }) {
 export function shapeOf({ frame, t, e, chest, beard, voice }) {
   const [more, soft] = [clamp((t - 20) / 75), clamp((e - 20) / 75)];
   const shape = Object.fromEntries(Object.entries(FRAMES[frame]).map(([part, from]) => [part, clamp(from + PER_T[part] * more + PER_E[part] * soft, 0, 1.12)]));
+  shape.lip = Math.max(shape.lip, 0.3);
   if (chest) shape.chest = Math.max(shape.chest, 0.5 + 0.5 * soft);
   shape.stubble = beard ? clamp((t - 30) / 60) : 0;
   shape.apple = voice ? clamp(shape.neck) : 0;

@@ -5,7 +5,9 @@
 // decide which doors open and which clothes will do up. The things themselves,
 // the shops and the jobs are in data/story.json, under `wardrobe`.
 
-export const SLOTS = { top: "Clothes", head: "Head", face: "Face", ear: "Ears", neck: "Neck" };
+export const SLOTS = { top: "Clothes", head: "Head", face: "Face", ear: "Ears", neck: "Neck", under: "Underneath" };
+/** Not worn, but carried: to use, or to give to somebody. */
+export const BAG = "bag";
 /** What's always there to fall back on. */
 export const FIRST = "tee";
 
@@ -16,6 +18,9 @@ export const clamp = (value) => Math.max(LOW, Math.min(HIGH, value));
 export const itemOf = (story, id) => story.wardrobe?.items?.find((item) => item.id === id);
 export const shopOf = (story, id) => story.wardrobe?.shops?.find((shop) => shop.id === id);
 export const jobOf = (story, id) => story.wardrobe?.jobs?.find((job) => job.id === id);
+
+/** Whether a shop has something. One that delivers can sell other shops' things, in `also`. */
+export const sells = (shop, item) => Boolean(item) && (item.shop === shop.id || Boolean(shop.also?.includes(item.id)));
 
 /** Everything that's on, added up: { t: 5, e: -1 } */
 export function liftOf(story, worn) {

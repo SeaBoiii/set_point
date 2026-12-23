@@ -50,6 +50,34 @@
       "color": "#6a4d78",
       "role": "The Director",
       "bio": "Onsaem's top floor. Rides Line 2 for the pleasure of it."
+    },
+    {
+      "id": "bada",
+      "name": "Bada",
+      "color": "#7a3f86",
+      "role": "Plays things",
+      "bio": "Melodica by day, the box at Phase by night. The name means sea. Has never asked you, and you've never asked Bada."
+    },
+    {
+      "id": "ok",
+      "name": "Ok",
+      "color": "#8c2f5d",
+      "role": "Nineteen's Mrs Ok",
+      "bio": "Used to do the bishop's accounts. Has sold batteries to half of Itaewon. Is always knitting something with too many sleeves."
+    },
+    {
+      "id": "dori",
+      "name": "Dori",
+      "color": "#a86a1f",
+      "role": "The door at Phase",
+      "bio": "One metre ninety-four, in a jumper with a duck on it. Mrs Ok's youngest."
+    },
+    {
+      "id": "gu",
+      "name": "Gu",
+      "color": "#3d6e52",
+      "role": "Eggs, bingo, rice cookers",
+      "bio": "Eighty-one. Has won three rice cookers and gives nothing away."
     }
   ],
   "extras": [
@@ -57,7 +85,16 @@
     "Man",
     "Grandfather",
     "Grandmother",
-    "Aunt"
+    "Aunt",
+    "Landlady",
+    "Woman",
+    "Gwon",
+    "Minseo",
+    "Mr Do",
+    "Boy",
+    "Girl",
+    "Student",
+    "Trainer"
   ],
   "chapters": [
     {
@@ -111,7 +148,8 @@
       "haneul": 20,
       "mum": 20,
       "baek": 0,
-      "nine": 5
+      "nine": 5,
+      "bada": 5
     }
   },
   "start": "p_rain",
@@ -119,7 +157,8 @@
     "purse": 30000,
     "tailor": {
       "fee": 12000,
-      "if": "seen.w4_stall"
+      "if": "seen.w4_stall",
+      "at": "mall"
     },
     "hair": {
       "fee": 15000,
@@ -128,7 +167,8 @@
         "short": "Short",
         "mid": "In the middle",
         "long": "Long"
-      }
+      },
+      "at": "mall"
     },
     "shops": [
       {
@@ -138,7 +178,9 @@
         "place": "Dongdaemun, over the market",
         "color": "#3d6496",
         "about": "It prints what you point at. It's never once looked up.",
-        "door": {}
+        "door": {},
+        "at": "mall",
+        "when": "den"
       },
       {
         "id": "musoe",
@@ -153,7 +195,9 @@
             44
           ]
         },
-        "shut": "The shutter comes down as far as your chin. *Not with an E like that,* says the reader. *Try next door, love.*"
+        "shut": "The shutter comes down as far as your chin. *Not with an E like that,* says the reader. *Try next door, love.*",
+        "at": "euljiro",
+        "when": "den"
       },
       {
         "id": "dahong",
@@ -168,7 +212,9 @@
             44
           ]
         },
-        "shut": "The door reads you, and plays a short sad tune. *We're so sorry! At your T, nothing in here would love you back.*"
+        "shut": "The door reads you, and plays a short sad tune. *We're so sorry! At your T, nothing in here would love you back.*",
+        "at": "seongsu",
+        "when": "de"
       },
       {
         "id": "zero",
@@ -180,7 +226,66 @@
         "door": {
           "apart": 12
         },
-        "shut": "It reads both of your numbers, and gives you your coin back. *Too far apart,* it says. *Please meet in the middle.*"
+        "shut": "It reads both of your numbers, and gives you your coin back. *Too far apart,* it says. *Please meet in the middle.*",
+        "at": "hongdae",
+        "when": "den"
+      },
+      {
+        "id": "mart",
+        "name": "River Mart",
+        "sign": "한강마트",
+        "at": "park",
+        "when": "den",
+        "color": "#2f7a4f",
+        "about": "Lit up day and night. Everything in it wears off by bedtime, and so do you.",
+        "door": {}
+      },
+      {
+        "id": "nineteen",
+        "name": "Nineteen",
+        "sign": "열아홉",
+        "at": "nineteen",
+        "when": "en",
+        "color": "#8c2f5d",
+        "about": "“Look with your hands,” says Mrs Ok. “They're clean, I hope.” Everything's in a plain box. The boxes are half the fun.",
+        "door": {}
+      },
+      {
+        "id": "desk",
+        "name": "The front desk",
+        "sign": "운동",
+        "at": "gym",
+        "when": "den",
+        "color": "#4d5a3a",
+        "about": "Towels, headbands, and things in tubs with lightning on.",
+        "door": {}
+      },
+      {
+        "id": "bballi",
+        "name": "Bballi",
+        "sign": "빨리",
+        "at": "home",
+        "when": "den",
+        "color": "#3d6496",
+        "post": true,
+        "fee": 3000,
+        "about": "It means *quickly*. It reads your face, not your levels, so it'll sell anybody anything. It comes tomorrow, in the night, and nobody's ever seen who brings it.",
+        "door": {},
+        "also": [
+          "bow",
+          "drops",
+          "ribbon",
+          "welder",
+          "shades",
+          "chain",
+          "shell",
+          "tassels",
+          "candle",
+          "feather",
+          "dice",
+          "silk",
+          "harness"
+        ]
       }
     ],
     "jobs": [
@@ -189,20 +294,22 @@
         "name": "Read the stops",
         "place": "The booth, Euljiro",
         "bg": "studio",
-        "pay": 40000,
+        "pay": 25000,
         "about": "Forty-three stations. Mr Oh's on the other side of the glass.",
         "lines": [
           "You do Line 2 twice round. Mr Oh wants Sindorim again, *with less hope in it*.",
           "They've changed one sign at Seongsu, so you say all of Seongsu again. It's still on your left.",
           "You read the one about umbrellas. Nobody's ever listened to the one about umbrellas. You give it everything."
-        ]
+        ],
+        "at": "euljiro",
+        "when": "de"
       },
       {
         "id": "hill",
         "name": "Carry things up the hill",
         "place": "Haebangchon, all of it",
         "bg": "stairs",
-        "pay": 44000,
+        "pay": 26000,
         "effects": {
           "level": {
             "t": 1
@@ -213,14 +320,16 @@
           "Four boxes of cabbages, one of them for your own landlady. She doesn't recognise you from behind.",
           "A piano stool. You ask where the piano is. Everybody goes quiet.",
           "Somebody's whole kitchen, one drawer at a time. You find a spoon in your pocket at midnight."
-        ]
+        ],
+        "at": "home",
+        "when": "de"
       },
       {
         "id": "pins",
         "name": "Hold the pins",
         "place": "Nari's stall",
         "bg": "stall",
-        "pay": 40000,
+        "pay": 25000,
         "who": "nari",
         "if": "seen.w4_stall",
         "effects": {
@@ -236,14 +345,16 @@
           "You unpick a wedding dress. It takes the whole shift, and you find out about the wedding.",
           "Forty hems. She checks one of them, and nods, and doesn't check the others.",
           "She lets you cut. Your hand's steadier than either of you expected."
-        ]
+        ],
+        "at": "mall",
+        "when": "de"
       },
       {
         "id": "holds",
         "name": "Set the wall",
         "place": "Taeo's hall, Mullae",
         "bg": "wall",
-        "pay": 42000,
+        "pay": 26000,
         "who": "taeo",
         "if": "seen.w4_wall",
         "effects": {
@@ -259,14 +370,16 @@
           "You set a green one. A nine-year-old does it in socks.",
           "Taeo falls off your purple one four times. He writes your name next to it, quite small.",
           "You wash two hundred holds in the bath. The bath's never going to be the same."
-        ]
+        ],
+        "at": "wall",
+        "when": "de"
       },
       {
         "id": "dishes",
         "name": "Mum's stall, all day",
         "place": "Mangwon market",
         "bg": "table",
-        "pay": 36000,
+        "pay": 24000,
         "who": "mum",
         "if": "seen.w6_table",
         "effects": {
@@ -283,14 +396,16 @@
           "You sell nineteen boxes of radish, and get told about nineteen knees.",
           "A man asks which one's the daughter. “That one's the *staff*,” says Mum.",
           "She lets you season the spinach. She tastes it. She adds nothing, and says nothing, and turns the radio up."
-        ]
+        ],
+        "at": "market",
+        "when": "d"
       },
       {
         "id": "form",
         "name": "Saem's long questionnaire",
         "place": "Onsaem, the ninth floor",
         "bg": "clinic",
-        "pay": 62000,
+        "pay": 40000,
         "effects": {
           "level": {
             "t": -2,
@@ -302,14 +417,16 @@
           "*How strongly do you agree with the following chair?* By the end you've put five for everything.",
           "They ask how you feel, two hundred ways. You find that it's possible to run out.",
           "You're asked to rate your mother. You put seven, and go home the long way, and don't ring her."
-        ]
+        ],
+        "at": "clinic",
+        "when": "d"
       },
       {
         "id": "pianos",
         "name": "Other people's pianos",
         "place": "Anywhere with stairs",
         "bg": "platform",
-        "pay": 78000,
+        "pay": 44000,
         "needs": {
           "t": [
             46,
@@ -327,14 +444,16 @@
           "Ninth floor, no lift, and she plays it to you when it's in. Something slow. You stand there steaming.",
           "It gets stuck on a landing at Hapjeong. You have a sandwich on it.",
           "“You've done this before,” they say. You haven't. Your back seems to have."
-        ]
+        ],
+        "at": "euljiro",
+        "when": "de"
       },
       {
         "id": "night",
         "name": "Read to the ones who can't sleep",
         "place": "The night line, from home",
         "bg": "flat",
-        "pay": 78000,
+        "pay": 44000,
         "needs": {
           "e": [
             46,
@@ -352,14 +471,16 @@
           "A lorry driver, a new father, and a woman who only wants the shipping forecast. You make one up.",
           "You read somebody a recipe for ox-bone soup. It takes eleven hours. They get as far as the water.",
           "“You sound as if you're lying down,” he says. You are. So's the cat from downstairs."
-        ]
+        ],
+        "at": "home",
+        "when": "n"
       },
       {
         "id": "bingo",
         "name": "Call the bingo",
         "place": "Mangwon market, upstairs",
         "bg": "board",
-        "pay": 94000,
+        "pay": 52000,
         "needs": {
           "t": [
             44,
@@ -382,6 +503,75 @@
           "Somebody shouts “house” on *two fat ducks*. There's an inquiry. You are the inquiry.",
           "A Mrs Gu wins a rice cooker for the third week running. You look at her. She looks at you. You pay out.",
           "They want you back. They've voted. It wasn't close, and one of them cried."
+        ],
+        "at": "market",
+        "when": "e"
+      },
+      {
+        "id": "till",
+        "name": "Mind the till at Nineteen",
+        "place": "Itaewon, up one flight",
+        "at": "nineteen",
+        "when": "en",
+        "bg": "nineteen",
+        "pay": 28000,
+        "if": "seen.n_first",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "about": "Mrs Ok has Pilates. “If they whisper, whisper back,” she says. “If they don't, *don't*.”",
+        "lines": [
+          "A man buys batteries. He explains what they're for. It's a torch. He explains it again.",
+          "Two students want something for a joke. They're in there for forty minutes. They come out with a pamphlet each, and shake your hand.",
+          "“Is it *you* that works here now?” says a woman with a cello. You say only on Tuesdays. She writes it down."
+        ]
+      },
+      {
+        "id": "busk",
+        "name": "Read for Bada",
+        "place": "Hongdae, the usual crate",
+        "at": "hongdae",
+        "when": "en",
+        "bg": "hongdae",
+        "pay": 26000,
+        "who": "bada",
+        "if": "seen.hd_busk",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          },
+          "bond": {
+            "bada": 1
+          }
+        },
+        "about": "Bada plays. You read out whatever's in your pockets. Half of the crate's yours.",
+        "lines": [
+          "You read a receipt for radish. A girl at the front mouths along. She's got it on her phone.",
+          "You read the safety card off a ferry. By *in the event of water* there are sixty people.",
+          "You read last week's shopping, very low, while Bada holds one note. Somebody proposes. It wasn't to do with you. She says yes."
+        ]
+      },
+      {
+        "id": "towels",
+        "name": "Fold the towels",
+        "place": "The Baths, Yongsan",
+        "at": "bath",
+        "when": "den",
+        "bg": "bath",
+        "pay": 24000,
+        "effects": {
+          "level": {
+            "e": 1
+          }
+        },
+        "about": "Four hundred, all white. They come out hot.",
+        "lines": [
+          "In half, in half, in three. Somewhere in the second hundred you stop being anybody in particular.",
+          "Mrs Gu inspects them. She takes one off the pile, and folds it again, *exactly* as you did."
         ]
       }
     ],
@@ -832,6 +1022,614 @@
           "e": 1
         },
         "about": "They aren't on. That's how you stop people asking."
+      },
+      {
+        "id": "froghat",
+        "name": "Hat like a frog",
+        "slot": "head",
+        "price": 0,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "It's got eyes on the top. People talk to those."
+      },
+      {
+        "id": "headband",
+        "name": "Headband",
+        "slot": "head",
+        "shop": "desk",
+        "price": 8000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Towelling, red, 2030s. It says that you've been doing something."
+      },
+      {
+        "id": "sheep",
+        "name": "Towel like a sheep",
+        "slot": "head",
+        "price": 0,
+        "lift": {
+          "e": 1
+        },
+        "about": "Rolled at both ends. You're not supposed to take it out of the baths. Everybody has."
+      },
+      {
+        "id": "crown",
+        "name": "Paper crown",
+        "slot": "head",
+        "price": 0,
+        "lift": {
+          "t": 3,
+          "e": 3
+        },
+        "about": "Taeo made it, out of the list. You can still read some of it."
+      },
+      {
+        "id": "silk",
+        "name": "Something silk",
+        "slot": "under",
+        "shop": "nineteen",
+        "price": 58000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "It's black, it's silk, and nobody can see it. You're aware of it on escalators."
+      },
+      {
+        "id": "harness",
+        "name": "The harness",
+        "slot": "under",
+        "shop": "nineteen",
+        "price": 64000,
+        "lift": {
+          "t": 4,
+          "e": -1
+        },
+        "about": "Seven buckles, under your shirt. Nobody can see it. You stand as if they could."
+      },
+      {
+        "id": "matching",
+        "name": "The matching set",
+        "slot": "under",
+        "shop": "nineteen",
+        "price": 92000,
+        "lift": {
+          "t": 3,
+          "e": 3
+        },
+        "about": "“Everyone buys it for somebody else,” says Mrs Ok. “Then they keep it.”"
+      },
+      {
+        "id": "reds",
+        "name": "Red long johns",
+        "slot": "under",
+        "shop": "nineteen",
+        "price": 24000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "You buy them for your parents with your first wages. She sells four hundred pairs a year, and some of them to parents.",
+        "gift": {
+          "mum": {
+            "bond": 5,
+            "line": "She holds them up against the light. “With your *wages*?” she says. Then she's very busy with the spinach for a while, with her back to you."
+          }
+        }
+      },
+      {
+        "id": "banana",
+        "name": "Banana milk",
+        "slot": "bag",
+        "shop": "mart",
+        "price": 1800,
+        "use": {
+          "lift": {
+            "t": 1,
+            "e": 1
+          },
+          "line": "You drink it in one go, standing up, like everybody. You're seven. You're enormous."
+        },
+        "about": "Till bedtime. Comes with a straw that's too short.",
+        "gift": {
+          "nari": {
+            "bond": 1,
+            "line": "She drinks it without taking the pins out. You didn't know that could be done."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "“You *remembered*,” says Taeo. You've lived with him for four years. It's the only thing he drinks."
+          },
+          "gu": {
+            "line": "“For my *bones*?” says Mrs Gu. She puts it in her bag, and gives you an egg. It's a clear profit."
+          },
+          "dori": {
+            "line": "Dori holds it between one finger and one thumb. “Thank you,” Dori says, very low. It's gone before you've blinked."
+          }
+        }
+      },
+      {
+        "id": "coffee",
+        "name": "Coffee in a can",
+        "slot": "bag",
+        "shop": "mart",
+        "price": 2200,
+        "use": {
+          "lift": {
+            "t": 3,
+            "e": -1
+          },
+          "line": "It's hot, black, and tastes of the can. You've answered three messages before you've finished it."
+        },
+        "about": "Till bedtime. You'll walk faster than you need to.",
+        "gift": {
+          "baek": {
+            "line": "Dr Baek drinks it on the fire stairs in two swallows, and says that you never saw that."
+          },
+          "bada": {
+            "bond": 1,
+            "line": "“You've saved the set,” says Bada, and puts it down on the crate, next to the other four."
+          }
+        }
+      },
+      {
+        "id": "tea",
+        "name": "A litre of barley tea",
+        "slot": "bag",
+        "shop": "mart",
+        "price": 2400,
+        "use": {
+          "lift": {
+            "t": -1,
+            "e": 3
+          },
+          "line": "You drink it all afternoon. By the end you've stopped checking what time it is."
+        },
+        "about": "Till bedtime. It takes about that long.",
+        "gift": {
+          "nine": {
+            "line": "“*Tea*,” says Nine, “from a *bottle*.” But she pours it into the good cups, and gives the first one to the river."
+          },
+          "ok": {
+            "line": "Mrs Ok has it with her knitting. “Nobody ever brings me *tea*,” she says. “They think I live on batteries.”"
+          }
+        }
+      },
+      {
+        "id": "kimbap",
+        "name": "Triangle kimbap",
+        "slot": "bag",
+        "shop": "mart",
+        "price": 1600,
+        "use": {
+          "lift": {
+            "t": 2,
+            "e": 2
+          },
+          "line": "Tuna. You get the wrapper off in three pulls, as shown, for the first time in your life."
+        },
+        "about": "Till bedtime. Pull one, then two, then three.",
+        "gift": {
+          "taeo": {
+            "bond": 1,
+            "line": "“I've just eaten,” says Taeo, eating it."
+          },
+          "bada": {
+            "bond": 1,
+            "line": "Bada plays a chord for it, and eats it in the rest."
+          }
+        }
+      },
+      {
+        "id": "shake",
+        "name": "Something from a tub",
+        "slot": "bag",
+        "shop": "desk",
+        "price": 6000,
+        "use": {
+          "lift": {
+            "t": 3
+          },
+          "line": "It's chocolate, in the way that a chair's a horse. You feel that you could lift a chair."
+        },
+        "about": "Till bedtime. The lightning on the tub is a promise.",
+        "gift": {
+          "taeo": {
+            "bond": 1,
+            "line": "He reads the back of it for ten minutes. “There's *sawdust* in this,” he says, and finishes it."
+          }
+        }
+      },
+      {
+        "id": "umbrellas",
+        "name": "A box of twelve",
+        "slot": "bag",
+        "price": 0,
+        "use": {
+          "lift": {
+            "t": 1,
+            "e": 1
+          },
+          "line": "You put one in your wallet. It isn't raining. You stand up straighter, all the same."
+        },
+        "about": "Mrs Ok puts one in everybody's bag, free. “Umbrellas,” she calls them. “You take it *out* with you. That's how it works.”",
+        "gift": {
+          "dori": {
+            "line": "“Good,” says Dori, and tips them into the bowl by the door. Everybody takes one on the way out. It's gone by three."
+          },
+          "bada": {
+            "bond": 2,
+            "line": "Bada reads the box. “*Twelve*,” says Bada. “You're an optimist.” It goes into the top pocket, though."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "Taeo goes the colour of the box. “I've got a— I'm *fine*,” he says. In the morning, there are eleven."
+          }
+        }
+      },
+      {
+        "id": "thunder",
+        "name": "The Thunderer",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 45000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": 2,
+            "e": 2
+          },
+          "line": "The lights dip all down the hill. When you come back into the kitchen, Taeo says you look as if you've had good news."
+        },
+        "about": "It says *shoulders* on the box. It's always said shoulders. Use it as often as you like.",
+        "gift": {
+          "mum": {
+            "bond": 4,
+            "line": "She has it on her shoulder for an hour and ten minutes. “Where did you *get* this?” You say Itaewon. “They've got *everything* in Itaewon,” says Mum. You decide to leave it there."
+          },
+          "nari": {
+            "bond": 2,
+            "line": "“For *shoulders*,” says Nari, reading the box. She looks at you over it. Then she puts it on her shoulder, because it's Friday, and she's done two hundred hems."
+          },
+          "nine": {
+            "line": "Nine puts it on the engine. It's been running rough since June. It isn't now."
+          },
+          "gu": {
+            "line": "“I've *got* one,” says Mrs Gu, loudly, to the whole warm floor. “The *old* model.”"
+          }
+        }
+      },
+      {
+        "id": "candle",
+        "name": "A candle called Tuesday",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 12000,
+        "use": {
+          "lift": {
+            "e": 3
+          },
+          "line": "It smells of clean sheets, and somebody coming up the stairs. You light it just for yourself. That's allowed."
+        },
+        "about": "Till bedtime. It melts into oil. She'll tell you what for.",
+        "gift": {
+          "nari": {
+            "bond": 2,
+            "line": "She lights it at the stall, in the basement, under the strip light. For twenty minutes nobody's in a hurry about their trousers."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "“Who's Tuesday?” says Taeo. He has it by the bath. He's in there till the water's cold."
+          },
+          "baek": {
+            "line": "“I'll put it by the microscope,” says Dr Baek. It does look better."
+          },
+          "ok": {
+            "line": "“I *sold* you this,” says Mrs Ok. She lights it anyway."
+          }
+        }
+      },
+      {
+        "id": "feather",
+        "name": "Feather on a stick",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 9000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": 1,
+            "e": 1
+          },
+          "line": "You try it on your own arm. Nothing. You try it on your *other* arm. You have to sit down."
+        },
+        "about": "Use it as often as you like. It isn't for dusting. It does dust.",
+        "gift": {
+          "taeo": {
+            "bond": 3,
+            "line": "He keeps it at the wall, for people who freeze half way up. He's never had to use it. He just *shows* them."
+          },
+          "nine": {
+            "line": "Nine takes it out on deck, and holds it up. The heron looks at it for a long time. It's the nearest they've come to talking."
+          },
+          "dori": {
+            "line": "Dori puts it behind one ear. Nobody in the queue says anything. Nobody ever would."
+          }
+        }
+      },
+      {
+        "id": "cuffs",
+        "name": "Handcuffs, fluffy",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 19000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": 2
+          },
+          "line": "You try them on the radiator, to see. The key's in the kitchen. Taeo gets in at nine. He undoes you, and doesn't ask, and makes noodles."
+        },
+        "about": "Use them as often as you like. The key's on a ribbon. Keep it *near* you.",
+        "gift": {
+          "nari": {
+            "bond": 3,
+            "line": "People have been walking off with her good scissors for eleven years. Now they're chained to the bench, in pink. She's never been so happy."
+          },
+          "dori": {
+            "line": "“They're *pink*,” says Dori. A pause. “Have you got two?”"
+          },
+          "mum": {
+            "bond": 1,
+            "line": "“For the *freezer*,” says Mum at once. “Your uncle.”"
+          }
+        }
+      },
+      {
+        "id": "dice",
+        "name": "Two dice with words on",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 7000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": 2
+          },
+          "line": "You throw them on the kitchen floor. *BLOW*, says one. *ELBOW*, says the other. You do it. It's more than you'd think."
+        },
+        "about": "One's got verbs on, and the other's got places. Use them as often as you like.",
+        "gift": {
+          "taeo": {
+            "bond": 3,
+            "line": "“*NIBBLE. SHOULDER*,” reads Taeo. He thinks. “*Left hand, right foot*,” he says. He's sanded them down by the evening. The children play it on the wall."
+          },
+          "gu": {
+            "line": "Mrs Gu throws them, puts on her glasses, reads them, and laughs until somebody brings her water. She won't say what it was."
+          }
+        }
+      },
+      {
+        "id": "chocolate",
+        "name": "Chocolate paint",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 11000,
+        "use": {
+          "lift": {
+            "t": 2,
+            "e": 2
+          },
+          "line": "It comes with a brush. You have it on toast."
+        },
+        "about": "Till bedtime. The drawing on the lid's of two people who've never had to wash a sheet.",
+        "gift": {
+          "taeo": {
+            "bond": 2,
+            "line": "You come down in the morning, and he's painted a small climbing man on his toast."
+          },
+          "mum": {
+            "bond": 2,
+            "line": "She's got it on a rice cake before you can say anything. “It's a bit *thin*,” she says. She has another one."
+          },
+          "bada": {
+            "bond": 2,
+            "line": "Bada looks at it, and at you, and at it. “Have you got any *bread*?” says Bada."
+          }
+        }
+      },
+      {
+        "id": "book",
+        "name": "*A Dictionary of Wanting*",
+        "slot": "bag",
+        "shop": "nineteen",
+        "price": 22000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "e": 3
+          },
+          "line": "You read as far as C. It's mostly *curtains*. You learn four things about yourself, and one about upholstery."
+        },
+        "about": "Six hundred pages, no pictures. Read it as often as you like.",
+        "gift": {
+          "baek": {
+            "line": "Dr Baek reads it standing up, and misses two patients. “This should have been on the *form*,” says Dr Baek."
+          },
+          "nari": {
+            "bond": 3,
+            "line": "She's back the next day with eleven bits of thread marking the pages. “Not for you,” she says. “For *me*.” Then: “This one might be for you.”"
+          },
+          "bada": {
+            "bond": 2,
+            "line": "Bada opens it in the middle, reads one line, and shuts it. “Well,” says Bada. “That's a song.”"
+          }
+        }
+      },
+      {
+        "id": "frog",
+        "name": "A small frog",
+        "slot": "bag",
+        "price": 0,
+        "about": "From the claw. It's plush, and it's got the face of somebody who's been told to wait.",
+        "gift": {
+          "mum": {
+            "bond": 2,
+            "line": "She puts it on the till. It's there when you come back. It's got a small apron on."
+          },
+          "ok": {
+            "line": "It goes in the window at Nineteen. Sales of *everything* go up. Nobody can explain it."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "He clips it to his chalk bag. It's been up more walls than most people."
+          },
+          "gu": {
+            "line": "“He looks like my husband,” says Mrs Gu, and folds him into her towel."
+          }
+        }
+      },
+      {
+        "id": "ring",
+        "name": "A plastic ring",
+        "slot": "bag",
+        "price": 0,
+        "about": "From the claw. It lights up, for about a day.",
+        "gift": {
+          "bada": {
+            "bond": 4,
+            "line": "You hold it out. Bada looks at it, flashing, in the noise. “This is very sudden,” says Bada, and puts it on. It stays on. It's stopped lighting up, and it stays on."
+          },
+          "nari": {
+            "bond": 2,
+            "line": "She puts it on her thimble finger, holds her hand out, and looks at it from a long way off. “I'd have *measured*,” she says."
+          },
+          "dori": {
+            "line": "It goes on to the first joint of one little finger. “I'll have it let out,” says Dori."
+          },
+          "nine": {
+            "line": "“At my *age*,” says Nine. She gives it to the heron. The heron keeps it."
+          }
+        }
+      },
+      {
+        "id": "cabbage",
+        "name": "A plush cabbage",
+        "slot": "bag",
+        "price": 0,
+        "about": "From the claw. You're not sure what they were thinking.",
+        "gift": {
+          "mum": {
+            "bond": 4,
+            "line": "She weighs it. She taps it. She looks at the cut end. “Who's *growing* these?” she says. It's on the good shelf now, at eleven thousand won."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "He's cut it in half before you can stop him."
+          },
+          "baek": {
+            "line": "“Is this *from* somebody?” says Dr Baek. It's got its own chair by the second week."
+          }
+        }
+      },
+      {
+        "id": "cup",
+        "name": "A very heavy cup",
+        "slot": "bag",
+        "price": 0,
+        "about": "You made it. It holds about a spoonful.",
+        "gift": {
+          "mum": {
+            "bond": 4,
+            "line": "“Did you make this at *school*?” says Mum. You're twenty-nine. She drinks her coffee out of it, in nine goes."
+          },
+          "taeo": {
+            "bond": 2,
+            "line": "He uses it to hold the door open. It's holding the door open right now."
+          },
+          "nine": {
+            "line": "“That,” says Nine, “is an *anchor*.” She means it as the highest praise."
+          },
+          "nari": {
+            "bond": 2,
+            "line": "It holds every pin she owns. She's never once looked for a pin since."
+          }
+        }
+      },
+      {
+        "id": "blanket",
+        "name": "A blanket that weighs nine kilos",
+        "slot": "bag",
+        "shop": "bballi",
+        "price": 39000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": -1,
+            "e": 4
+          },
+          "line": "It's like being sat on by a kind cow. You don't get up for some time. You don't mind."
+        },
+        "about": "Use it as often as you like. Getting out's the hard part.",
+        "gift": {
+          "taeo": {
+            "bond": 2,
+            "line": "He carries it up four floors on his head, says it's a *great workout*, and is asleep under it by half past eight."
+          }
+        }
+      },
+      {
+        "id": "horn",
+        "name": "A bicycle horn",
+        "slot": "bag",
+        "shop": "bballi",
+        "price": 9000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "t": 3
+          },
+          "line": "You haven't got a bicycle. You go down the hill anyway, sounding it. It's amazing how much room there is."
+        },
+        "about": "Use it as often as you like. Other people have a say in that.",
+        "gift": {
+          "nine": {
+            "line": "She fixes it to the wheelhouse. The heron leaves. It's back by four. It's brought a *friend*."
+          },
+          "gu": {
+            "line": "Mrs Gu takes it to the bingo. You're so sorry."
+          },
+          "taeo": {
+            "bond": 1,
+            "line": "It's by the wall now. When somebody gets to the top, everyone gets to know."
+          }
+        }
+      },
+      {
+        "id": "puzzle",
+        "name": "A puzzle of the sky, 2,000 pieces",
+        "slot": "bag",
+        "shop": "bballi",
+        "price": 16000,
+        "keeps": true,
+        "use": {
+          "lift": {
+            "e": 2
+          },
+          "line": "You find a corner. It's blue. You find the piece that goes next to it. It's blue. It's half past eleven."
+        },
+        "about": "Use it as often as you like. They're all blue.",
+        "gift": {
+          "baek": {
+            "line": "Dr Baek does the edge at lunch, over nine weeks. It's the only thing in the building that Saem hasn't asked about."
+          },
+          "ok": {
+            "line": "It's on the counter at Nineteen. People come in for one thing, put in a bit of sky, and stay for an hour."
+          }
+        }
       }
     ]
   },
@@ -1389,7 +2187,7 @@
           "pay": 20000
         }
       ],
-      "text": "Between readings, Saem wants you rested. It doesn't say how.\n@stage you\nThe trial pays on Mondays. Twenty thousand won. You look at it for a bit, in case there's more behind it.\n@stage you taeo:amused\nTaeo (amused): “Work,” says Taeo, and puts a list on the fridge. He puts another one underneath. “Or shops. I've only ever seen you in that T-shirt.”\nYou tell him what Dr Baek says. Saem listens to how things feel, and it turns out that clothes feel like something.\nTaeo (surprised): “So if you put something loud on, you'd go *up*?”\nYou: “A bit. Until I took it off.”\nTaeo (away): He looks down at his own trousers for some time.\nThe shops can read you too. They do it at the door. It's the law, for your convenience.",
+      "text": "Between readings, Saem wants you rested. It doesn't say how.\n@stage you\nThe trial pays on Mondays. Twenty thousand won. You look at it for a bit, in case there's more behind it.\n@stage you taeo:amused\nTaeo (amused): “You've got two days off, and a whole city,” says Taeo. “I've only ever seen you in that T-shirt.”\nHe puts a list on the fridge. THINGS TO DO WHILE YOU'RE LOUD, it says. There's a jar next to it, with money in.\nYou tell him what Dr Baek says. Saem listens to how things feel. Clothes feel like something. So does lifting, and lying down, and noodles.\nTaeo (surprised): “So if you put something loud on, you'd go *up*?”\nYou: “A bit. Until I took it off.”\nTaeo (away): He looks down at his own trousers for some time.\nThe shops can read you too. They do it at the door. It's the law, for your convenience.\nIt takes a morning to get anywhere in Seoul, and there's always somebody in the way. That's rather the point of it.",
       "next": "w4_morning"
     },
     "w4_morning": {
@@ -3499,6 +4297,3628 @@
         "hint": "Don't turn the Director down. Then ring back.",
         "line": "It never closed. It does as it's told, and so do they."
       }
+    },
+    "h_rice": {
+      "label": "The City",
+      "title": "Twenty Kilos",
+      "at": "home",
+      "when": "d",
+      "text": "Your landlady's on the stairs with a sack of rice and no plan.\n@stage you\nLandlady: “Twenty kilos,” she says. “The boy in number four said he'd come back for it. That was *spring*.”",
+      "choices": [
+        {
+          "text": "Get it on your shoulder, and go.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It goes up, and so do you: three floors, no stopping, with the whole hill in your ears.\nLandlady: “Well,” she says, coming up behind you. “Well, *well*.” She gives you a persimmon. It's still warm from her pocket.",
+          "odds": "t",
+          "miss": {
+            "reply": "It gets as far as your knees. You and the sack look at one another.\nYou take it up in eleven saucepans. She holds the door the whole time, and tells you which of the pans were a mistake.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "“You take that end.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It takes half an hour. She sits on it at every landing, and tells you who used to live there.\nThe second floor was a spy, she thinks. He had such nice manners."
+        },
+        {
+          "text": "Say that you're late for something.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You stand round the corner, being late.\nYou can hear her start up the stairs on her own. One step. A rest. One step."
+        }
+      ]
+    },
+    "h_noodles": {
+      "label": "The City",
+      "title": "Noodles for Four",
+      "at": "home",
+      "when": "e",
+      "text": "There are four bowls on the table. There are two of you.\n@stage you taeo:neutral\nTaeo: “I can't do it for less than four,” says Taeo. “I've tried. It comes out *sad*.” There were four of them, at home. He was the one who cooked.\nHe looks at the other two bowls. They're steaming at nobody.",
+      "choices": [
+        {
+          "text": "Go out on the steps and shout “NOODLES!”",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "taeo": 1
+            }
+          },
+          "reply": "It goes all the way down the hill, and comes back.\n@stage you taeo:amused\nA parcel rider turns up, and then the man who mends the streetlights. Nobody asks anybody anything. All four bowls go."
+        },
+        {
+          "text": "“Who'd be sitting there?”",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "taeo": 2
+            }
+          },
+          "reply": "Taeo (soft): “Jina,” he says, about the one by the window. “She does this with vinegar.” He tells you about Jina. He tells you about the other one.\nThen he gets his phone out, and rings them both, and props them up against the kimchi."
+        },
+        {
+          "text": "Eat yours. Then eat another one.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "bond": {
+              "taeo": 1
+            }
+          },
+          "reply": "Taeo (surprised): He watches you the way people watch a digger. “That's *new*,” he says.\nHe gives you his egg. You don't know what you've done to deserve somebody's egg."
+        }
+      ]
+    },
+    "h_parcel": {
+      "label": "The City",
+      "title": "Not Marked as Anything",
+      "at": "home",
+      "when": "de",
+      "text": "There's a parcel outside your door. It isn't yours. It's for number two.\n@stage you\nOn the side, in large red letters, it says: PLAIN PACKAGING.\nNumber two teaches calligraphy. You've never heard him make a sound.",
+      "choices": [
+        {
+          "text": "Knock, and hand it to him. Look him in the eye.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Man: “Ah,” he says. “My brushes.”\nThe box begins to hum. You both look at it.\n“Good brush,” you say. His whole face goes. It turns out that he's got a laugh like a goose.",
+          "set": [
+            "neighbour"
+          ]
+        },
+        {
+          "text": "Sit down on the step with it, and wait till he's ready.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It takes him ten minutes to open the door, and another five to sit down.\nMan: “It's for my back,” he says. It really is. He's had it since the army. He's more embarrassed about his back than he'd ever have been about the other thing.",
+          "set": [
+            "neighbour"
+          ]
+        },
+        {
+          "text": "Ring the bell and hide.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You stand on the landing above, not breathing. You hear the door, and the parcel, and then nothing, for some time.\nMan: “*Thank you*,” he says, very clearly, to the whole stairwell."
+        }
+      ]
+    },
+    "h_cat": {
+      "label": "The City",
+      "title": "The Warm Half",
+      "at": "home",
+      "when": "n",
+      "text": "There's a cat in your bed. It's from downstairs. It's got the warm half.\n@stage you\nIt looks at you as if you were the one who'd come in through the bathroom window.",
+      "choices": [
+        {
+          "text": "Move it.",
+          "effects": {
+            "level": {
+              "t": 1
+            }
+          },
+          "reply": "It turns into water. You move one end, and the other end stays where it was. You get it as far as the edge, and it's in the middle again.\nYou do this for twenty minutes. You've never been so awake."
+        },
+        {
+          "text": "Sleep round it.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You make yourself into a comma. It's a cold comma.\nAbout three o'clock it changes its mind, and puts its whole back against yours, and *sighs*."
+        },
+        {
+          "text": "Tell it all about the implant.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "It listens with its back to you, like a priest.\nWhen you've finished it puts one paw on your collarbone, exactly on the spot, and starts up like a small engine. Your two lights flicker. You both look at them."
+        }
+      ]
+    },
+    "m_suit": {
+      "label": "The City",
+      "title": "A Wedding at Two",
+      "at": "mall",
+      "when": "de",
+      "text": "There's a man stuck in a suit. The Printer's made it for somebody else, and put him in it.\n@stage you\nMan: “It's got no *buttons*,” he says. “It's got no — I'm the *best man*. It's at *two*.”\nYou look for a seam. There isn't one. It's all just suit.",
+      "choices": [
+        {
+          "text": "Rip it down the back.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It goes with a noise like a flag. He looks over his shoulder at himself.\n“Don't turn round,” you tell him. “All day.” Three weeks later you'll see the photographs. He's facing the front in every single one."
+        },
+        {
+          "text": "Find the thread it started from.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "There's always one. This one's inside the left cuff. It takes you forty minutes.\nThen it all comes away, in one piece, like the skin off an apple, and he's standing there in his vest, going “*Oh*.”"
+        },
+        {
+          "text": "“It suits you,” you say. It doesn't.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Man: “Does it?” he says. He wants it so much.\nYou see him go down eleven floors on the escalator with both arms held slightly out."
+        }
+      ]
+    },
+    "m_bench": {
+      "label": "The City",
+      "title": "The Husband Bench",
+      "at": "mall",
+      "when": "de",
+      "text": "There's a bench outside the changing rooms for people who are waiting for people. There are five men on it, and a dog.\n@stage you\nNobody's speaking. They've each got a handbag. There's just about room for one more.",
+      "choices": [
+        {
+          "text": "Sit down.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "They move up. Somebody passes you a handbag.\nTwenty minutes go by, in perfect company. Then a curtain opens, and all six of you, and possibly the dog, say: “*That* one.”"
+        },
+        {
+          "text": "“Have any of *you* tried anything on?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "They look at each other. In forty years, nobody's asked.\nA quarter of an hour later there's a retired bus driver in a green velvet jacket, turning slowly round. His wife's on the bench.\nWoman: “*That* one,” she says."
+        },
+        {
+          "text": "Walk past. It looks like a club.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You go up one floor, and down two, and past them again. There's still a space. They don't look at you. They don't look at it either."
+        }
+      ]
+    },
+    "m_lift": {
+      "label": "The City",
+      "title": "Between Six and Seven",
+      "at": "mall",
+      "when": "n",
+      "text": "It's two in the morning, and you're in a lift with nine mannequins and a man called Mr Do.\n@stage you\nIt stops between six and seven.\nMr Do: “It does this,” says Mr Do. He moves a mannequin along, so that you can lean.",
+      "choices": [
+        {
+          "text": "Force the doors.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "They open on half a wall and half of the seventh floor. You climb out, and pull Mr Do up after you, and then the mannequins, one at a time, by the arms.\nThere are eleven people on seven. They scream nine times.",
+          "odds": "t",
+          "miss": {
+            "reply": "The doors don't seem to know you're there.\nMr Do says that it's always about an hour. He's brought a book. He reads you the good bits.",
+            "effects": {
+              "level": {
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "“Have they got names?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Mr Do: “*Course* they have.” He does the introductions. That's Sunhwa. She's been in every window on nine. That one's been to Busan. That one's got a chip in her neck. She's not to be put near a draught.\nWhen the lift starts again, you say goodbye to all of them."
+        },
+        {
+          "text": "Shout for a bit. Then share his kimbap.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "You shout. It does you good. It does Mr Do so much good that he shouts too.\nMr Do: “Thirty-one *years*,” he says, when he's got his breath back. He gives you the end piece, with the bits hanging out. It's the best piece. Everybody knows that."
+        }
+      ]
+    },
+    "m_minseo": {
+      "label": "The City",
+      "title": "The Third Row",
+      "at": "mall",
+      "when": "de",
+      "text": "“*Garam?*” says somebody behind you, on the up escalator.\n@stage you\nIt's Minseo, from school. Third row, by the radiator. Minseo had a brace, a stammer and a brother's blazer. There's no sign of any of them.\nYou see Minseo look at you, and start to add it up.",
+      "choices": [
+        {
+          "text": "“What happened to *you*?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Minseo: “Divorce,” says Minseo. “Boxing. You?”\n“Tumour. Implant.”\nMinseo: “*Ha*,” says Minseo, and hits you on the arm, quite hard. It's the nicest that anybody's been about it."
+        },
+        {
+          "text": "Get noodles, and go through it year by year.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It takes until they put the chairs up. You both turn out to have been frightened of the same three people.\nMinseo: “I thought you were so *sure* of yourself,” says Minseo. You'd thought that it was Minseo who was."
+        },
+        {
+          "text": "“Sorry. Wrong person.”",
+          "effects": {
+            "level": {
+              "t": -2,
+              "e": -2
+            }
+          },
+          "reply": "Minseo: “Oh. Sorry,” says Minseo. “You've got the same ears.”\nYou go up two floors and down three, being nobody."
+        }
+      ]
+    },
+    "e_arm": {
+      "label": "The City",
+      "title": "Big Gwon",
+      "at": "euljiro",
+      "when": "en",
+      "text": "There's a plastic table with a hundred and ten kilos behind it, and one elbow on it.\n@stage you\nGwon: “Ten thousand to sit down,” says Big Gwon. “Forty if you get up *happy*.” He's a lathe man. His hand's the size of a toaster.\nThe whole street's turned its stools round.",
+      "choices": [
+        {
+          "text": "Elbow on the table. Go.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "There's a moment when nothing's happening, with everything you've got in it. Then his wrist goes, a millimetre, and he looks at it as if it had *said* something.\nThe street goes up like a match. He pays you in warm notes, and holds your arm in the air himself.",
+          "cost": 10000,
+          "odds": "t",
+          "pay": 40000,
+          "set": [
+            "beat_gwon"
+          ],
+          "miss": {
+            "reply": "Your hand goes down so gently that you don't notice. You're looking at it, on the table, and he's patting it.\nGwon: “Good *thumb*,” says Big Gwon. “Come back when you've got the rest.”",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Go first, and use your shoulder. You've read about this.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You go on the *e* of *ready*. It's over. There's a silence, in which you can hear a beer settle.\nGwon: “You read my *comment*,” says Big Gwon. He's got tears in his eyes. He pays you. He introduces you to his mother.",
+          "if": "knows_arm",
+          "cost": 10000,
+          "pay": 40000,
+          "set": [
+            "beat_gwon"
+          ]
+        },
+        {
+          "text": "Take his hand. “How long's it been shaking?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "He looks at it. So does everybody. It's hardly anything.\nGwon: “Since May,” he says. He's not told anyone. They'd all seen. For a bit the whole table's very interested in the squid.\nHe doesn't let go of your hand. You've got a number for a doctor who texts in capitals."
+        },
+        {
+          "text": "Watch from behind the drinks fridge.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "He beats a plumber, a nurse and two of the plumber's friends. You're cold all down one side.\nWhen you come out, somebody asks if you work here."
+        }
+      ]
+    },
+    "e_screw": {
+      "label": "The City",
+      "title": "One Screw",
+      "at": "euljiro",
+      "when": "d",
+      "text": "Behind a half-shut shutter, an old man's making a screw.\n@stage you\nJust the one. It's for something that they stopped making in 1994.\nMan: “They told her that it couldn't be *got*,” he says. He hasn't looked round. He knows from your shadow that you've stopped.",
+      "choices": [
+        {
+          "text": "“Can I have a go?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You make one. It's terrible. It looks like something that's been trodden on by a horse.\nHe puts it up on the shelf over the door. There's forty years of them up there: everybody's first screw. Yours isn't the worst. He shows you the worst. It's his."
+        },
+        {
+          "text": "Stay till it's done.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It takes two hours. You hold the lamp.\nAt the end he turns it round in the light, and looks at it as if it were a tooth. Then he blows on it.\nMan: “There,” he says. You've got no idea what it's for. You're so proud of it."
+        },
+        {
+          "text": "“Couldn't you just print it?”",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": -1
+            }
+          },
+          "reply": "The lathe stops. All the way down the street, one after another, the other lathes stop.\nMan: “*Say that again*,” he says, quite softly. You're out of there in four seconds. It's your personal best."
+        }
+      ]
+    },
+    "e_dog": {
+      "label": "The City",
+      "title": "Line 2",
+      "at": "euljiro",
+      "when": "n",
+      "text": "There's a very long dog on the steps of the station, with nobody on either end of it.\n@stage you\nIt's got a tag. LINE 2, says one side. On the other side there's a number.\nIt looks at you, and sets off, quite fast, with its ears back, round the block.",
+      "choices": [
+        {
+          "text": "Run after it.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It goes round the block. You go round the block. It goes round the block.\nThat's when you understand the name.\nThe fourth time, it stops, and lets you have it, like a relay. An old man's coming up the steps in his slippers, with his hand on his heart.",
+          "set": [
+            "dog"
+          ]
+        },
+        {
+          "text": "Sit down on the steps till it's finished.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It comes past twice. The third time it puts its front half in your lap. The back half gets there later.\nYou ring the number. You can hear an old man putting his shoes on the wrong feet. “Is he *warm*?” he says. You say that you both are.",
+          "set": [
+            "dog"
+          ]
+        },
+        {
+          "text": "Lie down flat on the pavement.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "It's there in about a second and a half, standing on your chest, delighted. At last, somebody the right *height*.\nThat's how the old man finds you. He looks down at the pair of you. Then he gets down too. It takes him a while. It's quite nice, down there.",
+          "if": "knows_dog",
+          "set": [
+            "dog"
+          ]
+        },
+        {
+          "text": "Leave it to somebody else.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You take the escalator. You've got your phone out before you're at the bottom.\nYou can hear it for a while, over your head, going round."
+        }
+      ]
+    },
+    "e_waiter": {
+      "label": "The City",
+      "title": "Table Six",
+      "at": "euljiro",
+      "when": "e",
+      "text": "A man in a good suit gives you his jacket, without looking at you.\n@stage you\nThen he sits down. Then he puts his face in his hands.\nHe thinks you're the waiter. There isn't a waiter. It's a plastic table, in the road.",
+      "choices": [
+        {
+          "text": "Put it on.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It fits you better. You sit at the next table in it, and order the squid.\nHe asks you twice if you've seen a man with his jacket. The second time he looks at it properly. “It's *nice*, that,” he says. He won't have it back. He says that it's yours now, and that he's going to be a gardener."
+        },
+        {
+          "text": "Take his order.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 1
+            }
+          },
+          "reply": "You take his. Then the next table wants two more. By nine o'clock you've got a tray, a pencil and a *section*.\nThe woman who really does run it finds you at eleven. She looks at the tables. She gives you the tips, and says that you start on Thursday.",
+          "pay": 22000
+        },
+        {
+          "text": "“I'm not the waiter. Are you all right?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Man: “I was let go at four o'clock,” he says, to the table. “I've got a *lunchbox*.” He opens it, to show you. Somebody's cut the carrots into flowers.\nYou sit there until he's rung her. She says to come home. She says to bring the lunchbox."
+        }
+      ]
+    },
+    "s_date": {
+      "label": "The City",
+      "title": "You're Taller Than Your Picture",
+      "at": "seongsu",
+      "when": "de",
+      "text": "Woman: “You're taller than your picture,” says the woman at the corner table.\n@stage you\nShe's got a good coat on, and she's moved her bag off the other chair. She's been practising that line.\nOutside, behind the bicycle rack, there's a man with a bunch of flowers. He's shorter than you. He's holding his breath.",
+      "choices": [
+        {
+          "text": "Sit down, and be him.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You're called Jaewon. You're in logistics. You've got a boat. You didn't know that until you said it.\nEleven minutes in, the real one gets as far as the door. She looks at him, and at you, and at him. “*He's* not got a boat,” she says, and moves over, beaming."
+        },
+        {
+          "text": "“Give it five minutes. He's outside, breathing in.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You go out and stand by the bicycles with him. He's got a card with things to say on it. You read it. You give him back *hello*, and keep the rest.\nWhen you come past, an hour later, they're drawing on the card."
+        },
+        {
+          "text": "“Wrong table.” Get behind the plant.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's a big plant. You drink your coffee through it.\nHe never comes in. She waits an hour and ten minutes. You could have said something for any of them."
+        }
+      ]
+    },
+    "s_clay": {
+      "label": "The City",
+      "title": "You're Late",
+      "at": "seongsu",
+      "when": "d",
+      "text": "A woman in an apron takes you by both wrists.\n@stage you\nWoman: “You're late,” she says, and puts your hands on something wet, cold and going round.\nIt's a pottery class. You aren't in it.",
+      "choices": [
+        {
+          "text": "Push.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It goes up, and then it goes *out*, and then you're holding on to it with your knees.\nIt weighs four kilos. She walks all the way round it. “Well, that's got something to *say*,” she says. She fires it. She has to use the big kiln.",
+          "gets": [
+            "cup"
+          ]
+        },
+        {
+          "text": "Hold still, and let it come up.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It comes up between your hands on its own, like something getting out of bed.\nYou breathe out, and it breathes in. It's as thin as a shell, for a second. Then it sits down, with great dignity, and it's a cup.",
+          "gets": [
+            "cup"
+          ]
+        },
+        {
+          "text": "“I'm not in this class.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Woman: “Nobody is, the first week,” she says. But she lets go.\nYou stand outside, with two grey hands, not touching anything. It won't come out from under your nails till Thursday."
+        }
+      ]
+    },
+    "s_scent": {
+      "label": "The City",
+      "title": "The Nose",
+      "at": "seongsu",
+      "when": "de",
+      "text": "There's a machine by the florist's that'll make a scent out of you. It wants ₩500, and one wrist.\n@stage you\nThere's a small brass nose on the front of it. It's got a cold, says a sign. *Please be patient.*",
+      "choices": [
+        {
+          "text": "Give it your wrist.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 1
+            }
+          },
+          "reply": "It sniffs. It thinks. It types.\n[if lead.t >= 15] *Struck matches. Orange peel. Somebody running up the stairs with good news.*\n[if lead.e >= 15] *Rain on a warm wall. Pears. A letter that somebody's read more than once.*\n[if corner.both] *A kitchen. A big one, on a Sunday. Something's on fire, and nobody minds.*\n[if corner.low] It sniffs again. *Paper,* it writes, in the end, and gives you your money back. *Please call again.*\n[if !corner.both & !corner.low & lead.t < 15 & lead.e < 15] *Tuesday,* it writes. *A good one.*\nYou put it on. It does smell like somebody. You'd quite like to meet them.",
+          "cost": 500
+        },
+        {
+          "text": "Blow on it.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It coughs. There's a small bang, and a smell of garlic and thunder.\nEverybody in the queue turns round. A man by the door says: “*Who* is *that*?”",
+          "cost": 500
+        },
+        {
+          "text": "Have what the woman in front had.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's lilac. It's very nice.\nAll day people look up in the lift, and look round you, for her.",
+          "cost": 500
+        }
+      ]
+    },
+    "hd_busk": {
+      "label": "The City",
+      "title": "A Face Like a Voice",
+      "at": "hongdae",
+      "when": "en",
+      "often": 4,
+      "text": "Somebody's standing on a crate, playing a melodica as if it had insulted them.\n@stage you bada:neutral\nIt stops, on a bad note. The speaker's died. Nobody in the crowd says anything, and some of it starts to leave.\nBada (amused): “You,” says the one on the crate. “You've got a face like a voice. What do you *do*?”\nYou say that you're the trains.\nBada (surprised): “You're the *trains*?”",
+      "choices": [
+        {
+          "text": "Get up on the crate. “THE DOORS ARE OPENING.”",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "The whole street jumps back from an edge that isn't there. Then it roars.\nBada (warm): You do all of Line 2, and Bada chases you round it. There's eighteen thousand won in the crate at the end. Half of it's yours. “I'm Bada,” says Bada, who's sweating. “*Again*. Tomorrow. Any day.”",
+          "pay": 9000
+        },
+        {
+          "text": "“This is the last train,” you say, quite quietly.",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "Bada (soft): Bada finds one note to go under it, and holds it. You say goodnight to forty-three stations, one at a time. The people who were leaving have stopped.\nNobody claps, for a bit. Somebody's crying into a waffle.\nBada (warm): “I'm Bada,” says Bada. “Where've you *been*?”",
+          "pay": 9000
+        },
+        {
+          "text": "Put a thousand won in the crate, and go.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            },
+            "bond": {
+              "bada": 1
+            }
+          },
+          "reply": "Bada (amused): “Thank you, coward,” says Bada, very pleasantly, and blows you a B flat.\nYou can hear it all the way to the station. It's quite a good tune, now that you're leaving it.",
+          "cost": 1000
+        }
+      ]
+    },
+    "hd_circle": {
+      "label": "The City",
+      "title": "The Circle",
+      "at": "hongdae",
+      "when": "en",
+      "text": "A space has opened up in the crowd, the way it does. People are clapping in time.\n@stage you\nYou look round, to see who's in the middle of it. It's you.",
+      "choices": [
+        {
+          "text": "Go.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You don't know where it comes from. Your knees have been keeping it from you.\nYou come up out of the last bit with your arms open, and two hundred people make one noise. A small child gives you a balloon. You think it's *payment*.",
+          "odds": "t",
+          "miss": {
+            "reply": "You go. Your foot doesn't.\nYou're lying on your back in Hongdae, looking up at two hundred faces. Then a girl lies down next to you. Then a boy does. In a minute it's a *move*. By eleven it's got a name.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Pull somebody in with you.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It's a delivery rider. He's still got his helmet on, and somebody's soup.\nYou go round, slowly, with the soup held up between you like a lamp. He doesn't spill a drop. He's going to be late, and he couldn't care less."
+        },
+        {
+          "text": "Walk out of it.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "The circle comes with you. It isn't about dancing any more. It's about somebody leaving.\nThey clap you all the way to the crossing."
+        }
+      ]
+    },
+    "hd_face": {
+      "label": "The City",
+      "title": "Faces Read, ₩3,000",
+      "at": "hongdae",
+      "when": "de",
+      "text": "There's a man at a folding table who reads faces. He's got a lamp, a magnifying glass and a flask.\n@stage you\nHe looks at yours. He wipes the glass. He looks again.\nMan: “Come back when you've finished it,” he says.",
+      "choices": [
+        {
+          "text": "“Tell me anyway.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Man: “Stubborn,” he says. “Good ears. You'll live near water.”\nYou say that you live up a hill.\nMan: “It's been a wet *year*,” he says. Then he puts the glass down. “It's a kind face. I'd say so whichever way it goes. That bit's not going anywhere.”",
+          "cost": 3000
+        },
+        {
+          "text": "Sit down, turn the lamp round, and read *his*.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "“Fifty-nine,” you say. “Left-handed. You owe somebody a phone call.”\nHe looks at you for a while. Then he gets his phone out, and goes and stands under a tree.\nYou do three customers while he's gone. You're *very good*. You give him the money."
+        },
+        {
+          "text": "Keep your face to yourself.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You put your hood up. He shrugs, and pours himself a tea.\nMan: “Hoods,” he says, to nobody. “I see a *lot* of hoods.”"
+        }
+      ]
+    },
+    "hd_film": {
+      "label": "The City",
+      "title": "Person With Bag",
+      "at": "hongdae",
+      "when": "d",
+      "text": "Six students, one camera, and a wall. They need somebody to fall off it.\n@stage you\nStudent: “It's about my *generation*,” says the director. She's twenty. She's got a loudhailer, and she's using it from a metre away.",
+      "choices": [
+        {
+          "text": "Fall off it.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "“AGAIN,” she says, seven times.\nThe seventh time you do it so well that a passer-by calls an ambulance. They keep that in. It's the best bit. You get a credit, and a sandwich, and some of the grant.",
+          "pay": 15000
+        },
+        {
+          "text": "“Why does she fall?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "The loudhailer comes down. Nobody'd asked.\nThey all sit on the pavement. It turns out to be about her sister. In the new version you stand up there, and look at the drop, and *don't*. It's nine seconds long. It wins something in Jeonju.",
+          "pay": 15000
+        },
+        {
+          "text": "“I could be in the background.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You're down as *Person With Bag*. You haven't got a bag.\nYou walk past eleven times. In the end they put a lamp-post there instead.",
+          "pay": 6000
+        }
+      ]
+    },
+    "p_kite": {
+      "label": "The City",
+      "title": "Somebody Else's Squid",
+      "at": "park",
+      "when": "d",
+      "text": "There's a kite coming at you, at about head height. It's shaped like a squid.\n@stage you\nA long way behind it there's a boy, with his mouth open, holding nothing.",
+      "choices": [
+        {
+          "text": "Jump for it.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You go up. You've never gone up like that in your life. You come down with two tentacles and the string.\nBoy: “Are you a *goalkeeper*?” says the boy. You think about it. You say yes.",
+          "odds": "t",
+          "miss": {
+            "reply": "You go up. The squid goes over. It goes on over the grass, and over the path, and into the river, where a pedal-boat shaped like a swan sets off after it.\nYou and the boy watch the swan catch the squid. You wouldn't have missed it.",
+            "effects": {
+              "level": {
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Look which way the string's going, and walk there.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You don't hurry. You go to where it'll be, and you hold your hand out, and shut it.\nThe boy looks at you the way people look at somebody who's found their glasses for them. On their head."
+        },
+        {
+          "text": "Duck.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It gets the man behind you.\nHe was having such a nice day."
+        }
+      ]
+    },
+    "p_dog": {
+      "label": "The City",
+      "title": "He Only Goes Round",
+      "at": "park",
+      "when": "de",
+      "text": "There's an old man on the path, with a very long dog.\n@stage you\n[if dog] The dog knows you at once. It says so with the front half first.\nGrandfather: “This is Line 2,” he says. “He only goes round.” The dog shows you. It goes round the bench. It goes round the bench.",
+      "choices": [
+        {
+          "text": "Throw it a stick.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It looks at the stick. It looks at you. It goes off with its ears back, and is gone for some time.\nIt comes back with a *different* stick. It's a much better stick. You can see that you're expected to learn from this."
+        },
+        {
+          "text": "Go round with them. At his speed.",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {}
+          },
+          "reply": "It's a small pond. It takes an hour.\nHe used to drive the real one, he says. Thirty-four years. When he stopped, he missed going round. He'd heard your voice every day. He doesn't know that it's you. You say “This stop is the *bench*,” and see it get to him."
+        },
+        {
+          "text": "Sit down, have some of his chestnuts, and tell him about the implant.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Grandfather: “I've got one of those in my *hip*,” he says. “It's Swiss.” He peels you another one.\nYou tell him all of it. He nods the whole way through, and gives the dog the small ones. “It's a lot of fuss,” he says, “being *in* something.” You think it's the best thing that anybody's said."
+        }
+      ]
+    },
+    "p_aunties": {
+      "label": "The City",
+      "title": "Song of the Ferryman",
+      "at": "park",
+      "when": "e",
+      "text": "There are sixty women in sun visors on the grass, doing exercises to a song about a ferryman.\n@stage you\nThe one at the front has a microphone taped to her cheek. She points at you. It isn't a question.",
+      "choices": [
+        {
+          "text": "Front row.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You last four songs. There's a bit where they all row, and shout. You shout. You didn't know that you had a shout like that. It scares the ducks off the water.\nWoman: “*NEW ONE'S GOT LUNGS*,” she tells the whole of Mapo district."
+        },
+        {
+          "text": "Back row, next to the one with the bad knee.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "She's changed all of it, to suit the knee. Hers is better. Hers is what the song's *about*.\nYou copy her. At the end she breaks a cucumber on the knee, and gives you half."
+        },
+        {
+          "text": "Look behind you, as if she meant somebody else.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "There *is* somebody else. It's a heron.\nIt does quite well."
+        }
+      ]
+    },
+    "p_swan": {
+      "label": "The City",
+      "title": "The Last Swan",
+      "at": "park",
+      "when": "de",
+      "text": "There's one pedal-boat left, and there are two of you. It's a swan. The other person's in a wedding suit.\n@stage you\nMan: “I've got till seven,” he says. He looks at the swan, and at his watch, and at the swan. It's twenty to six.",
+      "choices": [
+        {
+          "text": "“Race you for it.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You win. You're already in it, with your feet up, when you see his face.\n“*Get in*,” you say. He pedals as if somebody were after him. You do the bridge and back in eleven minutes. It's a park record. You've got no idea who keeps them."
+        },
+        {
+          "text": "“Shall we share?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "He isn't running away. He was ready at four, and couldn't sit in the room.\nMan: “What if I'm different, in ten years?” he says, half way across. You say that you've been four people since August. You ask if he'd like to be married to somebody who minded.\nYou get him back at five to, wet to the knee, and completely calm."
+        },
+        {
+          "text": "“You have it.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You stand on the bank, and watch a man in a wedding suit go round in a small circle. It's what happens when there's nobody on the other side."
+        }
+      ]
+    },
+    "p_bench": {
+      "label": "The City",
+      "title": "Fish Bread",
+      "at": "park",
+      "when": "n",
+      "text": "There's a woman on the next bench, crying. She's doing it in a businesslike way, as if she had to be somewhere at ten.\n@stage you\nYou've got a bag with three fish breads in it. They're still hot.",
+      "choices": [
+        {
+          "text": "“Who do we hate?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Woman: She laughs, and it comes out of her nose. “My *thesis*,” she says.\nYou both stand up, and shout at the river about her thesis. It's on lichen. Somebody on the other side shouts back. They hate it too."
+        },
+        {
+          "text": "Sit down. Don't say anything. Hold out the bag.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "She has one. You have one. The river goes by with the lights on it.\nAfter twenty minutes she says, “Thanks,” and you say, “That's all right,” and she puts her lipstick on in the dark, without a mirror, perfectly, and goes. She's left you the third one."
+        },
+        {
+          "text": "Look very hard at your phone.",
+          "effects": {
+            "level": {
+              "t": -2,
+              "e": -2
+            }
+          },
+          "reply": "There's nothing on it. You read it twice.\nWhen you look up there's only the bench."
+        }
+      ]
+    },
+    "p_grass": {
+      "label": "The City",
+      "title": "The Other Way Up",
+      "at": "park",
+      "when": "n",
+      "if": "seen.hd_busk",
+      "often": 4,
+      "text": "Bada's flat on the grass by the water, with the melodica going up and down on top.\n@stage you bada:soft\nBada: “Nobody can sleep,” says Bada, without opening an eye. “It's the ducks. They've got a *system*.”\nYou've never asked what Bada is. Bada's never asked you. It's the most restful thing that's happened since August.",
+      "choices": [
+        {
+          "text": "“Race you to the bridge.”",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "You go. Bada goes. Bada *cheats*.\nBada (amused): You get there with your hands on the same bit of railing, both of you unable to say anything at all. Bada plays it on the melodica: two people, very out of breath."
+        },
+        {
+          "text": "Lie down too, the other way round.",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "Your heads end up next to each other, with your feet in different districts.\nBada: “You sound different from the last time,” says Bada. “Lower. Or slower. I'm not asking. I just *listen* to things.”\nYou lie there and get listened to. You can hear the grass."
+        },
+        {
+          "text": "“I should be going.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            },
+            "bond": {
+              "bada": 1
+            }
+          },
+          "reply": "Bada: “So should the ducks,” says Bada.\nYou get as far as the steps. When you look back Bada's still got one arm out on the grass, on the side that you'd have been."
+        }
+      ]
+    },
+    "g_spot": {
+      "label": "The City",
+      "title": "A Hundred and Sixty",
+      "at": "gym",
+      "text": "There's a very large man lying under a very large bar. It was up. Now it's on his chest.\n@stage you\nMan: “Hello,” he says, with what he's got left. “Sorry. Are you using this?”",
+      "choices": [
+        {
+          "text": "Get your hands under it, and *pull*.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It comes. You'd never get it on your own, and he'd never get it on his own, and it comes.\nMan: “You've got *hold*,” he says, sitting up. He's gone purple. He's called Sweetie. It's on his belt. He says that everybody does, sooner or later.",
+          "odds": "t",
+          "miss": {
+            "reply": "You pull. It doesn't notice.\nSo you get down on the floor, with your face next to his, and shout for help, in your station voice. *THIS TRAIN IS NOT IN SERVICE.* Six people come running. He says that it's the calmest he's ever been.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Kneel down. “Breathe out. All of it. Now tip it to your left.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You keep one hand flat on his shoulder. He breathes out for a long time. It tips. It goes off him, and on to the floor, and through the floor a bit.\nMan: He stays where he is. “Everyone always says *push*,” he says."
+        },
+        {
+          "text": "Look round for somebody bigger.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "There isn't anybody bigger. That's the trouble with him.\nBy the time that you've found the man with the keys, he's rolled it down to his knees and is sitting up behind it, like someone in a bath. “No, no,” he says. “You go ahead.”"
+        }
+      ]
+    },
+    "g_mat": {
+      "label": "The City",
+      "title": "The Hips",
+      "at": "gym",
+      "text": "You're lying on one hip, with a leg folded under you like a deckchair. It's called the pigeon.\n@stage you\nThe woman on the next mat is crying. So, you find, are you. Nobody's said anything sad.\nTrainer: “*And breathe*,” says the teacher.",
+      "choices": [
+        {
+          "text": "Stay in it. Let it come.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It isn't about anything. It's just what was in there. It's like clearing out a drawer, and finding a whole summer.\nWhen you sit up, you've got the pattern of the mat on your cheek. The woman's got it as well. She gives you half of her tissue."
+        },
+        {
+          "text": "Get up, and go and hit something.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You hit the bag for as long as it takes. It takes three songs.\nWhen you turn round the woman from the next mat's behind you, with her hands already wrapped. “Is there a *queue*?” she says."
+        },
+        {
+          "text": "“It's the hips,” you tell her. “It's one in five.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Woman: “*Is* it?” she says. She looks round the room, and counts. There are ten of you. The man at the back's got his towel over his face.\nWoman: “It *is*,” she says. She starts to laugh, and then you do, and then the man at the back does. The teacher stops the music, and just waits.",
+          "if": "knows_cry"
+        },
+        {
+          "text": "Say that it's sweat.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's sweat, you say. It's very hot in here, you say. It's November.\nYou can't get your left leg out from under you for some time."
+        }
+      ]
+    },
+    "g_mirror": {
+      "label": "The City",
+      "title": "Forty of You",
+      "at": "gym",
+      "text": "There's somebody at the long mirror taking a photo of their back. They can't get the angle.\n@stage you\nYou've been standing behind them for a minute before you see what you're looking at. It's yourself, on the right, with your sleeves rolled up. You'd thought it was somebody waiting.",
+      "choices": [
+        {
+          "text": "Flex. Go on. See what it does.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It does something. You do it again, to be sure.\nThe one with the phone's turned round. “*Do that again*,” they say. You do. Now you've both got a photo. You look like two people selling a boat."
+        },
+        {
+          "text": "“Shall I take it for you?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It takes eleven goes. There's a long scar down the middle of it, from a crane, and a whole tree growing up the scar, in ink.\nThey look at the picture for a good while. “I've never *seen* it,” they say. “I just know it's there.” You know what they mean."
+        },
+        {
+          "text": "Use the bit of the room that hasn't got a mirror.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's behind the vending machine. There's just room for a mat.\nThere's a list of names scratched into the back of the machine, and some dates. You're not the first."
+        }
+      ]
+    },
+    "c_door": {
+      "label": "The City",
+      "title": "The Button",
+      "at": "club",
+      "when": "n",
+      "often": 5,
+      "text": "There are two flights of stairs, and at the bottom of them there's a person the size of a wardrobe, in a hand-knitted jumper. It's got a duck on it.\n@stage you dori:guarded\nDori: “Card,” says the person. The badge says DORI. Dori holds your card up to the reader. The reader makes a noise like a cow.\nDori: “It wants to know if you're *ladies*, or *gents*. Ladies get in free. Gents get a drink.” Dori looks at your card, and at you, and at the machine. “There's a third button. I've never pressed it.”",
+      "choices": [
+        {
+          "text": "“Press it.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Dori (amused): Dori presses it.\nA trumpet comes out of the ceiling. There's confetti. Some of it's been up there for nine years. *WELCOME,* says the reader, *WHOEVER YOU ARE.* You get in free, *and* you get a drink."
+        },
+        {
+          "text": "“Who knitted the duck?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "There's a long silence. The queue goes up two flights of stairs, and nobody in it breathes.\nDori (soft): “My mum,” says Dori. “She's got the shop round the corner. Up the stairs. There's a curtain.” Dori turns round, very slowly. The back of the duck's on the back.\nDori (warm): The rope's already up. “In you go,” says Dori."
+        },
+        {
+          "text": "Try the kitchen door instead.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's warm in the kitchen. A man gives you a crate of limes, without looking. You carry it in, and put it on the bar, and you're there.\nIt's just that you keep waiting for somebody to notice."
+        }
+      ]
+    },
+    "c_dance": {
+      "label": "The City",
+      "title": "At, Not With",
+      "at": "club",
+      "when": "n",
+      "text": "Somebody's dancing at you. Not with. *At*, from about a metre.\n@stage you\nThey're beautiful, in the way that everyone is at one in the morning, by a green light. They've got an eyebrow up.",
+      "choices": [
+        {
+          "text": "Dance back. Harder.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It's a fight, and then it's a joke, and then it's nobody's business. You get to the end of the song with your foreheads together.\n“WHAT'S YOUR NAME?” you shout. “WHAT?” “WHAT?” You never find out. It's a very good kiss, though. It tastes of lime.",
+          "odds": "t",
+          "miss": {
+            "reply": "You both go left. There's a noise.\nYou spend the rest of the song sitting on a speaker with your heads back, sharing one bag of ice. “I'm a *dentist*,” they say, delighted. They have a look. You're fine.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Stop. Hold out one hand.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "They look at it. They take it. You go round, quite slowly, in the middle of something very fast. People go round you like water round a post.\nAt the end you get a kiss on the cheek, and a phone number on your wrist. There's a digit missing. You think about it for a week, very happily.",
+          "odds": "e",
+          "miss": {
+            "reply": "They look at it. They put their coat on it.\nYou hold the coat for an hour. It's a nice coat. By the end of it six other people have given you theirs, and somebody's tipped you.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            },
+            "pay": 8000
+          }
+        },
+        {
+          "text": "“I LIKE YOUR SHOES.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "“THEY'RE *HIRED*,” they shout. They're bowling shoes. They came straight here, in them, eleven days ago, and haven't dared take them back.\nYou sit on the stairs, and talk about bowling till they put the lights up."
+        }
+      ]
+    },
+    "c_sinks": {
+      "label": "The City",
+      "title": "The Best Room",
+      "at": "club",
+      "when": "n",
+      "text": "The best party's at the sinks. It always is.\n@stage you\nThere are eleven people round one mirror. One's crying, one's lending, and one's got her head under the hand-dryer. A stranger does your collar for you without asking.\nWoman: “Be *honest*,” says the one who's crying. “Should I ring him?”",
+      "choices": [
+        {
+          "text": "“No. He's *boring*.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "The whole row of mirrors turns round.\nWoman: “That's the *word*,” she says. She's been trying to think of it since March. “He's *BORING*!” she shouts, and all eleven of them shout it, and it goes out through the door and across the floor, and somebody at the bar puts down his drink."
+        },
+        {
+          "text": "Take her phone, and put it down your shirt.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "There's applause. She tries to get it back twice.\nIt rings in there at half past two. It says DON'T. Eleven people look at your chest. “*Don't*,” they all tell it."
+        },
+        {
+          "text": "“Tell me what you'd say.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "She tells you. She does his voice as well. It takes four minutes, and it's extremely good, and when she's finished she blows her nose.\nWoman: “Oh,” she says. “I've *said* it now.” She does your eyeliner, to say thank you. She's a plasterer. It's perfect."
+        }
+      ]
+    },
+    "c_neck": {
+      "label": "The City",
+      "title": "What Are You Supposed to Be?",
+      "at": "club",
+      "when": "n",
+      "if": "seen.c_door",
+      "text": "There's a man at the bar with a lot of neck.\n@stage you\nMan: “What are you supposed to *be*?” he says.\nHe's said it loudly, for his friends. They've all found something to look at.",
+      "choices": [
+        {
+          "text": "Stand next to him. Quite close. “Thirsty.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You don't touch him. You don't raise your voice. You just get there, all of you, at once.\nHe moves over. He passes you a straw. “They do a good *lime*,” he says, to the bar.",
+          "needs": {
+            "t": [
+              50,
+              100
+            ]
+          }
+        },
+        {
+          "text": "“Garam. What are *you* supposed to be?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "He opens his mouth. Nobody's ever turned it round.\nMan: “An accountant,” he says, in the end. It all comes out. His father's an accountant. He wanted to do *ceramics*. By two o'clock he's got a leaflet for a class in Seongsu, and he's holding on to your sleeve."
+        },
+        {
+          "text": "“Are you having a nice time?” Mean it.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Man: “Yeah,” he says. Then: “No.” Then he looks round for his friends, and they've gone to get chips.\nYou wait with him till they come back. They've got him some. He's so pleased that he has to look at the ceiling.",
+          "needs": {
+            "e": [
+              50,
+              100
+            ]
+          }
+        },
+        {
+          "text": "Go and stand by Dori.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Dori doesn't ask. Dori gives you one end of the rope to hold.\nYou're a door for an hour. It's the safest that you've been all night, and you can't hear any of the music."
+        }
+      ]
+    },
+    "c_bada": {
+      "label": "The City",
+      "title": "The Doors Are Open",
+      "at": "club",
+      "when": "n",
+      "if": "seen.p_grass",
+      "often": 5,
+      "text": "“*This one's for somebody who won't stand still,*” says the whole ceiling.\n@stage you bada:warm\nIt's Bada, up in the box, with one headphone on. Then the drums come in, and there's a voice over the top of them, and it's yours. It's from Hongdae. *The doors are opening. The doors are opening.*\nFour hundred people put their hands up.",
+      "choices": [
+        {
+          "text": "Get up there, and do it live.",
+          "effects": {
+            "level": {
+              "t": 3
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "Bada (amused): Bada pulls you up by the wrist, and holds the microphone where you can't get away from it.\nYou do all of it. You do the interchanges. When you get to *mind the gap*, they *do*: the whole floor jumps back. It comes up through your feet, all of them landing."
+        },
+        {
+          "text": "Stay at the back, and hear it from there.",
+          "effects": {
+            "level": {
+              "e": 3
+            },
+            "bond": {
+              "bada": 4
+            }
+          },
+          "reply": "It's a strange thing to be danced to. Everybody's got their eyes shut. Nobody knows that it's you.\nBada (soft): Bada does. Bada's looking straight over all of them, at the wall you're leaning on, and turns you up."
+        },
+        {
+          "text": "Wait till the end. “Come outside.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 3
+            },
+            "bond": {
+              "bada": 8
+            }
+          },
+          "reply": "There's an alley with one lamp. You've both been shouting for three hours, and you've no voices left. So it doesn't get said.\nBada (soft): You're near enough to see that Bada's nervous. You hold still, so that there's time to change it. Nobody changes it.\nIt tastes of lime and metal. That's the melodica. When you come up for air there's somebody clapping, over the wall, slowly. It's Dori, with the bins.",
+          "set": [
+            "bada_kiss"
+          ],
+          "if": "bond.bada >= 12"
+        },
+        {
+          "text": "“Come outside.” Say it once. Then talk about something else.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 3
+            },
+            "bond": {
+              "bada": 8
+            }
+          },
+          "reply": "“I like you,” you say, under the one lamp. “Quite a lot. Those bins are very *full*, aren't they?”\nBada (surprised): Bada looks at the bins. Bada looks at you. You can see it go in.\nBada (warm): “They *are* full,” says Bada, and takes hold of your collar with both hands. It tastes of lime and metal. That's the melodica. You never do find out about the bins.",
+          "set": [
+            "bada_kiss"
+          ],
+          "if": "knows_say & bond.bada < 12"
+        }
+      ]
+    },
+    "n_first": {
+      "label": "The City",
+      "title": "Somewhere to Stand",
+      "at": "nineteen",
+      "when": "en",
+      "often": 6,
+      "text": "There's a curtain. Behind the curtain there's another curtain. Behind that there's a woman of sixty-eight in reading glasses, knitting something with three sleeves.\n@stage you ok:neutral\nOk: “Wipe your feet,” she says. “First time? Yes. You've got your shoulders up round your ears.”\nOk (amused): “Are you after something to *wear*, something to *do*, or somewhere to stand until it stops raining?”\nIt isn't raining. She's left you that one on purpose.",
+      "choices": [
+        {
+          "text": "“What's the worst thing in the shop?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Ok (amused): “The card reader,” she says at once. Then she thinks. She gets the steps, and brings down something wooden, with a handle.\nOk: “It's from 2031. *Nobody* knows,” says Mrs Ok. She turns the handle. You both watch. “I keep it for the company.”\nShe puts a small box in your bag on your way past. “Umbrellas,” she says.",
+          "gets": [
+            "umbrellas"
+          ]
+        },
+        {
+          "text": "“I don't really know what I like any more.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Ok (soft): The needles stop.\nOk (soft): “*Good*,” says Mrs Ok. “That's the best customer there is. The ones who know what they like buy one thing, and go home.” She shifts her cushion over, and pats the other half of the bench.\nYou stay for an hour. You don't buy anything. She puts a small box in your bag, all the same. “Umbrellas,” she says.",
+          "gets": [
+            "umbrellas"
+          ]
+        },
+        {
+          "text": "“I'm looking for the dentist.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Ok (amused): “Everybody is,” says Mrs Ok. “It's up one more flight. It's been there for thirty years.” She turns the row. “Nobody's ever gone *up*.”\nShe puts a small box in your bag. “Umbrellas,” she says. “For the dentist.”",
+          "gets": [
+            "umbrellas"
+          ]
+        }
+      ]
+    },
+    "n_list": {
+      "label": "The City",
+      "title": "Number Nineteen",
+      "at": "nineteen",
+      "when": "en",
+      "if": "seen.n_first",
+      "text": "There's a couple in matching anoraks in front of the back wall, holding hands. They've been married for forty-four years. They tell you that straight away.\n@stage you ok:warm\nThey've got a list. It's laminated.\nGrandmother: “We do one a month,” she says.",
+      "choices": [
+        {
+          "text": "“What's next?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Grandfather: “Number nineteen,” he says. “We've been *saving* it.” He's gone as pink as the box.\nYou put your hand up. He looks at it. He's never had a high five. He gets it on the second go, and it *rings*."
+        },
+        {
+          "text": "“How do you still…?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Grandmother: “You ask,” she says. “Every time. You don't go by last time.” She does up his top button. “He's been about six different people. So've I. I've *liked* most of them.”\nYou think about that all the way home. It's about anoraks as well, somehow."
+        },
+        {
+          "text": "Look at the ceiling.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "There's a poster on the ceiling."
+        }
+      ]
+    },
+    "n_landlady": {
+      "label": "The City",
+      "title": "The Wool",
+      "at": "nineteen",
+      "when": "en",
+      "if": "seen.n_first & seen.h_rice",
+      "text": "The bell goes, and the curtain opens, and it's your landlady.\n@stage you ok:amused\nYou look at each other over a table of feathers.\nNobody says anything. Mrs Ok's looking from one of you to the other as if it were the tennis.",
+      "choices": [
+        {
+          "text": "“Good evening. I've come for the wool.”",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 1
+            }
+          },
+          "reply": "Landlady: “So have I,” says your landlady, very quickly.\nMrs Ok sells you both some wool. She takes her time. She asks what *weight*.\nYou go home up the hill together, with a ball each. Your rent doesn't go up that year. It doesn't ever go up again."
+        },
+        {
+          "text": "“The purple one's on offer.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "She looks at you. She looks at the purple one. She puts her handbag down on the feathers.\nLandlady: “How *much* on offer?” she says.\nIn the morning there's a persimmon outside your door, with a ribbon round it."
+        },
+        {
+          "text": "Get behind the curtain.",
+          "effects": {
+            "level": {
+              "t": -2,
+              "e": -2
+            }
+          },
+          "reply": "There's already a man behind the curtain. You nod to one another.\nYou're in there for eleven minutes. He's in shipping. He says that the trick is to *breathe through your mouth*."
+        }
+      ]
+    },
+    "n_shoulder": {
+      "label": "The City",
+      "title": "It Says Shoulders",
+      "at": "nineteen",
+      "when": "en",
+      "if": "seen.n_first",
+      "text": "Ok: “Give me your shoulder,” says Mrs Ok.\n@stage you ok:neutral\nShe's got something the size of a leg of lamb. It's plugged into the wall by a cable like a tow-rope. THE THUNDERER, it says. FOR SHOULDERS.\nOk: “For fifty years people have been laughing at that box,” she says.",
+      "choices": [
+        {
+          "text": "“Turn it *up*.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "The lights go down. So do next door's. You can hear somebody's karaoke stop.\nYour shoulder's been up by your ear since the hospital. It comes down, like a man getting off a ladder. You say a word that you haven't said since school. Mrs Ok says it's the usual one."
+        },
+        {
+          "text": "Shut your eyes.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It isn't your shoulder, for a minute. It's the corridor, and the light on the ceiling, and lying *very still* so that nobody would be worried. You'd been holding that up with your shoulder. You'd no idea.\nOk (soft): “Shoulders,” says Mrs Ok, and gives you the corner of whatever she's knitting, for your face."
+        },
+        {
+          "text": "“Is it meant to be *smoking*?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Ok (surprised): “*No*,” says Mrs Ok. She has the window open, and it's out, and there's a splash, and somebody below says something about his soup.\nYou've got hold of each other's arms. She's got a laugh like a drain. The next one's in its box already. She's got four hundred of them."
+        }
+      ]
+    },
+    "n_refund": {
+      "label": "The City",
+      "title": "In a Sock",
+      "at": "nineteen",
+      "when": "en",
+      "if": "seen.n_first",
+      "text": "A man wants his money back.\n@stage you ok:guarded\nHe won't say what for. He's put it on the counter, in a sock.\nMan: “It doesn't *go*,” he whispers. There are four people in the shop, and they've all stopped reading.",
+      "choices": [
+        {
+          "text": "“HAVE YOU TRIED THE BATTERIES?”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "He shuts his eyes. He turns the sock round. There's a small click.\nIt goes. It goes along the counter, and off the end of the counter, and under the shelves, and one after another four strangers lift their feet."
+        },
+        {
+          "text": "“May I?” Read him the instructions, in your station voice.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "“*Please hold firmly,*” you say. “*Please stand clear. This product will be calling at: low, medium and high.*”\nMan: There's quite a long silence. “I didn't know it *went* to high,” he says, in a different voice. He takes it home. Three people buy one."
+        },
+        {
+          "text": "Be very interested in a feather.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's a good feather. You know all about it, by the end.\nOk: “Thank you,” says Mrs Ok, when he's gone, without any expression at all. “You were a rock.”"
+        }
+      ]
+    },
+    "b_key": {
+      "label": "The City",
+      "title": "Which Key?",
+      "at": "bath",
+      "often": 5,
+      "text": "Woman: “Which key?” says the woman at the desk.\n@stage you\nThere are blue ones on the left and red ones on the right. She looks up. She looks for a while.\n[if lead.t >= 20] Her hand goes to the blue ones. It stops there.\n[if lead.e >= 20] Her hand goes to the red ones. It stops there.\n[if lead.t < 20 & lead.e < 20] Her hand goes to the blue ones, and then to the red ones, and then to her tea.",
+      "choices": [
+        {
+          "text": "Take the nearest. “It's a *locker*.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It is a locker. There's a T-shirt and a pair of shorts in it, the colour of a carrot.\nEverybody on the other side of the door's wearing the same ones. It's ninety people in carrot. You couldn't say *which* anybody was, if they paid you."
+        },
+        {
+          "text": "“Is there another one?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "She thinks. She opens a drawer that sticks. She gets out a green one, and blows on it.\nWoman: “Family room,” she says. “It's got its own bath. There's a *window*.” She puts it in your hand. “I've been here for twenty years, and nobody's ever asked.”"
+        },
+        {
+          "text": "“Which one's quieter?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Woman: “Neither,” she says. Then she looks at you properly. “There's a corner. Behind the salt room. I have my lunch there.” She draws you a map on the back of a ticket.\nThere's a cushion there, when you find it. There's half a packet of crackers, with a note. *Help yourself.*"
+        }
+      ]
+    },
+    "b_eggs": {
+      "label": "The City",
+      "title": "Mrs Gu's Eggs",
+      "at": "bath",
+      "often": 4,
+      "text": "You're lying on a warm floor, with a towel folded round your head like a sheep. So is everyone.\n@stage you gu:neutral\nSomebody breaks an egg on your forehead.\nGu (amused): “That's a good *hard* one,” says the woman on the next mat, and starts to peel it. She means your head. She's about eighty. She's got a bag of thirty.",
+      "choices": [
+        {
+          "text": "Take an egg. Break it on hers.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Ninety people stop fanning themselves.\nGu (surprised): There's a bit of shell in her eyebrow. She doesn't move.\nGu (warm): “*Finally*,” says Mrs Gu. “Thirty years I've been coming here.” You get through eleven between you.",
+          "gets": [
+            "sheep"
+          ],
+          "set": [
+            "egg"
+          ]
+        },
+        {
+          "text": "The forehead, not the top. Bring your head to the egg.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "She puts the next one up in front of you. You go and *get* it. It breaks like a bell.\nGu (surprised): “Who *taught* you that?” says Mrs Gu. You say the government. She's got out her salt, the good salt, in the little tin. She doesn't give that to anybody.",
+          "if": "knows_egg",
+          "gets": [
+            "sheep"
+          ],
+          "set": [
+            "egg"
+          ]
+        },
+        {
+          "text": "Peel it for her.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You do it in two pieces. You've always been able to. You'd forgotten that you could.\nGu (soft): “My husband did that,” she says. She eats it, looking at the television. After a while she moves her mat over, so that it's touching yours. She doesn't say anything about it.",
+          "gets": [
+            "sheep"
+          ],
+          "set": [
+            "egg"
+          ]
+        },
+        {
+          "text": "Pretend to be asleep.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "She breaks another one on you. She breaks four more.\nGu (neutral): “I know you're *in* there,” says Mrs Gu.",
+          "gets": [
+            "sheep"
+          ],
+          "set": [
+            "egg"
+          ]
+        }
+      ]
+    },
+    "b_glass": {
+      "label": "The City",
+      "title": "Ninety Degrees",
+      "at": "bath",
+      "when": "de",
+      "text": "There's a room at ninety degrees, with an egg-timer in it. There's a man in there who's been in since the last egg-timer.\n@stage you\nMan: “*Shut the door*,” he says.\nHe's lobster from the neck up. He looks at you. He turns the timer over.",
+      "choices": [
+        {
+          "text": "Sit down opposite. Look at him.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "At minute nineteen he goes out on his hands and knees. You go at minute nineteen, and one second.\nYou lie next to each other on the tiles, like two fish on a slab. After a time a hand comes over, and shakes yours.",
+          "odds": "both",
+          "miss": {
+            "reply": "You last four minutes. He carries you out under one arm, like a newspaper.\nHe sits you against the wall, and gives you his rice drink, and holds the cup. “*Four*,” he says. “I did *two*, my first time.”",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Straight out again, and into the cold pool.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "There are steps. You don't use the steps.\nYou come up shouting, and an entire school of retired policemen gives you a mark out of ten."
+        },
+        {
+          "text": "“What are you sweating out?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Man: “My brother-in-law,” he says.\nIt's a long story. There's a *field* in it. You have to go out twice for water. By the time that he's got to the end, he's decided to ring him."
+        }
+      ]
+    },
+    "b_night": {
+      "label": "The City",
+      "title": "The Warm Floor",
+      "at": "bath",
+      "when": "n",
+      "text": "It's three in the morning. There are ninety people asleep on one floor. One of them's asleep on you.\n@stage you\nIt's a man of about sixty. He's got his cheek on your arm, and he's smiling. You've never seen him before in your life.",
+      "choices": [
+        {
+          "text": "Stay exactly where you are.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "By four you can't feel your hand. By five you've stopped missing it.\nHe wakes up at six. He looks at you. He looks at the arm. He gets up on his knees and bows, not to you, but to the *arm*, and goes to work."
+        },
+        {
+          "text": "Roll him gently on to the next one.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "He goes. The next one murmurs, and rolls, and *he* goes.\nIt moves off across the floor in the dark like a wave. In the morning there's a woman by the far wall with him tucked under her chin. They're both very well rested."
+        },
+        {
+          "text": "Go back to sleep.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "It's been a long time since anybody's slept on you. You find out that you can sleep under it.\nIt's the first night since the hospital that no one's been checking you're all right. You wake up all right."
+        }
+      ]
+    },
+    "wl_party": {
+      "label": "The City",
+      "title": "The Smallest One",
+      "at": "wall",
+      "when": "de",
+      "text": "It's somebody's birthday. There are nine eight-year-olds on the wall, and Taeo's at the top, with a cake.\n@stage you taeo:amused\nThere's one left at the bottom. She's got a helmet on like a bowl.\nGirl: “I *can't*,” she says, to the wall.",
+      "choices": [
+        {
+          "text": "“Watch this.” Go up it like a cat.",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "taeo": 1
+            }
+          },
+          "reply": "You go up. You touch the cake. You come down, and you're not even out of breath.\nGirl: “I can do that *faster*,” she says, and does.",
+          "odds": "t",
+          "miss": {
+            "reply": "You go up like a cat. You come down like a cat that's been *thrown*. You're on your back on the mat, under a small face in a big helmet.\nGirl: “It's all *legs*,” she tells you, and goes up to show you how.",
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              },
+              "bond": {
+                "taeo": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "“I know. Which foot can't you do it with?”",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "taeo": 2
+            }
+          },
+          "reply": "She thinks. She shows you. It's the left. “What about if you can't do it with the *right*?” you say. So she tries that. She can't do it with that one all the way up.\nTaeo (soft): From the top, Taeo looks down at you, over the cake. He's got icing on his chin. He's gone rather quiet."
+        },
+        {
+          "text": "Eat the crisps.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You eat the crisps. They're the ones shaped like octopus.\nBy the time that anybody's sorted it out, she's been sitting next to you for ten minutes. “I like the *legs* best,” she says."
+        }
+      ]
+    },
+    "wl_rope": {
+      "label": "The City",
+      "title": "Come Off It",
+      "at": "wall",
+      "when": "e",
+      "text": "@stage you taeo:neutral\nYou're eleven metres up, and it's shut. Taeo's on the other end of the rope, with his feet against the wall.\nTaeo: “Now come off it,” he says.\nHe means *let go*. He says you hold on as if somebody were going to take it back.",
+      "choices": [
+        {
+          "text": "Let go.",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "taeo": 2
+            }
+          },
+          "reply": "You go. There's half a second that belongs to no one.\nTaeo (amused): Then the rope has you, and you're swinging about over Mullae like a lamp, and it's *you* that's making that noise. “AGAIN,” you shout. He's got you there till ten."
+        },
+        {
+          "text": "“Have you got me?”",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "taeo": 3
+            }
+          },
+          "reply": "Taeo (warm): “I've got you.”\n“Say it again.”\nTaeo (soft): “I've got you,” says Taeo. You ask four times. He says it each time as if it were the first. You take one finger off, and then the next one. You could draw every one of them, now."
+        },
+        {
+          "text": "Climb down.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Taeo: “That's all right,” says Taeo. He winds in the rope behind you, all the way down, at exactly your speed. It's never once been slack."
+        }
+      ]
+    },
+    "mk_radish": {
+      "label": "The City",
+      "title": "The Radish War",
+      "at": "market",
+      "when": "d",
+      "text": "Mum's at war with the stall across the way. It's about radish. It's always been about radish.\n@stage you mum:guarded\nThey've got a megaphone. They got it on Tuesday.\nMum: “*Ours* is *fermented*,” says Mum, to the megaphone, from forty feet.",
+      "choices": [
+        {
+          "text": "Stand on a crate, and do the announcement.",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "mum": 2
+            }
+          },
+          "reply": "“*This stop is: RADISH,*” you say, in the voice. “*Radish. The doors are on your left.*”\nMum (amused): The whole street turns left. She sells out by two. She doesn't thank you. She tells every single customer, though. “That one's *mine*,” she says.",
+          "pay": 12000
+        },
+        {
+          "text": "Go over there, buy some of theirs, and come back.",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "mum": 3
+            }
+          },
+          "reply": "She watches you chew.\n“It's all right,” you say. “It hasn't got any *story* to it.”\nMum (soft): She turns away, and does something to the lids. “It's the water,” she says after a bit. “I use the well at the back. Your grandmother showed me.” You'd never known that there was a well."
+        },
+        {
+          "text": "Get down behind the cabbages.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It's nice down there. It's how it was when you were six.\nMum (neutral): She drops a rice cake over the edge without looking down. She's been running this war for thirty years. She knows where everybody *is*."
+        }
+      ]
+    },
+    "mk_who": {
+      "label": "The City",
+      "title": "This Is My",
+      "at": "market",
+      "when": "de",
+      "text": "@stage you mum:neutral\nThere's a new customer. She's got a good handbag, and she's looking at you.\nMum: “This is my,” says Mum.\nIt's a perfectly good sentence. She's got to the end of it, and there's nothing there. She's holding a box of spinach out over the gap.",
+      "choices": [
+        {
+          "text": "“Your *what*?” you say.",
+          "effects": {
+            "level": {
+              "t": 2
+            },
+            "bond": {
+              "mum": 2
+            }
+          },
+          "reply": "Mum (guarded): She looks you up, and she looks you down.\nMum (amused): “My *Garam*,” she says to the woman. “I've only got the one. Do you want the spinach, or don't you?”\nThe woman does. She has two."
+        },
+        {
+          "text": "Put your arm through hers.",
+          "effects": {
+            "level": {
+              "e": 2
+            },
+            "bond": {
+              "mum": 3
+            }
+          },
+          "reply": "It isn't something you do, the two of you. She goes stiff as a broom.\nMum (soft): Then she shifts the spinach to the other hand, so that there's room for it. “*This one*,” she says to the woman. As if there'd been a long line, and she'd picked."
+        },
+        {
+          "text": "Get very busy with the lids.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Mum: “*Staff*,” says Mum.\nNeither of you says anything about it. You do every lid on the stall. There are forty."
+        }
+      ]
+    },
+    "cl_lift": {
+      "label": "The City",
+      "title": "From One to Five",
+      "at": "clinic",
+      "when": "d",
+      "text": "The lift at Onsaem won't shut its doors till you've told it how you are, from one to five.\n@stage you\nThere are four people in it already. They've all said four.\n*And you?* says the lift.",
+      "choices": [
+        {
+          "text": "“Nineteen.”",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "*Thank you,* says the lift. *That isn't one of the numbers.* It shuts, and goes up, and up, and opens on nineteen.\nThere's nothing on nineteen. There's a view, and a chair. You all go and look at it. You hadn't any of you known that it was there."
+        },
+        {
+          "text": "Tell it.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "You tell it. It takes four minutes, and the doors stay open the whole time. People in the lobby have stopped to listen.\nMan: “Same,” says a man at the back, when you've finished. Somebody gives him a tissue. *Thank you,* says the lift. It sounds different. *I've put four.*"
+        },
+        {
+          "text": "“Four.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "*Everybody's four today,* says the lift. *Isn't that nice?*"
+        }
+      ]
+    },
+    "pr_heron": {
+      "label": "The City",
+      "title": "Terms",
+      "at": "pier",
+      "when": "de",
+      "text": "@stage you nine:guarded\nNine: “He's on the *wheelhouse*,” says Nine. She's got a mop.\nYou look up. The heron looks down, first with one eye, and then with the other.\nNine: “Three years,” she says. “I've tried everything but *talking*.”",
+      "choices": [
+        {
+          "text": "Take the mop. Go up the ladder.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "You get to the top. You look at each other, at about a foot.\nIt isn't afraid of you. It isn't afraid of anything. It leans over, and takes the mop, and drops it in the river.\nNine (amused): “*Well*,” says Nine, from the bottom of the ladder. “That's how it went with me.”"
+        },
+        {
+          "text": "Sit down on the deck, and look at the river.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Nine sits down as well. Nobody mentions the roof.\nNine (soft): After about an hour there's a sort of folding noise. It's on the rail, next to her elbow, looking at the river too. She doesn't turn her head. “Don't *say* anything,” says Nine, out of the corner of her mouth. She's shining."
+        },
+        {
+          "text": "“What's his name?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Nine (surprised): “He hasn't got a —” says Nine. She stops. She looks up at him for a long time.\nNine (soft): “*Ten*,” she says.\nThe heron shakes itself, all the way down, and settles. It's on the crew list now. It gets a fish on Fridays.",
+          "if": "knows_heron"
+        },
+        {
+          "text": "Go and see to the kettle.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "You make the tea. You take a long time over it. You can hear mopping, and swearing, and wings.\nWhen you come out, only one of them's wet."
+        }
+      ]
+    },
+    "x_umbrella": {
+      "label": "The City",
+      "title": "One Umbrella",
+      "at": [
+        "park",
+        "seongsu",
+        "hongdae",
+        "euljiro"
+      ],
+      "when": "de",
+      "text": "It's raining the way that it does now: all at once, and from the side.\n@stage you\nThere's a woman in a doorway with a cello. There's you, with an umbrella. It's a small umbrella.",
+      "choices": [
+        {
+          "text": "Give it to the cello. Run.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "“*GO*,” you shout, and the three of you go, the cello in the middle, under cover, like the president.\nYou're wet to the bone, all the way in. She's laughing so much that she can't find her key."
+        },
+        {
+          "text": "Wait in the doorway with her till it stops.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It doesn't stop. She gets the cello out, in the end, because it's there.\nShe plays something that sounds like the rain, but on purpose. People go by with their coats over their heads, and slow down. It's twenty minutes before you notice that it's stopped."
+        },
+        {
+          "text": "Put it up, and walk on.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It blows inside out at the corner. You walk home under it anyway, in the shape of a cup."
+        }
+      ]
+    },
+    "x_poster": {
+      "label": "The City",
+      "title": "The Poster Reads You",
+      "at": [
+        "mall",
+        "euljiro",
+        "hongdae"
+      ],
+      "text": "The posters read you as you go by. It's the law. It's for your convenience.\n@stage you\n[if lead.t >= 15] This one looks you up and down, and sells you a razor. It's got a *motor*. A man on a mountain shaves with it, for some reason, at dawn.\n[if lead.e >= 15] This one looks you up and down, and sells you a cream. It's for being looked at. A woman puts it on in a field.\n[if corner.low] This one looks you up and down, and goes blank. *YOUR AD HERE,* it says.\n[if !corner.low & lead.t < 15 & lead.e < 15] This one looks you up and down. It starts to be a razor. It starts to be a cream. A man on a mountain puts cream on a razor, and looks frightened.",
+      "choices": [
+        {
+          "text": "Walk past it again. And again. Faster.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "Razor. Cream. Razor. Cream. A crowd's collected. At the ninth go there's a bang, and it's a picture of a goat.\nThey can't get it to stop being a goat. It's still there. Everybody's very fond of it."
+        },
+        {
+          "text": "Read the small print, right to the end.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It's four thousand words. No one's ever stood there for so long. Near the bottom it stops being small print.\n*If you've got this far,* it says, *my name's Yuri, I write these, I'm on the fourteenth floor, and I've got a cold.* You leave her some lemons at the desk."
+        },
+        {
+          "text": "Put your hood up.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It can't read you now. It shows you a picture of a hood."
+        }
+      ]
+    },
+    "x_survey": {
+      "label": "The City",
+      "title": "Four Minutes of Your Time",
+      "at": [
+        "mall",
+        "seongsu",
+        "hongdae",
+        "park"
+      ],
+      "when": "d",
+      "text": "There's a small robot in your way. It's got a clipboard painted on.\n@stage you\n*Have you got four minutes,* it says, *to talk about gum?*\nIt's been here since the spring. No one's ever had four minutes. You can see it in how it's standing.",
+      "choices": [
+        {
+          "text": "Pick it up, and put it on a wall.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It's lighter than it looks. *Oh,* it says. *Oh! You can see the RIVER from here.*\nWhen you come back it's still up there. It's stopped asking about gum. It's telling people about the river."
+        },
+        {
+          "text": "“Go on, then.”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "There are thirty questions. You answer all of them properly. You hadn't known that you'd got so much to say about gum.\n*Thank you,* it says at the end, and its little light goes out, and comes on again. *That's all I had. What do people DO now?* You go and look at the ducks."
+        },
+        {
+          "text": "Go round it.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "It turns round, to follow you. *Three minutes,* it says. Then, a bit further off: *Two?*"
+        }
+      ]
+    },
+    "x_wallet": {
+      "label": "The City",
+      "title": "Four Hundred Thousand Won",
+      "at": [
+        "park",
+        "mall",
+        "hongdae",
+        "euljiro"
+      ],
+      "when": "en",
+      "text": "There's a wallet on the ground. It's fat.\n@stage you\nYou look inside. There's four hundred thousand won, a photo of a horse, and a card. The card's got an address on it. It's in Itaewon. It's up a lot of steps.",
+      "choices": [
+        {
+          "text": "Run it round there now.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "A hundred and forty steps. The door's opened by a man who's got every cushion in the house on the floor.\nHe hugs you so hard that your feet come off the ground. He gives you some of the money, and he shows you the *horse*. It's his. It's on the roof. That's a whole other story.",
+          "pay": 25000
+        },
+        {
+          "text": "Sit down next to where it was, and wait.",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "It's an hour. Then there's a man coming along bent double, with a torch, saying “*No. No. No.*”\n“Here,” you say.\nHe sits down on the kerb next to you, all in one go. He buys you soup. He tells you about the horse. You've still got the soup spoon.",
+          "pay": 12000
+        },
+        {
+          "text": "Keep forty of it, and hand in the rest.",
+          "effects": {
+            "level": {
+              "t": -2,
+              "e": -2
+            }
+          },
+          "reply": "The policeman counts it. He looks at the horse. He looks at you.\n“Is this *everything*?” he says. You say yes. It buys you a very nice lunch. It tastes of horse.",
+          "pay": 40000
+        }
+      ]
     }
+  },
+  "city": {
+    "places": [
+      {
+        "id": "home",
+        "name": "Home",
+        "area": "Haebangchon, the third floor",
+        "pin": [
+          500,
+          300
+        ],
+        "bg": {
+          "d": "flat_day",
+          "e": "flat",
+          "n": "flat"
+        },
+        "open": "den",
+        "who": [
+          {
+            "who": "taeo",
+            "expression": "neutral",
+            "when": "e"
+          }
+        ],
+        "about": "A floor to lie on, a computer that's older than the kettle, and a hill to carry things up.",
+        "quiet": [
+          "The fridge hums. The list on it has a new coffee ring.",
+          "Nobody's in. You say hello anyway, to see how it sounds this week.",
+          "It's raining on the roof next door, and not on yours. That's the hill for you."
+        ]
+      },
+      {
+        "id": "mall",
+        "name": "The Mall",
+        "area": "Dongdaemun, eleven floors",
+        "pin": [
+          690,
+          100
+        ],
+        "bg": "mall",
+        "open": "den",
+        "who": [
+          {
+            "who": "nari",
+            "expression": "neutral",
+            "when": "de",
+            "if": "seen.w4_stall"
+          }
+        ],
+        "about": "It's never shut. The Printer's on nine, there are claw machines on two, and there's a woman with a needle in the basement.",
+        "quiet": [
+          "Eleven floors of escalators, and one man asleep on the longest.",
+          "They're playing a song you know, on pan pipes, to make you buy a coat.",
+          "A voice says that a small boy in green is waiting at the information desk. He's been waiting since August. You think he works there."
+        ]
+      },
+      {
+        "id": "euljiro",
+        "name": "Euljiro",
+        "area": "Lathes by day, beer by night",
+        "pin": [
+          500,
+          80
+        ],
+        "bg": "euljiro",
+        "open": "den",
+        "about": "Your booth, a street of sparks, and Musoe behind its chains. After six they put the plastic tables out.",
+        "quiet": [
+          "Somebody's welding with the door open. The whole street has a shadow, and then hasn't.",
+          "The scooters come through sideways. You've learned to come through sideways too.",
+          "There's a smell of hot metal and dried squid. You find that you've missed it."
+        ]
+      },
+      {
+        "id": "seongsu",
+        "name": "Seongsu",
+        "area": "Red brick, and coffee",
+        "pin": [
+          890,
+          260
+        ],
+        "bg": "seongsu",
+        "open": "de",
+        "about": "They used to make shoes here. Now they make coffee, in the same rooms, at the same price. Dahong's behind the florist.",
+        "quiet": [
+          "There's a queue. You ask what it's for. Nobody in it knows.",
+          "A café with no sign, no menu and no chairs has closed, says a note on the wall. You're sorry to have missed it.",
+          "Somebody's photographing a croissant. The croissant's had its hair done."
+        ]
+      },
+      {
+        "id": "hongdae",
+        "name": "Hongdae",
+        "area": "Noise, mostly students",
+        "pin": [
+          270,
+          180
+        ],
+        "bg": "hongdae",
+        "open": "den",
+        "who": [
+          {
+            "who": "bada",
+            "expression": "amused",
+            "when": "en",
+            "if": "seen.hd_busk"
+          }
+        ],
+        "about": "Three buskers a corner. Zero's in the wall, behind its little doors. There are singing booths the size of a wardrobe.",
+        "quiet": [
+          "Two buskers on one corner are playing two songs. They've agreed on a key.",
+          "A student gives you a leaflet for a play about a chair. You've been in worse.",
+          "Everybody here's twenty. You were twenty. It looks louder from this side."
+        ]
+      },
+      {
+        "id": "park",
+        "name": "The River Park",
+        "area": "Mangwon, all along the water",
+        "pin": [
+          130,
+          420
+        ],
+        "bg": {
+          "d": "park",
+          "e": "bank",
+          "n": "park_night"
+        },
+        "open": "den",
+        "about": "Grass, kites, and a shop that'll cook your noodles. You can run, or you can sit.",
+        "quiet": [
+          "The river goes by, brown and slow, with somewhere to be by spring.",
+          "A heron stands in the shallows, being a post.",
+          "Somebody's asleep under a kite. The kite's still up."
+        ]
+      },
+      {
+        "id": "gym",
+        "name": "The Gym",
+        "area": "Huam-dong, under the hill",
+        "pin": [
+          330,
+          330
+        ],
+        "bg": "gym",
+        "open": "den",
+        "about": "₩5,000 a go. There's a poster: *LIFT IT, that's quick. HOLD IT, that's long. ROW, that's both.*",
+        "quiet": [
+          "Somebody's left ninety kilos on the floor, the way you'd leave a sock.",
+          "The mirrors go all the way round. There are forty of you, and they all look away at once.",
+          "The music's a hundred and forty beats a minute. So's the man on the bicycle."
+        ]
+      },
+      {
+        "id": "bath",
+        "name": "The Baths",
+        "area": "Yongsan, by the station",
+        "pin": [
+          430,
+          470
+        ],
+        "bg": "bath",
+        "open": "den",
+        "who": [
+          {
+            "who": "gu",
+            "expression": "warm",
+            "when": "de",
+            "if": "seen.b_eggs"
+          }
+        ],
+        "about": "Hot rooms, cold pools and one big warm floor. Everybody's in the same carrot-coloured T-shirt. ₩6,000.",
+        "quiet": [
+          "Ninety people are lying on a warm floor, not doing anything, with great skill.",
+          "The television's on with the sound off. Everybody's following it.",
+          "A child goes past with a towel on its head like a sheep. So does its grandfather."
+        ]
+      },
+      {
+        "id": "nineteen",
+        "name": "Nineteen",
+        "area": "Itaewon, up one flight",
+        "pin": [
+          650,
+          345
+        ],
+        "bg": "nineteen",
+        "open": "en",
+        "who": [
+          {
+            "who": "ok",
+            "expression": "neutral"
+          }
+        ],
+        "about": "Adults only. There's a curtain, then another curtain, then Mrs Ok with her knitting. It opens at six.",
+        "quiet": [
+          "Mrs Ok's counting stitches. She holds up one needle, to say that she's seen you.",
+          "Somebody's reading the back of a box, very slowly, with their lips moving.",
+          "The radio's on low. It's the farming news. She never misses it."
+        ]
+      },
+      {
+        "id": "club",
+        "name": "Phase",
+        "area": "Itaewon, down two flights",
+        "pin": [
+          650,
+          500
+        ],
+        "bg": "club",
+        "open": "n",
+        "who": [
+          {
+            "who": "bada",
+            "expression": "warm",
+            "if": "seen.p_grass"
+          },
+          {
+            "who": "dori",
+            "expression": "neutral",
+            "if": "seen.c_door"
+          }
+        ],
+        "about": "Two floors and a staircase. The door at the top reads your T. The one at the bottom reads your E. Nobody reads the stairs.",
+        "quiet": [
+          "You can feel the bass in the implant. It's like being rung up by a whale.",
+          "Somebody's lost a shoe. Somebody else has got three.",
+          "It's so loud that everyone's being honest."
+        ]
+      },
+      {
+        "id": "wall",
+        "name": "Taeo's Wall",
+        "area": "Mullae, an old metalworks",
+        "pin": [
+          150,
+          725
+        ],
+        "bg": "wall",
+        "open": "de",
+        "if": "seen.w4_wall",
+        "who": [
+          {
+            "who": "taeo",
+            "expression": "warm"
+          }
+        ],
+        "about": "Fourteen metres of plywood, and Taeo at the bottom, telling somebody that it's *all legs*.",
+        "quiet": [
+          "There's chalk in the air, and a small girl upside down in it.",
+          "Someone's done the green one in sandals. It's all anyone's talking about."
+        ]
+      },
+      {
+        "id": "market",
+        "name": "Mum's Market",
+        "area": "Mangwon, all one street",
+        "pin": [
+          90,
+          265
+        ],
+        "bg": "market",
+        "open": "de",
+        "if": "seen.w6_table",
+        "who": [
+          {
+            "who": "mum",
+            "expression": "neutral"
+          }
+        ],
+        "about": "Forty kinds of side dish, and what everybody's knees are doing. There's bingo upstairs in the evening.",
+        "quiet": [
+          "Mum's explaining radish to a man who only wanted the time.",
+          "Everybody here's known you since you were a bump. They look at you as if you might be another one."
+        ]
+      },
+      {
+        "id": "clinic",
+        "name": "Onsaem",
+        "area": "Yeouido, the ninth floor",
+        "pin": [
+          270,
+          600
+        ],
+        "bg": "clinic",
+        "open": "d",
+        "who": [
+          {
+            "who": "baek",
+            "expression": "neutral"
+          }
+        ],
+        "about": "They'll pay you to fill in a form. Dr Baek has eleven minutes between patients, and eats lunch in nine of them.",
+        "quiet": [
+          "The lift asks how you are. You've started lying to it.",
+          "There's a new painting of a mountain in the lobby. If you stand still, it asks you to rate it."
+        ]
+      },
+      {
+        "id": "pier",
+        "name": "Nine's Ferry",
+        "area": "Yeouinaru pier",
+        "pin": [
+          420,
+          690
+        ],
+        "bg": "pier",
+        "open": "de",
+        "if": "seen.w10_deck",
+        "who": [
+          {
+            "who": "nine",
+            "expression": "warm"
+          }
+        ],
+        "about": "She isn't supposed to talk to you. She's got the kettle on.",
+        "quiet": [
+          "The heron's on the roof of the wheelhouse. Nobody's mentioning it."
+        ]
+      }
+    ],
+    "acts": [
+      {
+        "id": "floor",
+        "at": "home",
+        "when": "den",
+        "name": "Lie on the floor for a bit",
+        "note": "Nothing happens. It's good for you.",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "You lie on the floor. After a while it stops being the floor, and starts being where you are.",
+          "You sleep for three hours with your mouth open. Somebody's put a coat over you.",
+          "You look at the ceiling. There's a stain on it like Jeju Island. You've been twice, by now."
+        ]
+      },
+      {
+        "id": "claw",
+        "at": "mall",
+        "when": "den",
+        "name": "The claw machine",
+        "note": "It's never let go of anything willingly.",
+        "cost": 2000,
+        "quick": true,
+        "game": "claw",
+        "grades": [
+          {
+            "at": 0,
+            "lines": [
+              "It takes hold of a frog, lifts it, thinks better of it, and puts it back.",
+              "It closes on nothing, very gently, like a man in love.",
+              "It gets it as far as the edge. You make a noise that brings a security guard."
+            ]
+          },
+          {
+            "at": 1,
+            "lines": [
+              "It drops. You've won. Nobody's looking. You've *won*.",
+              "Out it comes, upside down. A small child applauds, bitterly."
+            ],
+            "prizes": [
+              "froghat",
+              "frog",
+              "ring",
+              "cabbage"
+            ],
+            "counts": "claw_won"
+          }
+        ]
+      },
+      {
+        "id": "booth",
+        "at": "mall",
+        "when": "den",
+        "name": "Four photos, ₩4,000",
+        "note": "You've got three seconds between each.",
+        "cost": 4000,
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "Flash. Flash. Flash. Flash. It's four different people, and they all look pleased to be out.",
+          "You blink in the first, laugh in the second, and look straight at it in the third. In the fourth there's somebody else's elbow.",
+          "The machine asks if you'd like it to make you look more like yourself. You press *no*. You're quite pleased with that."
+        ]
+      },
+      {
+        "id": "hof",
+        "at": "euljiro",
+        "when": "en",
+        "name": "A beer, at somebody else's table",
+        "note": "All the tables are somebody else's.",
+        "cost": 9000,
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "Four people from a printing firm move up. By ten o'clock you know which one's leaving, and she doesn't.",
+          "You're taught a song about a bridge. It has eleven verses, and somebody dies in most of them.",
+          "“To the *drain*,” says a plumber, standing up. Everybody stands up. It's been a big week for the drain."
+        ]
+      },
+      {
+        "id": "coffee",
+        "at": "seongsu",
+        "when": "de",
+        "name": "One long coffee",
+        "note": "₩7,000, and as long as you like.",
+        "cost": 7000,
+        "effects": {
+          "level": {
+            "e": 2
+          }
+        },
+        "lines": [
+          "You make it last two hours. You read the whole of the sugar packet, and then you don't read anything.",
+          "There's a leaf on the top of it. You drink round the leaf until it's a very small leaf.",
+          "Rain on the skylight. Someone's pen. You don't notice that you've stopped waiting for something."
+        ]
+      },
+      {
+        "id": "sing",
+        "at": "hongdae",
+        "when": "den",
+        "name": "Three songs in a booth",
+        "note": "₩3,000. Nobody can hear. Everybody can hear.",
+        "cost": 3000,
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "You start it where you used to start it. You finish it somewhere else entirely. It gives you ninety-one.",
+          "You sing the one that your mother does the washing-up to. You know all of it. You never learned it.",
+          "It says *EXPLOSIVE*, and gives you thirty-four. You have it printed."
+        ]
+      },
+      {
+        "id": "run",
+        "at": "park",
+        "when": "den",
+        "name": "Run till you can't",
+        "note": "To the bridge, and see.",
+        "effects": {
+          "level": {
+            "t": 2
+          }
+        },
+        "lines": [
+          "You get to the bridge. You were only ever going to the bridge. You go past the bridge.",
+          "Your lungs say one thing, and your legs say another. You go with your legs.",
+          "A man on a bicycle says you've got good knees. You carry that home with you."
+        ]
+      },
+      {
+        "id": "sit",
+        "at": "park",
+        "when": "den",
+        "name": "Watch the river till it's finished",
+        "note": "It takes a while.",
+        "effects": {
+          "level": {
+            "e": 2
+          }
+        },
+        "lines": [
+          "It isn't ever the same bit. You check.",
+          "The light goes along the far bank one window at a time. You watch all of them.",
+          "A leaf comes down from the direction of the mountains. You see it all the way past."
+        ]
+      },
+      {
+        "id": "ramyeon",
+        "at": "park",
+        "when": "den",
+        "name": "Ramyeon off the machine",
+        "note": "₩4,500. You press the button and it boils in front of you.",
+        "cost": 4500,
+        "quick": true,
+        "lines": [
+          "It's too hot. You eat it anyway, going *hah*, like everyone else on the grass.",
+          "The egg goes in at the end. You've got opinions about the egg. So has the man behind you.",
+          "You drink the last of it out of the foil. The river smells of river. It's the best thing you've ever eaten, again."
+        ]
+      },
+      {
+        "id": "lift",
+        "at": "gym",
+        "when": "den",
+        "name": "Pick up something heavy",
+        "note": "Deadlifts. Quick.",
+        "cost": 5000,
+        "game": "tape",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1
+              }
+            },
+            "lines": [
+              "It doesn't move. You do, slightly. Everybody pretends to look at their water."
+            ]
+          },
+          {
+            "at": 2,
+            "effects": {
+              "level": {
+                "t": 2
+              }
+            },
+            "lines": [
+              "It comes up. It's got no business coming up. You put it down again before it notices.",
+              "Eighty kilos. In spring you had help with a kettle."
+            ]
+          },
+          {
+            "at": 3,
+            "effects": {
+              "level": {
+                "t": 3
+              }
+            },
+            "lines": [
+              "Up it goes. Somebody at the back says “*Oh*.” It might have been you.",
+              "You hold it a second longer than you need to, for the forty people in the mirror."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bag",
+        "at": "gym",
+        "when": "den",
+        "name": "Hit the bag",
+        "note": "On the beat. Quick.",
+        "cost": 5000,
+        "game": "beat",
+        "style": "quick",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1
+              }
+            },
+            "lines": [
+              "The bag swings back, and hits you. You both stand there and think about it."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "t": 2
+              }
+            },
+            "lines": [
+              "You don't know who it is that you're hitting. It's a relief that it isn't anybody."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "t": 3
+              }
+            },
+            "lines": [
+              "There's a minute when you and the bag and the song are the same thing. Then the song ends, and it's a bag."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "yoga",
+        "at": "gym",
+        "when": "den",
+        "name": "Hold it, and breathe",
+        "note": "Yoga, by the window. Long.",
+        "cost": 5000,
+        "game": "beat",
+        "style": "long",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "e": 1
+              }
+            },
+            "lines": [
+              "You fall out of the tree. A man of seventy, on one leg, says it's a good fall."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "e": 2
+              }
+            },
+            "lines": [
+              "“And let that go,” says the teacher. You didn't know you had it. You let it go.",
+              "You breathe out for longer than you'd have thought there was."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "e": 3
+              }
+            },
+            "lines": [
+              "Nothing moves for five breaths. It's the hardest thing you've ever done, and nobody could have seen you do it."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch",
+        "at": "gym",
+        "when": "den",
+        "name": "Stretch till the song's over",
+        "note": "Long. It's a long song.",
+        "cost": 5000,
+        "effects": {
+          "level": {
+            "e": 2
+          }
+        },
+        "lines": [
+          "Your hands get as far as your shins. By the last verse they've met your feet. Nobody's introduced them for years.",
+          "Something in your hip opens, like a drawer. There's a feeling in it from about 2041."
+        ]
+      },
+      {
+        "id": "row",
+        "at": "gym",
+        "when": "den",
+        "name": "Row to Incheon",
+        "note": "Both. It's twenty-eight kilometres. You needn't get there.",
+        "cost": 5000,
+        "game": "beat",
+        "style": "both",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            },
+            "lines": [
+              "You get as far as Yeouido, says the screen, and hit a bridge."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 1
+              }
+            },
+            "lines": [
+              "Pull, and let it run. Pull, and let it run. You stop counting somewhere round Gimpo."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 2
+              }
+            },
+            "lines": [
+              "You row off the end of the river. The screen doesn't know what comes next, and goes blue. You keep going."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "treadmill",
+        "at": "gym",
+        "when": "den",
+        "name": "Walk, and look at your phone",
+        "note": "Forty minutes will go by.",
+        "cost": 5000,
+        "effects": {
+          "level": {
+            "t": -1,
+            "e": -1
+          }
+        },
+        "lines": [
+          "Forty minutes go by. You've walked two miles, and read what eleven strangers think of a bridge.",
+          "When you get off, the floor keeps going. You haven't been anywhere, and you're tired from it."
+        ]
+      },
+      {
+        "id": "kiln",
+        "at": "bath",
+        "when": "den",
+        "name": "The hot clay room",
+        "note": "₩6,000. You sit there until you're soup.",
+        "cost": 6000,
+        "effects": {
+          "level": {
+            "e": 2
+          }
+        },
+        "lines": [
+          "At first it's unbearable. Then it's you that's hot, and the room's about right.",
+          "Everything that you were holding comes out through your forehead."
+        ]
+      },
+      {
+        "id": "cold",
+        "at": "bath",
+        "when": "den",
+        "name": "The cold pool, all at once",
+        "note": "₩6,000. There are steps. Nobody uses the steps.",
+        "cost": 6000,
+        "effects": {
+          "level": {
+            "t": 2
+          }
+        },
+        "lines": [
+          "You shout. It isn't a word. The whole pool answers it.",
+          "For three seconds you haven't got a name, or a job, or a chart. You've got *skin*."
+        ]
+      },
+      {
+        "id": "sleep",
+        "at": "bath",
+        "when": "n",
+        "name": "Sleep on the floor with everybody",
+        "note": "₩6,000, till six in the morning.",
+        "cost": 6000,
+        "effects": {
+          "level": {
+            "t": 2,
+            "e": 2
+          }
+        },
+        "lines": [
+          "Ninety people breathe in. Ninety people breathe out. You go with them.",
+          "You wake up with a wooden block for a pillow and the print of it on your face, and you've never slept better."
+        ]
+      },
+      {
+        "id": "ask",
+        "at": "nineteen",
+        "when": "en",
+        "name": "Ask Mrs Ok a question",
+        "note": "She's heard it.",
+        "quick": true,
+        "lines": [
+          "“Is there anything people *shouldn't* like?” “Being rushed,” says Mrs Ok. “Everything else is Tuesday.”",
+          "“What sells best?” “Batteries,” she says. She doesn't look up.",
+          "“Do people get embarrassed?” “At the door. By the till they're telling me about their *kitchens*.”",
+          "“What did you do before this?” “Accounts. For the bishop.” She finishes the row. “I meet a lot of the same people.”",
+          "“What if what I like has changed?” “Then you'll need a new list,” she says, and gives you a pencil. It says NINETEEN on it.",
+          "“How do you tell somebody what you want?” “In words, before supper,” says Mrs Ok. “Afterwards you're sleepy, and you'll settle for the quilt.”",
+          "“Does it ever get boring?” She thinks about it honestly. “The *catalogues* do,” she says."
+        ]
+      },
+      {
+        "id": "loud",
+        "at": "club",
+        "when": "n",
+        "name": "The loud floor",
+        "note": "Upstairs. The door wants some T.",
+        "needs": {
+          "t": [
+            40,
+            100
+          ]
+        },
+        "no": "The door upstairs reads your T, and shakes its little red light at you.",
+        "game": "beat",
+        "style": "quick",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1
+              }
+            },
+            "lines": [
+              "You're half a beat behind for an hour. So's the man in front. It turns into a style."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "t": 2
+              }
+            },
+            "lines": [
+              "You jump when the floor does. It's four hundred people agreeing about something."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "t": 3
+              }
+            },
+            "lines": [
+              "Somebody makes a space round you. Then somebody makes it bigger."
+            ],
+            "counts": "danced"
+          }
+        ]
+      },
+      {
+        "id": "slow",
+        "at": "club",
+        "when": "n",
+        "name": "The slow floor",
+        "note": "Downstairs. The door wants some E.",
+        "needs": {
+          "e": [
+            40,
+            100
+          ]
+        },
+        "no": "The door downstairs reads your E, and says it's *ever* so sorry.",
+        "game": "beat",
+        "style": "long",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "e": 1
+              }
+            },
+            "lines": [
+              "You sway. It's mostly the drink of the person next to you."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "e": 2
+              }
+            },
+            "lines": [
+              "Nobody's looking at anybody. It's like being in the sea with your friends."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "e": 3
+              }
+            },
+            "lines": [
+              "You don't dance to it so much as let it finish its sentence. When you open your eyes there are twenty people doing what you're doing."
+            ],
+            "counts": "danced"
+          }
+        ]
+      },
+      {
+        "id": "stairs",
+        "at": "club",
+        "when": "n",
+        "name": "Dance on the stairs",
+        "note": "In between. Nobody reads you here.",
+        "game": "beat",
+        "style": "both",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            },
+            "lines": [
+              "You fall up four steps. Nobody's ever fallen *up*. It gets a round."
+            ]
+          },
+          {
+            "at": 5,
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            },
+            "lines": [
+              "You get the bass through one wall, and the piano through the other. It turns out that they're the same song."
+            ]
+          },
+          {
+            "at": 9,
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 2
+              }
+            },
+            "lines": [
+              "By two o'clock there's nobody on either floor. They're all on the stairs."
+            ],
+            "counts": "danced"
+          }
+        ]
+      },
+      {
+        "id": "climb",
+        "at": "wall",
+        "when": "de",
+        "name": "Climb something",
+        "note": "Taeo picks. He always picks one too hard.",
+        "game": "tape",
+        "grades": [
+          {
+            "at": 0,
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 1
+              }
+            },
+            "lines": [
+              "You come off at the second hold, and lie on the mat looking up at it. “*Good*,” says Taeo. “You were trying.”"
+            ]
+          },
+          {
+            "at": 2,
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 1
+              }
+            },
+            "lines": [
+              "You get to the top with one arm that works. There's a bell up there. You ring it with your head."
+            ]
+          },
+          {
+            "at": 3,
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 2
+              }
+            },
+            "lines": [
+              "You don't think about your hands once. When you come down he's rubbed out your old grade, and is looking for the pen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lunch",
+        "at": "market",
+        "when": "de",
+        "name": "Eat what you're given",
+        "note": "It's nine things. It's free.",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          },
+          "bond": {
+            "mum": 1
+          }
+        },
+        "lines": [
+          "“You've gone thin,” says Mum. You've gone up a trouser size. You eat all nine.",
+          "She's put the crispy ones on your side. She's done it since you were three. She thinks you don't know.",
+          "You're not allowed to pay. You put ten thousand under the bowl. It's in your coat pocket when you get home."
+        ]
+      },
+      {
+        "id": "elevenses",
+        "at": "clinic",
+        "when": "d",
+        "name": "Have lunch with Dr Baek",
+        "note": "Nine minutes, on the fire stairs.",
+        "quick": true,
+        "lines": [
+          "“It's all going up,” says Dr Baek, about the chart. Then, about the lunch: “This is all beige.”",
+          "Dr Baek tells you what every level means. You ask what it means to *feel* like this. “I was hoping you'd say,” says Dr Baek.",
+          "You eat half each of two bad sandwiches. It makes one good one."
+        ]
+      },
+      {
+        "id": "steer",
+        "at": "pier",
+        "when": "de",
+        "name": "Have a go of the wheel",
+        "note": "“Don't tell the bank,” says Nine.",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "“Hold her still,” says Nine. “Not *that* still.” The river leans on the boat, and you lean on the river."
+        ]
+      },
+      {
+        "id": "read_levels",
+        "screen": "read",
+        "at": "home",
+        "name": "what does testosterone actually do",
+        "once": true,
+        "quick": true,
+        "lines": [
+          "Everybody has it. It thickens the voice, builds muscle, wakes up hair in new places, and does something to wanting. It doesn't make people cruel. They've checked. A drop in somebody's voice stays dropped, even if the T goes away.\nIt says to ask a doctor. You've got one. She texts in capitals."
+        ]
+      },
+      {
+        "id": "read_estrogen",
+        "screen": "read",
+        "at": "home",
+        "name": "what does estrogen actually do",
+        "once": true,
+        "quick": true,
+        "lines": [
+          "Everybody has it. It looks after bones, in all of them. It softens skin, moves fat about, grows a chest, and does something to weather, on the inside. It doesn't make people weak. They've checked that as well.\nWithout enough of either, your bones go like biscuits. That's the bit they don't put on the poster."
+        ]
+      },
+      {
+        "id": "read_arm",
+        "screen": "read",
+        "at": "home",
+        "name": "how to win at arm wrestling",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_arm"
+        ],
+        "lines": [
+          "It isn't your arm. It's your thumb, and where you put your shoulder, and *going first*.\nThere's a man called Big Gwon in the comments. He says that all of this is wrong. He says to come to Euljiro and find out."
+        ]
+      },
+      {
+        "id": "read_dogs",
+        "screen": "read",
+        "at": "home",
+        "name": "why do dachshunds run in circles",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_dog"
+        ],
+        "lines": [
+          "They were bred to go down holes. Without a hole, says the article, they make do with a block.\nThey'll come to a person who's lying down. It's the only time that anyone's the right height."
+        ]
+      },
+      {
+        "id": "read_bingo",
+        "screen": "read",
+        "at": "home",
+        "name": "how to crack an egg on your head",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_egg"
+        ],
+        "lines": [
+          "The forehead, not the top. The top's got a seam. You bring the head to the egg, and you mean it.\nIn a bathhouse it's a mark of affection. It says so in a government leaflet from 2049."
+        ]
+      },
+      {
+        "id": "read_swim",
+        "screen": "read",
+        "at": "home",
+        "name": "do people always cry in yoga",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_cry"
+        ],
+        "lines": [
+          "About one in five, says a survey that somebody did in a church hall in Daegu. It's the hips. No one knows why it's the hips.\nThe best thing to do for somebody who's crying on a mat, it says, is to be on the next one."
+        ]
+      },
+      {
+        "id": "read_heron",
+        "screen": "read",
+        "at": "home",
+        "name": "how to get rid of a heron",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_heron"
+        ],
+        "lines": [
+          "You can't. They live for twenty-five years, and they come back to the same post.\nPeople have tried nets, a plastic heron, and a recording of a disappointed man. The only thing that's worked is giving it a name. After that, it isn't a nuisance. It's a colleague."
+        ]
+      },
+      {
+        "id": "read_consent",
+        "screen": "read",
+        "at": "home",
+        "name": "how to tell someone you like them",
+        "once": true,
+        "quick": true,
+        "set": [
+          "knows_say"
+        ],
+        "lines": [
+          "You've read four articles. Three of them are selling something. The fourth's by a retired bus driver.\n*Say it where they can leave,* it says. *Say it once. Then talk about something else, so they've got time to turn round.*"
+        ]
+      },
+      {
+        "id": "watch_fails",
+        "screen": "watch",
+        "at": "home",
+        "name": "People Falling Off Things, volume 60",
+        "note": "9 minutes",
+        "effects": {
+          "level": {
+            "t": 2,
+            "e": -1
+          }
+        },
+        "lines": [
+          "A man goes off a jetty holding a cake. You shout. You watch it again, and shout again.\nYou're wide awake. You go and jump off the sofa, to see."
+        ]
+      },
+      {
+        "id": "watch_train",
+        "screen": "watch",
+        "at": "home",
+        "name": "The Slow Train to Mokpo, all of it",
+        "note": "5 hours 12",
+        "effects": {
+          "level": {
+            "t": -1,
+            "e": 2
+          }
+        },
+        "lines": [
+          "It's a camera on the front of a train. Nothing happens. There's a field, and then there's what's after the field.\nYou see the sun go down over somebody else's rice. When it gets to the end you find that you've put your coat on."
+        ]
+      },
+      {
+        "id": "watch_boxing",
+        "screen": "watch",
+        "at": "home",
+        "name": "The 2031 flyweight final",
+        "note": "47 minutes",
+        "effects": {
+          "level": {
+            "t": 2
+          }
+        },
+        "lines": [
+          "She's forty-six kilos, and she doesn't take one step backwards. By the ninth you're standing up.\nThere's a knock on the wall. You knock back. It's number two. He's watching it as well."
+        ]
+      },
+      {
+        "id": "watch_clock",
+        "screen": "watch",
+        "at": "home",
+        "name": "Lady Mends a Clock (No Talking)",
+        "note": "2 hours 40",
+        "effects": {
+          "level": {
+            "e": 2
+          }
+        },
+        "lines": [
+          "She takes out a hundred and nine pieces, and puts each one on a cloth. She cleans them. She doesn't hurry, and she doesn't stop.\nAt the end it ticks. You've got tears down your face. It's a *clock*."
+        ]
+      },
+      {
+        "id": "watch_cook",
+        "screen": "watch",
+        "at": "home",
+        "name": "Grandpa Cooks for One Hundred",
+        "note": "33 minutes",
+        "effects": {
+          "level": {
+            "t": 1,
+            "e": 1
+          }
+        },
+        "lines": [
+          "He uses a paddle. He does the onions with an axe. A whole village comes and sits down.\nAt one in the morning you're standing in the kitchen with a pan on. You've made enough for four. That's how it starts."
+        ]
+      },
+      {
+        "id": "watch_more",
+        "screen": "watch",
+        "at": "home",
+        "name": "Up next. Up next. Up next.",
+        "note": "It doesn't say",
+        "effects": {
+          "level": {
+            "t": -2,
+            "e": -2
+          }
+        },
+        "lines": [
+          "You don't choose any of them. They come, and then there's another one.\nIt's light outside. You couldn't say what you saw. There was a bridge. There was a man with a very white kitchen."
+        ]
+      }
+    ],
+    "list": [
+      {
+        "id": "strangers",
+        "text": "Meet three people you've never met.",
+        "if": "met >= 3",
+        "pay": 15000
+      },
+      {
+        "id": "turned",
+        "text": "Get turned away by a door. It's good for you.",
+        "if": "turned >= 1",
+        "pay": 10000
+      },
+      {
+        "id": "nineteen",
+        "text": "Buy something at Nineteen. Don't whisper.",
+        "if": "from.nineteen >= 1",
+        "pay": 15000
+      },
+      {
+        "id": "ramyeon",
+        "text": "Noodles by the river. *Not* cup noodles.",
+        "if": "did.ramyeon >= 1",
+        "pay": 10000
+      },
+      {
+        "id": "claw",
+        "text": "Beat the claw. Nobody beats the claw.",
+        "if": "claw_won >= 1",
+        "pay": 15000
+      },
+      {
+        "id": "dance",
+        "text": "Dance so well that somebody notices.",
+        "if": "danced >= 1",
+        "pay": 20000
+      },
+      {
+        "id": "gym",
+        "text": "Gym. Lift something. Then hold something.",
+        "if": "(did.lift | did.bag) & (did.yoga | did.stretch)",
+        "pay": 20000
+      },
+      {
+        "id": "bath",
+        "text": "Sleep on a floor with ninety strangers.",
+        "if": "did.sleep >= 1",
+        "pay": 15000
+      },
+      {
+        "id": "gift",
+        "text": "Give somebody a present for no reason.",
+        "if": "gifts >= 1",
+        "pay": 15000
+      },
+      {
+        "id": "computer",
+        "text": "Look three things up. Then turn it OFF.",
+        "if": "looked >= 3",
+        "pay": 10000
+      },
+      {
+        "id": "work",
+        "text": "Four shifts. I'm not made of rent.",
+        "if": "worked >= 4",
+        "pay": 20000
+      },
+      {
+        "id": "dressed",
+        "text": "Wear five things at once, on purpose.",
+        "if": "worn.count >= 5",
+        "pay": 20000
+      },
+      {
+        "id": "both_doors",
+        "text": "Buy something at Dahong AND at Musoe. (They'll hate it.)",
+        "if": "from.dahong >= 1 & from.musoe >= 1",
+        "pay": 40000
+      },
+      {
+        "id": "fifteen",
+        "text": "Meet fifteen. Tell me about them.",
+        "if": "met >= 15",
+        "pay": 30000
+      },
+      {
+        "id": "crown",
+        "text": "Do ten of these.",
+        "if": "ticks >= 10",
+        "pay": 0,
+        "gets": [
+          "crown"
+        ]
+      }
+    ]
   }
 }

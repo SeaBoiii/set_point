@@ -1,7 +1,7 @@
 // What people wear, drawn on the rig in rig.js. Clothes go over the neck and
 // shoulders that a body has, so the same jacket hangs differently on each.
 
-import { line, shape } from "./rig.js";
+import { line, mix, shape } from "./rig.js";
 
 export const T_INK = "#ff7d45"; // persimmon
 export const E_INK = "#6fd9ba"; // celadon
@@ -51,6 +51,26 @@ const crew = (f, rim, fill, y = 250) => `${shape(`M${n(-f.neck - 32)} 206C${n(-f
 const vee = (f, p, deep, y) => bare(f, p, `M${n(-f.neck - 31)} 204L-6 ${y}H6L${n(f.neck + 31)} 204Z`) + line(`M${n(-f.neck - 6)} 254Q-34 250 -14 262M${n(f.neck + 6)} 256Q36 250 16 262`, deep, 3, 'opacity=".6"');
 
 export const CLOTHES = {
+  // The people you meet.
+  denim: (f, look, p) => cloth(f, look, { main: "#55709a", shade: "#3c5276", seam: "#253552", pad: 12, loose: 12 },
+    `${shape(`M${n(-f.neck - 30)} 204L-62 690H66L${n(f.neck + 30)} 204Z`, "#2c2440")}${bare(f, p, `M${n(-f.neck - 30)} 200C${n(-f.neck - 14)} 262 ${n(f.neck + 14)} 262 ${n(f.neck + 30)} 200Z`)}${line("M-44 470C-20 446 0 490 22 466C34 454 44 462 52 470M-48 500C-24 476 -4 520 18 496C30 484 42 492 54 500", "#d9c8f2", 6)}
+    ${shape(`M${n(-f.neck - 40)} 200L${n(-f.wide * 0.62)} 300L-70 340L-56 690H-84L${n(-f.wide * 0.5)} 330L${n(-f.neck - 58)} 214Z`, "#6c88b4", 'stroke="#253552" stroke-width="3"')}${shape(`M${n(f.neck + 40)} 200L${n(f.wide * 0.62)} 300L74 340L58 690H86L${n(f.wide * 0.52)} 330L${n(f.neck + 58)} 214Z`, "#48618a", 'stroke="#253552" stroke-width="3"')}
+    ${line("M-150 430h54v64l-27 14l-27 -14zM106 430h54v64l-27 14l-27 -14z", "#e2c98f", 2.4, 'stroke-dasharray="7 6"')}<circle cx="-128" cy="392" r="13" fill="#d2466a"/><circle cx="-104" cy="402" r="9" fill="#efe6d2"/>`),
+  duck: (f, look) => cloth(f, look, { main: "#4d6a4c", shade: "#364d38", seam: "#1f3022", pad: 10, loose: 10 },
+    `${crew(f, "#64855f")}${line(`M${n(-f.wide * 0.8)} 540H${n(f.wide * 0.8)}M${n(-f.wide * 0.8)} 560H${n(f.wide * 0.8)}`, "#d9cfa8", 5, 'stroke-dasharray="3 9" stroke-linecap="butt"')}
+    <g transform="translate(0 432)">${shape("M-70 14C-66 52 -26 62 8 58C48 54 70 30 74 -4C50 8 36 2 30 -8C46 -20 46 -52 18 -56C-8 -58 -20 -36 -12 -14C-22 0 -48 -8 -70 14Z", "#f2cf5b", 'stroke="#7d5d18" stroke-width="3"')}${shape("M-14 -40L-44 -32L-16 -22Z", "#d98a2b", 'stroke="#7d5d18" stroke-width="3"')}<circle cx="6" cy="-36" r="5" fill="#2b1a26"/>${line("M-20 22C0 36 28 30 38 14", "#b98a26", 4)}</g>`),
+  cardigan: (f, look, p) => cloth(f, look, { main: "#7a3a5e", shade: "#592743", seam: "#381629", loose: 8 },
+    `${shape(`M${n(-f.neck - 30)} 204L-16 520L-14 690H14L16 520L${n(f.neck + 30)} 204Z`, "#efe6da")}${bare(f, p, `M${n(-f.neck - 30)} 202C${n(-f.neck - 16)} 268 ${n(f.neck + 16)} 268 ${n(f.neck + 30)} 202Z`)}${line(`M${n(-f.neck - 34)} 204L-22 520V690M${n(f.neck + 34)} 204L22 520V690`, "#96547a", 15)}${[450, 530, 610].map((y) => `<circle cx="22" cy="${y}" r="7" fill="#e6c078" stroke="#381629" stroke-width="2"/>`).join("")}
+    ${line(`M${n(-f.neck - 16)} 214C-70 330 -40 380 0 384C40 380 70 330 ${n(f.neck + 16)} 214`, "#c9a24b", 3, 'stroke-dasharray="1 7"')}`),
+  carrot: (f, look, p) => cloth(f, look, { main: "#e2a066", shade: "#bf7d48", seam: "#7c4a26", loose: 14 },
+    `${neckHole(f, p)}${crew(f, "#cf8c55")}<text y="430" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="46" fill="#7c4a26" opacity=".7">용산</text>`),
+  tracksuit: (f, look, p) => cloth(f, look, { main: "#8f96a3", shade: "#6c7382", seam: "#3a3f4b", pad: 6, loose: 8 },
+    `${bare(f, p, `M${n(-f.neck - 30)} 200L-10 330H10L${n(f.neck + 30)} 200Z`)}${shape("M-46 292H48L34 690H-34Z", "#23262e")}${shape(`M${n(-f.neck - 44)} 206C${n(-f.neck - 30)} 236 -40 300 -14 352L-34 380C-80 330 ${n(-f.neck - 60)} 280 ${n(-f.neck - 62)} 214Z`, "#a7aebb", 'stroke="#3a3f4b" stroke-width="3"')}${shape(`M${n(f.neck + 44)} 206C${n(f.neck + 30)} 236 40 300 14 352L34 380C80 330 ${n(f.neck + 60)} 280 ${n(f.neck + 62)} 214Z`, "#7f8694", 'stroke="#3a3f4b" stroke-width="3"')}
+    ${line("M-30 372L-34 690M30 372L34 690", "#3a3f4b", 4)}${line("M-58 330C-60 400 -56 440 -58 470M58 330C60 400 56 440 58 470", "#efe9dc", 5)}${line(`M${n(-f.wide * 0.92)} 330L${n(-f.wide)} 690`, "#c8324a", 9)}${line(`M${n(f.wide * 0.92)} 330L${n(f.wide)} 690`, "#c8324a", 9)}`),
+  camel: (f, look, p) => cloth(f, look, { main: "#c19a6b", shade: "#99754c", seam: "#59402a", pad: 16, rise: 4 },
+    `${shape(`M${n(-f.neck - 30)} 200L-70 690H74L${n(f.neck + 30)} 200Z`, "#26242c")}${shape(`M${n(-f.neck - 6)} 176C${n(-f.neck * 0.5)} 196 ${n(f.neck * 0.5)} 196 ${n(f.neck + 6)} 176L${n(f.neck + 18)} 232C40 262 -40 262 ${n(-f.neck - 18)} 232Z`, "#33303b", 'stroke="#15131a" stroke-width="3"')}
+    ${shape(`M${n(-f.neck - 40)} 200L${n(-f.wide * 0.6)} 330L${n(-f.wide * 0.42)} 366L-60 690H-88L${n(-f.wide * 0.5)} 400L${n(-f.neck - 56)} 214Z`, "#d0ab7d", 'stroke="#59402a" stroke-width="3"')}${shape(`M${n(f.neck + 38)} 200L${n(f.wide * 0.6)} 332L${n(f.wide * 0.42)} 362L62 690H92L${n(f.wide * 0.52)} 400L${n(f.neck + 56)} 214Z`, "#ad875b", 'stroke="#59402a" stroke-width="3"')}`),
+
   // The one you arrive in: a line 2 souvenir, washed until it's soft.
   tee: (f, look, p) => cloth(f, look, { main: "#e6e8de", shade: "#bcc5bc", seam: "#7d8a83", loose: 6 },
     `${neckHole(f, p)}${crew(f, "#cdd4ca")}<g transform="translate(0 420)"><circle r="33" fill="none" stroke="#3f9e6c" stroke-width="11"/><text y="13" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="38" fill="#3f9e6c">2</text></g>${line("M-120 560Q-90 600 -96 660M112 540Q90 590 100 660", "#8b978f", 3, 'opacity=".6"')}`),
@@ -193,6 +213,10 @@ export const PIECES = {
   flower: { front: () => `${flower(-88, -104, 0.95, -14)}` },
   frames: { over: () => glasses("#c96f2e", 7) },
   plaster: { front: () => `<g transform="translate(2 44) rotate(-7)"><rect x="-31" y="-10" width="62" height="20" rx="10" fill="#f2c9a0" stroke="#a5714a" stroke-width="2.500"/><rect x="-11" y="-10" width="22" height="20" fill="#e4b083"/><g fill="#a5714a"><circle cx="-5" cy="-3" r="1.500"/><circle cx="5" cy="-3" r="1.500"/><circle cx="-5" cy="4" r="1.500"/><circle cx="5" cy="4" r="1.500"/></g></g>` },
+  froghat: { front: () => `${shape("M-122 -60C-134 -180 -72 -216 0 -216C72 -216 134 -180 122 -60C60 -86 -60 -86 -122 -60Z", "#6fa14a", 'stroke="#27401a" stroke-width="3"')}${shape("M34 -212C96 -200 132 -160 122 -60C108 -66 92 -70 78 -74C92 -134 80 -186 34 -212Z", "#547f36")}${both((s) => `<circle cx="${s * 58}" cy="-206" r="34" fill="#6fa14a" stroke="#27401a" stroke-width="3"/><circle cx="${s * 58}" cy="-210" r="22" fill="#fffaf0"/><circle cx="${s * 54}" cy="-206" r="11" fill="#22181f"/><circle cx="${s * 54 - 4}" cy="-211" r="3.500" fill="#fff"/>`)}${line("M-52 -122Q0 -92 52 -122", "#27401a", 5)}${both((s) => `<ellipse cx="${s * 78}" cy="-124" rx="13" ry="8" fill="#e78f8f" opacity=".8"/>`)}` },
+  headband: { front: () => `${shape("M-109 -88C-60 -116 60 -116 109 -88L106 -58C60 -88 -60 -88 -106 -58Z", "#f3eee2", 'stroke="#6b6259" stroke-width="2.500"')}${shape("M44 -106C70 -102 92 -96 109 -88L106 -58C90 -68 72 -74 54 -78Z", "#d8d0c0")}${line("M-107 -78C-60 -106 60 -106 107 -78", "#b03a4c", 4)}${line("M-107 -70C-60 -98 60 -98 107 -70", "#b03a4c", 4)}` },
+  sheep: { front: () => `${shape("M-122 -64C-134 -150 -74 -190 0 -190C74 -190 134 -150 122 -64C60 -98 -60 -98 -122 -64Z", "#f4efe4", 'stroke="#8a8073" stroke-width="3"')}${shape("M40 -186C100 -174 130 -140 122 -64C106 -74 90 -80 74 -84C90 -130 78 -168 40 -186Z", "#dad2c2")}${line("M-118 -84C-60 -118 60 -118 118 -84M-104 -128C-50 -156 50 -156 104 -128", "#c9bfae", 3)}${both((s) => `<circle cx="${s * 126}" cy="-88" r="33" fill="#f4efe4" stroke="#8a8073" stroke-width="3"/>${line(`M${s * 126 + 14} -88a14 14 0 1 0 -14 14a8 8 0 1 0 -8 -8`, "#b8ac98", 4)}`)}` },
+  crown: { front: () => `${shape("M-92 -118L-104 -214L-56 -170L-34 -232L0 -176L36 -232L58 -170L104 -212L92 -118C40 -138 -40 -138 -92 -118Z", "#f0c548", 'stroke="#7d5a14" stroke-width="3"')}${shape("M40 -132L58 -170L104 -212L92 -118C76 -124 58 -129 40 -132Z", "#cf9f2b")}${line("M-90 -128C-40 -148 40 -148 90 -128", "#7d5a14", 2, 'stroke-dasharray="6 6"')}<g fill="#fffaf0" stroke="#7d5a14" stroke-width="2"><circle cx="-104" cy="-214" r="8"/><circle cx="-34" cy="-232" r="8"/><circle cx="36" cy="-232" r="8"/><circle cx="104" cy="-212" r="8"/></g>` },
   shades: { over: () => shades },
   tint: {}, // the lips themselves: see portraits.js
   gems: { front: () => both((s) => [[62, 28, 5], [47, 32, 4], [76, 20, 4], [34, 32, 2.8]].map(([x, y, r], i) => `<path d="M${s * x} ${y - r - 2}L${s * x + r} ${y}L${s * x} ${y + r + 2}L${s * x - r} ${y}Z" fill="${i % 2 ? "#fff" : s < 0 ? T_INK : E_INK}" stroke="#7c5a66" stroke-width="1.200"/>`).join("")) },
@@ -206,6 +230,46 @@ export const PIECES = {
   phones: { front: (f) => `${line(`M${n(-f.neck - 26)} 214C${n(-f.neck - 12)} 292 ${n(f.neck + 12)} 292 ${n(f.neck + 26)} 214`, "#1f2a33", 17)}${line(`M${n(-f.neck - 26)} 214C${n(-f.neck - 12)} 290 ${n(f.neck + 12)} 290 ${n(f.neck + 26)} 214`, "#4b5c69", 7)}${both((s) => `<g transform="translate(${n(s * (f.neck + 30))} 212) rotate(${s * -20})"><rect x="-20" y="-34" width="40" height="66" rx="18" fill="#2e3c47" stroke="#10181e" stroke-width="3"/><circle r="12" cy="-1" fill="${s < 0 ? T_INK : E_INK}"/></g>`)}` },
 };
 
+/* ----------------------------------------------------------------- the bag */
+
+const INKED = 'stroke="#2b1a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const box = (fill, side, more = "") => `<g ${INKED}><path d="M40 78L104 60L166 78V156L104 176L40 156Z" fill="${fill}"/><path d="M104 96L166 78V156L104 176Z" fill="${side}"/><path d="M40 78L104 96L166 78L104 60Z" fill="${mix(fill, "#ffffff", 0.35)}"/></g>${more}`;
+const sack = (fill, side, tag) => `<g ${INKED}><path d="M80 62C80 30 126 30 126 62" fill="none"/><path d="M52 62H152L162 176H44Z" fill="${fill}"/><path d="M118 62H152L162 176H128Z" fill="${side}" stroke="none"/><path d="M52 62H152L162 176H44Z" fill="none"/></g>${tag}`;
+const can = (fill, side, more = "") => `<g ${INKED}><path d="M66 56C66 44 140 44 140 56V158C140 172 66 172 66 158Z" fill="${fill}"/><path d="M116 48C132 50 140 52 140 56V158C140 164 130 167 116 168Z" fill="${side}" stroke="none"/><path d="M66 56C66 44 140 44 140 56V158C140 172 66 172 66 158Z" fill="none"/><ellipse cx="103" cy="56" rx="37" ry="10" fill="#e8e4dc"/></g>${more}`;
+const label = (text, x, y, size, fill) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="${size}" fill="${fill}">${text}</text>`;
+
+/**
+ * What goes in the bag, or underneath: a small picture, 200 by 200. Anything for
+ * underneath is drawn as the bag that it comes in, and never on Garam.
+ */
+export const THINGS = {
+  silk: sack("#e7d6e2", "#cbb3c5", `<path d="M84 112q19 -22 38 0q-19 22 -38 0" fill="#7a4a72"/>`),
+  harness: sack("#38323f", "#25202b", `<circle cx="102" cy="116" r="18" fill="none" stroke="#c9c3cf" stroke-width="6"/>`),
+  matching: `${sack("#8c2f5d", "#6a2146", "")}<path d="M100 112c-10 -18 -34 -8 -26 12c4 12 20 20 26 28c6 -8 22 -16 26 -28c8 -20 -16 -30 -26 -12Z" fill="#f4d7e3"/>`,
+  reds: `<g ${INKED}><path d="M34 120L104 98L170 120V146L104 172L34 146Z" fill="#b8323f"/><path d="M38 94L104 72L166 94V118L104 142L38 118Z" fill="#cf4552"/><path d="M104 72L166 94V118L104 142Z" fill="#b8323f" stroke="none"/><path d="M38 94L104 72L166 94V118L104 142L38 118Z" fill="none"/></g><g fill="#fff6e4"><circle cx="66" cy="104" r="5"/><circle cx="82" cy="111" r="5"/></g>`,
+  banana: `<g ${INKED}><path d="M70 72C70 62 134 62 134 72L140 158C140 172 64 172 64 158Z" fill="#f7dd73"/><path d="M116 65C128 66 134 68 134 72L140 158C140 166 130 168 118 169Z" fill="#dfbb45" stroke="none"/><path d="M70 72C70 62 134 62 134 72L140 158C140 172 64 172 64 158Z" fill="none"/><path d="M68 72C68 56 136 56 136 72C120 80 84 80 68 72Z" fill="#4f8a55"/></g><path d="M80 116c10 24 34 26 46 6c-14 8 -30 8 -46 -6Z" fill="#fff7d6" stroke="#9a7a1c" stroke-width="3"/>`,
+  coffee: can("#5a3a2c", "#3e271d", label("커피", 102, 122, 28, "#f3e3c4")),
+  tea: `<g ${INKED}><path d="M84 34H120V56C132 66 138 76 138 90V172H66V90C66 76 72 66 84 56Z" fill="#c98d3f"/><path d="M116 34H120V56C132 66 138 76 138 90V172H116Z" fill="#a56e2a" stroke="none"/><path d="M84 34H120V56C132 66 138 76 138 90V172H66V90C66 76 72 66 84 56Z" fill="none"/><rect x="82" y="24" width="40" height="16" rx="4" fill="#e9e2d2"/><rect x="66" y="100" width="72" height="44" fill="#fffaf0"/></g>${label("보리차", 102, 131, 23, "#7a4e1a")}`,
+  kimbap: `<g ${INKED}><path d="M102 44C110 44 112 48 116 54L166 142C170 152 166 160 156 160H48C38 160 34 152 38 142L88 54C92 48 94 44 102 44Z" fill="#fffdf6"/><path d="M70 108H134V160H70Z" fill="#26352c"/></g>${line("M80 122l14 -6M102 134l16 -6M84 148l12 -4", "#46604f", 3)}`,
+  shake: can("#3b3f49", "#292c34", label("힘!", 102, 124, 38, "#f0c548")),
+  umbrellas: box("#6b7fa6", "#4d5f85", `<path d="M56 122a16 16 0 0 1 32 7ZM72 124v18q0 7 7 5" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>`),
+  thunder: box("#2f2c38", "#1f1c26", `<path d="M80 100L58 134H74L66 160L92 124H76Z" fill="#f0c548"/>`),
+  candle: `<g ${INKED}><rect x="62" y="86" width="82" height="86" rx="10" fill="#d8c7dd"/><path d="M118 86H134C140 86 144 90 144 96V162C144 168 140 172 134 172H118Z" fill="#b9a2c1" stroke="none"/><rect x="62" y="86" width="82" height="86" rx="10" fill="none"/><path d="M103 86V70" fill="none"/><path d="M103 72C90 58 100 44 103 32C108 46 118 58 103 72Z" fill="#ffd36a"/></g>${label("화", 102, 142, 34, "#5b3d66")}`,
+  feather: `<g ${INKED}><path d="M42 176L104 100" fill="none"/><path d="M90 116C70 84 108 34 162 26C172 76 140 122 104 124C98 124 94 122 90 116Z" fill="#8a5a8f"/><path d="M96 118C116 92 136 62 156 34M112 96l-14 -10M124 80l-14 -10M110 98l24 2M124 80l24 0" fill="none" stroke-width="2.600"/></g>`,
+  cuffs: `<g fill="none"><circle cx="66" cy="112" r="32" stroke="#2b1a26" stroke-width="25"/><circle cx="66" cy="112" r="32" stroke="#d2466a" stroke-width="18" stroke-dasharray="9 3"/><circle cx="142" cy="96" r="32" stroke="#2b1a26" stroke-width="25"/><circle cx="142" cy="96" r="32" stroke="#d2466a" stroke-width="18" stroke-dasharray="9 3"/><path d="M92 82q10 -18 24 -6" stroke="#8d959b" stroke-width="7" stroke-dasharray="7 4"/></g>`,
+  dice: `<g ${INKED}><rect x="36" y="82" width="70" height="70" rx="12" fill="#fffaf0" transform="rotate(-10 70 116)"/><rect x="102" y="62" width="64" height="64" rx="12" fill="#d2466a" transform="rotate(14 134 94)"/></g>${label("여기", 70, 126, 26, "#8c2f5d")}${label("왜", 134, 104, 30, "#fffaf0")}`,
+  chocolate: `<g ${INKED}><rect x="58" y="70" width="90" height="100" rx="14" fill="#5b3524"/><path d="M120 70H134C142 70 148 76 148 84V156C148 164 142 170 134 170H120Z" fill="#40241a" stroke="none"/><rect x="58" y="70" width="90" height="100" rx="14" fill="none"/><rect x="54" y="52" width="98" height="24" rx="6" fill="#d8b45e"/><path d="M118 52L146 18" fill="none" stroke-width="8"/></g><path d="M74 104h56v34h-56Z" fill="#f3e3c4"/>${line("M84 116h36M84 127h24", "#5b3524", 4)}`,
+  book: `<g ${INKED}><path d="M48 50C48 42 54 36 62 36H150V152H62C54 152 48 158 48 166Z" fill="#7a2f45"/><path d="M48 166C48 158 54 152 62 152H150V176H60C52 176 48 172 48 166Z" fill="#f6ecd8"/></g><path d="M72 66h56M72 80h40" stroke="#f0d9a0" stroke-width="5" stroke-linecap="round"/>${label("ㅅ", 104, 130, 34, "#f0d9a0")}`,
+  frog: `<g ${INKED}><path d="M38 130C34 88 66 68 102 68C138 68 170 88 166 130C164 160 40 160 38 130Z" fill="#7bb053"/><circle cx="68" cy="70" r="21" fill="#7bb053"/><circle cx="136" cy="70" r="21" fill="#7bb053"/><path d="M70 122Q102 144 134 122" fill="none"/></g><g fill="#fffaf0"><circle cx="68" cy="68" r="13"/><circle cx="136" cy="68" r="13"/></g><g fill="#22181f"><circle cx="70" cy="70" r="7"/><circle cx="134" cy="70" r="7"/></g>`,
+  ring: `<g ${INKED}><circle cx="102" cy="124" r="40" fill="none" stroke="#2b1a26" stroke-width="19"/><circle cx="102" cy="124" r="40" fill="none" stroke="#e6a4c0" stroke-width="11"/><path d="M102 88L74 62L86 40H118L130 62Z" fill="#8fd0e8"/><path d="M74 62H130M94 62L102 88L110 62L102 40Z" fill="none" stroke-width="2.600"/></g>`,
+  cabbage: `<g ${INKED}><path d="M102 172C58 172 36 140 42 104C46 78 62 56 82 44C96 34 110 36 122 44C144 58 160 80 162 106C166 142 146 172 102 172Z" fill="#a9c977"/><path d="M102 170C78 150 74 96 102 40C130 96 128 150 102 170Z" fill="#f3f2dc"/><path d="M54 92C64 120 74 146 96 168M152 92C142 120 132 146 110 168M102 70V150" fill="none" stroke="#6d8c46" stroke-width="4"/></g><g fill="#2b1a26"><circle cx="88" cy="126" r="5"/><circle cx="116" cy="126" r="5"/></g>${line("M95 138Q102 145 109 138", "#2b1a26", 4)}`,
+  cup: `<g ${INKED}><path d="M62 46H142C142 92 128 116 102 120C76 116 62 92 62 46Z" fill="#e5b94c"/><path d="M118 46H142C142 92 128 116 106 120C118 100 120 74 118 46Z" fill="#bd8f2b" stroke="none"/><path d="M62 46H142C142 92 128 116 102 120C76 116 62 92 62 46Z" fill="none"/><path d="M62 58C34 54 36 92 68 92M142 58C170 54 168 92 136 92M102 120V148" fill="none" stroke-width="6"/><path d="M70 148H134V172H70Z" fill="#5a3a2c"/></g>${label("2등", 102, 92, 28, "#6e4c10")}`,
+  blanket: `<g ${INKED}><path d="M34 128L104 100L172 128V154L104 182L34 154Z" fill="#6a7fa3"/><path d="M34 98L104 70L172 98V124L104 152L34 124Z" fill="#7e93b8"/><path d="M34 68L104 40L172 68V94L104 122L34 94Z" fill="#93a8cc"/><path d="M34 68L104 96L172 68M104 96V122" fill="none"/></g>`,
+  horn: `<g ${INKED}><path d="M96 92L160 52C172 70 172 104 160 124Z" fill="#e5b94c"/><path d="M58 100L98 88V106L64 112Z" fill="#bd8f2b"/><circle cx="50" cy="122" r="28" fill="#33303b"/></g><path d="M34 114q4 -12 16 -14" stroke="#8d8797" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  puzzle: box("#8ec1e2", "#6a9ec4", `<path d="M56 116h14c-4 -10 14 -10 10 0h12v12c10 -4 10 14 0 10v12l-36 -10Z" fill="#dff0fa" stroke="#2b1a26" stroke-width="2.600"/>`),
+  rings: `<g fill="none"><circle cx="78" cy="118" r="38" stroke="#2b1a26" stroke-width="18"/><circle cx="78" cy="118" r="38" stroke="#e4c169" stroke-width="10"/><circle cx="128" cy="100" r="38" stroke="#2b1a26" stroke-width="18"/><circle cx="128" cy="100" r="38" stroke="#d5dbe0" stroke-width="10"/><path d="M104 90a38 38 0 0 1 11 20" stroke="#2b1a26" stroke-width="18"/><path d="M103 88a38 38 0 0 1 13 24" stroke="#e4c169" stroke-width="10"/></g>`,
+};
+
 /** Everything that the script or the shops can put on Garam. */
 export const TOPS = ["tee", "gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker"];
-export const isDrawn = ({ id, slot }) => (slot === "top" ? TOPS.includes(id) : Object.hasOwn(PIECES, id));
+export const isDrawn = ({ id, slot }) => (slot === "top" ? TOPS.includes(id) : Object.hasOwn(slot === "bag" || slot === "under" ? THINGS : PIECES, id));

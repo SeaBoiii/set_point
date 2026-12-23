@@ -3,13 +3,17 @@
 //
 // A story is { characters, extras, meters, start, scenes }. A scene is
 //   { label, title, place, bg, image, text, enter, skip, next, choices, free, ending }
-// and its `text` is a small script with one beat per line. See README.md.
+// and its `text` is a small script with one beat per line. See README.md. A scene
+// with an `at` is an encounter: it can happen when the reader goes there.
 //
 // The story names its own meters, and what each one measures:
 //   { level: { t: 20, e: 20 }, bond: { taeo: 40 } }
 
-import { cornerOf } from "./body.js";
-import { FIRST, SLOTS, barsTo, dressed, fits, itemOf, jobOf, liftOf, shopOf, wage, won } from "./wardrobe.js";
+import { passes } from "./conditions.js";
+import { PARTS, actOf, allows, chanceOf, encounter, openAt, partOf, placeOf, sightOf } from "./city.js";
+import { BAG, FIRST, SLOTS, barsTo, dressed, fits, itemOf, jobOf, liftOf, sells, shopOf, wage, won } from "./wardrobe.js";
+
+export { conditionNames, parseCondition, passes } from "./conditions.js";
 
 const CHANNELS = ["text", "voice"];
 
@@ -18,129 +22,6 @@ export const YOU = "you";
 
 const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
 const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
-
-// ---------------------------------------------------------------- conditions
-// flag   !flag   seen.scene   level.t >= 60   level.t > level.e   corner.both
-// worn.pearls   purse >= 50000
-// a & (b | !c)
-
-const TOKEN = /\s*(?:(>=|<=|==|!=|[<>&|!()])|(-?\d+(?:\.\d+)?)|([A-Za-z_][\w.-]*))/y;
-const conditionCache = new Map();
-
-function tokenize(source) {
-  const tokens = [];
-  TOKEN.lastIndex = 0;
-  const text = source.trimEnd();
-  while (TOKEN.lastIndex < text.length) {
-    const at = TOKEN.lastIndex;
-    const match = TOKEN.exec(text);
-    if (!match) throw new Error(`Can't read “${text.slice(at).trim()}”`);
-    const [, op, number, name] = match;
-    tokens.push(op ? { op } : number ? { number: Number(number) } : { name });
-  }
-  return tokens;
-}
-
-/** Parse a condition into a tree. Throws an Error with a readable message. */
-export function parseCondition(source) {
-  if (conditionCache.has(source)) return conditionCache.get(source);
-  const tokens = tokenize(source);
-  let at = 0;
-  const accept = (op) => tokens[at]?.op === op && ++at;
-  const chain = (op, next) => {
-    const parts = [next()];
-    while (accept(op)) parts.push(next());
-    return parts.length === 1 ? parts[0] : { kind: op === "&" ? "all" : "any", parts };
-  };
-  const either = () => chain("|", both);
-  const both = () => chain("&", unary);
-  const unary = () => {
-    if (accept("!")) return { kind: "not", part: unary() };
-    if (accept("(")) {
-      const inner = either();
-      if (!accept(")")) throw new Error("A bracket isn't closed");
-      return inner;
-    }
-    const left = operand();
-    const op = tokens[at]?.op;
-    if (["<", ">", "<=", ">=", "==", "!="].includes(op)) {
-      at += 1;
-      return { kind: "compare", op, left, right: operand() };
-    }
-    return { kind: "truthy", value: left };
-  };
-  const operand = () => {
-    const token = tokens[at++];
-    if (!token || token.op) throw new Error("Something is missing from this condition");
-    return token;
-  };
-  if (!tokens.length) throw new Error("This condition is empty");
-  const tree = either();
-  if (at < tokens.length) throw new Error(`Didn't expect “${Object.values(tokens[at])[0]}” here`);
-  conditionCache.set(source, tree);
-  return tree;
-}
-
-/** Every flag, scene and meter name that a condition mentions. */
-export function conditionNames(source) {
-  const names = [];
-  const visit = (node) => {
-    if (node.parts) node.parts.forEach(visit);
-    if (node.part) visit(node.part);
-    for (const side of [node.value, node.left, node.right]) if (side?.name) names.push(side.name);
-  };
-  visit(parseCondition(source));
-  return names;
-}
-
-function lookup(token, state) {
-  if ("number" in token) return token.number;
-  const [head, ...rest] = token.name.split(".");
-  const key = rest.join(".");
-  if (head === "seen" && key) return state.seen[key] ? 1 : 0;
-  if (head === "corner" && key) return state.meters.level && cornerOf(state.meters.level) === key ? 1 : 0;
-  if (head === "worn" && key) return Object.values(state.worn || {}).includes(key) ? 1 : 0;
-  if (token.name === "purse") return state.purse || 0;
-  if (key && state.meters[head]) {
-    const values = state.meters[head];
-    if (key in values) return values[key];
-    const all = Object.values(values);
-    if (key === "sum") return all.reduce((a, b) => a + b, 0);
-    if (key === "max") return Math.max(0, ...all);
-    if (key === "min") return all.length ? Math.min(...all) : 0;
-    return 0;
-  }
-  return state.flags[token.name] ? 1 : 0;
-}
-
-const COMPARE = {
-  "<": (a, b) => a < b,
-  ">": (a, b) => a > b,
-  "<=": (a, b) => a <= b,
-  ">=": (a, b) => a >= b,
-  "==": (a, b) => a === b,
-  "!=": (a, b) => a !== b,
-};
-
-function evaluate(node, state) {
-  switch (node.kind) {
-    case "all": return node.parts.every((part) => evaluate(part, state));
-    case "any": return node.parts.some((part) => evaluate(part, state));
-    case "not": return !evaluate(node.part, state);
-    case "compare": return COMPARE[node.op](lookup(node.left, state), lookup(node.right, state));
-    default: return Boolean(lookup(node.value, state));
-  }
-}
-
-/** True when there is no condition, or when it holds. A broken one never holds. */
-export function passes(condition, state) {
-  if (!condition) return true;
-  try {
-    return evaluate(parseCondition(condition), state);
-  } catch {
-    return false;
-  }
-}
 
 // -------------------------------------------------------------------- script
 
@@ -221,8 +102,25 @@ function level(state, trying = false) {
   return { ...state, meters: { ...state.meters, level: { t, e } }, trace, trying };
 }
 
-/** `gets` goes into the wardrobe. `gives` goes straight on. */
-function applyEffects(state, { effects, set, pay, gets, gives }, story) {
+const more = (counts, id, by = 1) => {
+  const next = { ...counts, [id]: (counts[id] || 0) + by };
+  if (next[id] <= 0) delete next[id];
+  return next;
+};
+/** One more of something, or one more to put on. There's only ever one of each thing to wear. */
+const keep = (state, story, id) => ({ ...state, owned: itemOf(story, id)?.slot === BAG ? more(state.owned, id) : { ...state.owned, [id]: 1 } });
+
+/** What's on, and what was drunk or put to use since breakfast. */
+function lifted(state, story) {
+  const lift = liftOf(story, state.worn);
+  for (const id of Object.keys(state.buffs)) {
+    for (const level of ["t", "e"]) lift[level] += itemOf(story, id)?.use?.lift?.[level] || 0;
+  }
+  return { ...state, lift };
+}
+
+/** `gets` goes into the wardrobe, or the bag. `gives` goes straight on. */
+function applyEffects(state, { effects, set, pay, cost, gets, gives }, story) {
   let { meters, flags, base } = state;
   const changes = [];
   if (effects) {
@@ -245,8 +143,8 @@ function applyEffects(state, { effects, set, pay, gets, gives }, story) {
     }
   }
   state = { ...state, meters, flags, base };
-  if (pay) state.purse += pay;
-  for (const id of [...(gets || []), ...(gives || [])]) state.owned = { ...state.owned, [id]: 1 };
+  if (pay || cost) state.purse = Math.max(0, state.purse + (pay || 0) - (cost || 0));
+  for (const id of [...(gets || []), ...(gives || [])]) state = keep(state, story, id);
   for (const id of gives || []) state = puton(state, story, id);
   return { state: level(state), changes };
 }
@@ -254,14 +152,30 @@ function applyEffects(state, { effects, set, pay, gets, gives }, story) {
 function puton(state, story, id) {
   const item = itemOf(story, id);
   if (!item) return state;
-  const worn = { ...state.worn, [item.slot]: id };
-  return { ...state, worn, lift: liftOf(story, worn) };
+  return lifted({ ...state, worn: { ...state.worn, [item.slot]: id } }, story);
 }
 
 function takeoff(state, story, slot) {
   const { [slot]: gone, ...rest } = state.worn;
   const worn = slot === "top" ? { ...rest, top: FIRST } : rest;
-  return { ...state, worn, lift: liftOf(story, worn) };
+  return lifted({ ...state, worn }, story);
+}
+
+/** Everyone's in bed. Whatever was in the bottle wears off, and the post comes. */
+function asleep(state, story) {
+  if (Object.keys(state.buffs).length) state = level(lifted({ ...state, buffs: {} }, story), true);
+  if (!state.post.length) return state;
+  return state.post.reduce((next, id) => keep(next, story, id), { ...state, post: [], arrived: state.post });
+}
+
+/** Tick off anything on the list that's been done, and pay for it. */
+function ticked(state, story) {
+  let next = state;
+  for (const { id, if: when, pay, gets } of story.city?.list || []) {
+    if (next.done[id] || !passes(when, next)) continue;
+    next = applyEffects({ ...next, done: { ...next.done, [id]: 1 }, fresh: [...(next === state ? [] : next.fresh), id] }, { pay, gets }, story).state;
+  }
+  return next;
 }
 
 /** Resolve script + state into the beats a reader will actually see. */
@@ -291,6 +205,8 @@ function perform(script, state, bg, stage) {
 
 // ---------------------------------------------------------------------- game
 
+const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post"];
+
 export class Game {
   constructor(story) {
     this.story = story;
@@ -308,7 +224,10 @@ export class Game {
       scene: null, label: "", pick: null, i: 0, meters, flags: {}, seen: {}, path: [], trace: [],
       // What's underneath the clothes, what they add to it, and what's in the wardrobe.
       base: meters.level ? { ...meters.level } : null, lift: { t: 0, e: 0 },
-      owned: { [FIRST]: 1 }, worn: { top: FIRST }, altered: {}, purse: story.wardrobe?.purse || 0, shifts: 0, worked: 0, shed: [],
+      owned: { [FIRST]: 1 }, worn: { top: FIRST }, altered: {}, purse: story.wardrobe?.purse || 0, shed: [],
+      // The city: how much of the days off has gone, where the reader is, and what they've done there.
+      // `home` is the day off to come back to, while something's happening.
+      clock: 0, days: 0, at: null, busy: false, home: null, buffs: {}, shifts: {}, gave: {}, tally: {}, done: {}, fresh: [], post: [], arrived: [],
     };
   }
 
@@ -333,7 +252,16 @@ export class Game {
     }
     if (assume.worn?.length) Object.assign(state, level(state, true));
     this.history = [];
-    this.state = this.#enter(state, sceneId);
+    // An encounter needs somewhere to happen, and a day off to go back to: the first there is.
+    const { at, when } = this.story.scenes[sceneId] || {};
+    const hub = at && Object.keys(this.story.scenes).find((id) => this.story.scenes[id].free);
+    if (!hub) {
+      this.state = this.#enter(state, sceneId);
+      return this;
+    }
+    const day = { scene: hub, play: this.#enter(state, hub).play, at: list(at)[0] };
+    const clock = Math.max(0, PARTS.indexOf((when || "d")[0]));
+    this.state = { ...this.#enter({ ...state, at: day.at, clock }, sceneId), clock, days: this.story.scenes[hub].free, home: day };
     return this;
   }
 
@@ -343,7 +271,8 @@ export class Game {
 
   // Go to a scene, following skips and scenes with nothing in them.
   #enter(state, id) {
-    state = { ...state, shed: [] };
+    const here = placeOf(this.story, state.at);
+    state = { ...state, shed: [], home: null, at: null, busy: false };
     for (let hops = 0; hops < 50; hops += 1) {
       const scene = this.story.scenes[id];
       if (!scene) throw new Error(`There's no scene called “${id}”`);
@@ -362,11 +291,13 @@ export class Game {
         }
       }
       state = level({ ...state, label: scene.label });
-      if (scene.free) state.shifts = scene.free;
+      if (scene.free) state = { ...state, days: scene.free, clock: 0, shifts: {}, gave: {} };
       for (const entry of list(scene.enter)) {
         if (passes(entry.if, state)) state = applyEffects(state, entry, this.story).state;
       }
-      const play = perform(this.script(id, scene.text), state, scene.bg || "", []);
+      const play = perform(this.script(id, scene.text), state, scene.bg || (here && scene.at ? sightOf(here, partOf(state.clock)) : ""), []);
+      // A day off ends in front of the map, with nothing left to read.
+      if (scene.free && this.story.city) play.beats.push({ kind: "city", text: "", bg: "map", stage: [] });
       state = { ...state, scene: id, pick: null, i: play.beats.length ? 0 : -1, play };
       const exit = this.#exit(state);
       if (play.beats.length || !exit.to) return state;
@@ -379,39 +310,64 @@ export class Game {
   // What comes after the last beat of this passage.
   #exit(state) {
     const scene = this.story.scenes[state.scene];
-    if (state.pick !== null) return { to: scene.choices[state.pick].next };
+    if (state.pick !== null) {
+      const { next } = scene.choices[state.pick];
+      return next || !state.home ? { to: next } : { home: true };
+    }
     const jumps = typeof scene.next === "string" ? [{ to: scene.next }] : list(scene.next);
     const jump = jumps.find((candidate) => passes(candidate.if, state));
     if (jump) return { to: jump.to };
     const choices = (scene.choices || [])
       .map((choice, index) => ({ ...choice, index }))
-      .filter((choice) => passes(choice.if, state));
-    return choices.length ? { choices } : { end: true };
+      .filter((choice) => passes(choice.if, state))
+      // What stands in the way of it, and how likely it is to come off.
+      .map((choice) => ({ ...choice, bars: barsTo(choice.needs, state.meters.level || {}), dear: (choice.cost || 0) > state.purse, chance: choice.odds ? chanceOf(choice.odds, state.meters.level) : null }));
+    return choices.length ? { choices } : state.home ? { home: true } : { end: true };
+  }
+
+  // It's over, and the reader's still standing wherever it happened.
+  #home(state) {
+    const { scene, play, at } = state.home;
+    return { ...state, scene, play, at, i: play.beats.length - 1, pick: null, home: null, seen: { ...state.seen, [state.scene]: 1 } };
   }
 
   #push(next) {
     this.history.push(this.state);
-    this.state = next;
+    this.state = ticked(next, this.story);
   }
 
-  /** What to show now: { scene, beat, bg, stage, choices?, free?, end? } */
+  /**
+   * What to show now: { scene, beat, bg, stage, choices?, free?, end? }
+   * On a day off, `free` is { at, place, part, day, left }.
+   */
   get view() {
     const { state } = this;
-    const { beats, bg, stage } = state.play;
-    const last = state.i >= beats.length - 1;
-    const beat = beats[state.i] || null;
+    const last = state.i >= state.play.beats.length - 1;
+    const beat = state.play.beats[state.i] || null;
     const exit = last ? this.#exit(state) : {};
+    const free = last && state.pick === null && this.scene.free ? this.#day(state) : null;
+    let { bg, stage } = beat || state.play;
+    if (free?.place) {
+      const { who, expression = "neutral" } = this.company;
+      bg = sightOf(free.place, free.part);
+      stage = [{ id: YOU, expression: "neutral", outfit: "" }, ...(who ? [{ id: who, expression, outfit: "" }] : [])];
+    }
     return {
       id: state.scene,
       scene: this.scene,
       beat,
-      bg: beat ? beat.bg : bg,
-      stage: beat ? beat.stage : stage,
+      bg,
+      stage,
       choices: exit.choices || null,
-      free: Boolean(last && state.pick === null && this.scene.free),
+      free,
       end: Boolean(exit.end),
-      after: exit.choices ? { bg, stage } : null,
+      after: exit.choices ? { bg: state.play.bg, stage: state.play.stage } : null,
     };
+  }
+
+  #day({ at, clock, days }) {
+    const part = partOf(clock);
+    return { at, place: placeOf(this.story, at), part, day: Math.floor(clock / PARTS.length), left: Math.max(0, days * PARTS.length - clock) };
   }
 
   /** Move on one beat. False when a choice, or the end, is in the way. */
@@ -422,86 +378,178 @@ export class Game {
       return true;
     }
     const exit = this.#exit(state);
+    if (exit.home) {
+      this.#push(this.#home(state));
+      return true;
+    }
     if (!exit.to) return false;
-    const left = { ...state, seen: { ...state.seen, [state.scene]: 1 } };
+    const left = asleep({ ...state, seen: { ...state.seen, [state.scene]: 1 } }, this.story);
     this.#push(this.#enter(left, exit.to));
     return true;
   }
 
-  /** Take a choice by its index in the scene. Returns the meter changes. */
-  choose(index) {
+  /**
+   * Take a choice by its index in the scene. Returns the meter changes, or null
+   * if it's out of reach. `roll`, from 0 to 99, settles a choice that has odds:
+   * under the chance, it comes off. Otherwise its `miss` happens in its place.
+   */
+  choose(index, roll = 0) {
     const { state } = this;
     const choice = this.#exit(state).choices?.find((candidate) => candidate.index === index);
-    if (!choice) return null;
-    const applied = applyEffects(state, choice, this.story);
-    const next = { ...applied.state, path: [...state.path, [state.scene, index]] };
-    const reply = this.script(`${state.scene}#${index}`, choice.reply);
+    if (!choice || choice.bars.length || choice.dear) return null;
+    const missed = choice.chance !== null && roll >= choice.chance;
+    const { cost, next: to } = choice;
+    const outcome = missed ? { ...choice.miss, cost } : choice;
+    const applied = applyEffects(state, outcome, this.story);
+    const next = { ...applied.state, path: [...state.path, choice.chance === null ? [state.scene, index] : [state.scene, index, roll]] };
+    const reply = this.script(`${state.scene}#${index}${missed ? "!" : ""}`, outcome.reply);
     const play = perform(reply, next, state.play.bg, state.play.stage);
     if (play.beats.length) {
       this.#push({ ...next, pick: index, i: 0, play });
     } else {
       const left = { ...next, seen: { ...next.seen, [state.scene]: 1 } };
-      this.#push(this.#enter(left, choice.next));
+      this.#push(to || !state.home ? this.#enter(left, to) : this.#home(left));
     }
-    return applied.changes;
+    return Object.assign(applied.changes, { missed, chance: choice.chance });
   }
 
   /**
-   * Something the reader does between the lines: dressing, shopping or working.
-   *   do("wear", "pearls")   do("off", "neck")   do("work", "stops", 3)
-   *   do("buy", "pearls")    do("alter", "pearls")   do("hair", "long")
-   * Dressing can happen anywhere, and the rest only on a day off. It isn't a
-   * step in the story: Back passes over it, and only undoes it by leaving the
-   * scene. Returns { changes, text }, or null.
+   * Something the reader does between the lines.
+   *
+   *   do("wear", "pearls")    do("off", "neck")          anywhere
+   *   do("go", "park", 512)   do("leave")                on a day off. The number picks who's there.
+   *   do("use", "candle")                                on a day off, till bedtime
+   *   do("buy", "pearls")     do("knock", "musoe")       at a shop. Knocking is what you do at a shut one.
+   *   do("order", "pearls")                              from home. It comes in the night.
+   *   do("work", "stops", 3)  do("act", "dance", 7)      at a place, once a visit. The number is how well.
+   *   do("give", "candle")    do("alter", "pearls")      do("hair", "long")
+   *
+   * Going somewhere and leaving are steps, so Back undoes them. The rest isn't:
+   * Back passes over it, and only undoes it by leaving the place that it was done
+   * in. Returns { changes, text }, or null if it can't be done.
    */
   do(verb, id, n = 2) {
     const done = this.#deed(verb, id, n);
     if (!done) return null;
-    const { scene, pick, i, path, play } = this.state;
-    this.state = { ...done.state, path: [...path, ["@", verb, id, n, scene, pick, i]] };
-    // The lines before this one, in the same scene, are read in the new clothes.
-    for (let at = this.history.length - 1; at >= 0 && this.history[at].play === play; at -= 1) {
-      this.history[at] = { ...this.state, i: this.history[at].i };
+    const { state } = this;
+    const { scene, pick, i, path, play, clock, at: here } = state;
+    const next = { ...done.state, path: [...path, ["@", verb, id, n, scene, pick, i]] };
+    if (done.step) {
+      this.#push(next);
+      return done;
+    }
+    this.state = ticked(next, this.story);
+    // The lines before this one, in the same place, are read in the new clothes.
+    for (let at = this.history.length - 1; at >= 0; at -= 1) {
+      const past = this.history[at];
+      if (past.play !== play || past.clock !== clock || past.at !== here) break;
+      this.history[at] = { ...this.state, i: past.i };
     }
     return done;
   }
 
   #deed(verb, id, n) {
     const { story, state } = this;
-    const { wardrobe } = story;
+    const { wardrobe, city } = story;
     if (!wardrobe) return null;
     const item = itemOf(story, id);
     const wear = (from) => level(puton(from, story, id), true);
-    if (verb === "wear") return item && state.owned[id] && fits(story, state, id) ? { state: wear(state), text: `Puts on: ${item.name}` } : null;
+    if (verb === "wear") return item && SLOTS[item.slot] && state.owned[id] && fits(story, state, id) ? { state: wear(state), text: `Puts on: ${item.name}` } : null;
     if (verb === "off") return Object.hasOwn(SLOTS, id) && state.worn[id] ? { state: level(takeoff(state, story, id), true), text: `Takes off: ${itemOf(story, state.worn[id])?.name}` } : null;
-    if (!this.view.free) return null;
+
+    const { free } = this.view;
+    if (!free || !city) return null;
+    const { place, part, left } = free;
+    const tally = (from, ...names) => names.reduce((counts, name) => more(counts, name), from.tally);
+
+    if (verb === "go") {
+      const to = placeOf(story, id);
+      if (place || !left || !to || !openAt(to, part) || !passes(to.if, state) || barsTo(to.door, state.meters.level).length) return null;
+      const met = encounter(story, { ...state, at: id }, n);
+      const there = { ...state, at: id, busy: false, tally: tally(state, `been.${id}`, ...(met ? ["met"] : [])) };
+      if (!met) return { step: true, state: there, text: `Goes to: ${to.name}` };
+      const { clock, days, shifts, gave, label } = there;
+      const inside = this.#enter({ ...there, label: story.scenes[met].label }, met);
+      return { step: true, met, state: { ...inside, label, clock, days, shifts, gave, home: { scene: state.scene, play: state.play, at: id } }, text: `Goes to: ${to.name}` };
+    }
+    if (verb === "use") {
+      if (!item?.use || !state.owned[id] || state.buffs[id]) return null;
+      const used = item.keeps ? state : { ...state, owned: more(state.owned, id, -1) };
+      return { state: level(lifted({ ...used, buffs: { ...state.buffs, [id]: 1 } }, story), true), line: item.use.line, text: `Uses: ${item.name}` };
+    }
+    if (!place) return null;
+
+    if (verb === "leave") {
+      const clock = state.clock + 1;
+      const next = { ...state, at: null, busy: false, clock };
+      return { step: true, state: clock % PARTS.length ? next : asleep(next, story), text: `Leaves: ${place.name}` };
+    }
+    if (verb === "knock") {
+      const shop = shopOf(story, id);
+      return shop && allows(shop, place, part) && !this.open(shop) ? { state: { ...state, tally: tally(state, "turned") }, line: shop.shut, text: `Is turned away: ${shop.name}` } : null;
+    }
     if (verb === "buy") {
       const shop = shopOf(story, item?.shop);
-      if (!shop || state.owned[id] || state.purse < item.price || !this.open(shop)) return null;
-      const bought = { ...state, purse: state.purse - item.price, owned: { ...state.owned, [id]: 1 } };
-      return { state: fits(story, state, id) ? wear(bought) : bought, text: `Buys: ${item.name}, ${won(item.price)}` };
+      const once = item?.slot !== BAG && state.owned[id];
+      if (!shop || shop.post || once || state.purse < item.price || !allows(shop, place, part) || !this.open(shop)) return null;
+      const bought = keep({ ...state, purse: state.purse - item.price, tally: tally(state, `from.${shop.id}`) }, story, id);
+      return { state: item.slot !== BAG && fits(story, state, id) ? wear(bought) : bought, text: `Buys: ${item.name}, ${won(item.price)}` };
+    }
+    if (verb === "order") {
+      const shop = wardrobe.shops.find((one) => one.post && sells(one, item) && allows(one, place, part));
+      const price = (item?.price || 0) + (shop?.fee || 0);
+      if (!shop || state.purse < price || (item.slot !== BAG && state.owned[id]) || state.post.includes(id)) return null;
+      return { state: { ...state, purse: state.purse - price, post: [...state.post, id], tally: tally(state, `from.${shop.id}`) }, text: `Orders: ${item.name}, ${won(price)}` };
     }
     if (verb === "alter") {
       const { tailor } = wardrobe;
-      if (!item || !state.owned[id] || state.altered[id] || !passes(tailor.if, state) || state.purse < tailor.fee) return null;
+      if (tailor.at !== place.id || !item?.needs || !state.owned[id] || state.altered[id] || state.purse < tailor.fee) return null;
       return { state: { ...state, purse: state.purse - tailor.fee, altered: { ...state.altered, [id]: 1 } }, text: `Has it let out: ${item.name}` };
     }
     if (verb === "hair") {
       const { hair } = wardrobe;
-      if (!hair.cuts[id] || state.flags[`hair_${id}`] || !passes(hair.if, state) || state.purse < hair.fee) return null;
+      if (hair.at !== place.id || !hair.cuts[id] || state.flags[`hair_${id}`] || !passes(hair.if, state) || state.purse < hair.fee) return null;
       const flags = { ...state.flags, [`hair_${id}`]: 1 };
       for (const other of Object.keys(hair.cuts)) if (other !== id) delete flags[`hair_${other}`];
       return { state: { ...state, flags, purse: state.purse - hair.fee }, text: `Hair: ${hair.cuts[id]}` };
     }
+    if (verb === "give") {
+      const { who } = this.company;
+      const present = item?.gift?.[who];
+      if (!present || !state.owned[id] || state.gave[who] || Object.values(state.worn).includes(id)) return null;
+      const applied = applyEffects({ ...state, owned: more(state.owned, id, -1), gave: { ...state.gave, [who]: 1 }, tally: tally(state, "gifts") }, { effects: { bond: { [who]: present.bond || 1 } }, set: present.set }, story);
+      return { ...applied, line: present.line, who, text: `Gives: ${item.name}` };
+    }
     if (verb === "work") {
       const job = jobOf(story, id);
-      if (!job || state.shifts < 1 || !passes(job.if, state) || barsTo(job.needs, state.meters.level).length) return null;
+      if (!job || state.busy || state.shifts[id] || !allows(job, place, part) || !passes(job.if, state) || barsTo(job.needs, state.meters.level).length) return null;
       const pay = wage(job, n);
       const applied = applyEffects(state, { ...job, pay }, story);
-      const line = job.lines[state.worked % job.lines.length];
-      return { state: { ...applied.state, shifts: state.shifts - 1, worked: state.worked + 1 }, changes: applied.changes, line, pay, text: `Works: ${job.name}, ${won(pay)}` };
+      const worked = state.tally[`did.${id}`] || 0;
+      return { changes: applied.changes, pay, line: job.lines[worked % job.lines.length], text: `Works: ${job.name}, ${won(pay)}`,
+        state: { ...applied.state, busy: true, shifts: { ...state.shifts, [id]: 1 }, tally: tally(state, "worked", `did.${id}`) } };
+    }
+    if (verb === "act") {
+      const act = actOf(story, id);
+      if (!act || (state.busy && !act.quick) || (act.once && state.tally[`did.${id}`]) || state.purse < (act.cost || 0) || !allows(act, place, part) || !passes(act.if, state) || barsTo(act.needs, state.meters.level).length) return null;
+      const grade = act.grades?.filter(({ at }) => n >= at).at(-1);
+      const wanted = (grade?.prizes || []).filter((prize) => !state.owned[prize]);
+      const times = state.tally[`did.${id}`] || 0;
+      const prizes = wanted.length ? wanted : grade?.prizes || [];
+      const got = prizes[times % prizes.length] || null;
+      const applied = applyEffects(state, { effects: grade?.effects || act.effects, set: grade?.set || act.set, cost: act.cost, gets: got ? [got] : [] }, story);
+      const lines = grade?.lines || act.lines;
+      return { changes: applied.changes, line: lines[times % lines.length], got, text: `${act.name}`,
+        state: { ...applied.state, busy: state.busy || !act.quick, tally: tally(state, `did.${id}`, ...(act.screen === "read" ? ["looked"] : []), ...(grade?.counts ? [grade.counts] : [])) } };
     }
     return null;
+  }
+
+  /** Who's about, where the reader is: { who, expression }, or {} */
+  get company() {
+    const { state } = this;
+    const { who = [] } = placeOf(this.story, state.at) || {};
+    return who.find(({ when, if: only }) => (!when || when.includes(partOf(state.clock))) && passes(only, state)) || {};
   }
 
   /** Whether a shop will have you, as you are now. */
@@ -527,7 +575,7 @@ export class Game {
         lines.push({ kind: "scene", label, title, place, at });
       }
       const beat = state.play.beats[state.i];
-      if (beat) lines.push({ ...beat, at });
+      if (beat?.text && !(at && states[at - 1].play === state.play && states[at - 1].i === state.i)) lines.push({ ...beat, at });
       const next = states[at + 1];
       for (const [id, index] of next ? next.path.slice(state.path.length) : []) {
         if (id !== "@") lines.push({ kind: "choice", text: this.story.scenes[id].choices[index].text, at });
@@ -545,8 +593,8 @@ export class Game {
   }
 
   save() {
-    const { scene, pick, i, meters, flags, seen, path, trace, base, owned, worn, altered, purse, shifts, worked } = this.state;
-    return { scene, pick, i, meters, flags, seen, path, trace, base, owned, worn, altered, purse, shifts, worked };
+    const { home, ...kept } = Object.fromEntries(SAVED.map((key) => [key, this.state[key]]));
+    return { ...kept, home: home && { scene: home.scene, at: home.at } };
   }
 
   /**
@@ -582,7 +630,7 @@ export class Game {
         const { choices } = this.view;
         if (choices) {
           const step = route.shift();
-          if (!step || step[0] !== state.scene || this.choose(step[1]) === null) break;
+          if (!step || step[0] !== state.scene || this.choose(step[1], step[2]) === null) break;
         } else if (!this.advance()) break;
       }
     } catch {
@@ -598,12 +646,17 @@ export class Game {
       for (const meter of Object.keys(blank.meters)) meters[meter] = { ...blank.meters[meter], ...save.meters?.[meter] };
       const trace = [...(save.trace || [])];
       const state = { ...blank, meters, flags: { ...save.flags }, seen: { ...save.seen }, trace };
-      for (const key of ["base", "owned", "worn", "altered"]) if (save[key]) state[key] = { ...save[key] };
-      for (const key of ["purse", "worked"]) state[key] = save[key] ?? state[key];
-      state.lift = liftOf(this.story, state.worn);
+      for (const key of ["base", "owned", "worn", "altered", "buffs", "tally", "done"]) if (save[key]) state[key] = { ...save[key] };
+      const purse = save.purse ?? state.purse;
+      state.post = [...(save.post || [])];
       this.history = [];
-      this.state = this.#enter(state, save.scene);
-      Object.assign(this.state, { meters, trace, base: state.base, purse: state.purse, shifts: save.shifts ?? 0 });
+      // If something was happening on a day off, come back to where it happened.
+      this.state = this.#enter({ ...lifted(state, this.story), purse }, save.home?.scene || save.scene);
+      Object.assign(this.state, { meters, trace, base: state.base, purse });
+      if (this.scene.free && (save.home || save.clock || save.at)) {
+        const { play } = this.state;
+        Object.assign(this.state, { i: play.beats.length - 1, clock: save.clock || 0, at: save.home?.at || save.at || null, busy: Boolean(save.busy), shifts: { ...save.shifts }, gave: { ...save.gave } });
+      }
       return true;
     } catch {
       return false;
