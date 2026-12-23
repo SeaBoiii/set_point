@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Editor · Set Point</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b2630">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+</head>
+<body>
+  <div class="editor" id="editor" data-pane="map">
+    <header class="top">
+      <h1 id="name">Editor</h1>
+      <p class="top__status" id="status" role="status"></p>
+      <div class="top__tools" id="tools"></div>
+    </header>
+
+    <nav class="scenes" id="scenes" aria-label="Scenes">
+      <div class="scenes__find">
+        <input type="search" id="find" placeholder="Find" aria-label="Find a scene or a line" autocomplete="off">
+        <button class="button" type="button" id="add">New scene</button>
+      </div>
+      <div class="scenes__list" id="list"></div>
+    </nav>
+
+    <main class="work">
+      <div class="work__tabs" role="tablist" aria-label="View">
+        <button type="button" role="tab" data-view="map" aria-controls="map">Map</button>
+        <button type="button" role="tab" data-view="preview" aria-controls="preview">Preview</button>
+        <button type="button" role="tab" data-view="problems" aria-controls="problems">Problems</button>
+      </div>
+      <section class="map" id="map" aria-label="Map of the story"></section>
+      <section class="preview" id="preview" aria-label="Preview"></section>
+      <section class="problems" id="problems" aria-label="Problems"></section>
+    </main>
+
+    <section class="inspector" id="inspector" aria-label="The selected scene"></section>
+
+    <nav class="dock" aria-label="Panes">
+      <button type="button" data-pane="scenes">Scenes</button>
+      <button type="button" data-pane="map">Map</button>
+      <button type="button" data-pane="inspector">Write</button>
+      <button type="button" data-pane="preview">Preview</button>
+      <button type="button" data-pane="problems">Problems</button>
+    </nav>
+  </div>
+
+  <dialog class="sheet-dialog" id="dialog"></dialog>
+  <noscript><p>The editor needs JavaScript.</p></noscript>
+  <script type="module" src="assets/js/editor/editor.js"></script>
+</body>
+</html>

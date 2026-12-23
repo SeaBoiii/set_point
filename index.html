@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Set Point</title>
+  <meta name="description" content="A visual novel set in Seoul, 2058. An implant makes both testosterone and estrogen, and your choices decide how much of each.">
+  <meta name="theme-color" content="#f3ede0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:title" content="Set Point">
+  <meta property="og:description" content="Seoul, 2058. Two levels, twelve weeks, and whatever you choose.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://seaboiii.github.io/set_point/assets/icons/share.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="preload" href="assets/fonts/do-hyeon.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hahmlet-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/story.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/player.css">
+  <script type="module" src="assets/js/player.js"></script>
+</head>
+<body>
+  <div class="app" id="app" data-screen="loading">
+    <div id="stage" aria-hidden="true"></div>
+
+    <div class="chips" id="chips" role="status"></div>
+    <p class="unseen" id="levels" role="status"></p>
+
+    <section class="title" id="title" aria-labelledby="title-name" hidden>
+      <h1 class="title__name" id="title-name">Set Point</h1>
+      <div class="title__band">
+        <p class="title__tag" id="title-tag"></p>
+        <nav class="title__menu" id="title-menu" aria-label="Main menu"></nav>
+      </div>
+    </section>
+
+    <main class="band" id="band" aria-label="Story" hidden>
+      <div class="band__progress" id="progress" aria-hidden="true"><i></i></div>
+      <header class="band__meta" id="meta"></header>
+      <div class="band__page" id="page">
+        <div class="band__text" id="text" aria-live="polite"></div>
+        <div class="band__choices" id="choices" role="group" aria-label="What do you do?"></div>
+      </div>
+      <div class="band__controls" id="controls" role="toolbar" aria-label="Reading controls"></div>
+    </main>
+
+    <div class="card" id="card" role="status" hidden></div>
+    <section class="finale" id="finale" aria-label="Ending" tabindex="-1" hidden></section>
+  </div>
+
+  <dialog class="panel" id="panel" aria-label="Menu"></dialog>
+  <dialog class="ask" id="ask"></dialog>
+
+  <noscript><p class="noscript">This story needs JavaScript to run.</p></noscript>
+</body>
+</html>

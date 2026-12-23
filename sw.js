@@ -1,0 +1,61 @@
+// Lets the story open without a connection. Always tries the network first, so
+// a new version is never hidden behind an old copy.
+
+const CACHE = "set-point-1";
+const FILES = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "data/story.json",
+  "assets/css/base.css",
+  "assets/css/player.css",
+  "assets/js/audio.js",
+  "assets/js/body.js",
+  "assets/js/dom.js",
+  "assets/js/engine.js",
+  "assets/js/panel.js",
+  "assets/js/player.js",
+  "assets/js/stage.js",
+  "assets/js/store.js",
+  "assets/js/art/chart.js",
+  "assets/js/art/portraits.js",
+  "assets/js/art/rig.js",
+  "assets/js/art/scenery.js",
+  "assets/fonts/do-hyeon.woff2",
+  "assets/fonts/hahmlet-400.woff2",
+  "assets/fonts/hahmlet-600.woff2",
+  "assets/fonts/diphylleia.woff2",
+  "assets/icons/icon.svg",
+  "assets/icons/icon-180.png",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png",
+  "assets/icons/icon-maskable-512.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("set-point-") && key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok && !new URL(request.url).search) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request, { ignoreSearch: true }).then((hit) => hit || (request.mode === "navigate" ? caches.match("./") : Response.error()))),
+  );
+});

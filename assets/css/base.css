@@ -1,0 +1,68 @@
+/* Type, colour and controls shared by the player and the editor. */
+
+/* Do Hyeon for names and signs, Hahmlet for reading, Diphylleia for emphasis
+   (Hahmlet has no italic). Only the glyphs in use: see README.md to add some. */
+@font-face { font-family: "Do Hyeon"; src: url("../fonts/do-hyeon.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Hahmlet; src: url("../fonts/hahmlet-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hahmlet; src: url("../fonts/hahmlet-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Diphylleia; src: url("../fonts/diphylleia.woff2") format("woff2"); font-display: swap; }
+
+/* Each scene lends the interface four inks. Registering them lets them blend. */
+@property --band { syntax: "<color>"; inherits: true; initial-value: #f3ede0; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #1f2a2c; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b13f12; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5d6b69; }
+
+:root {
+  --display: "Do Hyeon", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: Hahmlet, Georgia, "Times New Roman", serif;
+  --stress: Diphylleia, Hahmlet, Georgia, serif;
+  --paper: #f8f4e8;
+  --paper-ink: #22282c;
+  --persimmon: #ff7d45;
+  --celadon: #6fd9ba;
+  --line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 8%, transparent);
+  --out: cubic-bezier(.2, .8, .3, 1);
+  color-scheme: light;
+  font-synthesis: none;
+  transition: --band .6s, --ink .6s, --accent .6s, --muted .6s;
+}
+:root[data-band="night"] { color-scheme: dark; }
+:root[data-motion="still"] { transition: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--band);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+svg, img, canvas { display: block; }
+
+em { font-family: var(--stress); font-style: normal; font-size: 1.06em; letter-spacing: -.005em; }
+
+/* the drawings, wherever they are */
+.thumb svg { width: 100%; height: 100%; }
+.portrait { width: 100%; height: 100%; }
+.portrait .blink { display: none; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--accent); text-underline-offset: .2em; }
+kbd {
+  font: 400 .875rem/1 var(--display);
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+::selection { background: var(--accent); color: var(--band); }
