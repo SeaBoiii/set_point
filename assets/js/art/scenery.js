@@ -10,7 +10,7 @@
 // tools/check.mjs fails if any of the inks is hard to read.
 
 import { HEIGHT, WIDTH, blend, bridge, circle, city, dice, glow, hills, lanes, leaves, n, namsan, path, rect, river, sign, sky, stroke, times, tower, words } from "./paint.js";
-import { TOWN } from "./town.js";
+import { MAP, TOWN } from "./town.js";
 
 /* ------------------------------------------------------------------- places */
 
@@ -237,6 +237,11 @@ export const SCENERY = Object.keys(DRAW).map((id) => ({ id, get name() { return 
 
 /** The part of the picture to show in a box of this shape, keeping `focus` in it. */
 export function framing(id, width, height) {
+  if (id === "map") {
+    // All of the map has to show, and it's drawn past its edges to fill whatever's left.
+    const size = Math.max(MAP.width / width, MAP.height / height);
+    return `${n((MAP.width - width * size) / 2)} ${n((MAP.height - height * size) / 2)} ${n(width * size)} ${n(height * size)}`;
+  }
   const [fx, fy] = scenery(id).focus;
   const ratio = width / height;
   const [w, h] = ratio > WIDTH / HEIGHT ? [WIDTH, WIDTH / ratio] : [HEIGHT * ratio, HEIGHT];

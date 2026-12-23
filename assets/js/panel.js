@@ -1,7 +1,9 @@
-// Everything that opens over the story: log, you, people, saves, printouts,
-// settings and help, with clothes, shops and work from closet.js. One dialog, with tabs.
+// Everything that opens over the story, in one dialog. The menu has tabs: the
+// log, you, clothes, hair, the bag, people, the town, saves, printouts, settings
+// and help. Shops, the computer, the games and a person's page have a title in
+// place of the tabs. Those are in closet.js, hearts.js and games.js.
 
-import { YOU } from "./engine.js";
+import { YOU, passes } from "./engine.js";
 import { bodyOf, cornerOf, describe, keeps } from "./body.js";
 import { avatar, portrait } from "./art/portraits.js";
 import { byChapter, chart } from "./art/chart.js";
@@ -9,21 +11,14 @@ import { sceneryThumb, hasScenery } from "./art/scenery.js";
 import { h, $, rich } from "./dom.js";
 import { store } from "./store.js";
 import { Closet, lifts } from "./closet.js";
+import { Hearts } from "./hearts.js";
+import { plain, play } from "./games.js";
+import { shopOf, wage, won } from "./wardrobe.js";
 
 export const thumbnail = (bg) =>
   hasScenery(bg) ? h("div.thumb", { svg: sceneryThumb(bg) }) : h("div.thumb");
 
 const UNDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></svg>';
-
-/** One plain sentence on where you stand with somebody. */
-export function standing(bond, from) {
-  const gone = bond - from;
-  if (gone < 0) return "Is giving you some room.";
-  if (gone === 0) return "Is waiting to see.";
-  if (gone < 6) return "Is warming to you.";
-  if (gone < 14) return "Likes having you about.";
-  return "Would pick up on the first ring.";
-}
 
 const PORTRAIT_OF = { t: "amused", e: "soft", both: "laugh", low: "tired", even: "warm" };
 
@@ -56,13 +51,15 @@ export class Panel {
     this.dialog = dialog;
     this.player = player;
     this.closet = new Closet(player, this);
+    this.hearts = new Hearts(player, this);
     this.tabs = [
       ["log", "Log", () => this.#log()],
       ["you", "You", () => this.#you()],
       ["clothes", "Clothes", () => this.closet.clothes()],
-      ["shops", "Shops", () => this.closet.shops()],
-      ["work", "Work", () => this.closet.work()],
-      ["people", "People", () => this.#people()],
+      ["hair", "Hair", () => this.closet.hair()],
+      ["bag", "Bag", () => this.closet.bag()],
+      ["people", "People", () => this.hearts.list()],
+      ["town", "Town", () => this.#town()],
       ["saves", "Saves", () => this.#saves()],
       ["printouts", "Printouts", () => this.#printouts()],
       ["settings", "Settings", () => this.#settings()],
@@ -73,6 +70,7 @@ export class Panel {
     });
     dialog.addEventListener("close", () => {
       this.closet.leave();
+      this.page = null;
       player.resume();
     });
   }
@@ -82,13 +80,13 @@ export class Panel {
   /** Open at a tab. Opening the tab that is already showing closes the panel. */
   open(tab = "you") {
     const inGame = this.player.playing;
-    const { wardrobe } = this.player.story;
-    const free = inGame && this.player.game.view.free;
-    const here = { log: inGame, you: inGame, people: inGame, clothes: inGame && wardrobe, shops: free, work: free };
+    const { wardrobe, city } = this.player.story;
+    const here = { log: inGame, you: inGame, people: inGame, clothes: inGame && wardrobe, hair: inGame && wardrobe?.hair, bag: inGame && city, town: inGame && city };
     const tabs = this.tabs.filter(([id]) => here[id] ?? true);
     if (!tabs.some(([id]) => id === tab)) tab = tabs[0][0];
     if (this.isOpen && this.tab === tab) return this.dialog.close();
     this.tab = tab;
+    this.page = null;
 
     const strip = h("div.panel__tabs", { role: "tablist", ariaLabel: "Menu" }, tabs.map(([id, name]) =>
       h("button.panel__tab", {
@@ -106,8 +104,9 @@ export class Panel {
 
     const body = h("div.panel__body", { id: "panel-body", role: "tabpanel", tabIndex: 0, "aria-labelledby": `tab-${tab}` },
       tabs.find(([id]) => id === tab)[2]());
+    this.dialog.ariaLabel = "Menu";
     this.dialog.replaceChildren(
-      h("div.panel__head", strip, h("button.panel__close", { type: "button", onclick: () => this.dialog.close() }, "Close", h("kbd", "Esc"))),
+      h("div.panel__head", strip, this.#close()),
       body,
       h("div.panel__foot",
         inGame ? h("button", { type: "button", onclick: () => this.#leave() }, "Title screen") : null,
@@ -122,8 +121,54 @@ export class Panel {
     return undefined;
   }
 
-  /** Put something else in the page that's open. */
-  body(node) { $(".panel__body", this.dialog).replaceChildren(node); }
+  #close() {
+    return h("button.panel__close", { type: "button", onclick: () => this.dialog.close() }, "Close", h("kbd", "Esc"));
+  }
+
+  /* ----------------------------------------------------------------- pages */
+
+  /** A page that isn't in the menu: `render` draws it, and draws it again when something changes. */
+  #show(title, render, back = null) {
+    this.tab = null;
+    this.page = { title, render, back };
+    const heading = h("h1.panel__name", { id: "panel-name", tabIndex: -1, autofocus: true }, title);
+    this.dialog.ariaLabel = title;
+    this.dialog.replaceChildren(
+      h("div.panel__head", back ? h("button.panel__back", { type: "button", onclick: () => this.open(back) }, "Back") : null, heading, this.#close()),
+      h("div.panel__body", { id: "panel-body" }, render()));
+    if (!this.isOpen) this.dialog.showModal();
+    this.top();
+  }
+
+  shop(id) { this.#show(shopOf(this.player.story, id).name, () => this.closet.shop(id)); }
+
+  computer() { this.#show("The computer", () => this.closet.computer()); }
+
+  /** Somebody's page. From the list of people, there's a way back to it. */
+  person(who) {
+    const { name } = this.player.story.characters.find((c) => c.id === who);
+    this.#show(name, () => this.hearts.page(who), this.isOpen && this.tab === "people" ? "people" : null);
+  }
+
+  /** Play a job, or something to do, if there's a game to it. `done(score)` comes after the page has closed. */
+  play(thing, done) {
+    const kind = thing.game || "tape";
+    const finish = (score) => {
+      if (this.isOpen && this.page?.thing === thing) this.dialog.close();
+      done(score);
+    };
+    if (this.player.still) {
+      // Without the moving parts, it goes very well every other time.
+      const well = Math.random() < 0.5;
+      done(plain(kind) + (well ? { tape: 1, beat: 4 }[kind] || 0 : 0));
+      return;
+    }
+    const skip = thing.pay ? `Just do the shift, for ${won(wage(thing))}` : kind === "claw" ? "Close your eyes, and press" : "Just do it";
+    const { pad, page } = play(kind, { style: thing.style }, { art: thing.pay ? sceneryThumb(thing.bg) : null, skip }, finish);
+    this.#show(thing.name, () => page);
+    this.page.thing = thing;
+    pad.focus({ preventScroll: true });
+  }
 
   top() { $(".panel__body", this.dialog).scrollTop = 0; }
 
@@ -133,9 +178,17 @@ export class Panel {
   }
 
   refresh() {
-    const { tab } = this;
+    if (!this.isOpen) return;
+    const { tab, page } = this;
+    if (page) {
+      const scroll = $(".panel__body", this.dialog).scrollTop;
+      this.#show(page.title, page.render, page.back);
+      $(".panel__body", this.dialog).scrollTop = scroll;
+      return;
+    }
     const scroll = $(".panel__body", this.dialog)?.scrollTop;
     this.tab = null;
+
     this.open(tab);
     $(".panel__body", this.dialog).scrollTop = scroll;
   }
@@ -182,27 +235,24 @@ export class Panel {
       h("p.panel__note.is-small", "Saem is made up, and so is its timetable. If you want to know what hormones would do to you, ask a doctor."));
   }
 
-  /* ---------------------------------------------------------------- people */
+  /* ------------------------------------------------------------------ town */
 
-  #people() {
-    const { game, story } = this.player;
-    // Only the ones you've met, so that the list gives nothing away.
-    const met = new Set([...game.history, game.state].flatMap(({ play, i }) => {
-      const beat = play.beats[i];
-      return beat ? [beat.who, ...beat.stage.map(({ id }) => id)] : [];
-    }));
-    const people = story.characters.filter(({ id }) => met.has(id));
-    if (!people.length) return h("p.panel__note", "You haven't met anybody yet.");
-    return h("ul.people", people.map((c) => {
-      const bond = game.state.meters.bond[c.id];
-      const from = story.meters.bond[c.id];
-      return h("li.person", { style: `--who:${c.color}` },
-        h("div.person__face", { svg: avatar(c.id, { expression: bond === undefined ? "neutral" : bond > from + 5 ? "warm" : bond < from ? "guarded" : "soft" }) }),
-        h("div.person__about",
-          h("h3", c.name), h("p.person__role", c.role),
-          bond === undefined ? null : h("p.person__standing", rich(standing(bond, from))),
-          h("p.person__bio", rich(c.bio))));
-    }));
+  #town() {
+    const { state } = this.player.game;
+    const { story } = this.player;
+    const { list, places } = story.city;
+    const done = list.filter(({ id }) => state.done[id]).length;
+    const meetings = Object.entries(story.scenes).filter(([, scene]) => scene.at);
+    const met = meetings.filter(([id]) => state.seen[id]).length;
+    return h("div.town",
+      h("section.fridge", h("h3", "On the fridge"), h("p", `In Taeo's writing, mostly. ${done} of ${list.length} done. It pays, from the jar.`),
+        h("ul", list.map(({ id, text, pay, gets }) => h("li", { class: state.done[id] ? "is-done" : "" }, h("i", { ariaHidden: "true" }), h("span", rich(text), state.done[id] ? h("span.unseen", " Done.") : null), h("b", pay ? won(pay) : gets ? "A prize" : ""))))),
+      h("section", h("h3", `Things that have happened to you: ${met} of ${meetings.length}`),
+        h("ul.stamps", places.filter((place) => passes(place.if, state) || state.tally[`been.${place.id}`]).map((place) => {
+          const mine = meetings.filter(([, scene]) => [scene.at].flat()[0] === place.id);
+          if (!mine.length) return null;
+          return h("li", h("b", place.name), h("div", mine.map(([id, scene]) => h("span", { class: state.seen[id] ? "is-met" : "", title: state.seen[id] ? scene.title : "Not yet" }, state.seen[id] ? rich(scene.title) : "?"))));
+        }))));
   }
 
   /* ----------------------------------------------------------------- saves */
@@ -289,14 +339,17 @@ export class Panel {
   #help() {
     const keys = [
       ["Go on", "Space", "Enter", "→"], ["Go back a line", "←", "Backspace"],
-      ["Choose", "1–6"], ["Move between choices", "↑", "↓"],
-      ["Log", "L"], ["Your body", "B"], ["Clothes", "W"], ["People", "P"], ["Saves", "S"], ["Printouts", "C"],
+      ["Choose", "1–9"], ["Move between choices", "↑", "↓"],
+      ["Log", "L"], ["Your body", "B"], ["Clothes", "W"], ["Hair", "I"], ["Bag", "G"], ["People", "P"], ["Town", "T"], ["Saves", "S"], ["Printouts", "C"],
       ["Auto", "A"], ["Skip what you've read", "F"],
       ["Hide the text", "H"], ["Sound", "M"], ["Menu", "Esc"], ["This page", "?"],
     ];
     return [
       h("p.panel__note", "Read a line, go on to the next. When there's a choice, make it: whatever would be a relief. The tube on the left is testosterone, and the one on the right is estrogen. Neither is the good one. You can go back as far as you like, from the log or line by line."),
-      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Between chapters there are two days off, for working and shopping. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in.") : null,
+      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in. Your first haircut and your first colour are free, any time, on the Hair page.") : null,
+      this.player.story.city ? [
+        h("p.panel__note", "Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Point at a place on the map to see what's there. Something might happen when you arrive. After that you can work, shop, dance, lift things or lie down: one big thing a visit, and any number of small ones. Some choices might not come off. They say how likely it is."),
+        h("p.panel__note", "Six people might turn into more. Talking, going out and presents earn hearts, and it goes further if you're their type that day, and if you know who likes to lead. 25 hearts for a night, 60 to make it official, 85 to marry. See as many of them as you like. You can marry one.")] : null,
       h("div.help",
         h("section.help__touch", h("h3", "Touch"),
           h("dl", [["Tap", "Go on"], ["Swipe right", "Go back a line"], ["Swipe up on the picture", "Log"], ["Swipe down on the text", "Hide it, to see the picture"]]

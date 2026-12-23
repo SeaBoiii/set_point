@@ -1,0 +1,53 @@
+// Small ink signs for the map, the clock and the buttons. No DOM.
+// Everything's drawn in a 24 × 24 box, in whatever colour the text is.
+
+const stroke = (d) => `<path d="${d}"/>`;
+const solid = (d) => `<path d="${d}" fill="currentColor" stroke="none"/>`;
+
+export const ICONS = {
+  // the parts of a day
+  d: `<circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>${stroke("M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.300l1.8 1.800M16.9 16.900l1.8 1.800M18.7 5.300l-1.8 1.800M7.1 16.900l-1.8 1.8")}`,
+  e: `${solid("M5.5 16a6.5 6.5 0 0 1 13 0z")}${stroke("M2.5 16h19M7 20h10M12 3.5V6M4.5 7.5l1.7 1.600M19.5 7.5l-1.7 1.6")}`,
+  n: solid("M19.8 14.700A8.3 8.3 0 0 1 9.3 4.200a8.3 8.3 0 1 0 10.5 10.5z"),
+  // the places
+  home: `${stroke("M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10")}${solid("M10 20v-5h4v5z")}`,
+  mall: `${stroke("M5 8.5h14l1 12H4zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5")}`,
+  euljiro: `${stroke("M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.600l4.2 4.200M14.2 14.200l4.2 4.2")}${solid("M12 9.5 13.2 12 12 14.5 10.8 12z")}`,
+  seongsu: stroke("M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.700M8 3.5c-1 1 1 2 0 3M12.5 3.5c-1 1 1 2 0 3"),
+  hongdae: `${stroke("M9 17.5V5.5l10-2v11.8")}${solid("M6.5 15a2.7 2.5 0 1 0 .1 5 2.7 2.5 0 0 0-.1-5zM16.5 13a2.7 2.5 0 1 0 .1 5 2.7 2.5 0 0 0-.1-5z")}`,
+  park: `${stroke("M12 13v8M8 21h8")}${solid("M12 2.5 6 10h2.5L5 15h14l-3.5-5H18z")}`,
+  gym: stroke("M8 12h8M6 6.5v11M18 6.5v11M3 9.5v5M21 9.5v5"),
+  bath: stroke("M4 13h16a8 6.5 0 0 1-16 0zM8 3.5c-1.5 1.5 1.5 3 0 5M12 3.5c-1.5 1.5 1.5 3 0 5M16 3.5c-1.5 1.5 1.5 3 0 5"),
+  nineteen: `<text x="12" y="16.5" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="13" fill="currentColor" stroke="none">19</text><circle cx="12" cy="12" r="9.5"/>`,
+  club: `<circle cx="12" cy="13.5" r="7"/>${stroke("M12 2v4.5M5.5 11.5h13M5.5 15.5h13M12 6.5c-3.5 4-3.5 10 0 14M12 6.5c3.5 4 3.5 10 0 14")}`,
+  wall: `${stroke("M4 21 9 3h11v18z")}${solid("M11 7.5l3-1 1 2.5-3 1zM15 13l2.5-.5.5 2.5-2.5.5zM9 15l2.5.5-.5 2.5-2.5-.5z")}`,
+  market: stroke("M4 9 5.5 4h13L20 9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5.5 12v8.5h13V12"),
+  clinic: stroke("M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"),
+  pier: stroke("M12 7v13.5M12 7a2 2 0 1 0-.1-4A2 2 0 0 0 12 7zM8 10.5h8M4 13.5c0 4 3.5 7 8 7s8-3 8-7"),
+  pin: `<circle cx="12" cy="12" r="4"/>`,
+  // the buttons
+  heart: solid("M12 20.5C5 15.5 2.5 12 2.5 8.5A4.8 4.8 0 0 1 12 6.800a4.8 4.8 0 0 1 9.5 1.700c0 3.5-2.5 7-9.5 12z"),
+  go: stroke("M4 12h15M13 6l6 6-6 6"),
+  next: stroke("M5 6l6 6-6 6M12.5 6l6 6-6 6"),
+  ring: stroke("M6 3.5h3.5l1.5 5-2 1.5a11 11 0 0 0 5 5l1.5-2 5 1.5V18a2.5 2.5 0 0 1-2.5 2.5A14.5 14.5 0 0 1 3.5 6 2.5 2.5 0 0 1 6 3.5z"),
+  hanger: stroke("M9.5 6.5a2.5 2.5 0 1 1 3.5 2.300c-.7.3-1 .7-1 1.400L3 16.5c-1 .7-.6 2 .5 2h17c1.1 0 1.5-1.3.5-2l-9-6.3"),
+  computer: stroke("M4 4.5h16v11H4zM9 20h6M12 15.5V20"),
+  scissors: stroke("M8 8.5 20 18M8 15.5 20 6M6 9a2.7 2.7 0 1 0 0-5.400A2.7 2.7 0 0 0 6 9zM6 20.400A2.7 2.7 0 1 0 6 15a2.7 2.7 0 0 0 0 5.400z"),
+  needle: stroke("M20 4 9 15M20 4c-2.5 0-3.5 1-3.5 3.5M9 15c-3 3 1 5-2 6.5-2 .8-3.5-1-2.5-3"),
+  bag: stroke("M5 9.5h14v11H5zM8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5M5 13.5h14M12 13.5v2.5"),
+  claw: `${stroke("M12 2.5V9M12 9c-4 0-6 3-5.5 7l3 2.5M12 9c4 0 6 3 5.5 7l-3 2.5")}${solid("M12 7.5a2 2 0 1 0 .1 4 2 2 0 0 0-.1-4z")}`,
+};
+
+export const icon = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] || ICONS.pin}</svg>`;
+
+/** What's on the computer tonight: a small drawing for each thing to watch. */
+const scene = (sky, body) => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${sky}" d="M0 0h160v90H0z"/>${body}</svg>`;
+const INK = "#1f2a2c";
+export const VIDEOS = {
+  watch_fails: scene("#8fc3d8", `<path fill="#3f7f9c" d="M0 62h160v28H0z"/><path fill="#8a5a34" d="M0 54h78v8H0zM14 62h6v28h-6zM54 62h6v28h-6z"/><g fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M100 30 90 42l14 6M90 42 78 34M100 30l12 8M100 30l-2-10"/></g><circle cx="96" cy="15" r="7" fill="#f2c9a5" stroke="${INK}" stroke-width="2.5"/><path fill="#fff5e4" stroke="${INK}" stroke-width="2.5" d="M118 22h22v12h-22z"/><path fill="#d2466a" d="M126 14h6v8h-6z"/>`),
+  watch_train: scene("#e9d9a8", `<path fill="#b9c98a" d="M0 50h160v40H0z"/><path fill="#8fa86c" d="M0 50 40 34l34 16 30-22 56 22z"/><path fill="none" stroke="${INK}" stroke-width="3" d="M66 90 78 50M94 90 82 50"/><path stroke="#6b4a2c" stroke-width="3" d="M60 84h40M65 73h30M69 64h22M73 57h14"/><path fill="none" stroke="${INK}" stroke-width="2" d="M118 60V22M108 28h20"/>`),
+  watch_boxing: scene("#3a2b4f", `<path fill="#e9e2d2" d="M0 70h160v20H0z"/><path stroke="#d9564a" stroke-width="3" d="M0 34h160M0 48h160"/><g stroke="${INK}" stroke-width="2.5"><rect x="42" y="26" width="26" height="24" rx="10" fill="#d9564a"/><rect x="92" y="26" width="26" height="24" rx="10" fill="#4f7fc4"/></g><path fill="none" stroke="#fff5e4" stroke-width="3" stroke-linecap="round" d="M80 18v8M72 22l4 6M88 22l-4 6"/>`),
+  watch_clock: scene("#d8c9b4", `<circle cx="58" cy="46" r="30" fill="#fff8ea" stroke="${INK}" stroke-width="3"/><path fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" d="M58 46V28M58 46l13 7"/><g fill="none" stroke="#8a5a34" stroke-width="4"><circle cx="112" cy="34" r="9"/><circle cx="132" cy="58" r="12"/><circle cx="104" cy="66" r="6"/></g><path stroke="${INK}" stroke-width="3" stroke-linecap="round" d="M140 14 120 28"/>`),
+  watch_cook: scene("#c9a06b", `<path fill="#4a3a33" d="M24 48h112c0 24-24 34-56 34S24 72 24 48z"/><ellipse cx="80" cy="48" rx="56" ry="11" fill="#e07a2f" stroke="${INK}" stroke-width="3"/><path stroke="#8a5a34" stroke-width="7" stroke-linecap="round" d="m96 46 34-38"/><path fill="none" stroke="#fff5e4" stroke-width="3" stroke-linecap="round" d="M48 30c-6-6 6-10 0-18M70 28c-6-6 6-10 0-18"/>`),
+  watch_more: scene("#22262f", `<g fill="none" stroke="#8b93a5" stroke-width="3"><path d="M22 22h46v28H22zM56 34h46v28H56zM90 46h46v28H90z"/></g><path fill="#8b93a5" d="m106 52 14 8-14 8z"/>`),
+};

@@ -109,6 +109,9 @@ function onlyOne(flags, flag) {
   return kind ? Object.fromEntries(Object.entries(flags).filter(([other]) => !other.startsWith(kind))) : flags;
 }
 
+/** The first cut and the first colour cost nothing. Nor does one that somebody else is paying for. */
+export const isFree = ({ tally, flags }, verb) => !tally[`did.${verb}`] || Boolean(flags[`treat_${verb}`]);
+
 const more = (counts, id, by = 1) => {
   const next = { ...counts, [id]: (counts[id] || 0) + by };
   if (next[id] <= 0) delete next[id];
@@ -568,10 +571,11 @@ export class Game {
     const { state, story: { wardrobe: { hair } } } = this;
     const [list, kind] = verb === "hair" ? [hair.cuts, "hair_"] : [hair.dyes, "dye_"];
     if (!Object.hasOwn(list || {}, id) || state.flags[kind + id]) return null;
-    const gratis = !state.tally[`did.${verb}`];
+    const gratis = isFree(state, verb);
     const there = free && hair.at === free.place?.id && passes(hair.if, state);
     if (!gratis && (!there || state.purse < hair.fee)) return null;
     const flags = { ...onlyOne(state.flags, kind), [kind + id]: 1 };
+    delete flags[`treat_${verb}`];
     return { state: { ...state, flags, purse: state.purse - (gratis ? 0 : hair.fee), tally: more(state.tally, `did.${verb}`) }, text: `Hair: ${list[id]}` };
   }
 

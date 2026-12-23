@@ -257,9 +257,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
 :root[data-motion="full"] .panel[open]:not(:has(.is-swapped)) { animation: draw .3s var(--out); }
 @keyframes draw { from { transform: translateX(2.5rem); opacity: 0; } }
 .panel__head { display: flex; align-items: stretch; justify-content: space-between; gap: 1rem; padding: max(.5rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-right)) 0 1.75rem; border-bottom: 1px solid var(--line); }
-.panel__tabs { min-width: 0; display: flex; gap: .5rem; margin-left: -.5rem; overflow-x: auto; scrollbar-width: none; }
+.panel__tabs { min-width: 0; display: flex; gap: .0625rem; margin-left: -.5rem; overflow-x: auto; scrollbar-width: none; }
 .panel__tab, .panel__close { min-height: 3.5rem; font: 400 1.125rem/1 var(--display); white-space: nowrap; }
-.panel__tab { padding: 0 .5rem; color: var(--muted); border-bottom: 4px solid transparent; border-top: 4px solid transparent; }
+.panel__tab { padding: 0 .4375rem; font-size: 1.0625rem; color: var(--muted); border-bottom: 4px solid transparent; border-top: 4px solid transparent; }
 .panel__tab:hover { color: var(--ink); }
 .panel__tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .panel__tab:focus-visible, .panel__close:focus-visible { outline-offset: -4px; }
@@ -321,7 +321,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
 .you table { border-collapse: collapse; font-size: .9375rem; }
 .you :is(th, td) { padding: .25rem 1.5rem .25rem 0; text-align: left; font-weight: 400; }
 
-/* --------------------------------------------- the wardrobe, shops and work */
+/* ----------------------------------- the wardrobe, and anything on a shelf */
 
 .purse { display: flex; align-items: baseline; gap: .625rem; margin-bottom: .5rem; }
 .purse b { font: 400 2rem/1 var(--display); letter-spacing: -.02em; }
@@ -351,70 +351,17 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
 .thing__art { aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--paper) 72%, var(--muted)); }
 .thing.is-on .thing__art { box-shadow: 0 0 0 3px var(--accent); }
 .thing.is-no .thing__art { opacity: .5; }
-.thing h4, .job h4 { display: inline; margin-right: .625rem; font: 400 1.1875rem/1.2 var(--display); }
-.thing p, .job p { font-size: .9375rem; line-height: 1.4; color: var(--muted); }
-:is(.thing, .job, .door) small { font-size: .875rem; color: var(--ink); }
+.thing h4 { display: inline; margin-right: .625rem; font: 400 1.1875rem/1.2 var(--display); }
+.thing p { font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.thing small { font-size: .875rem; color: var(--ink); }
 .thing__do { text-align: right; font: 400 1rem/1.2 var(--display); color: var(--muted); max-width: 7.5rem; }
-:is(.thing__do, .job__pay, .shift, .paid, .cuts) button:not(.tape) { min-height: 2.75rem; padding: .5rem .875rem; font: 400 1rem/1.1 var(--display); background: var(--ink); color: var(--band); }
-:is(.thing__do, .job__pay, .shift, .paid, .cuts) button:not(.tape, :disabled):hover { background: var(--accent); }
+.thing__do button { min-height: 2.75rem; padding: .5rem .875rem; font: 400 1rem/1.1 var(--display); background: var(--ink); color: var(--band); }
+.thing__do button:not(:disabled):hover { background: var(--accent); }
 .thing__do button small { display: block; margin-top: .1875rem; color: inherit; }
-:is(.thing__do, .cuts) button:disabled { background: none; color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); cursor: default; }
-.is-on .thing__do button, :is(.shift, .paid) button.is-quiet, .cuts button[aria-pressed="false"]:not(:disabled) { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
-:is(.is-on .thing__do, .shift, .paid, .cuts) button:not(.tape, :disabled):hover { background: var(--accent); color: var(--band); }
-.cuts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .625rem; }
+.thing__do button:disabled { background: none; color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); cursor: default; }
+.is-on .thing__do button { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.is-on .thing__do button:not(:disabled):hover { background: var(--accent); color: var(--band); }
 
-/* The street. Each door has its sign, and a reader with the line that you mustn't be over. */
-.doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.75rem 1.5rem; }
-.door button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--sign); color: #fff; text-align: left; transition: translate .2s var(--out); }
-.door button:hover { translate: 0 -3px; }
-.door__sign { padding: 1rem 1rem .375rem; font: 400 3.5rem/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
-.door__text { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: .625rem 1rem .75rem; background: rgb(0 0 0 / .3); }
-.door__text b { font: 400 1.3125rem/1.2 var(--display); }
-.door__text span { grid-row: 2; font-size: .9375rem; }
-.door .door__text small { grid-row: span 2; align-self: center; font: 400 1.0625rem/1 var(--display); color: #fff; }
-.door p { margin-top: .625rem; font-size: .9375rem; line-height: 1.4; }
-.door p small { display: block; margin-top: .25rem; }
-.door.is-shut .door__sign { opacity: .5; }
-.reader { display: flex; align-items: center; gap: .375rem; margin: .875rem 1rem 0 0; }
-.reader i { --fill: var(--persimmon); position: relative; width: .875rem; height: 3.625rem; border-radius: 1rem; background: rgb(0 0 0 / .4); box-shadow: 0 0 0 2px #fff; }
-.reader i.is-e { --fill: var(--celadon); }
-.reader i b { position: absolute; inset: auto 2px 2px; height: calc((100% - 4px) * var(--level) / 100); min-height: 10px; border-radius: 1rem; background: var(--fill); }
-.reader i u { position: absolute; left: -.3125rem; right: -.3125rem; bottom: calc(100% * var(--limit) / 100); height: 3px; background: #fff; box-shadow: 0 0 0 1.5px var(--sign); }
-.reader em { font: 400 1.25rem/1 var(--display); }
-.reader em.is-over { opacity: .55; text-decoration: line-through; }
-.reader i.is-over { animation: over 1.3s steps(2) infinite; }
-@keyframes over { 50% { box-shadow: 0 0 0 4px #fff; } }
-:root[data-motion="still"] .reader i.is-over { animation: none; box-shadow: 0 0 0 4px #fff; }
-
-.job { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .5rem 1.25rem; align-items: center; padding: .875rem 0; border-top: 1px solid var(--line); }
-.job__art, .shift__art { aspect-ratio: 3 / 2; overflow: hidden; }
-.job__art svg, .shift__art svg { width: 100%; height: 100%; }
-.job.is-no .job__art { opacity: .5; }
-.job__text > span { color: var(--muted); font-size: .9375rem; }
-.job p { margin-top: .125rem; color: var(--ink); }
-.job__pay { display: grid; justify-items: end; gap: .375rem; }
-.job__pay b { font: 400 1.25rem/1 var(--display); }
-
-.shift, .paid { max-width: 34rem; }
-.shift__art { aspect-ratio: 21 / 9; margin-bottom: 1.25rem; }
-.shift h3 { font: 400 1.75rem/1.1 var(--display); }
-/* A tailor's tape, with a chalk mark on it. */
-.tape { display: block; width: 100%; margin: 1.25rem 0 .75rem; padding: 1.75rem 0; touch-action: manipulation; }
-.tape__ruler { position: relative; display: block; height: 4.5rem; background:
-  repeating-linear-gradient(90deg, #6b430d 0 2px, #0000 2px 10%) 0 0 / 100% 55% no-repeat,
-  repeating-linear-gradient(90deg, #6b430d 0 1.5px, #0000 1.5px 2%) 0 0 / 100% 28% no-repeat, #f6e58c; }
-.tape__mark { position: absolute; inset: 0 auto; background: repeating-linear-gradient(115deg, #fff 0 5px, rgb(255 255 255 / .55) 5px 9px); box-shadow: 0 0 0 2px #6b430d; }
-.tape__pin { position: absolute; top: -1.375rem; bottom: -1.375rem; width: 5px; margin-left: -2.5px; border-radius: 3px; background: #1f2a2c; }
-.tape__pin::before { content: ""; position: absolute; top: -.75rem; left: 50%; width: 1.375rem; height: 1.375rem; translate: -50% 0; border-radius: 50%; background: var(--persimmon); box-shadow: 0 0 0 2px #1f2a2c; }
-.tape__pin.is-good::before { background: var(--celadon); scale: 1.3; }
-:root[data-band="night"] .tape__pin { background: #fff; }
-.tape__marks { display: flex; gap: 1.25rem; min-height: 2rem; font: 400 1.25rem/1.4 var(--display); color: var(--muted); }
-.tape__marks b { font-weight: 400; }
-.tape__marks .is-good { color: var(--e); }
-.paid__line { font-size: 1.3125rem; line-height: 1.5; }
-.paid__sum { margin-top: .875rem; color: var(--muted); }
-.paid__sum b { font: 400 1.5rem/1 var(--display); color: var(--ink); }
-.paid__next { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1.75rem; }
 
 .slot { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .5rem 1.25rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--line); }
 .slot:first-child { border: 0; }
@@ -535,10 +482,6 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .mirror__levels { margin: 0; }
   .thing { grid-template-columns: 4.25rem minmax(0, 1fr); }
   .thing__do { grid-column: 2; text-align: left; max-width: none; }
-  .job { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; }
-  .job__pay { grid-column: 2; display: flex; align-items: center; gap: .875rem; }
-  .job__pay button { margin-left: auto; }
-  .doors { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .you { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .you__figure { aspect-ratio: 5 / 4; }
   .you__figure .portrait { width: 100%; margin: -6% 0 0; }
@@ -595,9 +538,6 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .mirror .level dd { grid-template-columns: 1fr; gap: 0; }
   .mirror .level dd span { order: -1; font-size: 1rem; }
   .mirror .level dd i { height: .5rem; }
-  .shift .shift__art { display: none; }
-  .paid .shift__art { float: right; width: 11rem; margin: 0 0 1rem 1.5rem; aspect-ratio: 3 / 2; }
-  .tape { margin: .5rem 0 0; }
 }
 
 @media (forced-colors: active) {

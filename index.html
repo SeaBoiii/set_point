@@ -20,11 +20,14 @@
   <link rel="preload" href="data/story.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/player.css">
+  <link rel="stylesheet" href="assets/css/city.css">
   <script type="module" src="assets/js/player.js"></script>
 </head>
 <body>
   <div class="app" id="app" data-screen="loading">
     <div id="stage" aria-hidden="true"></div>
+
+    <div class="map" id="map" role="group" aria-label="The city" hidden></div>
 
     <div class="chips" id="chips" role="status"></div>
     <p class="unseen" id="levels" role="status"></p>

@@ -11,6 +11,11 @@ import { store } from "./store.js";
 import { sound } from "./audio.js";
 import { Panel, printout } from "./panel.js";
 import { itemOf, won } from "./wardrobe.js";
+import { outcomes } from "./romance.js";
+import { Outing } from "./outing.js";
+import { Hearts } from "./hearts.js";
+import { reason } from "./closet.js";
+import { icon } from "./art/icons.js";
 
 const WORD_MS = { slow: 75, normal: 38, fast: 16, instant: 0 };
 const AUTO_MS = { slow: 340, normal: 240, fast: 160 }; // per word, plus a breath
@@ -31,6 +36,7 @@ class Player {
     }));
     $("#stage").append(h("div.tubes", this.tubes.t, this.tubes.e));
     this.panel = new Panel($("#panel"), this);
+    this.outing = new Outing(this, $("#map"));
     this.playing = false;
     this.auto = false;
     this.skipping = false;
@@ -89,6 +95,7 @@ class Player {
     $("#band").hidden = name !== "story";
     $("#finale").hidden = name !== "finale";
     app.classList.remove("is-bare");
+    if (name !== "story") this.outing.show(null);
     this.stage.keepClear(name === "title" ? $("#title-name") : null);
   }
 
@@ -181,8 +188,8 @@ class Player {
     if (this.panel.isOpen) this.panel.dialog.close();
     this.playing = true;
     this.auto = this.skipping = false;
-    this.kept = null;
-    this.label = card ? null : this.game.scene.label;
+    this.#forget();
+    this.label = card ? null : this.game.state.label;
     this.#screen("story");
     this.#render({ settled: !card });
   }
@@ -207,9 +214,10 @@ class Player {
   /* ----------------------------------------------------------------- story */
 
   snapshot() {
-    const { view, scene } = this.game;
-    const who = (view.stage.find(({ id }) => id !== YOU) || view.stage[0])?.id || null;
-    return { ...this.game.save(), title: scene.title, label: scene.label, bg: view.bg, who, time: Date.now() };
+    const { view, scene, state } = this.game;
+    const who = (view.stage.find(({ id }) => id !== YOU) || view.stage[0])?.id || YOU;
+    const title = view.free ? this.outing.words(view.free).title : scene.title;
+    return { ...this.game.save(), title, label: state.label, bg: view.bg, who, time: Date.now() };
   }
 
   #passage() {
@@ -221,10 +229,14 @@ class Player {
   #render({ settled = false } = {}) {
     this.#stopTimers();
     const { view } = this.game;
-    const { scene, beat } = view;
-    if (scene.label !== this.label) {
-      this.label = scene.label;
-      const chapter = this.chapters.get(scene.label);
+    const { scene, free } = view;
+    const { label } = this.game.state;
+    // On a day off there's nothing to read but what the place says.
+    const words = free && this.outing.words(free);
+    const beat = words ? { kind: "narration", text: words.text } : view.beat;
+    if (label !== this.label) {
+      this.label = label;
+      const chapter = this.chapters.get(label);
       if (chapter?.title && !this.skipping) {
         this.#card(chapter);
         return;
@@ -234,30 +246,35 @@ class Player {
     const speaks = beat && ["speech", "action"].includes(beat.kind);
     this.#inks(view.bg);
     this.stage.show({ bg: view.bg, image: scene.image, stage: view.stage, speaker: speaks ? beat.who : null, body: this.body, instant: this.skipping });
-    this.#meta(scene);
+    this.outing.show(free);
+    this.#meta(words ? { title: words.title, place: words.note } : scene, free);
     this.#levels();
     this.#progress();
 
     const before = $("#band").offsetHeight;
     this.#choices({ choices: null });
     const passage = this.#passage();
-    const seen = store.isRead(passage, this.game.state.i);
-    this.#beat(view, settled || this.skipping || !beat || WORD_MS[store.settings.speed] === 0);
+    const seen = free || store.isRead(passage, this.game.state.i);
+    this.#beat({ beat, free }, settled || this.skipping || !beat || WORD_MS[store.settings.speed] === 0);
     if (this.skipping && !seen && beat) this.#stopSkipping("That's as far as you've read");
-    if (beat) store.markRead(passage, this.game.state.i);
+    if (beat && !free) store.markRead(passage, this.game.state.i);
     if (!this.typing) this.#settled();
     this.#grow(before);
     $("#page").scrollTop = 0;
     if (!scene.ending || !view.end) store.setAutosave(this.snapshot());
   }
 
-  #meta(scene) {
-    const key = JSON.stringify([scene.title, scene.place, this.body]);
+  #meta({ title, place }, free = null) {
+    const { state, scene } = this.game;
+    // Something that happens on a day off happens somewhere.
+    const where = place || (state.at && !free ? this.story.city.places.find(({ id }) => id === state.at)?.name : "");
+    const key = JSON.stringify([title, where, this.body, free && [state.clock, state.purse, state.days]]);
     if (this.metaKey === key) return;
     this.metaKey = key;
     $("#meta").replaceChildren(
       h("button.me", { type: "button", title: "Your body (B)", ariaLabel: "Your body", svg: avatar(YOU, { body: this.body }), onclick: () => this.panel.open("you") }),
-      h("div", h("strong", plain(scene.title)), scene.place ? h("span", plain(scene.place)) : ""));
+      h("div", h("strong", plain(title || scene.title)), where ? h("span", plain(where)) : ""),
+      free ? this.outing.meter(free) : "");
   }
 
   /** Fill the two tubes, and say so if a change has come to stay. */
@@ -278,28 +295,90 @@ class Player {
     this.kept = kept;
   }
 
-  /** Dressing, shopping and working, from the menu. See do() in engine.js. */
-  deed(verb, id, n) {
+  /** Don't announce what's already happened: when going back, or when a save opens. */
+  #forget() {
+    this.kept = null;
+    this.fresh = this.game.state?.fresh;
+    this.arrived = this.game.state?.arrived;
+  }
+
+  /** What's come of it: things ticked off the list on the fridge, and what's come in the post. */
+  #news() {
+    const { fresh, arrived } = this.game.state;
+    if (fresh.length && fresh !== this.fresh) {
+      for (const id of fresh) {
+        const { text, pay, gets = [] } = this.story.city.list.find((one) => one.id === id);
+        this.#say(`Ticked off: ${plain(text)} ${pay ? won(pay) : gets.map((one) => itemOf(this.story, one).name).join(", ")}`, null, "", "is-tick");
+      }
+    }
+    if (arrived.length && arrived !== this.arrived) this.#say(`On the mat: ${arrived.map((id) => itemOf(this.story, id).name).join(", ")}`, null, "", "is-post");
+    this.fresh = fresh;
+    this.arrived = arrived;
+  }
+
+  /**
+   * Everything that's done between the lines: going out, dressing, shopping,
+   * working, talking to people. See do() in engine.js. `quiet` leaves the picture
+   * alone, for after() or redraw() to follow.
+   */
+  deed(verb, id, n, { quiet = false } = {}) {
     const before = this.game.state.meters.level;
     const done = this.game.do(verb, id, n);
     if (!done) return null;
     const after = this.game.state.meters.level;
     const moved = Object.keys(LEVELS).map((level) => ({ meter: "level", id: level, delta: after[level] - before[level] })).filter(({ delta }) => delta);
-    if (store.settings.effects !== "off") this.#land(moved);
-    this.#render({ settled: true });
+    if (store.settings.effects !== "off") this.#land([...moved, ...(done.changes || []).filter(({ meter }) => meter !== "level")]);
+    this.#news();
+    if (!quiet) this.#render({ settled: !done.step });
     return done;
+  }
+
+  /** Show what came of something done with somebody: the line, or the scene, or the morning. */
+  after(done) {
+    if (done.dark && done.line) {
+      this.#night(done);
+      return;
+    }
+    if (done.line) this.outing.say(done.line, done.who);
+    this.redraw({ typed: true });
+  }
+
+  redraw({ typed = false } = {}) {
+    this.#render({ settled: !typed });
+  }
+
+  /** A night that's nobody else's business: the lights go out, one line, and it's morning. */
+  #night({ line }) {
+    this.#stopTimers();
+    this.#inks("room");
+    this.outing.show(null);
+    const card = $("#card");
+    card.replaceChildren(h("div.is-night", h("i", { svg: icon("n") }), line.split("\n").map((one) => h("p", rich(one)))));
+    card.hidden = false;
+    card.classList.remove("is-going");
+  }
+
+  leaveDay() {
+    this.game.advance();
+    this.#news();
+    this.#render();
   }
 
   #progress() {
     const labels = [...this.chapters.keys()];
-    const at = Math.max(0, labels.indexOf(this.game.scene.label));
+    const at = Math.max(0, labels.indexOf(this.game.state.label));
     $("#progress").firstElementChild.style.setProperty("--at", labels.length > 1 ? at / (labels.length - 1) : 0);
   }
 
-  #beat(view, whole) {
+  #beat({ beat, free }, whole) {
     const box = $("#text");
-    const { beat } = view;
     box.className = "band__text";
+    const card = free && this.outing.card(free);
+    if (card) {
+      box.replaceChildren(card);
+      this.typing = null;
+      return;
+    }
     if (!beat) {
       box.replaceChildren();
       this.typing = null;
@@ -318,7 +397,7 @@ class Player {
       if (!beat.name) box.classList.add("is-narration");
       box.replaceChildren(
         speaks ? h("p.name", beat.name, beat.kind === "voice" ? h("i.wave", { ariaLabel: "voice note" }, ...Array.from({ length: 13 }, () => h("b"))) : null) : "",
-        h("p.line", content));
+        ...(free ? this.#lines(beat.text) : [h("p.line", content)]));
     }
     this.words = words;
     if (whole) {
@@ -329,6 +408,18 @@ class Player {
       box.style.setProperty("--ms", `${ms}ms`);
       this.typing = setTimeout(() => this.#settled(), words * ms + 260);
     }
+  }
+
+  /** A few lines at once, with the words counted right through. */
+  #lines(text) {
+    let from = 0;
+    return text.split("\n").map((line) => {
+      const content = prose(line);
+      const words = [...content.querySelectorAll(".w")];
+      words.forEach((word, i) => word.style.setProperty("--i", from + i));
+      from += words.length;
+      return h("p.line", content);
+    });
   }
 
   // Messages that follow one another stay on screen as a conversation.
@@ -364,29 +455,25 @@ class Player {
     this.#schedule();
   }
 
-  /** What there is to do on a day off. */
-  #errands() {
-    const { state } = this.game;
-    const next = this.chapters.get(this.story.scenes[this.game.scene.next]?.label);
-    const days = ["No days left", "One day left", "Two days left", "Three days left"][state.shifts];
-    return [
-      ["Do some work.", () => this.panel.open("work"), days],
-      ["Go shopping.", () => this.panel.open("shops"), won(state.purse)],
-      ["Get dressed.", () => this.panel.open("clothes")],
-      [state.shifts ? "Get on with it." : "Get on with it, then.", () => this.#leave(), next && `${next.label}: ${next.title}`],
-    ].map(([text, run, note], at) => h("button.choice", { type: "button", style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 280 || run() },
-      h("i", { ariaHidden: "true" }, String(at + 1)), h("span", text, note ? h("small", note) : null)));
+  /** A row that does something, when it isn't a choice in the story. */
+  #row({ icon: sign, text, note, run, main }, at) {
+    return h("button.choice.is-row", { type: "button", class: main ? "is-main" : "", style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 200 || run() },
+      h("i", { ariaHidden: "true", svg: icon(sign) }), h("span", text, note ? h("small", note) : null));
   }
 
-  #leave() {
-    this.game.advance();
-    this.#render();
+  #tile({ glyph, text, note, no, run, dead }, at) {
+    return h("button.choice.tile", { type: "button", class: no ? "is-no" : "", disabled: dead, style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 200 || run() },
+      glyph, h("span", h("b", text), h("small", no || note)));
   }
 
   #choices({ choices, free }) {
     const box = $("#choices");
+    box.classList.toggle("is-tiles", Boolean(free?.place));
+    box.classList.toggle("is-errands", Boolean(free && !free.place));
     if (free) {
-      box.replaceChildren(...this.#errands());
+      const things = free.place ? this.outing.things(free) : [];
+      const rows = free.place ? [this.outing.leaving(free)] : this.outing.errands(free);
+      box.replaceChildren(...things.map((thing, at) => this.#tile(thing, at)), ...rows.map((row, at) => this.#row(row, things.length + at)));
       return;
     }
     if (!choices) {
@@ -395,19 +482,29 @@ class Player {
     }
     const numbers = store.settings.effects === "before";
     box.replaceChildren(...choices.map((choice, at) => {
+      const { bars, dear, chance, cost, odds } = choice;
       const effects = numbers ? this.#sums(choice.effects) : [];
-      return h("button.choice", { type: "button", class: choice.who ? "has-face" : "", onclick: () => this.choose(choice.index), style: `--i:${at}` },
+      const locked = bars.length || dear;
+      const notes = [
+        bars.length ? h("em", reason(bars)) : null,
+        dear ? h("em", `${won(cost)}. You've got ${won(this.game.state.purse)}.`) : cost ? h("em", won(cost)) : null,
+        !locked && chance !== null ? h("em.odds", { class: `is-${odds}`, style: `--chance:${chance}` }, h("u"), `${chance}% it comes off`) : null,
+        ...effects.map((line) => h("em", line)),
+      ].filter(Boolean);
+      return h("button.choice", { type: "button", class: `${choice.who ? "has-face" : ""} ${locked ? "is-no" : ""}`, disabled: Boolean(locked), onclick: () => this.choose(choice.index), style: `--i:${at}` },
         h("i", { ariaHidden: "true" }, String(at + 1)),
         choice.who ? h("span.choice__face", { svg: avatar(choice.who), style: `--who:${this.story.characters.find((c) => c.id === choice.who)?.color}`, ariaHidden: "true" }) : null,
-        h("span", rich(choice.text), effects.length ? h("small", effects.map((line) => h("em", line))) : null));
+        h("span", rich(choice.text), notes.length ? h("small", notes) : null));
     }));
   }
 
-  #sums({ level = {}, bond = {} } = {}) {
-    const signed = (name, delta) => (delta ? `${name} ${delta > 0 ? "+" : "−"}${Math.abs(delta)}` : "");
+  #sums({ level = {}, bond = {}, heart = {} } = {}) {
+    const name = (id) => this.story.characters.find((c) => c.id === id)?.name || id;
+    const signed = (what, delta) => (delta ? `${what} ${delta > 0 ? "+" : "−"}${Math.abs(delta)}` : "");
     return [
       ...Object.keys(LEVELS).map((id) => signed(id.toUpperCase(), level[id])),
-      ...Object.entries(bond).map(([id, delta]) => signed(this.story.characters.find((c) => c.id === id)?.name || id, delta)),
+      ...Object.entries(bond).map(([id, delta]) => signed(name(id), delta)),
+      ...Object.entries(heart).map(([id, delta]) => signed(`${name(id)} ♥`, delta)),
     ].filter(Boolean);
   }
 
@@ -427,11 +524,15 @@ class Player {
   choose(index) {
     // A double tap meant for the last line shouldn't land on a choice.
     if (performance.now() - this.shownAt < 280) return;
-    const changes = this.game.choose(index);
+    const { opens } = this.game.scene.choices[index];
+    const changes = this.game.choose(index, Math.floor(Math.random() * 100));
     if (!changes) return;
     navigator.vibrate?.(8);
     if (store.settings.effects !== "off") this.#land(changes);
+    if (changes.chance !== null) this.#say(changes.missed ? "It didn't come off" : "It came off", null, "", changes.missed ? "is-miss" : "is-hit");
+    this.#news();
     this.#render();
+    if (opens) this.panel.open(opens);
   }
 
   /** The tubes say what it did to you. The chips say how it went down. */
@@ -445,19 +546,24 @@ class Player {
     }
     sound.level(levels.t, levels.e);
     $("#levels").textContent = Object.entries(levels).map(([id, delta]) => `${LEVELS[id]} ${delta > 0 ? "up" : "down"} ${Math.abs(delta)}`).join(", ");
+    for (const { id, delta } of changes.filter(({ meter, delta }) => meter === "heart" && delta)) {
+      const { name, color } = this.story.characters.find((c) => c.id === id);
+      this.#say(h("span", `${name} `, h("b.hearts", h("i", { svg: icon("heart") }), `${delta > 0 ? "+" : "−"}${Math.abs(delta)}`)), id, color);
+    }
     for (const { id, delta } of changes.filter(({ meter, delta }) => meter === "bond" && Math.abs(delta) >= 3)) {
       const character = this.story.characters.find((c) => c.id === id);
       this.#say(`${character.name} ${delta >= 8 ? "is very close to you" : delta > 0 ? "warms to you" : "gives you some room"}`, id, character.color);
     }
   }
 
-  #say(text, who, colour = "") {
-    const chip = h("p.chip", { style: colour ? `--who:${colour}` : "" },
+  #say(text, who, colour = "", kind = "") {
+    const chip = h("p.chip", { class: kind, style: colour ? `--who:${colour}` : "" },
       who ? h("i", { svg: avatar(who, { expression: "warm", body: who === YOU ? this.body : undefined }) }) : null, h("span", text));
     $("#chips").append(chip);
     while ($("#chips").children.length > 3) $("#chips").firstElementChild.remove();
-    setTimeout(() => chip.classList.add("is-going"), 2900);
-    setTimeout(() => chip.remove(), 3300);
+    const stay = 2900 + Math.max(0, chip.textContent.length - 30) * 45;
+    setTimeout(() => chip.classList.add("is-going"), stay);
+    setTimeout(() => chip.remove(), stay + 400);
   }
 
   advance() {
@@ -473,6 +579,7 @@ class Player {
     }
     if (view.end) return this.#ending();
     this.game.advance();
+    this.#news();
     return this.#render();
   }
 
@@ -484,8 +591,8 @@ class Player {
     }
     this.auto = this.skipping = false;
     if (!this.game.back()) return this.#say("This is the first line");
-    this.label = this.game.scene.label;
-    this.kept = null;
+    this.label = this.game.state.label;
+    this.#forget();
     this.#states();
     return this.#render({ settled: true });
   }
@@ -503,6 +610,7 @@ class Player {
     // Set the scene up behind the card, so that it's there when the card lifts.
     const { view } = this.game;
     this.stage.show({ bg: view.bg, image: view.scene.image, stage: [], body: this.body, instant: true });
+    this.outing.show(null);
     this.#meta(view.scene);
     this.#levels();
     $("#text").replaceChildren();
@@ -531,7 +639,8 @@ class Player {
     }
     this.#stopTimers();
     this.auto = this.skipping = false;
-    const isNew = store.found(id, { trace: this.game.state.trace, body: this.body });
+    const love = outcomes(this.story, this.game.state);
+    const isNew = store.found(id, { trace: this.game.state.trace, body: this.body, love });
     const all = Object.entries(this.story.scenes).filter(([, s]) => s.ending);
     const found = all.filter(([key]) => store.endings[key]).length;
 
@@ -547,6 +656,7 @@ class Player {
       h("div.finale__text",
         h("h2", isNew ? "A new printout" : "You've been here before"),
         h("p", `${found} of ${all.length} endings.`, found < all.length ? " Go back to any week, and let something else be a relief." : " That's all of them."),
+        Hearts.after(this.story, love),
         h("div.finale__chapters", starts.map((line) =>
           h("button", { type: "button", onclick: () => this.rewind(line.at) }, h("small", line.label), this.chapters.get(line.label).title))),
         h("div.finale__actions",
@@ -674,7 +784,7 @@ class Player {
     if (event.ctrlKey || event.metaKey || event.altKey || $("#ask").open) return;
     if (event.target.closest?.("input, textarea, select")) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    const tabs = { l: "log", b: "you", w: "clothes", p: "people", s: "saves", c: "printouts", "?": "help" };
+    const tabs = { l: "log", b: "you", w: "clothes", i: "hair", g: "bag", p: "people", t: "town", s: "saves", c: "printouts", "?": "help" };
 
     if (key in tabs) {
       event.preventDefault();

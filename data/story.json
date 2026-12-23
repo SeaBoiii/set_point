@@ -1646,7 +1646,7 @@
         "gift": {
           "mum": {
             "bond": 4,
-            "line": "“Did you make this at *school*?” says Mum. You're twenty-nine. She drinks her coffee out of it, in nine goes."
+            "line": "“Did you make this at *school*?” says Mum. You're twenty-six. She drinks her coffee out of it, in nine goes."
           },
           "taeo": {
             "bond": 2,
@@ -1755,7 +1755,8 @@
         "name": "Two rings, not quite the same",
         "price": 60000,
         "shop": "mart",
-        "note": "Turned on a lathe in Euljiro, from the same bit of rail. They keep them behind the kimbap, for emergencies."
+        "note": "Turned on a lathe in Euljiro, from the same bit of rail. They keep them behind the kimbap, for emergencies.",
+        "about": "Off a card by the till, between the lighters and the plasters. They fit most people, says the card. You can't use them by yourself."
       }
     ]
   },
@@ -1808,7 +1809,7 @@
       "choices": [
         {
           "text": "“Three.” *You were born a boy, and grew up a man.*",
-          "next": "p_saem",
+          "next": "p_cubicle",
           "effects": {
             "level": {
               "t": 3
@@ -1822,7 +1823,7 @@
         },
         {
           "text": "“Four.” *You were born a girl, and grew up a woman.*",
-          "next": "p_saem",
+          "next": "p_cubicle",
           "effects": {
             "level": {
               "e": 3
@@ -1836,7 +1837,7 @@
         },
         {
           "text": "“Zero.” *They've allowed it since '51. People have always had to look twice.*",
-          "next": "p_saem",
+          "next": "p_cubicle",
           "effects": {
             "level": {
               "t": 1,
@@ -1847,6 +1848,26 @@
             "start_a"
           ],
           "reply": "@stage you.gown:tired\n“Zero,” she says, and types it, and doesn't look twice.\nYou've been asked *which* since nursery school, mostly by people deciding which toilet to be annoyed about. Eight months of nothing has sanded off the few clues there were. You're twenty-six."
+        }
+      ]
+    },
+    "p_cubicle": {
+      "label": "Prologue",
+      "title": "Behind the Curtain",
+      "place": "Onsaem Medical, a cubicle",
+      "bg": "clinic",
+      "text": "@stage you.gown:tired\nThere's a gown that does up at the back, and a curtain that nearly closes. There's a mirror, too. Somebody's put kind lights round it. They haven't helped.\nA machine on the wall does hair. *First cut free, first colour free,* says the card. *Smile! It's for your file.*",
+      "choices": [
+        {
+          "text": "Go on, then. Do something about the hair.",
+          "next": "p_saem",
+          "opens": "hair",
+          "reply": "@stage you.gown:neutral\nYou turn your head one way, and then the other. It smells very slightly of burnt sugar.\nIt's the first thing that you've decided since January."
+        },
+        {
+          "text": "Leave it. It's only hair.",
+          "next": "p_saem",
+          "reply": "It takes the photograph anyway. You look like somebody who's been told to think of a beach."
         }
       ]
     },
@@ -2476,6 +2497,25 @@
             "!hair_mid"
           ],
           "reply": "@stage you:warm nari\nIt has a weight, like a hand on your back. You keep turning your head to feel it follow.\nNari (warm): “There you are,” she says."
+        },
+        {
+          "text": "“What else is there?”",
+          "next": "w4_wall",
+          "opens": "hair",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 1
+            },
+            "bond": {
+              "nari": 2
+            }
+          },
+          "set": [
+            "treat_hair",
+            "treat_dye"
+          ],
+          "reply": "@stage you:warm nari\nYou look at it from the left, and then from the right. The woman holds up a second mirror, so that you can see what you look like when you're leaving.\nNari (warm): “There you are,” she says. “My treat.”"
         },
         {
           "text": "Leave it as it is.",
@@ -7832,7 +7872,7 @@
         "about": "A floor to lie on, a computer that's older than the kettle, and a hill to carry things up.",
         "quiet": [
           "The fridge hums. The list on it has a new coffee ring.",
-          "Nobody's in. You say hello anyway, to see how it sounds this week.",
+          "You say hello to the flat, to see how it sounds this week.",
           "It's raining on the roof next door, and not on yours. That's the hill for you."
         ]
       },
@@ -9572,7 +9612,7 @@
       },
       {
         "who": "minseo",
-        "age": 29,
+        "age": 26,
         "way": "turns",
         "if": "seen.m_minseo",
         "type": "level.min >= 45",

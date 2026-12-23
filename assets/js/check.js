@@ -13,6 +13,7 @@ import { BAG, FIRST, SLOTS, barsTo, itemOf, jobOf, sells, shopOf } from "./wardr
 
 const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 const GAMES = ["tape", "beat", "claw"];
+const PAGES = ["you", "clothes", "hair", "bag", "people", "town"];
 const STYLES = ["quick", "long", "both"];
 
 /** Every scene you can get to from the start, ignoring conditions. A day off leads to every encounter, and every romance. */
@@ -266,6 +267,7 @@ export function checkStory(story) {
         gifts(outcome, where);
         script(outcome.reply, where);
       }
+      if (choice.opens && !PAGES.includes(choice.opens)) say("error", `${where} opens “${choice.opens}”. It can be ${PAGES.join(", ")}.`);
       if (choice.odds && !choice.miss) say("error", `${where} might not come off, and doesn't say what happens then.`);
     });
     if ((scene.choices || []).length && scene.choices.every((choice) => choice.if || choice.needs || choice.cost) && scene.choices.some((choice) => choice.needs || choice.cost)) say("error", "Every choice can be out of reach. Leave one that anybody can take.");
@@ -308,7 +310,7 @@ export function checkStory(story) {
     if (!visited.has(id)) found.push({ scene: id, level: "warning", message: "Nothing leads here." });
   }
   for (const flag of flags) {
-    if (!used.has(flag) && !/^(hair|dye)_/.test(flag)) found.push({ scene: null, level: "note", message: `The flag “${flag}” is set, but nothing asks about it.` });
+    if (!used.has(flag) && !/^(hair|dye|treat)_/.test(flag)) found.push({ scene: null, level: "note", message: `The flag “${flag}” is set, but nothing asks about it.` });
   }
   return found;
 }
