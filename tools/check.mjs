@@ -7,7 +7,7 @@
 import { checkStory } from "../assets/js/check.js";
 import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { SCENERY, scenery } from "../assets/js/art/scenery.js";
+import { SCENERY, painting, scenery, sketch } from "../assets/js/art/scenery.js";
 import { LEVEL_INKS, cornerOf } from "../assets/js/body.js";
 import { loadStory, outing, playthrough, random } from "./lib.mjs";
 
@@ -52,9 +52,12 @@ for (const { id } of SCENERY) {
 const root = new URL("../", import.meta.url);
 const offline = new Set(runInNewContext(`${readFileSync(new URL("sw.js", root), "utf8")}; FILES`, { self: { addEventListener() {} } }));
 for (const file of offline) if (!existsSync(new URL(file, root))) fail(`${file} is missing`);
-const wanted = new Set(["index.html"]);
+const wanted = new Set(["index.html", ...SCENERY.flatMap(({ id }) => [sketch(id), painting(id)])]);
 for (const file of wanted) {
-  if (!existsSync(new URL(file, root))) continue;
+  if (!existsSync(new URL(file, root))) {
+    if (!offline.has(file)) fail(`${file} is missing`);
+    continue;
+  }
   if (!offline.has(file)) fail(`sw.js doesn't list ${file}, so it won't be there offline`);
   if (!/\.(js|css|html|webmanifest)$/.test(file)) continue;
   const source = readFileSync(new URL(file, root), "utf8");

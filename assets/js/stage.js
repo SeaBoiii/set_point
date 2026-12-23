@@ -2,7 +2,7 @@
 // Used by the player and by the editor's preview.
 
 import { portrait, hasPortrait, FIGURE } from "./art/portraits.js";
-import { scenery, hasScenery, framing, place } from "./art/scenery.js";
+import { scenery, hasScenery, framing, place, sketch } from "./art/scenery.js";
 import { YOU } from "./engine.js";
 import { h } from "./dom.js";
 
@@ -27,6 +27,13 @@ const ABOVE = 0.1; // the empty part of a portrait, over the head
 const BEHIND = 0.26; // how much higher the back row stands
 const SHOULDERS = 0.5; // how wide somebody is
 // All three are shares of the portrait's height.
+
+/** Resolves when a picture can be shown, or after a second on a slow connection. */
+function ready(file) {
+  const image = new Image();
+  image.src = file;
+  return Promise.race([image.decode().catch(() => {}), new Promise((done) => setTimeout(done, 1000))]);
+}
 
 export class Stage {
   /** `lively: false` gives a still picture, for reduced motion and previews. */
@@ -82,6 +89,14 @@ export class Stage {
     const key = image || bg;
     if (key === this.bg) return;
     this.bg = key;
+    // The last place stays up until a small copy of the next one is in.
+    const file = image || (hasScenery(bg) ? sketch(bg) : "");
+    const show = () => this.bg === key && this.#hang(bg, image, instant);
+    if (file && !instant && this.art.children.length) ready(file).then(show);
+    else show();
+  }
+
+  #hang(bg, image, instant) {
     const sheet = h("div.sheet");
     if (image) {
       sheet.append(h("img.sheet__image", { src: image, alt: "" }));
