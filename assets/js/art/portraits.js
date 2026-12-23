@@ -107,7 +107,7 @@ const DEGREES = [["e", 0.12], ["soft", 0.3], ["even", 0.52], ["firm", 0.74]];
 const MARKS = {
   cap: () => label(["2", 510, 75, 60, "#d9632b"]),
   tee: () => `<g opacity=".78"><circle cx="510" cy="690" r="36" fill="none" stroke="#3f8f68" stroke-width="11"/>${label(["2", 510, 704, 42, "#3f8f68"])}</g>`,
-  crown: () => `<path d="M424 62q5 -8 9 0t9 0 9 0 12 -1M474 58q4 -8 8 0t8 0 13 -1 8 0M524 58q5 -9 9 0t9 1 14 0 8 0M428 84q5 -8 9 0t9 0 14 0M480 80q4 -8 8 0t8 0 8 0 13 0 8 -1M536 81q5 -8 9 0t9 1 13 1M452 102q5 -7 9 -1t9 0 12 -1M500 99q4 -7 8 0t8 0 13 1 8 0" fill="none" stroke="#6b4a1c" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`,
+  crown: () => `<path transform="translate(509 108) scale(1.4 1.15) translate(-509 -112)" d="M424 62q5 -8 9 0t9 0 9 0 12 -1M474 58q4 -8 8 0t8 0 13 -1 8 0M524 58q5 -9 9 0t9 1 14 0 8 0M428 84q5 -8 9 0t9 0 14 0M480 80q4 -8 8 0t8 0 8 0 13 0 8 -1M536 81q5 -8 9 0t9 1 13 1M452 102q5 -7 9 -1t9 0 12 -1M500 99q4 -7 8 0t8 0 13 1 8 0" fill="none" stroke="#6b4a1c" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`,
 };
 const BEHIND = { curls: [402, 618, 300], bob: [398, 622, 400], mid: [386, 640, 408], long: [396, 624, 520], straight: [396, 624, 520] }; // hair behind the neck: from, to, down to
 
@@ -118,6 +118,30 @@ export function lookOf(body) {
   if (shape.flat > 0.62) return "low";
   if (shape.stubble > 0.25 && shape.jaw > 0.52) return "beard";
   return DEGREES.find(([, most]) => shape.jaw < most)?.[0] || "t";
+}
+
+// Some things go by the haircut. LAYERS.hair has how far the hair goes, left and
+// right, at the height of a crown, a headband and an ear.
+const SEATS = {
+  crown: (cut) => stretch("crown", LAYERS.hair[cut].slice(4, 6), 0.8),
+  headband: (cut) => stretch("headband", LAYERS.hair[cut].slice(6, 8)),
+  ribbon: (cut) => (cut === "tail" ? "translate(-96 -66) rotate(-8 600 100)" : `translate(${LAYERS.hair[cut][5] - 52 - 600} 0) rotate(18 600 100)`),
+  flower: (cut) => `translate(${Math.max(LAYERS.hair[cut][8], 345) + 34 - 384} 0)`,
+};
+// Round the head, from one edge of the hair to the other. What's painted is as wide as it is without its shadow.
+function stretch(name, [from, to], tall = 1) {
+  const [x, y, w, h] = LAYERS.pieces[name];
+  const wide = (to - from + 6) / (w - 4);
+  return `translate(${n(from - 3 - x * wide)} ${n((y + h - 24) * (1 - tall))}) scale(${n(wide * 1000) / 1000} ${tall})`;
+}
+// Hair that falls over the top of something that's tucked into it, with a ragged edge.
+const STRANDS = { flower: "M-52 -64V-16L-44 -20L-39 -10L-33 -24L-24 -21L-19 -33L-10 -24L-6 -35L4 -27L9 -38L18 -29L25 -40L31 -31L36 -40V-64Z" };
+let pins = 0;
+function pinned(name, cut, hair) {
+  if (!STRANDS[name] || cut === "crop") return "";
+  const [x, y, w, h] = LAYERS.pieces[name];
+  pins += 1;
+  return `<clipPath id="pin-${pins}"><path transform="${SEATS[name](cut)} translate(${x + w / 2} ${y + h / 2})" d="${STRANDS[name]}"/></clipPath><g clip-path="url(#pin-${pins})">${layer(hair, LAYERS.hair[cut])}</g>`;
 }
 
 const layer = (name, [x, y, w, h], more = "") => `<image href="${garam(name)}" x="${x}" y="${y}" width="${w}" height="${h}" decoding="sync"${more}/>`;
@@ -153,13 +177,14 @@ function layers(options, box) {
   const mood = moods.includes(expression) ? expression : NEAREST[expression] && look !== "low" ? NEAREST[expression] : "";
   const show = (name) => part(`${look}-faces`, face, moods.indexOf(name), moods.length);
   const tint = (name) => (worn.face === "tint" ? part(`${look}-lips`, lips, moods.indexOf(name) + 1, 12) : "");
-  const piece = (slot) => (LAYERS.pieces[worn[slot]] ? layer(worn[slot], LAYERS.pieces[worn[slot]]) : "");
+  const piece = (slot, how = "") => (LAYERS.pieces[worn[slot]] ? layer(worn[slot], LAYERS.pieces[worn[slot]], how) : "");
   // Hair goes flat under a hat, and none of it shows above the edge.
   const hat = LAYERS.pieces[worn.head]?.[4];
+  const seat = SEATS[worn.head]?.(cut);
   return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${n(400 - x * zoom)} ${n(at - y * zoom)}) scale(${zoom})">
     ${behind(cut, body.dye)}${layer(look, head)}${mood ? show(mood) : ""}${tint(mood)}${NO_BLINK.includes(mood) ? "" : `<g class="blink">${show("blink")}</g>`}
     ${layer(`top-${worn.top}`, LAYERS.tops[worn.top], ` transform="translate(${n(x * (1 - wide))} 0) scale(${n(wide * 100) / 100} 1)"`)}${MARKS[worn.top]?.() || ""}${piece("neck")}
-    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}${piece("head")}${MARKS[worn.head]?.() || ""}
+    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}<g${seat ? ` transform="${seat}"` : ""}>${piece("head")}${MARKS[worn.head]?.() || ""}</g>${pinned(worn.head, cut, hair)}
   </g></svg>`;
 }
 

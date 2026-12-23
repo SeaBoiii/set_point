@@ -501,3 +501,216 @@ Paint a sheet of sixteen separate small objects for the shop in a game, in a gri
 - two plain rings, one gold and one silver, side by side on a card; a small paper crown; a folded striped umbrella; a rolled tape measure.
 - a transit card in a clear case; a red envelope of money; a bunch of keys on a carabiner; a small white pill box.
 
+## scene
+
+The first attached picture is a finished watercolour background from a visual novel set in Seoul in 2058. Any others are people from the same story, by the same painter. Paint a new full scene for it, like the one big illustration at the end of a chapter, so that it plainly comes from the same painter, on the same paper: the same realistic watercolour handling, detail, soft shadows and richness. Take the place from the first picture, as far as the next lines ask for it, but choose the camera that they ask for.
+
+Garam, 26, is the main character, and the reader decides how Garam looks. So never show Garam's face, and never show Garam's hair: only what the next lines say, in the way that they say it. Anybody else who's named looks exactly as in their picture: the same face, hair, build and age. Everybody is an adult unless the next lines say so, is fully and warmly dressed, and doesn't look like any real or famous person.
+
+Composition: a real moment, with depth, a clear light and one thing to look at. Everything that matters is in the middle half of the picture, because the sides are cut off on a phone, and nothing that matters touches the top or bottom edge. Signs, posters, labels and screens are plain panels of soft colour with no writing, letters or numbers. Painted right to all four edges. Landscape 3:2, 1536 by 1024.
+
+## end_low
+
+A railway platform in the middle of a long bridge over the Han river, early on a bright, windy April morning. The train that Garam has just got off is sliding away at the left, blurred by speed. In the middle distance, seen from behind and small in the picture, Garam stands alone at the railing with both hands on it, feet apart, broad and easy, in a long dark coat with the hood up, and the wind has got hold of the coat. Beyond the railing: an enormous sky of apricot and pale gold, the wide shining river, far-off towers with garden terraces, and cherry petals blowing across everything like confetti. Open, loud and happy.
+
+## end_high
+
+The grassy riverbank of the first picture on a still April afternoon, with cherry trees in full blossom on both sides, leaning over the water. Close to us on the grass, a pair of shoes set neatly side by side, with a sock tucked in each, and a folded coat. Further off, in the middle, small and seen from behind, Garam stands ankle-deep in the shallow river with trousers rolled up and arms a little out for balance, only a dark, soft shape against thousands of glints of light, in a wide straw sun hat. Rings spread out from the ankles. Pale green and rose light, long shadows, petals floating on the water. Quiet, patient and full.
+
+## end_both
+
+A party on a small flat roof in Haebangchon on a warm April evening, with strings of warm bulbs, washing lines, pots of herbs, and the hillside of lit windows and Namsan tower behind. In the middle, seen from behind, Garam stands in a big colourful patchwork jacket with a laughing small boy of about five sitting on Garam's shoulders. The boy holds on with both arms and has pulled his own yellow raincoat down over Garam's head, so that none of it shows. The boy reaches up with one hand for a paper lantern. In front of them a long table is loaded with far too much food: stacks of dishes, dumplings, fruit, noodles, side dishes. Round it are eight or so friends and neighbours of all ages, laughing, holding out bowls, a little softer in focus. Rich, warm, noisy, generous.
+
+## end_even
+
+The underground platform of the first picture on an ordinary morning in April, from very low down, just above the floor and close to the edge. The doors of the train stand open and warm light falls out of them. In the middle, one pair of plain, well-worn trainers and the bottoms of soft grey trousers: Garam, seen from the knees down, in the middle of an unhurried step over the gap and into the train. On either side, waiting in two neat lines and a little out of focus, the shoes and hems of a dozen other people: polished shoes, sandals with socks, a stick, a wheeled shopping bag, a small dog. One cherry petal lies on the yellow bumps of the safety line. Balanced, almost symmetrical, calm and quietly funny.
+
+## end_still
+
+The narrow passage of a small old flat late at night, from low down, near the floor. On the floorboards in the middle of the picture, outside a bedroom door, stands a big blue-and-white bowl with a plate on top to keep the heat in, chopsticks laid across it, and a thick curl of steam. Warm golden light from the kitchen at the far end of the passage falls along the floor as far as the bowl, and just touches the door. The door has been opened by a hand's width. All we see of Garam is four fingertips curled gently round the edge of the door, low down, as somebody would who's sitting on the floor behind it, and the toe of one thick knitted sock at the foot of the gap. No figure, no face, no hood, no outline of a person. In the soft dark of the gap, side by side at the height of the fingers, two tiny points of light have just come on, one orange and one sea-green, and they throw a faint glow on the fingertips. Blue-grey and amber, hushed, homely and tender, with real hope in it. Nothing frightening.
+
+## end_long
+
+The last carriage of an elevated city train, inside, looking out through its big curved back window. In the middle, seen from behind and dark against the light, Garam stands with one hand on a hanging strap, in a long coat and a soft wide-brimmed hat pulled low, watching the track run away behind the train. The track makes one enormous curve round the whole city and comes back on itself, over a bridge and between towers with garden terraces. On the left side of the window it's a rose and gold early morning, and on the right side it's a violet evening with the lights coming on, and in the middle the two run softly into one another. Empty seats on both sides catch both lights. Wistful, clear, satisfied.
+
+## end_hand
+
+The small tiled bathroom of the first picture, a little after seven on a spring morning, close to the shelf under the mirror. The mirror is fogged all over with steam, so that the person in front of it is only a pale blur of soft colour with no features. Along the shelf in clean sunlight: an orange cup with two toothbrushes, a mug of coffee with steam, and two small plain cardboard medicine boxes next to each other, one orange and one sea-green. In the foreground, Garam's bare forearm and hand reach in from the bottom of the picture, and the fingers have stopped in the air between the two boxes, choosing. Fresh, bright, ordinary, unhurried.
+
+## end_open
+
+The long steep steps of the first picture on a rainy night, seen from halfway up, a little from above. Warm street lamps, wet stone full of reflections, small houses stacked up the hill with lit windows, and Namsan tower blurred by rain. In the middle, Garam climbs away from us under a big round translucent umbrella that hides everything above the shoulders. Its wet cloth catches orange light on one side and sea-green light on the other. A few steps higher, a middle-aged man on his way down with a shopping bag and a small folding umbrella has stopped to say good evening, and has forgotten what comes next: mouth a little open, eyebrows up, friendly and quite lost. Playful, glistening, alive.
+
+## end_nine
+
+A very small old white ferry boat with its engine off, alone in the middle of the West Sea, five minutes before noon at the start of winter. The snow has just stopped. The sea is absolutely flat and pale, and joins a white-gold sky at one long bright line. We see the boat from the side and from some way off, and it fills the middle third of the picture, with its reflection under it. On the open deck two people sit on a bench with a lunchbox between them, laughing helplessly: on the left Nine, exactly as in her picture, in her navy peacoat, with her head thrown back; and on the right Garam, seen from behind, bent double with laughing, wrapped in a thick orange blanket that's pulled up right over the head. On the roof of the wheelhouse stands a tall grey heron with its beak wide open, shouting. A metal bucket with a lid stands beside the bench. Vast, bright and very funny.
+
+## end_record
+
+The underground platform of the first picture at noon, full of people, and nobody is moving. Fifty or more passengers of every age, in winter coats and scarves with snow melting on their shoulders, have all stopped where they are and are looking up at the loudspeaker in the ceiling, listening. A train stands at the platform with every door open, brightly lit and quite empty. In the middle, near to us, a nurse in a pale uniform under her coat has a hand over her mouth; beside her a young soldier has taken off his cap; an old man holds his granddaughter's hand; a student has pulled out one earphone. A soft shaft of warm light comes down from the round loudspeaker. Every face is a real, different person, moved in a different way. Garam isn't in the picture. Still, solemn and electric.
+
+## end_taeo
+
+The climbing hall of the first picture on a spring morning, with sunlight slanting through its high windows and chalk dust hanging in it. Seen from the floor. Near the top of the tall wall of coloured holds, small and seen from behind, Garam has just let go and is in the middle of a huge leap, stretched out from fingertips to toes, towards one last orange hold: a climbing helmet, a loose T-shirt, long trousers, a harness and a slack rope. Below, in the middle and nearer to us, Taeo, exactly as in his picture, stands holding the other end of the rope with both hands, seen half from the side with his head tipped right back, his mouth open and his whole face lit up. Three children of about eight sit on the mats behind him with their hands over their mouths. Joyful, breathless, golden.
+
+## end_nari
+
+A pavement at the foot of a tall glass tower in Yeouido at midday, in the first soft snow of the year, with people hurrying past, blurred, under umbrellas. In the middle, seen from behind from the knees up, Garam stands with both arms held straight out to the sides, in a long, beautifully cut dark coat with its hood up and snow on the shoulders. Nari, exactly as in her picture, stands in front, facing us, and has put a yellow tape measure round Garam's chest with both hands. We see her face over Garam's arm: a pin in the corner of her mouth, snow in her fringe, and she isn't looking at the number at all. She's looking up at Garam, and she's trying not to smile. Tender, brisk and private, in the middle of a crowd. Cool blue-greys with her mustard jacket as the one warm thing.
+
+## end_select
+
+The boardroom of the first picture, sixty floors up, on a flawless spring morning. A wall of glass looks down on a city that's a little too perfect: straight rivers of traffic, identical trees, identical towers, all evenly lit. In the middle, from behind, a tall white high-backed chair is turned to the window. All we see of Garam, who sits in it, is one relaxed forearm in an immaculate pale sleeve on the armrest, and a hand touching two thin upright lines of light that hang in the air: one orange and one sea-green, with a small round marker on each. Director Cha, exactly as in his picture, stands beside the chair with his hands behind him, half turned to us, with a small, warm, satisfied smile that doesn't quite reach the glass that reflects it. Beautiful, spotless, and slightly too quiet. Pale lilac, ivory and silver.
+
+## date_nari
+
+A hidden floor of a clothes market where they sell only buttons: tall walls and narrow aisles made of thousands of tiny wooden drawers, each with one different button sewn to its front, a rolling ladder, brass lamps, and a few drawers pulled out, full of shell, brass, horn and glass. Seen over Garam's shoulder: at the very left edge there's only a soft, dark, blurred bit of Garam's collar and shoulder, with everything above the collar outside the picture. In the middle, close and in sharp focus, Nari, exactly as in her picture, leans in with one thumb on that collar, and holds up a small blue glass button between finger and thumb. She has stopped looking at the button. She's looking at Garam, who's just beside the camera, caught, with the start of a smile. Honey-brown, brass and one spark of blue. Intimate and amused.
+
+## date_yul
+
+A small old laundry at night, shut to customers, with big round-windowed washing machines along three walls and warm lamps. About twenty amateur musicians of every age, in cardigans, aprons and work clothes, sit on top of the machines and on upturned baskets with violins, cellos, a clarinet and oboes, all with their eyes on one man. One of them, a tiny lady of eighty with an oboe, has only one slipper on. In the middle stands Yul, exactly as in his picture, facing us from behind an old music stand with an enormous open book of music on it, both hands lifted and his eyes nearly closed, breathing in: the moment before the first note. In the foreground, at the bottom of the picture, Garam's hand holds the corner of the page, ready to turn it. The notes on the page are only soft grey marks. Amber light, steam, soap bubbles in the air. Breathless and gentle.
+
+## date_taeo
+
+The climbing hall of the first picture on a quiet afternoon, shut to everybody else, with sun through the high windows and dust in it. We look steeply up through Garam's eyes: in the foreground, at the bottom of the picture, Garam's two hands hold a climbing rope, one above the other, chalky and careful. The rope runs up to Taeo, exactly as in his picture but in his burnt-orange T-shirt, climbing trousers and a harness, who's five metres up on the wall of coloured holds. He hangs from one hand, has turned, and is looking down at us between his feet, a bit red, trusting, waiting to be told where to go. Warm oranges and chalk white, cool shadow. Shy and close.
+
+## date_dori
+
+The grassy bank of the Han river late on a golden afternoon, with a bridge and far towers behind. In the middle stands Dori, exactly as in the picture, enormous and gentle, in the green jumper with the yellow duck on it, holding a small paper bag of peas. In front of Dori, nine ducks have come out of the water and are standing in a perfectly straight line, in order of size, from the biggest to a tiny one at the end, all looking up politely. Dori looks across at us, embarrassed and delighted, with one hand open, as if to say that it wasn't on purpose. On the grass in the foreground lie two long evening shadows side by side: Dori's huge one, and a smaller one that comes from where we're standing, which is Garam's. Golden green, still and very funny.
+
+## date_bada
+
+A street corner in Hongdae on a warm night, with coloured shop light, hanging bulbs and wet asphalt. We look through Garam's eyes, from the place where the busker stands: in the foreground, at the bottom of the picture, Garam's two hands, in the too-long sleeves of a borrowed denim jacket, hold a small blue melodica with its mouthpiece tube. Just in front, in the middle, Bada, exactly as in the picture but without the jacket, in a dark violet T-shirt, has jumped up on a wooden crate, arms thrown wide, half turned to look back at us over one shoulder with a huge, wicked grin, in the middle of announcing something. Beyond, a crowd of sixty people in a half circle, laughing, faces lit by the bulbs, a little soft. Violet, indigo and gold. Noisy, free and flirting with trouble.
+
+## date_minseo
+
+The boxing corner of a small old gym in the evening, with worn red ropes, hanging bags, a wooden bench and an iron radiator under a high window. We look through Garam's eyes: Minseo, exactly as in the picture, sits opposite, very near, astride the bench, in the grey hoodie with red piping, wrapping Garam's hand in white cotton tape. Garam's one hand is stretched out in the foreground with the fingers spread, half wrapped, and Minseo holds it in both hands with the tape pulled tight, and isn't letting go. Minseo has just looked up from it straight at us: direct, amused, and suddenly not joking. A pair of old red gloves lies on the bench. Warm lamp from the upper left, cool blue window behind. Close, quiet, electric.
+
+## best
+
+The attached picture is a finished watercolour portrait of a fictional character from a visual novel, on a flat background colour, made to be cut out. Paint the same picture again with other clothes. Everything else stays exactly as it is: the same person, the same face, the same expression, the same hair, the same head in the same place, at the same size and the same angle, the same shoulders and pose, the same light and the same way of painting. The framing is the same: down to the hips, with nothing cut off at the sides. The background is the same flat, even colour as in the attached picture, right up to clean edges, with no shadow, texture or glow, and none of that colour anywhere in the clothes. An adult, fully dressed. No text, letters or logos. Portrait 2:3, 1024 by 1536.
+
+The new clothes, for best:
+
+## best_nari
+
+A tailor's own best coat, which she made herself: a sharply cut ink-navy velvet evening jacket with narrow satin lapels, and one spray of small persimmon blossoms embroidered in silk thread down the left lapel. Under it an ivory silk blouse with a soft bow at the neck. No tape measure and no pincushion this time, but one gold pin stuck through the lapel, out of habit. She keeps her earring.
+
+## best_yul
+
+A conductor's evening clothes: a perfectly cut black tailcoat with satin lapels, a white waistcoat, a white wing-collared shirt and a white bow tie, tied by hand and very slightly crooked. A single sprig of white blossom in the buttonhole.
+
+## best_taeo
+
+A very good suit that he isn't used to: soft, warm chestnut-brown wool, well cut over his climber's shoulders, with a cream shirt, the top button undone, and a knitted burnt-orange tie that he's pulled a bit loose. A small daisy in the buttonhole. A trace of white chalk on one cuff.
+
+## best_dori
+
+A beautifully made white suit in a very large size: a white double-breasted jacket over a fine white roll-neck, with a tiny yellow enamel duck pinned to the lapel. The gold hoops stay.
+
+## best_bada
+
+One garment that's half a suit and half a dress, joined down the middle of the chest from neck to hem by a line of small gold buttons. On the left of the picture, half of a black tailored dinner jacket with a satin lapel over a white shirt front. On the right of the picture, half of a high-necked, long-sleeved dress in heavy lilac satin, softly draped. Both halves cover the shoulders and arms completely. The gold hoops stay, and one enamel badge has been moved to the lapel.
+
+## best_minseo
+
+A sharply tailored deep wine-red trouser suit: a single-breasted jacket with strong shoulders over a black silk shirt with the collar open by one button. A thin gold chain. A plain white pocket square, folded like a boxer's hand tape. The small plaster on the cheek stays.
+
+## tops_new
+
+The first picture shows one fictional adult, Garam, twice, side by side. The second is an approved sheet of the same person in two outfits: it's there for the handling, the light, and how clothes sit on this body. Don't copy its clothes.
+
+Paint the first picture again with different clothes on each of the two, as listed below: real garments in real cloth, with believable seams, folds and weight, in the same realistic watercolour handling and light. Everything else stays exactly as it is, in both: the face, hair, neck and skin, the pose with both arms hanging straight and close to the body, the size and position of the figure, and the even, flat chroma green background, #00FF00. The clothes fit the body closely enough that its outline hardly grows, and nothing crosses into the other half. No green in the clothes that could be mistaken for the background. Any badge or label is left blank. An adult, tasteful, fully dressed. Landscape 3:2, 1536 by 1024.
+
+## tops_9
+
+- left: a modern hanbok coat for the street, a durumagi in heavy matt black cotton, crossed over at the front, with a crisp white collar band, straight sleeves, and one narrow dark-red cord tied at the chest.
+- right: a champagne-coloured satin slip dress with thin straps, worn as day clothes over a plain, close-fitting white T-shirt with short sleeves and a round neck.
+
+## tops_10
+
+- left: worn mid-blue denim dungarees with brass buckles and a bib pocket, over a mustard-yellow T-shirt with short sleeves.
+- right: an old-fashioned dark-red tracksuit top with two white stripes down each sleeve, a stand-up collar, the zip pulled down to the middle of the chest, over a white T-shirt.
+
+## tops_11
+
+- left: a washed white linen shirt, a bit creased, with the top two buttons open and the sleeves rolled to the elbow.
+- right: a summer tea dress with a small V-neck, a row of little covered buttons, short fluttering sleeves and a fitted waist, in dark-blue crêpe scattered with small white and yellow flowers.
+
+## tops_12
+
+- left: a fine black ribbed roll-neck jumper with long sleeves, close to the body.
+- right: an ivory evening jacket with wide black satin lapels, buttoned once at the waist, over a high-necked black silk top.
+
+## tops_13
+
+- left: a dark-indigo work shirt with the sleeves rolled to the elbow, under a smith's thick brown leather apron with riveted straps and a few burn marks.
+- right: an enormous cream cable-knit jumper with a wide round neck, dropped shoulders and sleeves that come down over half of the hands.
+
+## overs
+
+The first picture shows one fictional adult, Garam, twice, side by side. The second is an approved sheet of the same person in two outfits: it's there for the handling, the light, and how clothes sit on this body. Don't copy its clothes.
+
+Paint the first picture again, with a different coat or jacket on each of the two, as listed below, worn wide open at the front, over nothing that we can see: everything between the two open edges of the coat, from the base of the neck down to the bottom of the picture, is the very same even, flat chroma green, #00FF00, as the background, as if the T-shirt and the trousers had been cut out of the picture with scissors. No lining, no T-shirt, no skin and no shadow in that opening: only flat green. The opening is at least a third as wide as the chest, and the same width all the way down. The coat covers both shoulders and both arms down to the wrists, and the bare hands show below the sleeves, exactly where they are now.
+
+Real garments in real cloth, with believable seams, folds and weight, in the same realistic watercolour handling and light. Everything else stays exactly as it is, in both: the face, hair, neck and skin, the pose with both arms hanging straight and close to the body, the size and position of the figure, and the flat chroma green background. No green in the clothes. Nothing crosses into the other half. Any badge or label is left blank. Tasteful. Landscape 3:2, 1536 by 1024.
+
+## overs_1
+
+- left: a long, beautifully cut camel wool overcoat with wide lapels.
+- right: a roomy washed-blue denim jacket with a cream sheepskin collar and brass buttons.
+
+## overs_2
+
+- left: a short, shiny, silver-lilac quilted puffer jacket with a high collar.
+- right: an oversized charcoal blazer with a thin chalk stripe and padded shoulders.
+
+## overs_3
+
+- left: a long, chunky, oatmeal-coloured knitted cardigan with a shawl collar and patch pockets.
+- right: a short, fluffy fake-fur jacket in dusty rose, with a round collar.
+
+## pieces_new
+
+The first picture shows one person, repeated in a grid. It's only a guide to size and place. The second is an approved sheet of the same kind: it's there for the handling, the light, the size of things and the flat background. Don't copy what's on it.
+
+Paint one thing in each cell, as listed below, exactly where that person would wear it, at the right size, seen from straight in front, as if the person were invisible. Everything else, which means the face, the hair, the skin, the clothes and the background, is one completely even, pure, flat chroma green, #00FF00. No face, no head, no mannequin, no stand, and no shadow on the green. Each thing is a real object in a realistic watercolour, lit softly from the upper left, with crisp edges, and stays inside its own cell, with no lines or gaps between the cells. No green in any of them. Landscape 3:2, 1536 by 1024.
+
+## pieces_4
+
+A grid of three columns and two rows. All six go on the head, over thick hair.
+- top left: a mustard corduroy bucket hat, pulled down to the middle of the forehead.
+- top middle: a gat, the traditional Korean gentleman's hat in fine black horsehair, with a round crown and a wide, thin, slightly see-through brim, worn level.
+- top right: a dark-red bandana with a small white pattern, folded and tied smoothly over the whole top of the head, down to the hairline, with the knot out of sight behind.
+- bottom left: a narrow black hairband with two soft black velvet cat's ears on it. Only the band and the ears: the band goes over the top of the head from ear to ear, seen from the front as one thin arch.
+- bottom middle: fluffy cream earmuffs: two round muffs at the ears, joined by a thin arch over the top of the head.
+- bottom right: a wide-brimmed natural straw sun hat with a black ribbon round the crown, worn level.
+
+## pieces_5
+
+A grid of four columns and two rows.
+- top row, first: small, perfectly round glasses with thin silver wire rims. The lenses are empty, and pure flat green.
+- top row, second: pink glasses with heart-shaped frames in clear pink plastic and dark rose lenses that can't be seen through.
+- top row, third: white cat's-eye sunglasses with nearly black lenses that can't be seen through.
+- top row, fourth: a plain black cotton face mask over the nose and mouth, with thin loops that go back to the ears.
+- bottom row, first: a big thin gold hoop hanging from each ear.
+- bottom row, second: a small yellow enamel lightning bolt on each ear lobe.
+- bottom row, third: a row of three pearl hair clips, high on the head at the side, on our right, one above the other, slanting.
+- bottom row, fourth: a brass and enamel moth, blue and gold, as big as an eye, pinned in the hair above the ear on our left.
+
+## pieces_6
+
+A grid of three columns and two rows, showing the person from the chin to the waist.
+- top left: a black velvet ribbon worn close round the middle of the neck, with one small silver heart hanging from it.
+- top middle: a black satin bow tie, properly tied, a little crooked, at the base of the neck.
+- top right: a small silk neckerchief in cream and dusty blue, knotted at the side of the neck.
+- bottom left: a long string of big, bright, mismatched glass beads in amber, red, white and blue, hanging to the middle of the chest.
+- bottom middle: a fine gold chain with an oval gold locket at the top of the chest.
+- bottom right: a soft white lace jabot, in three falling frills, fastened at the throat with a dark-blue stone.
+
+## things_3
+
+The stock of a good old-fashioned underwear shop, as neat as a museum. Everything's new, folded flat, lying in tissue paper or in its open flat box, exactly as a shop assistant would lay it on the counter. Nobody's wearing anything. Dry, tidy and charming, like a page from a department-store catalogue.
+- a folded piece of black lace in white tissue in a flat black box; a neat pile of three folded plain white cotton vests tied with string; folded navy boxer shorts with a pattern of small yellow ducks; folded plain grey trunks with a wide dark waistband.
+- a folded ivory silk slip with a narrow lace edge in cream tissue; a dusty-rose corset, laced, folded in half in a rose-coloured box; a pair of rolled sheer black stockings with a small bow, in an envelope of tissue; a folded plain black compression vest in a grey box.
+- a folded soft cream bralette in pale tissue; a folded ribbed grey sports set, top and shorts, in a clear band; folded navy silk pyjamas with white piping; a pair of black sock garters with silver clips on a card.
+- a folded set in two colours, one half burnt orange and one half pale turquoise, in a white box; folded wine-red velvet shorts with a satin edge; a small lavender bag tied with a violet ribbon; a flat parcel wrapped in cream paper with a wax seal.

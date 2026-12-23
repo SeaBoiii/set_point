@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
-from scipy.ndimage import label
+from scipy.ndimage import distance_transform_edt, label
 import people
 
 ROOT = Path(__file__).parents[2]
@@ -120,6 +120,47 @@ def skin_like(picture):
     return (lab[..., 0] > 95) & (lab[..., 1] > 134) & (lab[..., 1] < 160) & (lab[..., 2] > 136) & (lab[..., 2] < 172)
 
 
+SHADOW = np.float32([74, 34, 40])
+
+
+def shaded(picture, on, down=(4, 13), soft=9, strong=.66):
+    """The shadow that something throws, painted in underneath it, on whatever `on` covers.
+    The light comes from the upper left."""
+    alpha = picture[..., 3].astype(np.float32) / 255
+    far = people.blur(shift(alpha, [[1, 0, down[0]], [0, 1, down[1]]], alpha.shape[::-1], 0), soft)
+    near = people.blur(shift(alpha, [[1, 0, 1], [0, 1, down[1] / 4]], alpha.shape[::-1], 0), 2.5)
+    under = (strong * (1 - (1 - .85 * far) * (1 - .5 * near)) * on * (1 - alpha))[..., None]
+    done = alpha[..., None] + under
+    colour = (picture[..., :3] * alpha[..., None] + SHADOW * under) / np.maximum(done, .004)
+    return np.dstack([colour, done * 255]).clip(0, 255).round().astype(np.uint8)
+
+
+def skin_mask():
+    """Where every one of the heads is, neck and all."""
+    bare = cv2.resize(read("bare"), (1536, 1024))
+    every = np.min([people.cut(head(bare, at), False)[..., 3] for at in range(len(LOOKS))], axis=0)
+    every[SEAM[1]:] = 0
+    return people.blur(cv2.erode(every, np.ones((5, 5))).astype(np.float32) / 255, 1.5)
+
+
+def body_mask():
+    body = people.cut(read("garam"), False)[..., 3]
+    body[:SEAM[0]] = 0
+    return people.blur(cv2.erode(body, np.ones((25, 25))).astype(np.float32) / 255, 4)
+
+
+def clean_edge(picture, deep=6):
+    """Give the last few pixels before the edge the colour of the ones inside them."""
+    inside = cv2.erode((picture[..., 3] > 200).astype(np.uint8), np.ones((3, 3)), iterations=deep // 2)
+    where = distance_transform_edt(inside == 0, return_distances=False, return_indices=True)
+    near = cv2.GaussianBlur(picture[..., :3][where[0], where[1]], (0, 0), 1.5)
+    # Not the earring, which is all edge.
+    thick = cv2.morphologyEx((picture[..., 3] > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+    mix = people.blur((1 - inside.astype(np.float32)) * thick, 1.2)[..., None]
+    picture[..., :3] = picture[..., :3] * (1 - mix) + near * mix * np.float32([.94, .9, .92])
+    return picture
+
+
 def tops(_=None):
     """Every outfit: the body, without the head, and with a hole where the neck goes."""
     garam, spots = read("garam"), {}
@@ -197,7 +238,7 @@ def looks(_=None):
         for i, one in enumerate(red):
             lips[i // 4 * lips_box[3]:][:lips_box[3], i % 4 * lips_box[2]:][:, :lips_box[2]] = one
         Image.fromarray(lips, "RGBA").save(OUT / f"{look}-lips.webp", quality=80, method=6)
-        done = people.cut(picture, False).astype(np.float32)
+        done = clean_edge(people.cut(picture, False).astype(np.float32))
         # The neck takes on the width and the colour of the body's as it goes down.
         rows = np.clip((np.arange(1536) - 372) / (SEAM[0] + 12 - 372), 0, 1)
         (la, ra), (lb, rb) = neck_wide(done, SEAM[0] + 14), neck_wide(garam, SEAM[0] + 14)
@@ -300,6 +341,7 @@ def hair(job):
     alpha = cover + under[..., 3:] / 255 * (1 - cover)
     colour = (wig[..., :3] * cover + under[..., :3] * under[..., 3:] / 255 * (1 - cover)) / np.maximum(alpha, .01)
     grey = cv2.cvtColor(colour.clip(0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    on = np.maximum(skin_mask(), body_mask())
     shade, middle, shine = np.percentile(grey[alpha[..., 0] > .8], [8, 50, 97])
     spot = None
     for dye, (base, deep, bright) in dyes().items():
@@ -309,15 +351,17 @@ def hair(job):
             stops = np.float32([deep * .55, deep, base, bright, np.minimum(bright * 1.12, 255)])
             done = np.dstack([np.interp(grey, [0, shade, middle, shine, 255], stops[:, c]) for c in range(3)])
             done += (colour - grey[..., None]) * .12
-        spot = save(np.dstack([done.clip(0, 255), alpha * 255]).round().astype(np.uint8), f"hair-{name}-{dye}", 80)
-    return name, spot
+        spot = save(shaded(np.dstack([done.clip(0, 255), alpha * 255]), on), f"hair-{name}-{dye}", 80)
+    # How wide the hair is, for whatever goes round it: at the height of a crown, a headband and an ear.
+    sides = [np.where(alpha[y, :, 0] > .5)[0] for y in (100, 140, 200)]
+    return name, spot + [int(edge) for side in sides for edge in (side.min(), side.max())]
 
 
 # Where things are worn: across and down to the middle, and how wide. A hat goes by its
 # bottom edge instead. A pair has a place for each of the two.
 WORN = {
-    "cap": (509, 214, 338), "beanie": (509, 208, 344), "beret": (522, 196, 384), "froghat": (509, 206, 350), "sheep": (509, 206, 408), "crown": (509, 112, 214),
-    "ribbon": (598, 84, 128), "flower": (392, 196, 92), "headband": (509, 132, 270), "frames": (509, 240, 252), "shades": (509, 242, 248),
+    "cap": (509, 214, 338), "beanie": (509, 208, 344), "beret": (518, 200, 352), "froghat": (509, 206, 350), "sheep": (509, 206, 408), "crown": (509, 136, 300),
+    "ribbon": (600, 100, 112), "flower": (384, 200, 86), "headband": (509, 134, 270), "frames": (509, 240, 252), "shades": (509, 242, 248),
     "gems": [(443, 266, 46), (575, 264, 46)], "cuff": (633, 244, 46), "plaster": (510, 270, 74),
     "drops": [(391, 306, 22), (631, 302, 22)], "tassels": [(391, 340, 30), (631, 336, 30)],
 }
@@ -326,6 +370,13 @@ SNUG = {"tie": .8, "chain": .92}  # drawn in towards the neck
 # Which part of its cell each thing is in, where a cell has more than one: left, top, right, bottom.
 PART = {"gems": [(50, 240, 125, 275), (145, 240, 215, 275)], "cuff": (228, 195, 352, 305), "plaster": (120, 222, 252, 275), "drops": [(68, 275, 120, 350), (252, 275, 300, 350)], "tassels": [(66, 258, 145, 450), (238, 258, 317, 450)]}
 ABOVE = 200  # room over the head
+
+
+def round_the_head(picture):
+    """How the light falls off towards the ends of something that goes round the head."""
+    columns = np.where(picture[..., 3].max(0) > 60)[0]
+    across = np.clip((np.arange(1024) - columns.min()) / (columns.max() - columns.min()), 0, 1)
+    return (1 - .32 * np.clip(1 - across / .2, 0, 1) ** 1.6 - .42 * np.clip(1 - (1 - across) / .28, 0, 1) ** 1.6).astype(np.float32)
 
 
 def put(part, spot, by_edge):
@@ -346,6 +397,11 @@ def put(part, spot, by_edge):
 def pieces(sheet):
     spots, picture = {}, read(sheet)
     wide, tall = CELLS[sheet][:2]
+    skin = skin_mask()
+    # A hat's shadow falls on the face, and on the hair that's nearly always beside it.
+    crop = people.blur(cv2.erode(wig_of("wigs_1", 1, "crop")[..., 3], np.ones((9, 9))) / 255, 2)
+    lift = lambda mask: shift(mask, [[1, 0, 0], [0, 1, ABOVE]], fill=0)
+    above, body = lift(np.maximum(skin, crop)), np.maximum(skin, body_mask())
     whole = people.cut(cv2.resize(picture, (1536, 1024), interpolation=cv2.INTER_AREA), False)
     for at, names in enumerate(PIECES[sheet]):
         x, y = at % (1536 // wide) * wide, at // (1536 // wide) * tall
@@ -354,7 +410,7 @@ def pieces(sheet):
                 done = people.cut(back(picture, sheet, at), False)
                 if name in SNUG:
                     done = shift(done, [[SNUG[name], 0, MIDDLE * (1 - SNUG[name])], [0, 1, 0]], fill=0)
-                spots[name] = save(done, name)
+                spots[name] = save(shaded(done, body, (4, 10), 7, .38), name)
                 continue
             where, boxes = WORN[name], PART.get(name, (0, 0, wide, tall))
             pairs = zip(boxes, where) if isinstance(where, list) else [(boxes, where)]
@@ -362,7 +418,10 @@ def pieces(sheet):
             for (l, t, r, b), spot in pairs:
                 one = put(whole[y + t:y + b, x + l:x + r], spot, name in HATS or name == "crown")
                 done = np.where(one[..., 3:] > 0, one, done)
-            done = done.round().astype(np.uint8)
+            if name in ("headband", "crown"):
+                done[..., :3] *= round_the_head(done)[None, :, None]
+            low = (3, 6) if name in ("frames", "shades", "gems", "plaster", "cuff", "drops", "tassels") else (4, 13)
+            done = shaded(done, above, low, low[1] * .7, .4 if low[1] == 6 else .49)
             left, top, *size = save(done, name)
             spots[name] = [left, top - ABOVE, *size]
             if name in HATS:  # hair shows below here only
