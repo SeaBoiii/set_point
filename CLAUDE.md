@@ -16,10 +16,10 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 
 - The owner chose the implant, the three starts (male, female, androgynous), future Korea, and clothes that work like equipment: buffs, money from work, and shops and clothes that turn you away for being too far one way.
 - The owner asked for a game: a city to walk round with random encounters (mall, park, club, sex shop), a computer at home to look things up, watch and buy, and a gym where the exercise decides which level goes up.
-- The owner asked for a handsome him and a beautiful her. Garam's face is drawn from both levels, so the change is gradual. Keep it that way when touching `rig.js` or `paint.js`.
+- The owner asked for a handsome him and a beautiful her. Garam's face is drawn from both levels, so the change is gradual. Keep it that way when touching `rig.js`.
 - The owner asked for romance that depends on the levels: people who lead, follow or take turns; hearts to earn; one night, more than one, official, marriage. Many partners, one spouse. Everyone's told or can work it out, and nobody's punished for it.
 - The owner asked for haircuts the reader can pick: nine cuts and eight colours, offered in the prologue, free the first time.
-- Everything is drawn in code, for now. The owner may want painted art later, as in Crosswinds in Sapa.
+- The owner chose painted art in a realistic watercolour style, to replace the drawings made in code: about 95 pictures, with as many as possible combined on one sheet. The places are done. The people, then Garam with hair and clothes, are next.
 - T is *quick* and E is *long*: that's how a choice is scored. Acting before thinking raises T. Staying with something raises E. Eating, sleeping, telling the truth and letting people in raise both. Hiding, avoiding and numbing lower both. Never score a choice by whether it's manly or girly. Only the shops think like that, and the joke's on them.
 - No level is the good one, and no ending is the bad one. The levels never decide what Garam is: the word that they give Haneul does. Narration never calls Garam *he* or *she*.
 - Nights together happen off the page. The scene moves to a room with nobody on the stage, and one line says how it was. Nothing sexual is drawn or described. What Nineteen sells is only ever a box, a bag or a bottle, and `under` things are never drawn on anybody.
@@ -37,6 +37,16 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 
 Second person, present tense, dry and warm. Short lines: each is one tap. British spelling, but *estrogen*. A joke, then the thing itself. The calendar is real for 2058: the implant goes in on Monday 26 August, Chuseok is Wednesday 2 October, and it closes at noon on Monday 18 November.
 
+## The painted art
+
+- `assets/art/places/<id>.webp` is 1536 x 1024, with a small copy in `small/`. `scenery.js` lists the places, their inks, and the point to keep in frame. `node tools/check.mjs` fails if one is missing or isn't in `sw.js`.
+- Paintings come with blank signs. `tools/art/places.py` letters them in Korean, so it needs the painting as it was made.
+- The map's pins sit on a painted map, in the space of the old drawing. Keep its geography if it's painted again.
+- `tools/art/sheets/` has the approved cast, in two halves, and Garam's looks. Attach them, so that everything comes from one hand. The drawings that came before are in git at `f3ef84f`.
+- The owner has pictures made with Codex CLI, on their ChatGPT plan. Ask before starting. `npm i @openai/codex` in a temporary folder, then `codex login --device-auth`: the owner enters the code, which lasts 15 minutes. Never commit `~/.codex/auth.json`, and run `codex logout` at the end.
+- `tools/art/make.sh <prompt> <out.png> <pictures to attach>` paints one, with the prompts in `tools/art/prompts.md`. It takes about a minute, and four can run at once. Commit as you go.
+- Everyone's fictional. Never ask an image model for a real person's likeness, or for anything sexual.
+
 ## The look
 
-Flat drawings with ink lines. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Hearts are rose, and money is gold. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.
+Watercolour places, and people drawn flat with ink lines until they're painted. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Hearts are rose, and money is gold. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.

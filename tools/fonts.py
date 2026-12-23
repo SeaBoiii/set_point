@@ -47,7 +47,7 @@ def cut(source, letters, out, flavor=None):
 
 def main():
     files = glob.glob(os.path.join(ROOT, "assets/js/**/*.js"), recursive=True)
-    files += [os.path.join(ROOT, name) for name in ("data/story.json", "index.html")]
+    files += [os.path.join(ROOT, name) for name in ("data/story.json", "index.html", "tools/art/places.py")]
     korean = set()
     for name in files:
         with open(name, encoding="utf-8") as file:

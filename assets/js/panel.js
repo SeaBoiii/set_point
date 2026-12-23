@@ -356,7 +356,7 @@ export class Panel {
             .map(([key, text]) => h("div", h("dt", key), h("dd", text))))),
         h("section.help__keys", h("h3", "Keyboard"),
           h("dl", keys.map(([text, ...names]) => h("div", h("dt", names.map((name) => h("kbd", name))), h("dd", text)))))),
-      h("p.panel__note.is-small", "Every picture is drawn by the page itself. ", h("a", { href: "editor.html" }, "Open the story editor")),
+      h("p.panel__note.is-small", "The places are painted, and the people are drawn by the page itself. ", h("a", { href: "editor.html" }, "Open the story editor")),
     ];
   }
 }

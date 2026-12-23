@@ -39,7 +39,7 @@ const PLACES = {
   bank: { name: "Han River, evening", focus: [770, 470], inks: { band: "#33233f", ink: "#fdefe2", accent: "#ffae78", muted: "#bda6c0" } },
   pier: { name: "Nine's ferry, Yeouinaru", weather: "mist", focus: [770, 460], inks: { band: "#e3ebea", ink: "#1c2b33", accent: "#a4400f", muted: "#51666d" } },
   stairs: { name: "Haebangchon steps, night", focus: [750, 480], inks: { band: "#14202c", ink: "#eef4ef", accent: "#ff9c6b", muted: "#93a9ad" } },
-  stairs_snow: { name: "Haebangchon steps, first snow", weather: "snow", focus: [750, 480], inks: { band: "#24304a", ink: "#f4f6f8", accent: "#ffb98a", muted: "#a4b2c9" } },
+  stairs_snow: { name: "Haebangchon steps, first snow", weather: "snow", focus: [750, 480], inks: { band: "#e8ebf3", ink: "#202a3a", accent: "#a33f14", muted: "#566176" } },
   map: { name: "Seoul, folded out", focus: [450, 400], inks: { band: "#f4ecdc", ink: "#26211f", accent: "#a33c12", muted: "#685d54" } },
   mall: { name: "The mall, Dongdaemun", focus: [750, 480], inks: { band: "#2a2440", ink: "#f8f2ff", accent: "#ffb27a", muted: "#b3a8c9" } },
   euljiro: { name: "Euljiro, after six", focus: [770, 520], inks: { band: "#23202c", ink: "#f8efe2", accent: "#ffa05e", muted: "#aea2ab" } },
