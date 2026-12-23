@@ -4815,6 +4815,7 @@
       "title": "The Third Row",
       "at": "mall",
       "when": "de",
+      "often": 4,
       "text": "“*Garam?*” says somebody behind you, on the up escalator.\n@stage you minseo:amused\nIt's Minseo, from school. Third row, by the radiator. Minseo had a brace, a stammer and a brother's blazer. There's no sign of any of them.\nYou see Minseo look at you, and start to add it up.",
       "choices": [
         {
@@ -8125,8 +8126,8 @@
         "name": "Mum's Market",
         "area": "Mangwon, all one street",
         "pin": [
-          90,
-          265
+          114,
+          262
         ],
         "bg": "market",
         "open": "de",

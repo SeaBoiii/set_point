@@ -20,14 +20,16 @@ export function h(tag, props = {}, ...children) {
     else if (key in node && key !== "list") node[key] = value;
     else node.setAttribute(key, value === true ? "" : value);
   }
-  node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
+  node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false).map((child) => (typeof child === "string" ? print(child) : child)));
   return node;
 }
 
 export const $ = (selector, root = document) => root.querySelector(selector);
 
 /** Typed apostrophes are straight. Printed ones aren't. */
-const print = (text) => text.replaceAll("'", "’");
+function print(text) {
+  return text.replaceAll("'", "’");
+}
 
 /**
  * Story text → DOM. `*word*` becomes <em>, and every word gets its own span so

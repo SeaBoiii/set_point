@@ -564,7 +564,7 @@ class Player {
     if (who) for (const old of chips.querySelectorAll(`[data-who="${who}"]`)) old.remove();
     if (who) chip.dataset.who = who;
     chips.append(chip);
-    while (chips.children.length > (innerWidth < 640 ? 2 : 3)) chips.firstElementChild.remove();
+    while (chips.children.length > ($("#stage").clientWidth < 640 ? 2 : 3)) chips.firstElementChild.remove();
     const stay = 2900 + Math.max(0, chip.textContent.length - 30) * 45;
     setTimeout(() => chip.classList.add("is-going"), stay);
     setTimeout(() => chip.remove(), stay + 400);

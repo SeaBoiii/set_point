@@ -6,23 +6,31 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 
 - `python3 server.py` serves the game at :8000 and the editor at :8000/editor.html.
 - Run `node tools/check.mjs` and `node --test` before committing. Both also gate the deploy.
-- `data/story.json` is the only source of the story, the clothes, the shops and the jobs. Edit it with the editor, or directly.
+- `data/story.json` is the only source of the story, the city, the romance, the clothes, the shops and the jobs. Edit it with the editor, or directly.
 - Pushing to `main` publishes to GitHub Pages. Work on a branch.
-- `engine.js`, `check.js`, `body.js`, `wardrobe.js` and `art/` must stay free of the DOM: Node runs them too.
+- `engine.js`, `conditions.js`, `check.js`, `body.js`, `city.js`, `romance.js`, `wardrobe.js` and `art/` must stay free of the DOM: Node runs them too.
 - Add any new file the player loads to `FILES` in `sw.js`, or offline play breaks. Bump `CACHE` there when you change one.
 - New Korean text needs `python3 tools/fonts.py`.
 
 ## Choices already made
 
 - The owner chose the implant, the three starts (male, female, androgynous), future Korea, and clothes that work like equipment: buffs, money from work, and shops and clothes that turn you away for being too far one way.
+- The owner asked for a game: a city to walk round with random encounters (mall, park, club, sex shop), a computer at home to look things up, watch and buy, and a gym where the exercise decides which level goes up.
+- The owner asked for a handsome him and a beautiful her. Garam's face is drawn from both levels, so the change is gradual. Keep it that way when touching `rig.js` or `paint.js`.
+- The owner asked for romance that depends on the levels: people who lead, follow or take turns; hearts to earn; one night, more than one, official, marriage. Many partners, one spouse. Everyone's told or can work it out, and nobody's punished for it.
+- The owner asked for haircuts the reader can pick: nine cuts and eight colours, offered in the prologue, free the first time.
 - Everything is drawn in code, for now. The owner may want painted art later, as in Crosswinds in Sapa.
 - T is *quick* and E is *long*: that's how a choice is scored. Acting before thinking raises T. Staying with something raises E. Eating, sleeping, telling the truth and letting people in raise both. Hiding, avoiding and numbing lower both. Never score a choice by whether it's manly or girly. Only the shops think like that, and the joke's on them.
 - No level is the good one, and no ending is the bad one. The levels never decide what Garam is: the word that they give Haneul does. Narration never calls Garam *he* or *she*.
+- Nights together happen off the page. The scene moves to a room with nobody on the stage, and one line says how it was. Nothing sexual is drawn or described. What Nineteen sells is only ever a box, a bag or a bottle, and `under` things are never drawn on anybody.
+- Everyone who can be loved is over 25. They're each written to want it, and to say so.
 - Changes to the body are honest and plain, and never sexual. Everyone's an adult. The body page tells readers to ask a doctor.
 - Clothes count only while they're on. `state.base` is the body, `state.meters.level` is the body and the clothes, and everything that asks about a level gets the second.
 - Clothes come off by themselves only when the chapter changes, and the reader is told.
 - Back rereads. It undoes shopping and dressing only when it leaves the scene that they were done in.
 - Hair is hair. It doesn't move the levels.
+- An outing is one of six in two days off. Each visit has one big thing and any number of small ones. A place says something when nothing happens.
+- Bada, Dori and Minseo are written without pronouns, on purpose.
 - Every character, shop and company is fictional. The places in Seoul are real.
 
 ## The writing
@@ -31,4 +39,4 @@ Second person, present tense, dry and warm. Short lines: each is one tap. Britis
 
 ## The look
 
-Flat drawings with ink lines. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.
+Flat drawings with ink lines. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Hearts are rose, and money is gold. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.

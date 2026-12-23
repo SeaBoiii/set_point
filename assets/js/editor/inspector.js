@@ -330,6 +330,6 @@ const HELP = () => h("dl.help",
     ["corner.t   corner.e   corner.both   corner.low   corner.even", "Where the two levels have got to, taken together."],
     ["worn.beret   purse >= 50000", "What the reader has on, and what they've got in the bank."],
     ["seen.w10_pier", "The reader has been through that scene."],
-    ["heart.nari >= 25   tie.nari >= 4", "How far it's got with somebody. A tie of 4 is official, and 5 is married."],
-    ["has.rings   used.candle   did.lift", "What's in the bag, what's been used, and what's been done out in the city."],
+    ["heart.nari >= 25   with.nari >= 4", "How far it's got with somebody: 1 is been out, 2 one night, 3 more than one, 4 official, 5 married."],
+    ["owned.rings   been.park   did.dance >= 2   met >= 10", "What's in the bag, where they've been, what they've done there, and how many strangers they've met."],
   ].map(([code, meaning]) => [h("dt", code), h("dd", meaning)]));

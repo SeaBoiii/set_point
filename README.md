@@ -1,13 +1,17 @@
 # Set Point
 
-A visual novel for the browser. Seoul, 2058. Your body has stopped making hormones, so a trial has put an implant in your arm that listens to how you live, and makes what it thinks you mean. You've got twelve weeks before it closes and holds you wherever you've got to.
+A visual novel for the browser, with a city to get lost in. Seoul, 2058. Your body has stopped making hormones, so a trial has put an implant under your collarbone that listens to how you live, and makes what it thinks you mean. You've got twelve weeks before it closes and holds you wherever you've got to.
 
-Your choices raise and lower your testosterone and your estrogen. So do your clothes. The levels change your face, your voice, who calls you what, and which shops will let you in.
+Your choices raise and lower your testosterone and your estrogen. So do your clothes, what you lift, what you watch, and who you're with. The levels change your face, your voice, who calls you what, which shops will let you in, and who can't stop looking at you.
 
-- **3 starts, 65 scenes, 13 endings, about half an hour a playthrough.** Begin as a man, a woman, or neither. Each ending is a printout, and a blank one gives you a hint.
-- **34 things to wear, 4 shops, 9 jobs.** Every ending can be reached in any of them.
+- **3 starts, 13 endings.** Begin as a man, a woman, or neither. Each ending is a printout, and a blank one gives you a hint.
+- **A city.** Ten days off, 14 places, and 53 things that might happen when you get there: the mall, the park, the baths, the gym, a club, a shop for over-nineteens, and home, with the computer.
+- **Six people to fall for.** Go out, stay the night, make it official. See as many of them as you like, and marry one.
+- **8 shops, 12 jobs, 63 things to buy, win or wear, 9 haircuts and 8 colours.**
 
 It runs on phones, tablets and computers, needs no build step and has no dependencies. Every picture is drawn in code.
+
+It's for adults. People go to bed together, and the page turns before anything is shown or described.
 
 The implant and its timetable are made up. If you want to know what hormones would do to you, ask a doctor.
 
@@ -29,11 +33,12 @@ The editor is at <http://localhost:8000/editor.html>.
 | Go on | <kbd>Space</kbd>, <kbd>Enter</kbd> or <kbd>→</kbd> | Tap, or swipe left |
 | Go back, even past a choice | <kbd>←</kbd> or <kbd>Backspace</kbd> | Swipe right |
 | Choose | <kbd>1</kbd>–<kbd>9</kbd>, or <kbd>↑</kbd> <kbd>↓</kbd> then <kbd>Enter</kbd> | Tap |
-| Your body, clothes | <kbd>B</kbd>, <kbd>W</kbd> | Menu |
+| Your body, clothes, hair | <kbd>B</kbd>, <kbd>W</kbd>, <kbd>I</kbd> | Menu |
+| Bag, people, the list on the fridge | <kbd>G</kbd>, <kbd>P</kbd>, <kbd>T</kbd> | Menu |
 | Log | <kbd>L</kbd> | Swipe up on the picture |
 | Hide the words | <kbd>H</kbd> | Swipe down on the words |
 | Auto, skip what you've read | <kbd>A</kbd>, <kbd>F</kbd> | Buttons |
-| Saves, people, printouts | <kbd>S</kbd>, <kbd>P</kbd>, <kbd>C</kbd> | Menu |
+| Saves, printouts | <kbd>S</kbd>, <kbd>C</kbd> | Menu |
 | Sound, help, menu | <kbd>M</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd> | Menu |
 
 Settings has text size, text speed, reduced motion, and whether choices show their effects before or after you pick them.
@@ -48,11 +53,34 @@ Settings has text size, text speed, reduced motion, and whether choices show the
 
 **What stops fitting** comes off at the start of the next chapter. Once you've met Nari, she can let anything out for ₩12,000, and then it always fits.
 
-**Money.** There are two days off between chapters. Each is worth one shift. Stop the pin on the chalk mark three times for a tip, or skip that and take the plain wage. The best-paid jobs want you above a certain level.
+**Hair.** Nine cuts and eight colours. The first cut and the first colour are free, any time, on the Hair page. After that it's ₩15,000 at the Mall. Hair doesn't move the levels.
+
+**Days off.** Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Something might happen when you arrive. After that you can do one big thing (a shift, a workout, a long video) and as many small ones as you like. Some choices might not come off: they say how likely it is, and which level helps.
+
+**The gym.** Weights and the punchbag are quick, so they raise T. Yoga and stretching are long, so they raise E. Rowing raises both. Walking on the machine while you look at your phone lowers both.
+
+**The computer** is at home. Looking things up is free. Watching something takes the rest of the evening, and moves the levels. What you order comes overnight.
+
+**The bag.** Food, drink and most of what Nineteen sells lift the levels until bedtime. Many things can be given away instead, to somebody who'd like them.
+
+**Money** comes from shifts, and from the list on the fridge. Stop the pin on the chalk mark three times for a tip, or skip that and take the plain wage. The best-paid jobs want you above a certain level.
+
+**Romance.** Talking, going out and presents earn hearts, up to 100. It takes 8 to ask somebody out, 25 for a night, 60 to make it official and 85 to marry, with rings. Two things make it go faster:
+
+| | Likes | Way round |
+|---|---|---|
+| Nari | T of 55 or more | Leads. Let her. |
+| Yul | E of 55 or more | Leads. Let him. |
+| Taeo | E of 55 or more | Follows. Go first. |
+| Dori | T of 55 or more | Follows. Go first. |
+| Bada | T and E within 12 | Takes turns. So swap. |
+| Minseo | Both at 45 or more | Takes turns. So swap. |
+
+You have to be somebody's type for the first night, and to make it official. After that they've stopped looking.
 
 ## Edit the story
 
-Open the editor and click a scene on the map. The form on the right has everything about it. The Preview tab plays the real game, from that scene, as you type. Clothes, shops and jobs are under **More → People, clothes, chapters**.
+Open the editor and click a scene on the map. The form on the right has everything about it. The Preview tab plays the real game, from that scene, as you type. The people, the clothes, the shops, the city and the romance are under **More → People, clothes, the city**.
 
 Your changes are kept in the browser until you press **Save**, which writes `data/story.json`. On a copy with no `server.py` behind it, such as GitHub Pages, the button downloads the file instead.
 
@@ -97,7 +125,10 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
 - `seen.w10_pier`: the reader has been through that scene
 - `level.t >= 46`, `level.t > level.e`, `bond.nari >= 20`: a number, from 0 to 100. Use `sum`, `max` or `min` in place of a name for all of them together.
 - `corner.t`, `corner.e`, `corner.both`, `corner.low`, `corner.even`: where the two levels are, taken together. Exactly one of them holds.
-- `worn.beret`, `purse >= 50000`: what the reader has on, and what's in the bank
+- `worn.beret`, `owned.candle`, `purse >= 50000`: what the reader has on, in the bag, and in the bank
+- `lead.t >= 15`: how far one level is above the other
+- `been.park`, `did.dance >= 2`, `from.musoe`, `met >= 10`, `ticks >= 5`, `part.n`: where they've been, what they've done, where they've shopped, strangers met, the list, and the time of day
+- `heart.nari >= 25`, `with.nari >= 4`, `partners >= 2`, `married`: how it's going. `with` is 1 for been out, 2 for a night, 3 for more, 4 for official, 5 for married.
 
 ### `data/story.json`
 
@@ -107,19 +138,22 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
   "characters": [{ "id": "nari", "name": "Nari", "role": "…", "bio": "…" }],
   "extras": ["Aunt"],             // others who speak
   "chapters": [{ "label": "Week Two", "title": "Something Moves", "note": "September" }],
-  "meters": { "level": { "t": 20, "e": 20 }, "bond": { "nari": 10 } },
+  "meters": { "level": { "t": 20, "e": 20 }, "bond": { "nari": 10 }, "heart": { "nari": 0 } },
   "wardrobe": {
     "purse": 30000,
     "tailor": { "fee": 12000, "if": "seen.w4_stall" },
-    "hair": { "fee": 15000, "if": "seen.w4_hair", "cuts": { "short": "Short" } },
-    "shops": [{ "id": "dahong", "name": "Dahong", "sign": "다홍", "place": "…", "color": "#b52f45",
+    "hair": { "fee": 15000, "at": "mall", "cuts": { "short": "Short" }, "dyes": { "own": "Your own" } },
+    "shops": [{ "id": "dahong", "at": "seongsu", "name": "Dahong", "sign": "다홍", "place": "…", "color": "#b52f45",
       "about": "…", "door": { "t": [0, 44] }, "shut": "What it says when it won't open" }],
     "items": [{ "id": "party", "slot": "top", "name": "The party dress", "about": "…",
       "shop": "dahong", "price": 96000,           // leave both out if the story gives it
       "lift": { "t": -2, "e": 5 },
       "needs": { "e": [50, 100], "t": [0, 60] },  // or "apart": 12
-      "loose": "Said when a level is too low", "tight": "Said when one's too high" }],
-    "jobs": [{ "id": "night", "name": "…", "place": "…", "bg": "flat", "pay": 78000, "about": "…",
+      "loose": "Said when a level is too low", "tight": "Said when one's too high" },
+      { "id": "candle", "slot": "bag", "…": "…",
+        "use": { "lift": { "e": 3 }, "line": "What happens" },
+        "gift": { "nari": { "bond": 2, "line": "What she does" } } }],
+    "jobs": [{ "id": "night", "at": "clinic", "when": "n", "name": "…", "place": "…", "bg": "flat", "pay": 78000, "about": "…",
       "lines": ["How it goes, one for each time"], "effects": { "level": { "e": 1 } },
       "if": "seen.w4_stall", "needs": { "e": [46, 100] }, "no": "Said to those who won't do" }]
   },
@@ -134,26 +168,43 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
         "text": "“Square ones.”", "next": "w4_hair", "who": "nari", "if": "…",
         "effects": { "level": { "t": 4 } }, "set": ["fit_sharp"],
         "gives": ["sharp"],       // theirs, and straight on. "gets" only puts it in the wardrobe.
-        "reply": "…"
+        "reply": "…",
+        "needs": { "t": [50, 100] }, "cost": 10000,   // or it's there, but out of reach
+        "odds": "t", "miss": { "reply": "…" },        // it might not come off. T helps.
+        "opens": "hair"                               // and then a page of the menu
       }]
       // or "next": "w4_hair", or "next": [{ "if": "…", "to": "…" }, { "to": "…" }]
       // or "free": 2, "next": "w6_shop" for two days off first
       // or "ending": { "hint": "…", "line": "…", "bg": "pier", "cast": "nine" }
-    }
+    },
+    "hd_busk": { "at": "hongdae", "when": "en", "if": "…", "often": 2, "…": "…" }   // it might happen there
+  },
+  "city": {
+    "places": [{ "id": "mall", "name": "The Mall", "area": "…", "pin": [590, 120], "bg": "mall", "open": "den",
+      "who": [{ "who": "nari", "when": "de" }], "about": "…", "quiet": ["When nothing happens"] }],
+    "acts": [{ "id": "yoga", "at": "gym", "name": "…", "cost": 5000, "game": "beat",
+      "grades": [{ "at": 0, "lines": ["…"], "effects": { "level": { "e": 1 } } }] }],
+    "list": [{ "id": "claw", "text": "Beat the claw.", "if": "claw_won", "pay": 15000 }]
+  },
+  "romance": {
+    "needs": { "date": 8, "night": 25, "steady": 45, "official": 60, "marry": 85 },
+    "people": [{ "who": "nari", "way": "leads", "type": "level.t >= 55", "talk": { "lead": ["…"], "follow": ["…"], "talk": ["…"] },
+      "dates": [{ "id": "buttons", "at": "mall", "cost": 4000, "scene": "r_nari_date", "lines": ["…"] }],
+      "nights": ["…"], "scenes": { "night": "…", "official": "…", "marry": "…" } }]
   }
 }
 ```
 
-Slots are `top`, `head`, `face`, `ear` and `neck`. New clothes need a drawing with the same `id`, in `assets/js/art/clothes.js`.
+`d`, `e` and `n` are the day, the evening and the night. Slots are `top`, `head`, `face`, `ear`, `neck`, `under` and `bag`. What's `under` or in the bag is only ever drawn as a box. New clothes need a drawing with the same `id`, in `assets/js/art/clothes.js`.
 
 ## Check it
 
 ```bash
 node tools/check.mjs    # broken links, conditions and names; 2,400 playthroughs; contrast; offline files
-node --test             # the engine, the clothes and the drawings
+node --test             # the engine, the city, the romance, the clothes and the drawings
 ```
 
-These need Node 20 or newer. Both run before every deploy, and a failure stops it. The check also fails if there's an ending that nobody reaches from one of the three starts, something that nobody can wear, or a job that nobody can get.
+These need Node 20 or newer. Both run before every deploy, and a failure stops it. The check also fails if there's an ending that nobody reaches from one of the three starts, something that nobody can wear, a job that nobody can get, or somebody that nobody marries.
 
 After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font has only the syllables that are used.
 
@@ -161,12 +212,15 @@ After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font
 
 | | |
 |---|---|
-| `data/story.json` | The story, the clothes, the shops and the jobs |
+| `data/story.json` | The story, the city, the people, the clothes, the shops and the jobs |
 | `assets/js/engine.js` | The rules: script, conditions, choices, shopping, saves. No page needed. |
 | `assets/js/wardrobe.js` | What clothes do, what fits, which doors open, what a shift pays |
+| `assets/js/city.js`, `romance.js` | Where there is to go and what might happen; who likes what, and how far it's got |
+| `assets/js/conditions.js` | The small language that conditions are written in |
 | `assets/js/body.js` | What the two levels do to you: your shape, your voice, the words for it |
-| `assets/js/player.js`, `stage.js`, `panel.js`, `closet.js` | The game, its picture, its menus, and the clothes, shops and work pages |
-| `assets/js/art/` | The drawings: people, clothes, places, the chart |
+| `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
+| `assets/js/outing.js`, `closet.js`, `hearts.js`, `games.js` | The map and the places; clothes, hair, bag, shops and the computer; the people; the small games |
+| `assets/js/art/` | The drawings: people, hair, clothes, places, the map, the chart |
 | `assets/js/editor/` | The editor |
 | `assets/js/check.js` | What the editor and `tools/check.mjs` warn about |
 | `sw.js` | Keeps the game for playing offline |

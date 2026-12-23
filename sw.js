@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-2";
+const CACHE = "set-point-3";
 const FILES = [
   "./",
   "index.html",

@@ -336,6 +336,21 @@ test("a haircut's a haircut", () => {
   assert.ok(game.do("hair", "short") && game.do("dye", "rose"));
   assert.deepEqual([game.state.flags, game.state.purse], [{ hair_short: 1, dye_rose: 1 }, 25000], "there's one of each at a time");
   assert.deepEqual([bodyOf(game.state).hair, bodyOf(game.state).dye], ["short", "rose"]);
+  assert.ok(game.do("leave"));
+  assert.equal(game.do("hair", "mid"), null, "not out on the street");
+  game.state.flags.treat_hair = 1;
+  assert.ok(game.do("hair", "mid"), "unless somebody's treating you");
+  assert.deepEqual([game.state.flags, game.state.purse], [{ hair_mid: 1, dye_rose: 1 }, 25000], "once");
+});
+
+test("a save made at the map opens at the map", () => {
+  const game = new Game(dressedUp()).start();
+  while (!game.view.free) assert.ok(game.advance());
+  const save = JSON.parse(JSON.stringify(game.save()));
+  delete save.path;
+  const later = new Game(dressedUp());
+  assert.ok(later.load(save));
+  assert.ok(later.view.free);
 });
 
 test("falling for somebody takes points, their type, and a step at a time", () => {
