@@ -62,7 +62,7 @@ for (const file of wanted) {
   for (const [, link] of source.matchAll(links)) wanted.add(new URL(link, new URL(file, "http://x/")).pathname.slice(1));
 }
 
-const out = {};
+const seen = {};
 if (!failed) {
   // Each reader has a start, a way of choosing, and something they want to do
   // at the end. A quarter of them change their minds half way through.
@@ -79,6 +79,8 @@ if (!failed) {
   const endings = Object.fromEntries(Object.entries(story.scenes).filter(([, scene]) => scene.ending).map(([id]) => [id, { start_m: 0, start_f: 0, start_a: 0 }]));
   const corners = {};
   const lengths = [];
+  const outings = [];
+  const lovers = story.romance.people.map(({ who }) => who);
   for (let run = 0; run < runs; run += 1) {
     const roll = random(run + 1);
     const start = starts[run % 3];
@@ -86,9 +88,12 @@ if (!failed) {
     const second = roll() < 0.25 ? manners[Math.floor(roll() * manners.length)] : first;
     const loyal = 0.5 + roll() * 0.5;
     const closes = roll() < 0.6;
-    // Two in three go shopping, for things that pull the way they lean.
+    // Three in four go out on their days off, for things that pull the way they
+    // lean. Half of those are after somebody, or after two or three of them.
     const taste = ({ lift = {} }) => (first === manners[4] ? 0 : first({ effects: { level: { t: 0, e: 0, ...lift } } }));
-    const rest = story.wardrobe && roll() < 0.67 ? outing(story, taste, roll, out) : undefined;
+    const sweethearts = roll() < 0.5 ? [] : lovers.map((who) => [roll(), who]).sort((x, y) => x[0] - y[0]).slice(0, 1 + Math.floor(roll() * 3)).map(([, who]) => who);
+    const out = roll() < 0.75;
+    const rest = out ? outing(story, { taste, sweethearts, busy: 0.8 + roll() * 0.2 }, roll, seen) : undefined;
     let taken = 0;
     const { game, ending, beats } = playthrough(story, (choices) => {
       taken += 1;
@@ -98,7 +103,12 @@ if (!failed) {
       const score = taken < 13 ? first : second;
       if (roll() > loyal || score === manners[4]) return choices[Math.floor(roll() * choices.length)];
       return choices.map((choice) => [score(choice) + roll() * 0.5, choice]).sort((a, b) => b[0] - a[0])[0][1];
-    }, rest);
+    }, rest, roll);
+    if (out) outings.push(Object.entries(game.state.tally).reduce((sum, [id, times]) => sum + (id.startsWith("been.") || id === "dates" || id === "nights" ? times : 0), 0));
+    for (const tie of Object.values(game.state.ties)) (seen.ties ||= {})[tie] = (seen.ties[tie] || 0) + 1;
+    const official = Object.values(game.state.ties).filter((tie) => tie >= 4).length;
+    if (official > 1) (seen.ties.many ||= 0, seen.ties.many += 1);
+    if (Object.values(game.state.ties).filter((tie) => tie === 5).length > 1) fail("somebody married twice");
     endings[ending][start] += 1;
     const corner = cornerOf(game.state.meters.level);
     corners[corner] = (corners[corner] || 0) + 1;
@@ -114,14 +124,25 @@ if (!failed) {
   }
 }
 
-if (!failed && story.wardrobe) {
-  const table = (group, list) => list.map(({ id, name }) => `${name} ${out[group]?.[id] || 0}`).join(", ");
+if (Object.keys(seen).length) {
+  const table = (group, list) => list.map(({ id, name }) => `${name} ${seen[group]?.[id] || 0}`).join(", ");
   const { items, jobs, shops } = story.wardrobe;
-  console.log(`\nBought: ${table("bought", items.filter(({ shop }) => shop))}.`);
+  const { acts, places } = story.city;
+  const sold = items.filter((item) => item.shop);
+  const meetings = Object.keys(story.scenes).filter((id) => story.scenes[id].at);
+  console.log(`\nBeen to: ${table("been", places)}.`);
+  console.log(`Bought: ${table("bought", sold)}.`);
   console.log(`Worked: ${table("worked", jobs)}.`);
-  console.log(`Doors that were shut: ${shops.map(({ id, name }) => `${name} ${Math.round((100 * (out.shut?.[id] || 0)) / ((out.shut?.[id] || 0) + (out.open?.[id] || 0)))}%`).join(", ")}.`);
-  for (const { id, name, shop } of items) if (shop && !out.wore?.[id] && !out.bought?.[id]) fail(`${name} (${id}): nobody ever bought it`);
-  for (const { id, name } of jobs) if (!out.worked?.[id]) fail(`${name} (${id}): nobody ever did this job`);
+  console.log(`Doors that were shut: ${shops.map(({ id, name }) => `${name} ${Math.round((100 * (seen.shut?.[id] || 0)) / ((seen.shut?.[id] || 0) + (seen.open?.[id] || 0)))}%`).join(", ")}.`);
+  console.log(`Met: ${meetings.map((id) => `${id} ${seen.met?.[id] || 0}`).join(", ")}.`);
+  console.log(`Official: ${story.romance.people.map(({ who }) => `${who} ${seen.official?.[who] || 0}`).join(", ")}. More than one at once: ${seen.ties?.many || 0}.`);
+  console.log(`Married: ${story.romance.people.map(({ who }) => `${who} ${seen.married?.[who] || 0}`).join(", ")}.`);
+  for (const [list, group, what] of [
+    [places, "been", "nobody ever went there"], [sold, "bought", "nobody ever bought it"], [jobs, "worked", "nobody ever did this job"], [acts, "did", "nobody ever did this"],
+    [meetings.map((id) => ({ id, name: story.scenes[id].title })), "met", "this never happened to anybody"],
+    [story.romance.people.flatMap(({ dates }) => dates), "dates", "nobody ever went out like this"],
+    ...["nights", "official", "married"].map((group) => [story.romance.people.map(({ who }) => ({ id: who, name: who })), group, `${group}: nobody ever got this far`]),
+  ]) for (const { id, name } of list) if (!seen[group]?.[id]) fail(`${name} (${id}): ${what}`);
 }
 
 console.log(failed ? "\nSomething needs fixing." : "\nAll good.");

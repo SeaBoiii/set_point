@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-1";
+const CACHE = "set-point-2";
 const FILES = [
   "./",
   "index.html",
@@ -11,19 +11,25 @@ const FILES = [
   "assets/css/player.css",
   "assets/js/audio.js",
   "assets/js/body.js",
+  "assets/js/city.js",
   "assets/js/closet.js",
+  "assets/js/conditions.js",
   "assets/js/dom.js",
   "assets/js/engine.js",
   "assets/js/panel.js",
   "assets/js/player.js",
+  "assets/js/romance.js",
   "assets/js/stage.js",
   "assets/js/store.js",
   "assets/js/wardrobe.js",
   "assets/js/art/chart.js",
   "assets/js/art/clothes.js",
+  "assets/js/art/hair.js",
+  "assets/js/art/paint.js",
   "assets/js/art/portraits.js",
   "assets/js/art/rig.js",
   "assets/js/art/scenery.js",
+  "assets/js/art/town.js",
   "assets/fonts/do-hyeon.woff2",
   "assets/fonts/hahmlet-400.woff2",
   "assets/fonts/hahmlet-600.woff2",

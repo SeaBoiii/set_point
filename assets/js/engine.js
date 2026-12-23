@@ -11,6 +11,7 @@
 
 import { passes } from "./conditions.js";
 import { PARTS, actOf, allows, chanceOf, encounter, openAt, partOf, placeOf, sightOf } from "./city.js";
+import { DATED, MARRIED, NIGHT, OFFICIAL, STEADY, dateOf, dateWorth, heartOf, isKnown, nightWorth, partnerOf, talkEffects, talkWorth, tieOf, wants } from "./romance.js";
 import { BAG, FIRST, SLOTS, barsTo, dressed, fits, itemOf, jobOf, liftOf, sells, shopOf, wage, won } from "./wardrobe.js";
 
 export { conditionNames, parseCondition, passes } from "./conditions.js";
@@ -102,6 +103,12 @@ function level(state, trying = false) {
   return { ...state, meters: { ...state.meters, level: { t, e } }, trace, trying };
 }
 
+/** There's one haircut at a time, and one colour: hair_bob takes the place of hair_long. */
+function onlyOne(flags, flag) {
+  const kind = ["hair_", "dye_"].find((start) => flag.startsWith(start));
+  return kind ? Object.fromEntries(Object.entries(flags).filter(([other]) => !other.startsWith(kind))) : flags;
+}
+
 const more = (counts, id, by = 1) => {
   const next = { ...counts, [id]: (counts[id] || 0) + by };
   if (next[id] <= 0) delete next[id];
@@ -139,7 +146,7 @@ function applyEffects(state, { effects, set, pay, cost, gets, gives }, story) {
     flags = { ...flags };
     for (const flag of set) {
       if (flag.startsWith("!")) delete flags[flag.slice(1)];
-      else flags[flag] = 1;
+      else flags = { ...onlyOne(flags, flag), [flag]: 1 };
     }
   }
   state = { ...state, meters, flags, base };
@@ -205,7 +212,7 @@ function perform(script, state, bg, stage) {
 
 // ---------------------------------------------------------------------- game
 
-const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post"];
+const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post", "ties", "turns", "guest", "talked"];
 
 export class Game {
   constructor(story) {
@@ -228,6 +235,8 @@ export class Game {
       // The city: how much of the days off has gone, where the reader is, and what they've done there.
       // `home` is the day off to come back to, while something's happening.
       clock: 0, days: 0, at: null, busy: false, home: null, buffs: {}, shifts: {}, gave: {}, tally: {}, done: {}, fresh: [], post: [], arrived: [],
+      // Who's come along, who's been talked to on this visit, and what they all are to you by now.
+      guest: null, talked: {}, ties: {}, turns: {},
     };
   }
 
@@ -253,7 +262,7 @@ export class Game {
     if (assume.worn?.length) Object.assign(state, level(state, true));
     this.history = [];
     // An encounter needs somewhere to happen, and a day off to go back to: the first there is.
-    const { at, when } = this.story.scenes[sceneId] || {};
+    const { at = this.story.scenes[sceneId]?.with && "home", when } = this.story.scenes[sceneId] || {};
     const hub = at && Object.keys(this.story.scenes).find((id) => this.story.scenes[id].free);
     if (!hub) {
       this.state = this.#enter(state, sceneId);
@@ -261,7 +270,7 @@ export class Game {
     }
     const day = { scene: hub, play: this.#enter(state, hub).play, at: list(at)[0] };
     const clock = Math.max(0, PARTS.indexOf((when || "d")[0]));
-    this.state = { ...this.#enter({ ...state, at: day.at, clock }, sceneId), clock, days: this.story.scenes[hub].free, home: day };
+    this.state = { ...this.#enter({ ...state, at: day.at, clock }, sceneId), at: day.at, clock, days: this.story.scenes[hub].free, home: day };
     return this;
   }
 
@@ -272,7 +281,7 @@ export class Game {
   // Go to a scene, following skips and scenes with nothing in them.
   #enter(state, id) {
     const here = placeOf(this.story, state.at);
-    state = { ...state, shed: [], home: null, at: null, busy: false };
+    state = { ...state, shed: [], home: null, at: null, busy: false, guest: null, talked: {} };
     for (let hops = 0; hops < 50; hops += 1) {
       const scene = this.story.scenes[id];
       if (!scene) throw new Error(`There's no scene called “${id}”`);
@@ -327,8 +336,21 @@ export class Game {
 
   // It's over, and the reader's still standing wherever it happened.
   #home(state) {
-    const { scene, play, at } = state.home;
-    return { ...state, scene, play, at, i: play.beats.length - 1, pick: null, home: null, seen: { ...state.seen, [state.scene]: 1 } };
+    const { scene, play, at, guest = null, wake } = state.home;
+    const back = { ...state, scene, play, at, guest, busy: Boolean(guest), i: play.beats.length - 1, pick: null, home: null, seen: { ...state.seen, [state.scene]: 1 } };
+    return wake ? this.#morning(back) : back;
+  }
+
+  /** The night's over, wherever it was spent. */
+  #morning(state) {
+    return asleep({ ...state, at: null, guest: null, busy: false, talked: {}, clock: (Math.floor(state.clock / PARTS.length) + 1) * PARTS.length }, this.story);
+  }
+
+  /** Read a scene that happens on a day off, and come back to it afterwards. */
+  #aside(state, id, home) {
+    const { clock, days, shifts, gave, label } = state;
+    const inside = this.#enter({ ...state, label: this.story.scenes[id].label }, id);
+    return { ...inside, label, clock, days, shifts, gave, home: { scene: state.scene, play: state.play, ...home } };
   }
 
   #push(next) {
@@ -348,9 +370,8 @@ export class Game {
     const free = last && state.pick === null && this.scene.free ? this.#day(state) : null;
     let { bg, stage } = beat || state.play;
     if (free?.place) {
-      const { who, expression = "neutral" } = this.company;
       bg = sightOf(free.place, free.part);
-      stage = [{ id: YOU, expression: "neutral", outfit: "" }, ...(who ? [{ id: who, expression, outfit: "" }] : [])];
+      stage = [{ id: YOU, expression: "neutral", outfit: "" }, ...this.about.slice(0, 2).map(({ who, expression = "neutral" }) => ({ id: who, expression, outfit: "" }))];
     }
     return {
       id: state.scene,
@@ -422,13 +443,17 @@ export class Game {
    *   do("buy", "pearls")     do("knock", "musoe")       at a shop. Knocking is what you do at a shut one.
    *   do("order", "pearls")                              from home. It comes in the night.
    *   do("work", "stops", 3)  do("act", "dance", 7)      at a place, once a visit. The number is how well.
-   *   do("give", "candle")    do("alter", "pearls")      do("hair", "long")
+   *   do("give", "candle")    do("alter", "pearls")
+   *   do("hair", "long")      do("dye", "rose")          at the follicle bar. The very first is free, and anywhere.
+   *   do("talk", "nari", 1)                              0 to lead, 1 to let them, 2 for neither
+   *   do("date", "pattern")   do("night", "nari")        with somebody, or from the map, by ringing them
+   *   do("official", "nari")  do("marry", "nari")        do("end", "nari")
    *
    * Going somewhere and leaving are steps, so Back undoes them. The rest isn't:
    * Back passes over it, and only undoes it by leaving the place that it was done
    * in. Returns { changes, text }, or null if it can't be done.
    */
-  do(verb, id, n = 2) {
+  do(verb, id = null, n = 2) {
     const done = this.#deed(verb, id, n);
     if (!done) return null;
     const { state } = this;
@@ -458,6 +483,7 @@ export class Game {
     if (verb === "off") return Object.hasOwn(SLOTS, id) && state.worn[id] ? { state: level(takeoff(state, story, id), true), text: `Takes off: ${itemOf(story, state.worn[id])?.name}` } : null;
 
     const { free } = this.view;
+    if (verb === "hair" || verb === "dye") return this.#hair(verb, id, free);
     if (!free || !city) return null;
     const { place, part, left } = free;
     const tally = (from, ...names) => names.reduce((counts, name) => more(counts, name), from.tally);
@@ -466,12 +492,11 @@ export class Game {
       const to = placeOf(story, id);
       if (place || !left || !to || !openAt(to, part) || !passes(to.if, state) || barsTo(to.door, state.meters.level).length) return null;
       const met = encounter(story, { ...state, at: id }, n);
-      const there = { ...state, at: id, busy: false, tally: tally(state, `been.${id}`, ...(met ? ["met"] : [])) };
+      const there = { ...state, at: id, busy: false, guest: null, talked: {}, tally: tally(state, `been.${id}`, ...(met ? ["met"] : [])) };
       if (!met) return { step: true, state: there, text: `Goes to: ${to.name}` };
-      const { clock, days, shifts, gave, label } = there;
-      const inside = this.#enter({ ...there, label: story.scenes[met].label }, met);
-      return { step: true, met, state: { ...inside, label, clock, days, shifts, gave, home: { scene: state.scene, play: state.play, at: id } }, text: `Goes to: ${to.name}` };
+      return { step: true, met, state: this.#aside(there, met, { at: id }), text: `Goes to: ${to.name}` };
     }
+    if (["talk", "date", "night", "official", "marry", "end"].includes(verb)) return this.#romance(verb, id, n, free);
     if (verb === "use") {
       if (!item?.use || !state.owned[id] || state.buffs[id]) return null;
       const used = item.keeps ? state : { ...state, owned: more(state.owned, id, -1) };
@@ -481,7 +506,7 @@ export class Game {
 
     if (verb === "leave") {
       const clock = state.clock + 1;
-      const next = { ...state, at: null, busy: false, clock };
+      const next = { ...state, at: null, busy: false, guest: null, talked: {}, clock };
       return { step: true, state: clock % PARTS.length ? next : asleep(next, story), text: `Leaves: ${place.name}` };
     }
     if (verb === "knock") {
@@ -506,18 +531,11 @@ export class Game {
       if (tailor.at !== place.id || !item?.needs || !state.owned[id] || state.altered[id] || state.purse < tailor.fee) return null;
       return { state: { ...state, purse: state.purse - tailor.fee, altered: { ...state.altered, [id]: 1 } }, text: `Has it let out: ${item.name}` };
     }
-    if (verb === "hair") {
-      const { hair } = wardrobe;
-      if (hair.at !== place.id || !hair.cuts[id] || state.flags[`hair_${id}`] || !passes(hair.if, state) || state.purse < hair.fee) return null;
-      const flags = { ...state.flags, [`hair_${id}`]: 1 };
-      for (const other of Object.keys(hair.cuts)) if (other !== id) delete flags[`hair_${other}`];
-      return { state: { ...state, flags, purse: state.purse - hair.fee }, text: `Hair: ${hair.cuts[id]}` };
-    }
     if (verb === "give") {
-      const { who } = this.company;
+      const { who } = this.about.find(({ who: one }) => item?.gift?.[one] && !state.gave[one]) || {};
       const present = item?.gift?.[who];
       if (!present || !state.owned[id] || state.gave[who] || Object.values(state.worn).includes(id)) return null;
-      const applied = applyEffects({ ...state, owned: more(state.owned, id, -1), gave: { ...state.gave, [who]: 1 }, tally: tally(state, "gifts") }, { effects: { bond: { [who]: present.bond || 1 } }, set: present.set }, story);
+      const applied = applyEffects({ ...state, owned: more(state.owned, id, -1), gave: { ...state.gave, [who]: 1 }, tally: tally(state, "gifts") }, { effects: { bond: { [who]: present.bond || 1 }, heart: { [who]: 5 } }, set: present.set }, story);
       return { ...applied, line: present.line, who, text: `Gives: ${item.name}` };
     }
     if (verb === "work") {
@@ -545,11 +563,75 @@ export class Game {
     return null;
   }
 
-  /** Who's about, where the reader is: { who, expression }, or {} */
-  get company() {
+  // A cut, or a colour. It doesn't move the levels: hair is hair.
+  #hair(verb, id, free) {
+    const { state, story: { wardrobe: { hair } } } = this;
+    const [list, kind] = verb === "hair" ? [hair.cuts, "hair_"] : [hair.dyes, "dye_"];
+    if (!Object.hasOwn(list || {}, id) || state.flags[kind + id]) return null;
+    const gratis = !state.tally[`did.${verb}`];
+    const there = free && hair.at === free.place?.id && passes(hair.if, state);
+    if (!gratis && (!there || state.purse < hair.fee)) return null;
+    const flags = { ...onlyOne(state.flags, kind), [kind + id]: 1 };
+    return { state: { ...state, flags, purse: state.purse - (gratis ? 0 : hair.fee), tally: more(state.tally, `did.${verb}`) }, text: `Hair: ${list[id]}` };
+  }
+
+  // Somebody you're seeing. romance.js has the rules, and what everything's worth.
+  #romance(verb, id, n, { place, part, left }) {
+    const { story, state } = this;
+    const { person = partnerOf(story, id), date } = verb === "date" ? dateOf(story, id) : {};
+    if (!person || !isKnown(person, state)) return null;
+    const { who, scenes = {} } = person;
+    const { name } = story.characters.find((c) => c.id === who);
+    const here = this.about.some((one) => one.who === who);
+    const tie = tieOf(state, who);
+    const earn = (from, points, effects) => applyEffects(from, { effects: { ...effects, heart: { [who]: points } } }, story);
+    const count = (...names) => names.reduce((counts, one) => more(counts, one), state.tally);
+    const pick = (lines, times) => lines[times % lines.length];
+
+    if (verb === "talk") {
+      const lines = [person.talk.lead, person.talk.follow, person.talk.talk][n];
+      if (!here || !lines || state.talked[who]) return null;
+      const times = state.tally[`did.talk_${who}`] || 0;
+      const applied = earn({ ...state, talked: { ...state.talked, [who]: 1 }, turns: n === 2 ? state.turns : { ...state.turns, [who]: n }, tally: count(`did.talk_${who}`) }, talkWorth(person, state, n), talkEffects(n));
+      return { ...applied, line: pick(lines, times), who, text: `Talks to: ${name}` };
+    }
+    if (verb === "end") {
+      if (tie < DATED || tie === MARRIED || (!here && place)) return null;
+      return { state: { ...state, ties: { ...state.ties, [who]: 0 }, meters: { ...state.meters, heart: { ...state.meters.heart, [who]: Math.min(5, heartOf(state, who)) } } }, line: person.over, who, text: `Calls it off: ${name}` };
+    }
+    // From here on it's an outing. Either they're here, or you ring them from the map.
+    if (!left || (place && !here) || wants(story, state, person, verb).length) return null;
+    const rung = { ...state, talked: {} };
+    if (verb === "date") {
+      const to = placeOf(story, date.at);
+      if ((place && state.busy) || state.purse < (date.cost || 0) || (date.when && !date.when.includes(part)) || !openAt(to, part)) return null;
+      const times = state.tally[`did.${id}`] || 0;
+      const applied = earn({ ...rung, at: date.at, guest: who, busy: true, purse: state.purse - (date.cost || 0), ties: { ...state.ties, [who]: Math.max(tie, DATED) }, tally: count("dates", `did.${id}`) }, dateWorth(person, state), date.effects || { level: { t: 1, e: 1 } });
+      const text = `Goes out with ${name}: ${date.name}`;
+      if (date.scene && !state.seen[date.scene]) return { ...applied, step: true, text, state: this.#aside(applied.state, date.scene, { at: date.at, guest: who }) };
+      return { ...applied, step: true, line: pick(date.lines, times), who, text };
+    }
+    if (verb === "night") {
+      const times = state.tally[`did.night_${who}`] || 0;
+      const next = Math.max(tie, times && heartOf(state, who) >= story.romance.needs.steady ? STEADY : NIGHT);
+      const { umbrella } = story.romance;
+      const applied = earn({ ...rung, at: "home", guest: who, owned: state.owned[umbrella] ? more(state.owned, umbrella, -1) : state.owned, ties: { ...state.ties, [who]: next }, tally: count("nights", `did.night_${who}`) }, nightWorth(story, person, state), { level: { t: 2, e: 2 } });
+      const text = `Spends the night with ${name}`;
+      if (scenes.night && !times) return { ...applied, step: true, dark: true, text, state: this.#aside(applied.state, scenes.night, { at: null, wake: true }) };
+      return { ...applied, step: true, dark: true, line: pick(person.nights, times - 1), who, text, state: this.#morning(applied.state) };
+    }
+    const wed = verb === "marry";
+    const { rings } = story.romance;
+    const applied = earn({ ...rung, at: place?.id || "home", ties: { ...state.ties, [who]: wed ? MARRIED : OFFICIAL }, owned: wed ? more(state.owned, rings, -1) : state.owned, tally: count(wed ? "weddings" : "officials") }, wed ? 12 : 8, { level: { t: 2, e: 2 } });
+    return { ...applied, step: true, text: wed ? `Marries ${name}` : `Makes it official with ${name}`, state: this.#aside(applied.state, scenes[verb], { at: place?.id || null, guest: place ? who : null, wake: wed }) };
+  }
+
+  /** Everybody who's about, where the reader is, and whoever they've brought: [{ who, expression }] */
+  get about() {
     const { state } = this;
     const { who = [] } = placeOf(this.story, state.at) || {};
-    return who.find(({ when, if: only }) => (!when || when.includes(partOf(state.clock))) && passes(only, state)) || {};
+    const around = who.filter(({ who: one, when, if: only }) => one !== state.guest && (!when || when.includes(partOf(state.clock))) && passes(only, state));
+    return state.guest ? [{ who: state.guest, expression: "warm" }, ...around] : around;
   }
 
   /** Whether a shop will have you, as you are now. */
@@ -594,7 +676,7 @@ export class Game {
 
   save() {
     const { home, ...kept } = Object.fromEntries(SAVED.map((key) => [key, this.state[key]]));
-    return { ...kept, home: home && { scene: home.scene, at: home.at } };
+    return { ...kept, home: home && { scene: home.scene, at: home.at, guest: home.guest, wake: home.wake } };
   }
 
   /**
@@ -646,7 +728,7 @@ export class Game {
       for (const meter of Object.keys(blank.meters)) meters[meter] = { ...blank.meters[meter], ...save.meters?.[meter] };
       const trace = [...(save.trace || [])];
       const state = { ...blank, meters, flags: { ...save.flags }, seen: { ...save.seen }, trace };
-      for (const key of ["base", "owned", "worn", "altered", "buffs", "tally", "done"]) if (save[key]) state[key] = { ...save[key] };
+      for (const key of ["base", "owned", "worn", "altered", "buffs", "tally", "done", "ties", "turns"]) if (save[key]) state[key] = { ...save[key] };
       const purse = save.purse ?? state.purse;
       state.post = [...(save.post || [])];
       this.history = [];
@@ -655,7 +737,8 @@ export class Game {
       Object.assign(this.state, { meters, trace, base: state.base, purse });
       if (this.scene.free && (save.home || save.clock || save.at)) {
         const { play } = this.state;
-        Object.assign(this.state, { i: play.beats.length - 1, clock: save.clock || 0, at: save.home?.at || save.at || null, busy: Boolean(save.busy), shifts: { ...save.shifts }, gave: { ...save.gave } });
+        Object.assign(this.state, { i: play.beats.length - 1, clock: save.clock || 0, at: save.home?.at || save.at || null, guest: save.home?.guest || save.guest || null, busy: Boolean(save.busy), shifts: { ...save.shifts }, gave: { ...save.gave }, talked: { ...save.talked } });
+        if (save.home?.wake) this.state = this.#morning(this.state);
       }
       return true;
     } catch {

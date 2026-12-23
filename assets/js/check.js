@@ -5,15 +5,17 @@ import { YOU, parseCondition, conditionNames, parseScript, exits } from "./engin
 import { hasPortrait, outfitsOf, EXPRESSION_NAMES } from "./art/portraits.js";
 import { hasScenery } from "./art/scenery.js";
 import { isDrawn } from "./art/clothes.js";
+import { CUTS, DYES } from "./art/hair.js";
 import { COUNTED, TALLIES } from "./conditions.js";
 import { PARTS, actOf, offers, openAt, placeOf, sightOf } from "./city.js";
+import { MOVES, TIES, WAYS, partnerOf } from "./romance.js";
 import { BAG, FIRST, SLOTS, barsTo, itemOf, jobOf, sells, shopOf } from "./wardrobe.js";
 
 const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 const GAMES = ["tape", "beat", "claw"];
 const STYLES = ["quick", "long", "both"];
 
-/** Every scene you can get to from the start, ignoring conditions. A day off leads to every encounter. */
+/** Every scene you can get to from the start, ignoring conditions. A day off leads to every encounter, and every romance. */
 export function reachable(story, from = story.start) {
   const seen = new Set();
   const queue = [from];
@@ -22,7 +24,7 @@ export function reachable(story, from = story.start) {
     if (seen.has(id) || !story.scenes[id]) continue;
     seen.add(id);
     exits(story.scenes[id]).forEach(({ to }) => queue.push(to));
-    if (story.scenes[id].free) queue.push(...Object.keys(story.scenes).filter((other) => story.scenes[other].at));
+    if (story.scenes[id].free) queue.push(...Object.keys(story.scenes).filter((other) => story.scenes[other].at || story.scenes[other].with));
   }
   return seen;
 }
@@ -33,6 +35,7 @@ export function flagsSet(story) {
   for (const scene of Object.values(story.scenes)) {
     for (const source of [...list(scene.enter), ...(scene.choices || []).flatMap((choice) => [choice, choice.miss || {}])]) (source.set || []).forEach((flag) => flags.add(flag.replace(/^!/, "")));
   }
+  for (const [kind, all] of [["hair_", story.wardrobe?.hair?.cuts], ["dye_", story.wardrobe?.hair?.dyes]]) for (const id of Object.keys(all || {})) flags.add(kind + id);
   for (const act of story.city?.acts || []) for (const source of [act, ...(act.grades || [])]) (source.set || []).forEach((flag) => flags.add(flag));
   return flags;
 }
@@ -71,6 +74,9 @@ function doubts(story, source, flags, used) {
       if (name !== "worn.count" && !itemOf(story, key)) say(`“${name}”, which isn't in the wardrobe.`);
     } else if (head === "corner" && key) {
       if (!["t", "e", "both", "low", "even"].includes(key)) say(`“${name}”. The corners are t, e, both, low and even.`);
+    } else if ((head === "with" && key) || ["partners", "married"].includes(name)) {
+      if (!story.romance) say(`“${name}”, but the story has no romance.`);
+      else if (key && !partnerOf(story, key)) say(`“${name}”, who isn't somebody you can fall for.`);
     } else if (meters[head] && key) {
       if (!Object.hasOwn(meters[head], key) && !["sum", "max", "min"].includes(key)) say(`“${name}”, which nobody measures.`);
     } else {
@@ -90,6 +96,8 @@ function checkWardrobe(story) {
   const ids = new Set();
   if (!itemOf(story, FIRST)) wrong.push(`The wardrobe needs “${FIRST}”, which is what's left when everything else comes off.`);
   if (!tailor || !hair) wrong.push("The wardrobe needs a tailor and a hair price.");
+  for (const cut of Object.keys(hair?.cuts || {})) if (!CUTS.includes(cut)) wrong.push(`The haircut “${cut}” hasn't been drawn.`);
+  for (const dye of Object.keys(hair?.dyes || {})) if (!Object.hasOwn(DYES, dye)) wrong.push(`The hair colour “${dye}” hasn't been mixed.`);
   for (const item of items) {
     if (ids.has(item.id)) wrong.push(`There are two things called “${item.id}”.`);
     ids.add(item.id);
@@ -99,7 +107,7 @@ function checkWardrobe(story) {
     if (item.shop && !shop) wrong.push(`${item.name} is sold at “${item.shop}”, which isn't a shop.`);
     if (item.shop && !(item.price > 0)) wrong.push(`${item.name} has no price.`);
     if (!levels.some((at) => !barsTo(item.needs, at).length && !barsTo(shop?.door, at).length)) wrong.push(`${item.name} can't be worn by anyone who can get into the shop.`);
-    if (item.slot === BAG && !item.use && !item.gift) wrong.push(`${item.name} isn't good for anything.`);
+    if (item.slot === BAG && !item.use && !item.gift && story.romance?.rings !== item.id) wrong.push(`${item.name} isn't good for anything.`);
     if (item.use && !item.use.line) wrong.push(`${item.name} needs a line for when it's used.`);
     for (const [who, present] of Object.entries(item.gift || {})) if (!hasPortrait(who) || !present.line) wrong.push(`${item.name} can't be given to “${who}”.`);
     if (item.needs && barsTo(item.needs, { t: 0, e: 0 }).length && !item.loose) wrong.push(`${item.name} needs a line for when it's too big.`);
@@ -149,6 +157,35 @@ function checkCity(story) {
   for (const { text, if: when, gets = [] } of tasks) {
     if (!when) wrong.push(`Nothing ticks off “${text}”.`);
     for (const id of gets) if (!itemOf(story, id)) wrong.push(`“${text}” gives “${id}”, which isn't in the wardrobe.`);
+  }
+  return wrong;
+}
+
+/** The people you can fall for: that they can be found, and have something to say at every step. */
+function checkRomance(story) {
+  const { needs, rings, umbrella, people } = story.romance;
+  const wrong = [];
+  for (const id of [rings, umbrella]) if (!itemOf(story, id)) wrong.push(`The romance needs “${id}”, which isn't in the wardrobe.`);
+  for (const step of ["date", "night", "steady", "official", "marry"]) if (!(needs?.[step] >= 0)) wrong.push(`The romance needs a number of points for “${step}”.`);
+  for (const { who, way, type, likes, talk, dates = [], nights, over, after, scenes = {}, fancies } of people) {
+    const say = (message) => wrong.push(`${who}: ${message}`);
+    if (!hasPortrait(who) || !story.characters.some(({ id }) => id === who)) say("isn't in the cast, or has no portrait.");
+    if (!Object.hasOwn(story.meters.heart || {}, who)) say("has no heart meter.");
+    if (!WAYS[way]) say(`“${way}” isn't a way to be. It's leads, follows or turns.`);
+    if (!type || !likes) say("needs a type, and words for it.");
+    if (MOVES.some((move) => !talk?.[move]?.length)) say(`needs something to say for each of ${MOVES.join(", ")}.`);
+    if (!dates.length || !nights?.length || !over) say("needs somewhere to go, something for the nights, and an end.");
+    for (const step of ["night", "official", "marry"]) if (story.scenes[scenes[step]]?.with !== who) say(`has no scene for “${step}”.`);
+    for (const tie of [2, 3, 4, 5]) if (!after?.[tie]) say(`has no last line for “${TIES[tie]}”.`);
+    if (fancies && itemOf(story, fancies)?.slot !== "under") say(`fancies “${fancies}”, which doesn't go underneath.`);
+    for (const { id, name, at, when, lines, scene } of dates) {
+      const place = placeOf(story, at);
+      if (dates.filter((one) => one.id === id).length > 1 || people.filter(({ dates: all }) => all.some((one) => one.id === id)).length > 1) say(`there are two dates called “${id}”.`);
+      if (!name || !lines?.length) say(`“${id}” needs a name, and lines.`);
+      if (!place || !PARTS.some((part) => (when || "den").includes(part) && openAt(place, part))) say(`“${name}” is somewhere that's shut, or isn't there.`);
+      if (scene && story.scenes[scene]?.with !== who) say(`“${name}” has a scene that isn't there.`);
+    }
+    if (!(story.city?.places || []).some((place) => place.who?.some((one) => one.who === who))) say("can't be found anywhere.");
   }
   return wrong;
 }
@@ -223,7 +260,7 @@ export function checkStory(story) {
       if (choice.who && !people.has(choice.who)) say("error", `${where} shows “${choice.who}”, who isn't in the cast.`);
       condition(choice.if, where);
       // An encounter's choices lead back to where it happened.
-      if (choice.next || !scene.at) target(choice.next, where);
+      if (choice.next || !(scene.at || scene.with)) target(choice.next, where);
       for (const outcome of [choice, ...(choice.miss ? [choice.miss] : [])]) {
         effects(outcome.effects, where);
         gifts(outcome, where);
@@ -231,6 +268,7 @@ export function checkStory(story) {
       }
       if (choice.odds && !choice.miss) say("error", `${where} might not come off, and doesn't say what happens then.`);
     });
+    if ((scene.choices || []).length && scene.choices.every((choice) => choice.if || choice.needs || choice.cost) && scene.choices.some((choice) => choice.needs || choice.cost)) say("error", "Every choice can be out of reach. Leave one that anybody can take.");
     if ((scene.choices || []).length && scene.choices.every((choice) => choice.if) && !jumps.length) {
       say("note", "Every choice has a condition. If none of them holds, the story stops here.");
     }
@@ -240,7 +278,7 @@ export function checkStory(story) {
       if (!list(scene.at).some((at) => PARTS.some((part) => (scene.when || "den").includes(part) && openAt(placeOf(story, at) || {}, part)))) say("error", "This happens when the place is shut.");
       condition(scene.if, "The encounter");
     }
-    if (!jumps.length && !scene.choices?.length && !scene.ending && !scene.at) say("error", "The story stops here, but this isn't marked as an ending.");
+    if (!jumps.length && !scene.choices?.length && !scene.ending && !scene.at && !scene.with) say("error", "The story stops here, but this isn't marked as an ending.");
     if (jumps.length && jumps.every((jump) => jump.if) && !scene.choices?.length) say("error", "Every way out has a condition. Add one without.");
     if (scene.free) {
       if (!story.wardrobe) say("error", "This is a day off, but the story has no wardrobe, so there's nothing to do on it.");
@@ -254,9 +292,13 @@ export function checkStory(story) {
   }
 
   if (story.wardrobe) found.push(...checkWardrobe(story).map((message) => ({ scene: null, level: "error", message })));
+  if (story.romance) found.push(...checkRomance(story).map((message) => ({ scene: null, level: "error", message })));
   if (story.city) found.push(...checkCity(story).map((message) => ({ scene: null, level: "error", message })));
   const { shops = [], jobs = [], tailor = {}, hair = {} } = story.wardrobe || {};
   const { places = [], acts = [], list: tasks = [] } = story.city || {};
+  for (const { who, if: when, type } of story.romance?.people || []) {
+    for (const source of [when, type]) for (const { level, message } of doubts(story, source, flags, used)) found.push({ scene: null, level, message: `${who}${message}` });
+  }
   for (const one of [...shops, ...jobs, ...places, ...places.flatMap(({ name, who = [] }) => who.map((each) => ({ ...each, name }))), ...acts, ...tasks, { ...tailor, name: "The tailor" }, { ...hair, name: "The hair" }]) {
     for (const { level, message } of doubts(story, one.if, flags, used)) found.push({ scene: null, level, message: `${one.name || one.text}${message}` });
   }
@@ -266,7 +308,7 @@ export function checkStory(story) {
     if (!visited.has(id)) found.push({ scene: id, level: "warning", message: "Nothing leads here." });
   }
   for (const flag of flags) {
-    if (!used.has(flag)) found.push({ scene: null, level: "note", message: `The flag “${flag}” is set, but nothing asks about it.` });
+    if (!used.has(flag) && !/^(hair|dye)_/.test(flag)) found.push({ scene: null, level: "note", message: `The flag “${flag}” is set, but nothing asks about it.` });
   }
   return found;
 }

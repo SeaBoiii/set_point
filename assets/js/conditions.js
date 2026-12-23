@@ -3,6 +3,7 @@
 //   flag   !flag   seen.scene   level.t >= 60   level.t > level.e   corner.both
 //   worn.pearls   worn.count >= 3   owned.candle   purse >= 50000
 //   lead.t >= 15 (how far T is above E)   been.park   did.dance >= 2   from.musoe   met >= 10   ticks >= 5   part.n
+//   heart.nari >= 25   with.nari >= 4 (1 been out, 2 one night, 3 more, 4 official, 5 married)   partners >= 2   married
 //   a & (b | !c)
 
 import { cornerOf } from "./body.js";
@@ -78,7 +79,7 @@ export function conditionNames(source) {
 }
 
 /** What the city keeps count of: strangers met, doors that stayed shut, shifts worked, and so on. */
-export const TALLIES = ["met", "turned", "worked", "gifts", "looked", "danced", "claw_won"];
+export const TALLIES = ["met", "turned", "worked", "gifts", "looked", "danced", "claw_won", "dates", "nights"];
 /** The same, by name: been.park, did.dance, from.musoe */
 export const COUNTED = ["been", "did", "from"];
 
@@ -93,6 +94,9 @@ function lookup(token, state) {
   if (head === "owned" && key) return state.owned?.[key] || 0;
   if (head === "part" && key) return partOf(state.clock || 0) === key ? 1 : 0;
   if (head === "lead" && key) return (state.meters.level[key] - state.meters.level[key === "t" ? "e" : "t"]) || 0;
+  if (head === "with" && key) return state.ties?.[key] || 0;
+  if (token.name === "partners") return Object.values(state.ties || {}).filter((tie) => tie >= 4).length;
+  if (token.name === "married") return Object.values(state.ties || {}).includes(5) ? 1 : 0;
   if (token.name === "purse") return state.purse || 0;
   if (token.name === "ticks") return Object.keys(state.done || {}).length;
   if (TALLIES.includes(token.name) || (key && COUNTED.includes(head))) return state.tally?.[token.name] || 0;

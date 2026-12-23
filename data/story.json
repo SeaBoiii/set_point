@@ -56,7 +56,7 @@
       "name": "Bada",
       "color": "#7a3f86",
       "role": "Plays things",
-      "bio": "Melodica by day, the box at Phase by night. The name means sea. Has never asked you, and you've never asked Bada."
+      "bio": "Twenty-eight. Melodica by day, the box at Phase by night. The name means sea. Has never asked you, and you've never asked Bada."
     },
     {
       "id": "ok",
@@ -70,7 +70,7 @@
       "name": "Dori",
       "color": "#a86a1f",
       "role": "The door at Phase",
-      "bio": "One metre ninety-four, in a jumper with a duck on it. Mrs Ok's youngest."
+      "bio": "Twenty-nine. One metre ninety-four, in a jumper with a duck on it. Mrs Ok's youngest."
     },
     {
       "id": "gu",
@@ -78,6 +78,20 @@
       "color": "#3d6e52",
       "role": "Eggs, bingo, rice cookers",
       "bio": "Eighty-one. Has won three rice cookers and gives nothing away."
+    },
+    {
+      "id": "yul",
+      "name": "Yul",
+      "color": "#6b4f2f",
+      "role": "Conducts, on Sundays",
+      "bio": "Thirty-four. Has forty amateurs, a laundry and one very good coat. Hears fridges."
+    },
+    {
+      "id": "minseo",
+      "name": "Minseo",
+      "color": "#a02c42",
+      "role": "Third row, by the radiator",
+      "bio": "Same year at school as you. Divorce by day, boxing after. Had a stammer, a brace and a brother's blazer."
     }
   ],
   "extras": [
@@ -89,7 +103,6 @@
     "Landlady",
     "Woman",
     "Gwon",
-    "Minseo",
     "Mr Do",
     "Boy",
     "Girl",
@@ -150,6 +163,14 @@
       "baek": 0,
       "nine": 5,
       "bada": 5
+    },
+    "heart": {
+      "nari": 0,
+      "yul": 0,
+      "taeo": 0,
+      "dori": 0,
+      "bada": 0,
+      "minseo": 0
     }
   },
   "start": "p_rain",
@@ -162,13 +183,28 @@
     },
     "hair": {
       "fee": 15000,
-      "if": "seen.w4_hair",
       "cuts": {
-        "short": "Short",
-        "mid": "In the middle",
-        "long": "Long"
+        "short": "Short, swept over",
+        "crop": "Cropped",
+        "block": "Up on top, shaved at the sides",
+        "curls": "All curls",
+        "bob": "Bob, with a fringe",
+        "mid": "To the jaw, parted",
+        "tail": "Up in a tail",
+        "long": "Long, with waves",
+        "straight": "Long, straight, fringe"
       },
-      "at": "mall"
+      "at": "mall",
+      "dyes": {
+        "own": "Your own",
+        "black": "Blue-black",
+        "chestnut": "Chestnut",
+        "honey": "Honey",
+        "silver": "Silver",
+        "rose": "Rose",
+        "ink": "Ink blue",
+        "wine": "Wine"
+      }
     },
     "shops": [
       {
@@ -284,7 +320,8 @@
           "feather",
           "dice",
           "silk",
-          "harness"
+          "harness",
+          "rings"
         ]
       }
     ],
@@ -1172,6 +1209,14 @@
           "bada": {
             "bond": 1,
             "line": "“You've saved the set,” says Bada, and puts it down on the crate, next to the other four."
+          },
+          "yul": {
+            "line": "Yul drinks it from the can, in four beats. “Dreadful,” he says. He keeps the can. It's in F.",
+            "bond": 3
+          },
+          "minseo": {
+            "line": "Minseo drinks it in the lift, between two divorces, and rings you to say that it *held*.",
+            "bond": 3
           }
         }
       },
@@ -1195,6 +1240,10 @@
           },
           "ok": {
             "line": "Mrs Ok has it with her knitting. “Nobody ever brings me *tea*,” she says. “They think I live on batteries.”"
+          },
+          "yul": {
+            "line": "He warms the cup, and then the other cup, and gives you the second one. It takes twenty minutes. You've never been so looked after by a bottle.",
+            "bond": 3
           }
         }
       },
@@ -1220,6 +1269,14 @@
           "bada": {
             "bond": 1,
             "line": "Bada plays a chord for it, and eats it in the rest."
+          },
+          "dori": {
+            "line": "It's gone. You hardly saw it. “Was that a *starter?*” says Dori, hopefully.",
+            "bond": 3
+          },
+          "minseo": {
+            "line": "“Egg,” says Minseo, and stops chewing for a second, and looks at you. It *was* egg.",
+            "bond": 3
           }
         }
       },
@@ -1240,6 +1297,10 @@
           "taeo": {
             "bond": 1,
             "line": "He reads the back of it for ten minutes. “There's *sawdust* in this,” he says, and finishes it."
+          },
+          "minseo": {
+            "line": "“*Finally*,” says Minseo. “Somebody who understands me.” It tastes like a wet dog. Minseo has two.",
+            "bond": 3
           }
         }
       },
@@ -1329,6 +1390,14 @@
           },
           "ok": {
             "line": "“I *sold* you this,” says Mrs Ok. She lights it anyway."
+          },
+          "yul": {
+            "line": "He turns the lamps off, lights it, and listens. “It *ticks*,” he says. He's thrilled.",
+            "bond": 3
+          },
+          "bada": {
+            "line": "Bada plays the flame. It goes flat when you breathe.",
+            "bond": 3
           }
         }
       },
@@ -1357,6 +1426,10 @@
           },
           "dori": {
             "line": "Dori puts it behind one ear. Nobody in the queue says anything. Nobody ever would."
+          },
+          "bada": {
+            "line": "Bada uses it on the cymbal, and the whole of Phase goes *ooh*.",
+            "bond": 3
           }
         }
       },
@@ -1385,6 +1458,10 @@
           "mum": {
             "bond": 1,
             "line": "“For the *freezer*,” says Mum at once. “Your uncle.”"
+          },
+          "minseo": {
+            "line": "“Exhibit A,” says Minseo, holding them up by one finger, in the gym, in front of everybody. Nobody can look at the bag for a week.",
+            "bond": 3
           }
         }
       },
@@ -1409,6 +1486,10 @@
           },
           "gu": {
             "line": "Mrs Gu throws them, puts on her glasses, reads them, and laughs until somebody brings her water. She won't say what it was."
+          },
+          "minseo": {
+            "line": "Minseo rolls *KISS* and *ELBOW*. “I'm bound by that,” says Minseo, and does your elbow, and then, on appeal, the other one.",
+            "bond": 3
           }
         }
       },
@@ -1466,6 +1547,10 @@
           "bada": {
             "bond": 2,
             "line": "Bada opens it in the middle, reads one line, and shuts it. “Well,” says Bada. “That's a song.”"
+          },
+          "yul": {
+            "line": "Yul reads it on the train with the cover *out*. A woman asks where he got it. He gives her the address, in beautiful handwriting.",
+            "bond": 3
           }
         }
       },
@@ -1489,6 +1574,14 @@
           },
           "gu": {
             "line": "“He looks like my husband,” says Mrs Gu, and folds him into her towel."
+          },
+          "dori": {
+            "line": "It's on the rope at Phase, on its own small stand. It's got a *lanyard*.",
+            "bond": 3
+          },
+          "minseo": {
+            "line": "It's sat in on four cases. It's never once been wrong.",
+            "bond": 3
           }
         }
       },
@@ -1508,10 +1601,15 @@
             "line": "She puts it on her thimble finger, holds her hand out, and looks at it from a long way off. “I'd have *measured*,” she says."
           },
           "dori": {
-            "line": "It goes on to the first joint of one little finger. “I'll have it let out,” says Dori."
+            "line": "It won't go on any of them. Dori wears it on a string, inside the jumper, next to the duck.",
+            "bond": 3
           },
           "nine": {
             "line": "“At my *age*,” says Nine. She gives it to the heron. The heron keeps it."
+          },
+          "minseo": {
+            "line": "“Is this *binding?*” says Minseo. It flashes. Minseo puts it away in the safe.",
+            "bond": 3
           }
         }
       },
@@ -1532,6 +1630,10 @@
           },
           "baek": {
             "line": "“Is this *from* somebody?” says Dr Baek. It's got its own chair by the second week."
+          },
+          "dori": {
+            "line": "“What's his *name?*” says Dori at once.",
+            "bond": 3
           }
         }
       },
@@ -1578,6 +1680,14 @@
           "taeo": {
             "bond": 2,
             "line": "He carries it up four floors on his head, says it's a *great workout*, and is asleep under it by half past eight."
+          },
+          "dori": {
+            "line": "It *covers* Dori. All of Dori. Even the feet. There's a very long silence from under it. “I didn't know they made them,” says Dori.",
+            "bond": 3
+          },
+          "minseo": {
+            "line": "“This is assault,” says Minseo, flat on the floor, underneath it. “Don't you *dare* take it off.”",
+            "bond": 3
           }
         }
       },
@@ -1605,6 +1715,10 @@
           "taeo": {
             "bond": 1,
             "line": "It's by the wall now. When somebody gets to the top, everyone gets to know."
+          },
+          "bada": {
+            "line": "It's in the set now. It's the *chorus*.",
+            "bond": 3
           }
         }
       },
@@ -1628,8 +1742,20 @@
           },
           "ok": {
             "line": "It's on the counter at Nineteen. People come in for one thing, put in a bit of sky, and stay for an hour."
+          },
+          "yul": {
+            "line": "He does the sky from the middle. It's the first time you've ever seen him not know how something goes.",
+            "bond": 3
           }
         }
+      },
+      {
+        "id": "rings",
+        "slot": "bag",
+        "name": "Two rings, not quite the same",
+        "price": 60000,
+        "shop": "mart",
+        "note": "Turned on a lathe in Euljiro, from the same bit of rail. They keep them behind the kimbap, for emergencies."
       }
     ]
   },
@@ -3092,7 +3218,7 @@
       "title": "Once Round with Taeo",
       "place": "Line 2, the last train",
       "bg": "train",
-      "text": "He gets on at Mullae, with chalk up to his elbows and a bag of roast chestnuts. He never asks why.\n@stage taeo\nTaeo: “I brought the list,” he says.\nYou: “What list?”\nTaeo (soft): “You asked me to notice. Or you didn't. I did, anyway.” He gets out his phone, and scrolls, and goes a bit red. “*Week one. Hums. Week two, eats like a horse. Week three, shouted at the lift, lift worked. Week five, sang.*”\n[if turned_t] Taeo: “*Week eight. New voice. Every time it says my name, I look round.*”\n[if turned_e & !turned_t] Taeo: “*Week eight. Stands different. Like you've stopped waiting to be moved.*”\n[if !turned_t & !turned_e] Taeo: “*Week eight. Same. I like same.*”\nTaeo (away): “It goes on a bit,” he says.\nThe train comes up out of the tunnel. All at once there's the river, and all the lights, twice.",
+      "text": "He gets on at Mullae, with chalk up to his elbows and a bag of roast chestnuts. He never asks why.\n[if with.taeo >= 2] You left the flat together, this morning. He's still brought you a scarf.\n@stage taeo\nTaeo: “I brought the list,” he says.\nYou: “What list?”\nTaeo (soft): “You asked me to notice. Or you didn't. I did, anyway.” He gets out his phone, and scrolls, and goes a bit red. “*Week one. Hums. Week two, eats like a horse. Week three, shouted at the lift, lift worked. Week five, sang.*”\n[if turned_t] Taeo: “*Week eight. New voice. Every time it says my name, I look round.*”\n[if turned_e & !turned_t] Taeo: “*Week eight. Stands different. Like you've stopped waiting to be moved.*”\n[if !turned_t & !turned_e] Taeo: “*Week eight. Same. I like same.*”\nTaeo (away): “It goes on a bit,” he says.\nThe train comes up out of the tunnel. All at once there's the river, and all the lights, twice.",
       "choices": [
         {
           "text": "Take his hand. Don't discuss it.",
@@ -3103,6 +3229,9 @@
             },
             "bond": {
               "taeo": 10
+            },
+            "heart": {
+              "taeo": 18
             }
           },
           "set": [
@@ -3119,6 +3248,9 @@
             },
             "bond": {
               "taeo": 10
+            },
+            "heart": {
+              "taeo": 18
             }
           },
           "set": [
@@ -3136,6 +3268,9 @@
             },
             "bond": {
               "taeo": 9
+            },
+            "heart": {
+              "taeo": 18
             }
           },
           "set": [
@@ -3151,7 +3286,8 @@
               "taeo": 2
             }
           },
-          "reply": "Taeo (soft): There's a small gap, about as wide as the one between the train and the platform.\nTaeo (warm): “I am, aren't I,” he says. He gives you the last chestnut, and it's all right. It's actually all right."
+          "reply": "Taeo (soft): There's a small gap, about as wide as the one between the train and the platform.\nTaeo (warm): “I am, aren't I,” he says. He gives you the last chestnut, and it's all right. It's actually all right.",
+          "if": "with.taeo < 2"
         }
       ]
     },
@@ -3160,7 +3296,7 @@
       "title": "Once Round with Nari",
       "place": "Line 2, the last train",
       "bg": "train",
-      "text": "She gets on at Dongdaemun, with a coat over her arm. It isn't hers. She's hemming it.\n@stage nari\nNari: “I think better on trains,” she says, and sits down next to you, and holds out a needle. “Thread that. My eyes have gone home.”\nYou thread it. She looks at you sideways while you do.\n[if turned_t] Nari (amused): “Two centimetres on the shoulder since September. Neck, one and a half. And whatever *that* is,” she says, about your voice. “I can't measure that. It's very annoying.”\n[if turned_e & !turned_t] Nari (amused): “You've stopped folding your arms,” she says. “I cut that whole front for somebody who folds their arms. It's very annoying.”\n[if !turned_t & !turned_e] Nari (amused): “You haven't changed a centimetre,” she says. “And I'd have to cut it all again. It's how you're *in* it. It's very annoying.”\nThe train comes up out of the tunnel. All at once there's the river, and all the lights, twice. The needle stops.\nNari (soft): “I remember everybody's numbers,” she says to the window. “I never remember their faces. It's a bit of a problem that I know yours.”",
+      "text": "She gets on at Dongdaemun, with a coat over her arm. It isn't hers. She's hemming it.\n[if with.nari >= 2] There's a pillow crease on her cheek. There's one the same on yours.\n@stage nari\nNari: “I think better on trains,” she says, and sits down next to you, and holds out a needle. “Thread that. My eyes have gone home.”\nYou thread it. She looks at you sideways while you do.\n[if turned_t] Nari (amused): “Two centimetres on the shoulder since September. Neck, one and a half. And whatever *that* is,” she says, about your voice. “I can't measure that. It's very annoying.”\n[if turned_e & !turned_t] Nari (amused): “You've stopped folding your arms,” she says. “I cut that whole front for somebody who folds their arms. It's very annoying.”\n[if !turned_t & !turned_e] Nari (amused): “You haven't changed a centimetre,” she says. “And I'd have to cut it all again. It's how you're *in* it. It's very annoying.”\nThe train comes up out of the tunnel. All at once there's the river, and all the lights, twice. The needle stops.\nNari (soft): “I remember everybody's numbers,” she says to the window. “I never remember their faces. It's a bit of a problem that I know yours.”",
       "choices": [
         {
           "text": "Kiss her on the cheek. Quickly, before Gangbyeon.",
@@ -3171,6 +3307,9 @@
             },
             "bond": {
               "nari": 12
+            },
+            "heart": {
+              "nari": 18
             }
           },
           "set": [
@@ -3187,6 +3326,9 @@
             },
             "bond": {
               "nari": 12
+            },
+            "heart": {
+              "nari": 18
             }
           },
           "set": [
@@ -3204,6 +3346,9 @@
             },
             "bond": {
               "nari": 11
+            },
+            "heart": {
+              "nari": 18
             }
           },
           "set": [
@@ -3219,7 +3364,8 @@
               "nari": 3
             }
           },
-          "reply": "Nari (soft): She bites the thread. She looks at you for as long as that takes.\nNari (warm): “Good,” she says. “I've got lots of customers.” She hems the rest of it leaning on you, and it doesn't mean anything, and it's lovely."
+          "reply": "Nari (soft): She bites the thread. She looks at you for as long as that takes.\nNari (warm): “Good,” she says. “I've got lots of customers.” She hems the rest of it leaning on you, and it doesn't mean anything, and it's lovely.",
+          "if": "with.nari < 2"
         }
       ]
     },
@@ -3622,6 +3768,9 @@
             },
             "bond": {
               "taeo": 8
+            },
+            "heart": {
+              "taeo": 15
             }
           },
           "set": [
@@ -3638,6 +3787,9 @@
             },
             "bond": {
               "taeo": 8
+            },
+            "heart": {
+              "taeo": 15
             }
           },
           "set": [
@@ -3655,6 +3807,9 @@
             },
             "bond": {
               "taeo": 8
+            },
+            "heart": {
+              "taeo": 15
             }
           },
           "set": [
@@ -3672,6 +3827,9 @@
             },
             "bond": {
               "taeo": 6
+            },
+            "heart": {
+              "taeo": 12
             }
           },
           "set": [
@@ -3697,6 +3855,9 @@
             },
             "bond": {
               "nari": 8
+            },
+            "heart": {
+              "nari": 15
             }
           },
           "set": [
@@ -3713,6 +3874,9 @@
             },
             "bond": {
               "nari": 8
+            },
+            "heart": {
+              "nari": 15
             }
           },
           "set": [
@@ -3730,6 +3894,9 @@
             },
             "bond": {
               "nari": 8
+            },
+            "heart": {
+              "nari": 15
             }
           },
           "set": [
@@ -3747,6 +3914,9 @@
             },
             "bond": {
               "nari": 6
+            },
+            "heart": {
+              "nari": 12
             }
           },
           "set": [
@@ -4113,7 +4283,7 @@
           "to": "end_nari"
         },
         {
-          "if": "(led_t & corner.e) | (led_e & corner.t)",
+          "if": "(led_t & lead.e >= 8) | (led_e & lead.t >= 8)",
           "to": "end_long"
         },
         {
@@ -4360,6 +4530,9 @@
             },
             "bond": {
               "taeo": 1
+            },
+            "heart": {
+              "taeo": 5
             }
           },
           "reply": "It goes all the way down the hill, and comes back.\n@stage you taeo:amused\nA parcel rider turns up, and then the man who mends the streetlights. Nobody asks anybody anything. All four bowls go."
@@ -4372,6 +4545,9 @@
             },
             "bond": {
               "taeo": 2
+            },
+            "heart": {
+              "taeo": 8
             }
           },
           "reply": "Taeo (soft): “Jina,” he says, about the one by the window. “She does this with vinegar.” He tells you about Jina. He tells you about the other one.\nThen he gets his phone out, and rings them both, and props them up against the kimchi."
@@ -4385,6 +4561,9 @@
             },
             "bond": {
               "taeo": 1
+            },
+            "heart": {
+              "taeo": 4
             }
           },
           "reply": "Taeo (surprised): He watches you the way people watch a digger. “That's *new*,” he says.\nHe gives you his egg. You don't know what you've done to deserve somebody's egg."
@@ -4596,13 +4775,16 @@
       "title": "The Third Row",
       "at": "mall",
       "when": "de",
-      "text": "“*Garam?*” says somebody behind you, on the up escalator.\n@stage you\nIt's Minseo, from school. Third row, by the radiator. Minseo had a brace, a stammer and a brother's blazer. There's no sign of any of them.\nYou see Minseo look at you, and start to add it up.",
+      "text": "“*Garam?*” says somebody behind you, on the up escalator.\n@stage you minseo:amused\nIt's Minseo, from school. Third row, by the radiator. Minseo had a brace, a stammer and a brother's blazer. There's no sign of any of them.\nYou see Minseo look at you, and start to add it up.",
       "choices": [
         {
           "text": "“What happened to *you*?”",
           "effects": {
             "level": {
               "t": 2
+            },
+            "heart": {
+              "minseo": 9
             }
           },
           "reply": "Minseo: “Divorce,” says Minseo. “Boxing. You?”\n“Tumour. Implant.”\nMinseo: “*Ha*,” says Minseo, and hits you on the arm, quite hard. It's the nicest that anybody's been about it."
@@ -4612,6 +4794,9 @@
           "effects": {
             "level": {
               "e": 2
+            },
+            "heart": {
+              "minseo": 9
             }
           },
           "reply": "It takes until they put the chairs up. You both turn out to have been frightened of the same three people.\nMinseo: “I thought you were so *sure* of yourself,” says Minseo. You'd thought that it was Minseo who was."
@@ -4932,19 +5117,17 @@
               "t": 2
             }
           },
-          "reply": "It coughs. There's a small bang, and a smell of garlic and thunder.\nEverybody in the queue turns round. A man by the door says: “*Who* is *that*?”",
-          "cost": 500
+          "reply": "It coughs. There's a small bang, and a smell of garlic and thunder.\nEverybody in the queue turns round. A man by the door says: “*Who* is *that*?”"
         },
         {
-          "text": "Have what the woman in front had.",
+          "text": "Stand in what's left of the woman in front's.",
           "effects": {
             "level": {
               "t": -1,
               "e": -1
             }
           },
-          "reply": "It's lilac. It's very nice.\nAll day people look up in the lift, and look round you, for her.",
-          "cost": 500
+          "reply": "It's lilac. It's very nice.\nAll day people look up in the lift, and look round you, for her."
         }
       ]
     },
@@ -4964,6 +5147,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 9
             }
           },
           "reply": "The whole street jumps back from an edge that isn't there. Then it roars.\nBada (warm): You do all of Line 2, and Bada chases you round it. There's eighteen thousand won in the crate at the end. Half of it's yours. “I'm Bada,” says Bada, who's sweating. “*Again*. Tomorrow. Any day.”",
@@ -4977,6 +5163,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 9
             }
           },
           "reply": "Bada (soft): Bada finds one note to go under it, and holds it. You say goodnight to forty-three stations, one at a time. The people who were leaving have stopped.\nNobody claps, for a bit. Somebody's crying into a waffle.\nBada (warm): “I'm Bada,” says Bada. “Where've you *been*?”",
@@ -4991,6 +5180,9 @@
             },
             "bond": {
               "bada": 1
+            },
+            "heart": {
+              "bada": 2
             }
           },
           "reply": "Bada (amused): “Thank you, coward,” says Bada, very pleasantly, and blows you a B flat.\nYou can hear it all the way to the station. It's quite a good tune, now that you're leaving it.",
@@ -5335,6 +5527,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 8
             }
           },
           "reply": "You go. Bada goes. Bada *cheats*.\nBada (amused): You get there with your hands on the same bit of railing, both of you unable to say anything at all. Bada plays it on the melodica: two people, very out of breath."
@@ -5347,6 +5542,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 8
             }
           },
           "reply": "Your heads end up next to each other, with your feet in different districts.\nBada: “You sound different from the last time,” says Bada. “Lower. Or slower. I'm not asking. I just *listen* to things.”\nYou lie there and get listened to. You can hear the grass."
@@ -5360,6 +5558,9 @@
             },
             "bond": {
               "bada": 1
+            },
+            "heart": {
+              "bada": 2
             }
           },
           "reply": "Bada: “So should the ducks,” says Bada.\nYou get as far as the steps. When you look back Bada's still got one arm out on the grass, on the side that you'd have been."
@@ -5508,6 +5709,9 @@
           "effects": {
             "level": {
               "t": 2
+            },
+            "heart": {
+              "dori": 9
             }
           },
           "reply": "Dori (amused): Dori presses it.\nA trumpet comes out of the ceiling. There's confetti. Some of it's been up there for nine years. *WELCOME,* says the reader, *WHOEVER YOU ARE.* You get in free, *and* you get a drink."
@@ -5517,6 +5721,9 @@
           "effects": {
             "level": {
               "e": 2
+            },
+            "heart": {
+              "dori": 9
             }
           },
           "reply": "There's a long silence. The queue goes up two flights of stairs, and nobody in it breathes.\nDori (soft): “My mum,” says Dori. “She's got the shop round the corner. Up the stairs. There's a curtain.” Dori turns round, very slowly. The back of the duck's on the back.\nDori (warm): The rope's already up. “In you go,” says Dori."
@@ -5527,6 +5734,9 @@
             "level": {
               "t": -1,
               "e": -1
+            },
+            "heart": {
+              "dori": 2
             }
           },
           "reply": "It's warm in the kitchen. A man gives you a crate of limes, without looking. You carry it in, and put it on the bar, and you're there.\nIt's just that you keep waiting for somebody to notice."
@@ -5705,6 +5915,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 8
             }
           },
           "reply": "Bada (amused): Bada pulls you up by the wrist, and holds the microphone where you can't get away from it.\nYou do all of it. You do the interchanges. When you get to *mind the gap*, they *do*: the whole floor jumps back. It comes up through your feet, all of them landing."
@@ -5717,6 +5930,9 @@
             },
             "bond": {
               "bada": 4
+            },
+            "heart": {
+              "bada": 8
             }
           },
           "reply": "It's a strange thing to be danced to. Everybody's got their eyes shut. Nobody knows that it's you.\nBada (soft): Bada does. Bada's looking straight over all of them, at the wall you're leaning on, and turns you up."
@@ -5730,6 +5946,9 @@
             },
             "bond": {
               "bada": 8
+            },
+            "heart": {
+              "bada": 16
             }
           },
           "reply": "There's an alley with one lamp. You've both been shouting for three hours, and you've no voices left. So it doesn't get said.\nBada (soft): You're near enough to see that Bada's nervous. You hold still, so that there's time to change it. Nobody changes it.\nIt tastes of lime and metal. That's the melodica. When you come up for air there's somebody clapping, over the wall, slowly. It's Dori, with the bins.",
@@ -5747,6 +5966,9 @@
             },
             "bond": {
               "bada": 8
+            },
+            "heart": {
+              "bada": 16
             }
           },
           "reply": "“I like you,” you say, under the one lamp. “Quite a lot. Those bins are very *full*, aren't they?”\nBada (surprised): Bada looks at the bins. Bada looks at you. You can see it go in.\nBada (warm): “They *are* full,” says Bada, and takes hold of your collar with both hands. It tastes of lime and metal. That's the melodica. You never do find out about the bins.",
@@ -6589,6 +6811,999 @@
           "pay": 40000
         }
       ]
+    },
+    "s_yul": {
+      "label": "The City",
+      "title": "Second Cup from the Left",
+      "at": "seongsu",
+      "when": "de",
+      "often": 4,
+      "text": "The coffee place has eleven machines, and they're all screaming. There's a man in a camel coat at the counter, with a teaspoon.\n@stage you yul:neutral\nHe lifts the spoon. He looks along the machines, one at a time. He brings it *down*.\nThey stop. All eleven. In the quiet, somebody drops a cake.\nYul (amused): “They were nearly together,” he says to you, since you're the one with your mouth open. “It was unbearable. I'm Yul.”",
+      "choices": [
+        {
+          "text": "Pick up a spoon, and bring the milk steamer in.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 0
+            },
+            "heart": {
+              "yul": 6
+            }
+          },
+          "reply": "It goes *KRRRRRSH*. A man at the window stands up and claps.\nYul (surprised): “Too early,” says Yul. He looks at your spoon as if it had said something. “But you *meant* it. Nobody ever means it.”\nHe's here every day, he says, until five. He says it to the spoon."
+        },
+        {
+          "text": "“Do it again.” And wait.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 2
+            },
+            "heart": {
+              "yul": 9
+            }
+          },
+          "reply": "He makes you wait. It goes on for so long that people start to lean.\nYul (soft): The spoon comes down. There's one note, from the last machine on the left, very high, and it goes on for ever. You both listen until it's finished.\n“Most people cough,” says Yul. He's here every day until five."
+        },
+        {
+          "text": "Pay, and look at your phone.",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            },
+            "heart": {
+              "yul": 2
+            }
+          },
+          "reply": "Behind you, the spoon goes up. It waits for you to turn round.\nYou don't. It's five or six steps to the door, and they're all on the beat."
+        }
+      ]
+    },
+    "r_nari_date": {
+      "label": "The City",
+      "title": "Nine Hundred Drawers",
+      "with": "nari",
+      "bg": "mall",
+      "text": "There's a floor of the mall that sells only buttons. It isn't on the map. Nari's got a *key*.\n@stage you nari:warm\nNari: “You're one of these,” she says. “I just don't know which.” She pulls out a drawer, and holds something small and blue under your chin.\nNari (serious): “No.” Shell. “No.” Brass. “God, *no*.” She's got her thumb on your collar the whole time, to keep you still.\nYou've been here an hour. You notice that she stopped looking at the buttons about ten minutes ago.",
+      "choices": [
+        {
+          "text": "Hold still. Let her take all night.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "nari": 6
+            }
+          },
+          "reply": "Nari (soft): “You're not even *wriggling*,” she says, much more quietly. “Everybody wriggles.”\nShe goes through two more drawers. She isn't reading the labels.\nNari (warm): It's wood, in the end. It's got a ring in it, like a very small tree. She sews it on you there and then, and bites the thread, and takes her time about moving."
+        },
+        {
+          "text": "Pull out a drawer. Find *hers*.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "nari": 4
+            }
+          },
+          "reply": "It's red, and cracked, and somebody's mended it with gold. You don't say anything. You just hold it up.\nNari (surprised): She looks at it, and she looks at you, and goes the same colour.\nNari (amused): “That's *my* job,” says Nari. She puts it in her good pocket. She does the buttons up on you all wrong, on the way out, and doesn't notice until Wednesday."
+        },
+        {
+          "text": "“Is this a date, or a fitting?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "nari": 5
+            }
+          },
+          "reply": "Nari (surprised): All the pins fall out of her mouth.\nNari (laugh): “I thought you'd *never*,” says Nari. “I've been measuring that arm since September. It's an *arm*.”\nYou both get down on the floor, and look for the pins. It takes a good deal longer than it should."
+        }
+      ]
+    },
+    "r_yul_date": {
+      "label": "The City",
+      "title": "Forty Amateurs and a Spin Cycle",
+      "with": "yul",
+      "bg": "euljiro",
+      "text": "It's a laundry. It's shut. There are forty people in it, with violins, sitting on washing machines.\n@stage you yul:warm\nYul: “You'll turn,” says Yul, and puts you on a stool at his elbow, in front of a book as big as a door. “I'll breathe in. That's when.”\nThe second oboe's eighty. She waves. She's got one slipper on.\nHe lifts both hands. Nobody in the room is thinking about anything but his hands.",
+      "choices": [
+        {
+          "text": "Watch him breathe. Turn when he does.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "yul": 6
+            }
+          },
+          "reply": "You stop reading after a page. You can't read it anyway. There's just the breath, and the paper, and the breath.\nYul (soft): Somewhere in the slow bit he looks sideways, and finds that you're already there.\n“You didn't miss one,” says Yul afterwards, in the street, in the steam. He sounds a bit hoarse. He hasn't said a word all night."
+        },
+        {
+          "text": "Turn it early. See what he does.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "yul": 3
+            }
+          },
+          "reply": "Yul (surprised): There's a bar of pure air. Forty people look at him. He looks at *you*.\nYul (amused): He conducts it. He conducts the *nothing*, all four beats, with one eyebrow. The tubas come in as if they'd been told.\n“Don't do that again,” says Yul on the way home. Then, at the lights: “Do it once more. In the Brahms.”"
+        },
+        {
+          "text": "Hum the tuba part, very low.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "yul": 5
+            }
+          },
+          "reply": "You only mean it for yourself. The tubas hear it, and they *lean*.\nYul (surprised): He turns right round. He points at you, and then at the floor: *there, stay there, more of that*.\nYul (warm): “I've been two men short since the spring,” says Yul. “I didn't know that I'd been waiting for the trains.”"
+        }
+      ]
+    },
+    "r_taeo_date": {
+      "label": "The City",
+      "title": "On Belay",
+      "with": "taeo",
+      "bg": "wall",
+      "text": "He's shut the wall for the afternoon. There's a sign. It says *CLOSED FOR REASONS*.\n@stage you taeo:neutral\nTaeo: “You do the rope,” says Taeo. He puts it in your hands, and shows you, and shows you again. “If I come off, you're what stops me. That's all it is.”\nTaeo (guarded): “I don't let people do it, normally,” he says to the knot. “I do it. For *them*.”\nHe's up there before you've thought of an answer. He looks down between his feet. He's waiting to be told.",
+      "choices": [
+        {
+          "text": "Tell him where to go. Every hold.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "taeo": 6
+            }
+          },
+          "reply": "“Right hand. Higher. The orange one. Now *push*.”\nTaeo (surprised): He goes where you say, at once, each time. It's fourteen metres, and he doesn't look for a single one of them himself.\nTaeo (warm): “I didn't have to *think*,” he says at the bottom, all lit up. “It was just your voice, and then my feet.” He's still tied to you. Neither of you mentions it."
+        },
+        {
+          "text": "Say nothing. Just keep the rope exactly right.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "taeo": 5
+            }
+          },
+          "reply": "You feel it through your hands: when he's sure, when he isn't, when he's stopped to look at the view.\nTaeo (soft): At the top he lets go. He just sits back, into the air, with his arms out. You've got him. He laughs all the way down.\n“You didn't say *careful*,” says Taeo. “Everybody says *careful*.”"
+        },
+        {
+          "text": "Tie it off, and climb up next to him.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "taeo": 5
+            }
+          },
+          "reply": "Taeo (surprised): “Who's got the *rope?*” says Taeo. Nobody's got the rope. You're both holding on to the same green one, nine metres up.\nTaeo (laugh): “That's *so* unsafe,” he says. His nose is about a hand away. “I'd have to ban us.”\nHe does. It's a week. He puts up a notice with both your names on it, and he won't let anybody take it down."
+        }
+      ]
+    },
+    "r_dori_date": {
+      "label": "The City",
+      "title": "The Queue",
+      "with": "dori",
+      "bg": "park",
+      "text": "Dori's brought peas. “Not *bread*,” says Dori, quite shocked. “It's bad for them.”\n@stage you dori:neutral\nThe ducks come out of the river, and stand in a line, in order of size. You've never seen anything like it. Dori hasn't said a word.\nDori: “It's just how I stand,” says Dori. “People go where I'm looking. I can't turn it *off*.” Four ducks shuffle up.\nDori (soft): “I went to a museum once,” says Dori. “In the end I was giving the tour.”",
+      "choices": [
+        {
+          "text": "“Give me the peas. Sit down. You're off duty.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "dori": 6
+            }
+          },
+          "reply": "Dori (surprised): Dori sits so fast that the bench goes up at the other end.\nYou do the ducks. You're hopeless. It's a riot by the second handful. One's in your hood.\nDori (laugh): Dori watches, with both hands loose, not fixing any of it. You didn't know that a person could *melt* at that size. “Look at them,” says Dori. “They're all over the *place*.”"
+        },
+        {
+          "text": "Get in the queue, behind the smallest duck.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 2
+            },
+            "heart": {
+              "dori": 5
+            }
+          },
+          "reply": "Dori (surprised): You wait your turn. It takes nine minutes. You get one pea.\nDori (soft): “Name?” says Dori, a bit thickly. You say your name. Dori looks at the list. There isn't a list. “You're on it,” says Dori."
+        },
+        {
+          "text": "Ask what's behind that duck. On the jumper.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            },
+            "heart": {
+              "dori": 5
+            }
+          },
+          "reply": "There's a pocket. It's in the lining, and nobody's ever asked. There's a pressed flower in it, and a ticket for a boat to Jeju, one way, from when Dori was nineteen.\nDori (soft): “I got as far as the rope,” says Dori. “And there was somebody on it, telling people where to stand. And they weren't doing it *right*.”\nYou hold the ticket. Dori holds you. The ducks have gone in."
+        }
+      ]
+    },
+    "r_bada_date": {
+      "label": "The City",
+      "title": "Other Way Up",
+      "with": "bada",
+      "bg": "hongdae",
+      "text": "“Coat,” says Bada, holding out an arm. You give up your coat. You get a denim one. It's full of plectrums.\n@stage you bada:amused\nBada: “You do the noise, and I'll do the doors. One night only. If anybody asks, we've always been like this.”\nThere are sixty people already. There's a melodica in your hands. It's still warm.\nBada (warm): “*Ladies, gentlemen, and people with sense*,” says Bada, in your voice. It's a terrible likeness. It's wonderful.",
+      "choices": [
+        {
+          "text": "Play it loud and wrong. Make Bada keep up.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "bada": 5
+            }
+          },
+          "reply": "It sounds like a goose in a lift. Bada takes one breath, and makes it a *service announcement*.\nBada (laugh): You get faster. Bada gets faster. You change at stations that don't connect. When you stop, you're nose to nose, and there's no more air anywhere in Hongdae."
+        },
+        {
+          "text": "Play one note. Let Bada go wherever Bada likes.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "bada": 5
+            }
+          },
+          "reply": "You hold it, and you go on holding it. Bada walks about on top of it as if it were a wall.\nBada (soft): The trains stop being trains. It turns into where Bada's from, and a harbour, and somebody not waving. Then Bada runs out of road, and looks round for you, and you're right there. You've been there the whole time. You're the *note*."
+        },
+        {
+          "text": "Swap back, half way. Then swap again.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "bada": 7
+            }
+          },
+          "reply": "You've got it, then Bada's got it, then you both think the other one has. There's a gap. It hangs there. Sixty people hold their breath.\nBada (surprised): You both come in at once. It's a chord.\nBada (warm): “*That*,” says Bada into your ear, in the noise. “That's what I mean. That's what I've been *saying* to people.”"
+        }
+      ]
+    },
+    "r_minseo_date": {
+      "label": "The City",
+      "title": "Third Row, by the Radiator",
+      "with": "minseo",
+      "bg": "gym",
+      "text": "Minseo's wrapping your hands. It's a careful job. There's a lot of thumb in it.\n@stage you minseo:amused\nMinseo: “I had a *stammer*,” says Minseo. “And a dreadful blazer. And you did all the voices for the school radio. I used to eat my lunch under the speaker.”\nMinseo pulls the tape tight, and doesn't let go of the hand.\nMinseo (serious): “I won't go easy,” says Minseo. “You'd know. You'd be *insulted*.” The bell goes.",
+      "choices": [
+        {
+          "text": "Go in first.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "minseo": 5
+            }
+          },
+          "odds": "t",
+          "reply": "You're under the guard before the bell's stopped ringing. It lands. You're both amazed.\nMinseo (laugh): “*That's* it!” shouts Minseo. “That's *it!* Again!” You go again. You find out what happens when you go again.\nYou're on your back. There's a hand coming down to get you, and a grin behind it like a piano.",
+          "miss": {
+            "effects": {
+              "level": {
+                "t": 2,
+                "e": 1
+              },
+              "heart": {
+                "minseo": 4
+              }
+            },
+            "reply": "Minseo isn't there. You go straight past, and hug the post.\nMinseo (laugh): “I've had *clients* like that,” says Minseo, holding you by the vest so you don't go out of the ring. It goes on for a bit longer than that takes."
+          }
+        },
+        {
+          "text": "Wait. Let Minseo come to you.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "minseo": 5
+            }
+          },
+          "odds": "e",
+          "reply": "You breathe. Minseo circles. You turn, and you keep turning, and you *see* it, a whole second before it comes. You just aren't there.\nMinseo (surprised): “You were *listening*,” says Minseo, a bit out of breath. “To my *feet*.” You were. It's all you ever did, really. You sat in front and listened to that radiator.",
+          "miss": {
+            "effects": {
+              "level": {
+                "t": 1,
+                "e": 2
+              },
+              "heart": {
+                "minseo": 4
+              }
+            },
+            "reply": "You wait beautifully. It hits you on the nose.\nMinseo (soft): Minseo's got your chin, and a cold spoon, and is saying sorry, and sorry, and *hold still*. You weren't going to go anywhere."
+          }
+        },
+        {
+          "text": "Put your gloves down. “What did you have for lunch?”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "minseo": 7
+            }
+          },
+          "reply": "Minseo (surprised): “What?”\n“Under the speaker.”\nMinseo (soft): Minseo puts the gloves down as well. “Egg,” says Minseo. “Every day. I used to look *up*, when you did the weather.”\nThe bell goes. Nobody hits anybody. You go and get dumplings with your hands still wrapped, and have to feed each other."
+        }
+      ]
+    },
+    "r_nari_night": {
+      "label": "The City",
+      "title": "Hold Still",
+      "with": "nari",
+      "bg": "flat",
+      "text": "It's raining, and she's come to bring back a sleeve.\n@stage you nari:neutral\nNari puts it on the table. It's *one* sleeve. You both look at it. It's eleven at night.\nNari (serious): “I could have posted that,” she says.\nThen she says, “I'd like to stay. I'm asking you properly. You can say no, and I'll have a cup of tea and be *completely* normal.”",
+      "choices": [
+        {
+          "text": "“Stay.” And let her tell you how.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 2
+            },
+            "heart": {
+              "nari": 5
+            }
+          },
+          "reply": "Nari (warm): “Good,” says Nari. “Arms *up*.”\nShe's never dropped a pin in eleven years. You hear all of them go.\n@bg room\n@stage\nThe rest isn't on the tape measure. The rain's very loud, and then you don't hear it.\n@bg flat_day\n@stage you nari:soft\nShe's awake first. She's drawing something on your back, with one finger. It's a pattern. She's leaving *plenty*.\nNari: “That was that,” she says. “It needn't be anything.” She's sewn the sleeve on to your other shirt. You find that out on Thursday."
+        },
+        {
+          "text": "“Stay.” And don't let her get the tape out.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 0
+            },
+            "heart": {
+              "nari": 3
+            }
+          },
+          "reply": "Nari (surprised): “I just want to check the—”\n“No,” you say. You take it off her neck, and hang it on the lamp.\nNari (amused): “Well,” she says. “*Well.*” She lets you be in charge for about four minutes. It's longer than anybody's ever had.\n@bg room\n@stage\nThe lamp goes out. It's got a tape measure on it. That's as far as anybody needs to know.\n@bg flat_day\n@stage you nari:warm\nThere's one pin in the bed. *One*. She holds it up to the light like a jeweller.\nNari: “Once is lovely,” she says, with her coat on. “I'm not hemming you in.” She's delighted with that. She says it again on the stairs."
+        },
+        {
+          "text": "“Tea.” Mean it. Then sit up all night, talking.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            },
+            "heart": {
+              "nari": 6
+            }
+          },
+          "reply": "Nari (soft): “*Tea*,” says Nari, and you see her shoulders come down.\nYou do buttons, and grandmothers, and the worst thing that you've ever said to anybody. At four, you both lie down, just for the feet. At five past she's got hold of your sleeve.\n@bg room\n@stage\nNobody planned the next bit. It's slow, and half asleep, and somebody says *is this all right*, and somebody says *yes*.\n@bg flat_day\n@stage you nari:warm\nNari: “I was going to be *normal*,” says Nari, into the pillow."
+        }
+      ]
+    },
+    "r_yul_night": {
+      "label": "The City",
+      "title": "Rest",
+      "with": "yul",
+      "bg": "seongsu",
+      "text": "He lives over the coffee place. There's a piano, one chair, and no clock.\n@stage you yul:neutral\nYul: “You could go home,” says Yul. “There's a train in nine minutes.” He takes his watch off, and puts it in a drawer. “Or you could miss it.”\nHe doesn't come any nearer. He stands there by the piano, with his hands quite still. You've seen forty people wait for those hands.\nYul (soft): “I'd need you to say,” he says. “Out loud. I never guess.”",
+      "choices": [
+        {
+          "text": "Say it. Then wait for him to bring you in.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "yul": 6
+            }
+          },
+          "reply": "“I'd like to miss it,” you say.\nYul (warm): He breathes in through his nose. You know what that means by now.\n@bg room\n@stage\nHe never hurries. There's a rest in the middle that goes on for *ever*. Then the light goes, and it's nobody's business.\n@bg seongsu\n@stage you yul:soft\nIn the morning, all eleven machines start up under the floor, very nearly together. He winces in his sleep.\nYul: “It can be one night,” he says, over the toast. “I'd rather that than a bad second movement. But I'll be here until five.”"
+        },
+        {
+          "text": "Take the watch out of the drawer. Give him nine minutes.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "yul": 3
+            }
+          },
+          "reply": "Yul (surprised): “*Nine*,” says Yul.\n“You'd better get on with it,” you say.\nYul (laugh): He laughs. You didn't know that he could. It's loud, and it's got a crack in it, and it isn't in time with anything.\n@bg room\n@stage\nYou miss that train. You miss all the others. The watch stops at some point. You were both counting on something else.\n@bg seongsu\n@stage you yul:warm\nYul: “I was *rushed*,” says Yul in the morning. He looks ten years younger, and a good deal less ironed. “I'd like it noted.”"
+        },
+        {
+          "text": "Sit down at the piano, and play him the door chime.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "yul": 5
+            }
+          },
+          "reply": "Yul (surprised): He knows it. Everybody knows it. He's just never heard it in a *flat*.\nYul (soft): He sits down on the half of the chair that there is, and puts a chord under it. *This is a transfer station.* You play it eleven ways. The train goes. You hear it go.\n@bg room\n@stage\n“Is this—” “Yes.” The lid comes down on the keys, very softly, so as not to wake them.\n@bg seongsu\n@stage you yul:soft\nIn the morning he's written it out for you, with the fingering. At the top it says *once, or as many times as liked*. It's a real thing that they write on music."
+        }
+      ]
+    },
+    "r_taeo_night": {
+      "label": "The City",
+      "title": "Two Doors Down the Hall",
+      "with": "taeo",
+      "bg": "flat",
+      "text": "You've lived with him for four years. You've never noticed how *short* that corridor is.\n@stage you taeo:guarded\nTaeo's outside your door. He's got two mugs, and he's been there for a while. One's got a skin on it.\nTaeo: “I'm not—” says Taeo. “I was just— it's *cold*. In mine. It isn't.” He shuts his eyes. “I'd like to come in. If you'd like me to come in. Say a thing, and I'll do it.”",
+      "choices": [
+        {
+          "text": "“Put the mugs down. Come here.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "taeo": 6
+            }
+          },
+          "reply": "Taeo (surprised): He puts them down on the actual *floor*. He's there before they've stopped rattling.\nTaeo (soft): “Tell me if I'm—” “I'll tell you,” you say. “I'll tell you *everything*.” You watch that go all the way down to his feet.\n@bg room\n@stage\nHe's very good at being told. Then the lamp's off, and there isn't any telling.\n@bg flat_day\n@stage you taeo:warm\nIn the morning he's made breakfast for four. He's humming. He's got his shirt on inside out.\nTaeo: “It can just be the once,” he says to the egg. “I've checked. I'd still be *really* happy.”"
+        },
+        {
+          "text": "Move over. Lift up the blanket.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "taeo": 6
+            }
+          },
+          "reply": "You don't say anything. You just make a space, and it's his size.\nTaeo (soft): He gets into it as if it might go off. It takes him ten minutes to put his whole weight down. You wait. You've got all night. He turns round.\n@bg room\n@stage\nIt's quiet, after that. Somebody laughs. Somebody says *sorry, elbow*. The cat's asked to leave.\n@bg flat_day\n@stage you taeo:warm\nTaeo: “I've written it down,” says Taeo, very pink. He holds his hand over the paper. “You can see it when you're *ninety*.”"
+        },
+        {
+          "text": "“You first.” “No, you.” “*You*.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "taeo": 4
+            }
+          },
+          "reply": "Taeo (laugh): You both go at once. It's a doorway. There's tea up the wall.\nYou're sitting in it, on the floor, helpless. He's got his forehead on your shoulder, and he's shaking. Then he's stopped laughing, and he hasn't moved, and neither have you.\n@bg room\n@stage\nSomebody asks, and somebody says yes. It's very hard to say which. The door gets shut with a foot.\n@bg flat_day\n@stage you taeo:warm\nThe landlady's found the mugs. She's washed them. She's put them back outside the *one* door."
+        }
+      ]
+    },
+    "r_dori_night": {
+      "label": "The City",
+      "title": "After the Rope",
+      "with": "dori",
+      "bg": "stairs",
+      "text": "It's four in the morning, and Phase is shut. Dori's sitting on the steps, with the big boots off.\n@stage you dori:soft\nDori: “I've got to be somebody who isn't on a door,” says Dori. “For a bit. I'm no good at working out how.”\nIt's cold enough to see. Dori's breath goes up a good deal higher than yours.\nDori (guarded): “Would you— I'd like it if you'd say,” says Dori. “What to do. I'd do it. I'd *like* to. You'd have to stop if I said *duck*.”",
+      "choices": [
+        {
+          "text": "“Boots on. You're coming home with me.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "dori": 6
+            }
+          },
+          "reply": "Dori (surprised): The boots are on.\nDori (warm): Dori walks half a step behind you, all the way up the hill, with a face like somebody being carried.\n@bg room\n@stage\nYou say what, and you say when. Dori only ever says *yes*, and nobody says *duck*. The candle goes out by itself.\n@bg flat_day\n@stage you dori:warm\nDori's too long for the bed, the blanket, and the kitchen. Taeo hands over a bowl without a word. He's in *awe*.\nDori: “If that was the one,” says Dori, “then it was a really good one.”"
+        },
+        {
+          "text": "“I'll say. But you tell me if I've got it wrong.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "dori": 7
+            }
+          },
+          "reply": "Dori (soft): Dori thinks that over. Dori's eyes have gone very bright. “Nobody's ever put in the second bit,” says Dori.\n@bg room\n@stage\nYou get it wrong twice. You're told. You get it right. After that there's no more on the subject, except that the neighbours have a new lodger, and he's a wall.\n@bg flat_day\n@stage you dori:warm\nYou're under a duck jumper the size of a tent. There's an arm across you like a safety bar. *Please remain seated*, you think, and you do."
+        },
+        {
+          "text": "Sit down on the step above. That's it. Just sit.",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 2
+            },
+            "heart": {
+              "dori": 4
+            }
+          },
+          "reply": "It makes you the same height. You put your chin on the top of Dori's head, and nobody's in charge of anything.\nDori (soft): “This is good as well,” says Dori after a long time. “*Now* would you, though?”\n@bg room\n@stage\nYou would. The curtains are Mrs Ok's. You find that out in the morning, when she rings, and asks how they're *hanging*.\n@bg flat_day\n@stage you dori:laugh\n“That's my *mum*,” says Dori, dying, under the pillow. “That's my *mum*.”"
+        }
+      ]
+    },
+    "r_bada_night": {
+      "label": "The City",
+      "title": "Whose Turn It Is",
+      "with": "bada",
+      "bg": "hongdae",
+      "text": "The crowd's gone home. There's just the crate, and a man with a broom, and the two of you, packing up as slowly as you can.\n@stage you bada:soft\nBada: “I've got a room,” says Bada. “It's got a bed, and a drum kit. There isn't much space for *thinking*.”\nBada coils up a lead. It's the third time that it's been coiled.\nBada (guarded): “I want to,” says Bada. “I don't have a word for what I want to. Is that all right?”",
+      "choices": [
+        {
+          "text": "“You start.”",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 2
+            },
+            "heart": {
+              "bada": 5
+            }
+          },
+          "reply": "Bada (surprised): “*Me?*” says Bada. And then, “Yes. All right. Me.”\n@bg room\n@stage\nBada starts. Half way through it's you. Nobody hears the join. Somebody's foot finds the cymbal, and the whole street knows about it. Then there's no light, and no more to tell.\n@bg flat_day\n@stage you bada:warm\nBada: “I'd call that a *single*,” says Bada in the morning, in your shirt. “Not an album. Unless you've got more.”"
+        },
+        {
+          "text": "Take the other end of the lead, and pull.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 0
+            },
+            "heart": {
+              "bada": 5
+            }
+          },
+          "reply": "Bada (amused): Bada comes along it, hand over hand, like somebody getting out of the sea.\n@bg room\n@stage\nYou've got it, and then Bada has. It goes back and forth till three, and then the lamp's kicked over, and it's just the two of you, and a street sweeper's radio, a long way down.\n@bg flat_day\n@stage you bada:soft\nThere's a melodica in the bed. You both look at it. It's not either of yours."
+        },
+        {
+          "text": "“I don't have a word either.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "bada": 7
+            }
+          },
+          "reply": "Bada (soft): Bada lets out a breath that's been in there since about 2050.\n“Oh, *good*,” says Bada.\n@bg room\n@stage\nSo there aren't any. There's a yes. There's another one. There's a small laugh, in the dark, about a knee. That's all that anybody's getting.\n@bg flat_day\n@stage you bada:warm\nBada's still there in the morning, looking at the ceiling, with one foot on your foot.\nBada: “I still don't,” says Bada, very pleased."
+        }
+      ]
+    },
+    "r_minseo_night": {
+      "label": "The City",
+      "title": "Without Prejudice",
+      "with": "minseo",
+      "bg": "gym",
+      "text": "They've put the lights out. You're both flat on the canvas, looking up at the bag.\n@stage you minseo:soft\nMinseo: “Hypothetically,” says Minseo.\nYou wait. The bag turns, very slowly.\nMinseo (guarded): “If a person were to ask another person home. To a flat with a really unreasonable number of cushions. The other person would be completely free to decline. There'd be no costs.”",
+      "choices": [
+        {
+          "text": "“Toss a coin. Heads, you're in charge.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            },
+            "heart": {
+              "minseo": 7
+            }
+          },
+          "reply": "Minseo (laugh): It's heads. It's heads *again*. Minseo looks at both sides of the coin. They're both heads. “It's from work,” says Minseo. “I'm *so* sorry.” You take it off Minseo, and say *tails*.\n@bg room\n@stage\nThe cushions go first. There are thirty-one. After that the record's sealed.\n@bg flat_day\n@stage you minseo:warm\nMinseo: “One night,” says Minseo, at the door, at eight, in a suit. “In full and final settlement.” Then Minseo comes back for the coin. Then for a kiss. Then Minseo's late."
+        },
+        {
+          "text": "“Yes. Obviously. Get *up*.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 0
+            },
+            "heart": {
+              "minseo": 5
+            }
+          },
+          "reply": "Minseo (surprised): “I'd prepared a second *half*,” says Minseo, being dragged along by the hand wraps.\n@bg room\n@stage\nYou don't put the lights on. You fall over a cushion. You both do. You're down for the count, and nobody's counting.\n@bg flat_day\n@stage you minseo:amused\nThere's a bruise on your shoulder the shape of Portugal. Minseo salutes it."
+        },
+        {
+          "text": "“Ask me without the hypothetical.”",
+          "effects": {
+            "level": {
+              "t": 0,
+              "e": 3
+            },
+            "heart": {
+              "minseo": 6
+            }
+          },
+          "reply": "Minseo (guarded): It takes a while. You hear the old stammer come up, right at the front of it, and stop there. You wait. You don't finish it for anybody.\nMinseo (soft): “C-come home with me,” says Minseo.\n@bg room\n@stage\nYou do. It's slow, and careful, and then it isn't so careful. *All right?* *Yes.* *You?* The window goes dark.\n@bg flat_day\n@stage you minseo:warm\n“You didn't say it for me,” says Minseo in the morning. “Everybody always *says* it for me.”"
+        }
+      ]
+    },
+    "r_nari_official": {
+      "label": "The City",
+      "title": "What's on the Label",
+      "with": "nari",
+      "text": "Nari's got a label in her hand. It's one of the little woven ones. There's nothing on it yet.\n@stage you nari:serious\nNari: “I sew these in,” she says. “So that people know whose it is, if it gets lost.” She's looking at the label very hard. “I'm not good at the *asking*. I'm good at the sewing.”\n[if partners >= 2] Nari (amused): “I know about the other one,” says Nari. “Others. I've got *eyes*. I did somebody's cuffs on Friday, and they smelled of you. I don't want all of the cloth. I want to know which bit's mine.”",
+      "choices": [
+        {
+          "text": "“Sew it in.”",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            }
+          },
+          "reply": "Nari (warm): She does it right there, inside your collar, with her breath on your neck. It says *N*. It's so small that you'd never find it if you didn't know.\nYou know. You can feel it all day."
+        },
+        {
+          "text": "Take the needle. Do hers.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Nari (surprised): It's the worst stitching that's ever been done in that building. It goes right through to the front.\nNari (laugh): “I'm never *unpicking* that,” says Nari. She wears it to work. People ask who did it, and she says, “*Mine.*”"
+        }
+      ]
+    },
+    "r_yul_official": {
+      "label": "The City",
+      "title": "With Repeats",
+      "with": "yul",
+      "text": "Yul's quiet. He's usually quiet. This is a different one. It's got a *key signature*.\n@stage you yul:neutral\nYul: “There's a mark that we put in,” he says. “Two dots, and a double line. It means go back, and do it again.” He's drawn it on the back of a receipt. “I'd like to put that in. After you.”\n[if partners >= 2] Yul (soft): “I know that I'm not the only part,” says Yul. “I've got forty people. I know what a *chord* is. I'd only ask to hear about it from you, and not from the oboes.”",
+      "choices": [
+        {
+          "text": "Draw the two dots yourself.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Yul (surprised): You get them on the wrong side. It means that it can never stop.\nYul (warm): “That's not strictly—” says Yul. He looks at it. He folds up the receipt, and puts it in the pocket nearest to him. “No,” he says. “That's right.”"
+        },
+        {
+          "text": "“Yes.” Then a nice long rest.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            }
+          },
+          "reply": "Yul (soft): You count four bars of it, looking at one another.\nThen he straightens your collar, very slowly, and leaves his hand there, and it's Sunday before either of you is anywhere on time."
+        }
+      ]
+    },
+    "r_taeo_official": {
+      "label": "The City",
+      "title": "On the Fridge",
+      "with": "taeo",
+      "text": "Taeo's holding the list. The real one, off the fridge. He's holding it against his chest, like an X-ray.\n@stage you taeo:guarded\nTaeo: “There's a thing at the bottom,” he says. “I put it on in *February*. It's not a thing for you to do. It's more— you'd have to tick it.”\n*Ask G. (properly.)* It's been rubbed out four times. You can see all of them.\n[if partners >= 2] Taeo (soft): “I know there's someone else as well,” says Taeo. “I like them. They ate three bowls. I just want to be *on* there. I don't have to be at the top.”",
+      "choices": [
+        {
+          "text": "“Then ask me. Properly. Stand up straight.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Taeo (surprised): He stands up straight. He puts his hands by his sides. He's got chalk on his ear.\nTaeo (warm): “Will you go out with me, and also stay in with me,” says Taeo, all in one breath.\nYou tick it. You go over the tick until it's come through the other side."
+        },
+        {
+          "text": "Get the pencil. Write *yes*, next to February.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            }
+          },
+          "reply": "Taeo (soft): He reads it. He reads it as if there might be more on the back.\n“You put the *date*,” says Taeo. He has to go and stand on the steps for a minute. You can hear him telling the cat."
+        }
+      ]
+    },
+    "r_dori_official": {
+      "label": "The City",
+      "title": "Plus One",
+      "with": "dori",
+      "text": "Dori's got the clipboard. The actual one, from the door. There's a pen on a string.\n@stage you dori:serious\nDori: “So this is the list,” says Dori. “For *me*. Not for the club. It's who gets in. Always. No queue.” The page is blank. Dori's embarrassed about how blank it is. “It'd be you, and my mum.”\n[if partners >= 2] Dori (amused): “And you've got your own list, I know,” says Dori. “I've *met* it. I let it in for nothing on Saturday. It's all right. There's a door. I'm good with a door.”",
+      "choices": [
+        {
+          "text": "Take the pen. Write your name very large.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Dori (surprised): It takes up the whole page. Mrs Ok's going to have to go in the margin.\nDori (laugh): “*Sir, madam, or neither*,” says Dori, in the door voice, wobbling all over, “go *straight* through.”"
+        },
+        {
+          "text": "“You write it. I'll tell you how it's spelled.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Dori (soft): You say it a letter at a time. Dori writes with the tongue out. The G's got a duck on it.\n“Sign,” you say, and Dori signs. “Stamp it.” There's a stamp. It says *ADMIT*."
+        }
+      ]
+    },
+    "r_bada_official": {
+      "label": "The City",
+      "title": "Both Names",
+      "with": "bada",
+      "text": "Bada's got a poster under one arm. It's for Saturday. There's a hole in the middle where the name goes.\n@stage you bada:neutral\nBada: “They want to know what we're *called*,” says Bada. “I said, who's we? They said, well, exactly.” It gets rolled up. It gets unrolled. “I don't do names, much. I'd do this one.”\n[if partners >= 2] Bada (soft): “It needn't be a *duet*,” says Bada. “I've heard the rest of your band. They're good. I'd just like to be on the poster.”",
+      "choices": [
+        {
+          "text": "Write Bada's. Then hand over the pen.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 2
+            }
+          },
+          "reply": "Bada (warm): Bada writes yours. It's in the same size letters. You measure. There's an argument about whose goes first, so you cut it in half, and stick it back round in a ring.\nNobody can tell where it starts. They put it up in Hongdae. It's still there."
+        },
+        {
+          "text": "Leave the hole. Put your face through it.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Bada (laugh): Bada puts one in from the other side. There's only the one hole. It's a tight fit.\nThey take a photo of it like that. It's the best attended Saturday that they've ever had."
+        }
+      ]
+    },
+    "r_minseo_official": {
+      "label": "The City",
+      "title": "Heads of Agreement",
+      "with": "minseo",
+      "text": "Minseo has a document. It's stapled. It's got *tabs*.\n@stage you minseo:serious\nMinseo: “I see how they end,” says Minseo. “All day. I know every way there is. So I wrote down how one might—” The hands aren't quite steady. “—not.”\nPage one says *1. Both parties to say when they're frightened.* So does page two.\n[if partners >= 2] Minseo (amused): “And there's a schedule for the *other* parties,” says Minseo. “I've been fair. I've been more than fair. Somebody's got Thursdays *and* alternate bank holidays.”",
+      "choices": [
+        {
+          "text": "Read every page. Then sign it.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 3
+            }
+          },
+          "reply": "Minseo (soft): It takes you forty minutes. Nobody's ever read one before. Minseo can't sit down.\nClause nineteen says *lunch*. That's all. Just *lunch*. You put your initials next to it, and then you have to put the pen down for a bit."
+        },
+        {
+          "text": "Tear it up. “I'll take it as read.”",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 1
+            }
+          },
+          "reply": "Minseo (surprised): There's a terrible silence. There's paper all over the floor.\nMinseo (laugh): “I've got *four copies*,” says Minseo, and kisses you through the last of the confetti."
+        }
+      ]
+    },
+    "r_nari_marry": {
+      "label": "The City",
+      "title": "Sunday Best",
+      "with": "nari",
+      "bg": "wedding",
+      "text": "At the district office it takes eleven minutes, for anybody. It has since '41. Then there's the *party*.\n@stage you nari:warm\nNari was up all night. She's made two coats. She's made a coat for the cat. She's got bags under her eyes that she says are *lined*.\n[if partners >= 2] The others are in the front row. They came in together. They've got matching buttonholes, and she did those too.\nYour mum's crying into something with forty kinds of side dish in it.\nNari (serious): “I remember everybody's numbers,” says Nari, and holds out her hand. It's shaking. “Finger.”",
+      "choices": [
+        {
+          "text": "Give her your hand. Let her do it.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 4
+            }
+          },
+          "reply": "Nari (soft): She slides it on. It fits. Of *course* it fits. She holds on to the finger as if you might be taken in.\nNari (warm): “I left a bit of room,” says Nari, very low, so that only you can hear. “For later.”\nEverybody throws buttons. It's a mistake. It's *hail*."
+        },
+        {
+          "text": "Do hers first. You've been measuring.",
+          "effects": {
+            "level": {
+              "t": 4,
+              "e": 1
+            }
+          },
+          "reply": "Nari (surprised): You did it with a bit of thread, while she was asleep. It goes on like a door shutting.\nNari looks at her own hand for so long that Mum stops eating.\nNari (laugh): “It's *right*,” says Nari. “It's *exactly*— who *taught* you?” She's crying so hard that she can't see to be furious."
+        }
+      ]
+    },
+    "r_yul_marry": {
+      "label": "The City",
+      "title": "All of Them, Together",
+      "with": "yul",
+      "bg": "wedding",
+      "text": "It takes eleven minutes at the district office. Yul's timed it. He says that it drags in the middle.\n@stage you yul:warm\nThe courtyard's full of washing machines. No: it's full of the people who sit on them. Forty of them, in black, with ribbons on.\n[if partners >= 2] The rest of your heart's in the second violins. Somebody's taught them one note each. They're holding their bows like oars.\nThe second oboe's in both slippers.\nYul (soft): Yul's got nothing in his hands. He's never stood in front of them without something in his hands. “I don't know when to come in,” he says.",
+      "choices": [
+        {
+          "text": "Breathe in through your nose. Show him.",
+          "effects": {
+            "level": {
+              "t": 4,
+              "e": 1
+            }
+          },
+          "reply": "Yul (surprised): You lift one hand. You bring it *down*.\nForty people come in, on you, dead together. He's never heard it from this side. You watch it hit him.\nYul (soft): “Oh,” says Yul. “*That's* what it's like.” He says yes on the second beat of the bar. He doesn't let go of your hand till the coda."
+        },
+        {
+          "text": "Wait with him. It'll come.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 4
+            }
+          },
+          "reply": "Nobody coughs. There's a lantern creaking, and somebody's baby.\nYul (warm): Then the second oboe comes in. She's *early*. She's never been early in her life. He laughs so much that he says *yes* in the wrong place, and *I will* in another, and it's the best thing that he's ever conducted."
+        }
+      ]
+    },
+    "r_taeo_marry": {
+      "label": "The City",
+      "title": "Tied In",
+      "with": "taeo",
+      "bg": "wedding",
+      "text": "It takes eleven minutes at the district office. Taeo's been outside it since six.\n@stage you taeo:warm\nHe's in a suit. It's a very good suit. He's got his climbing shoes on. He says that he needed *something* he could feel the floor in.\n[if partners >= 2] Everybody else that you love is holding a corner of the big cloth over your heads. Taeo's given them all jobs. It's how you know he likes you.\nThe list's there, on a stand, with flowers round it. There's only the one thing left on it.\nTaeo (guarded): “I wrote my bit down,” says Taeo, and looks at his hand. It's all sweat and chalk. “Oh, *no*.”",
+      "choices": [
+        {
+          "text": "“Look at me. Now say it.”",
+          "effects": {
+            "level": {
+              "t": 4,
+              "e": 1
+            }
+          },
+          "reply": "Taeo (soft): He looks at you. You see him stop looking for the hold.\n“You ate the soup,” says Taeo. “In the winter. I left it, and the bowl was *empty*. That's it. That's when.”\nTaeo (warm): You tie him on. It's a proper knot, with a rope and everything, and it goes round both of you. He checks it twice."
+        },
+        {
+          "text": "Take his hand. Read it out from there. All of it.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 4
+            }
+          },
+          "reply": "There's nothing to read. You read it anyway. You've known that list by heart since the autumn. *Hums. Eats like a horse. Laughed at own joke.*\nTaeo (laugh): “That's *mine*,” says Taeo. He's a wreck. “That's my *bit!*”\nMum ticks it off for you, because neither of you can see the pencil."
+        }
+      ]
+    },
+    "r_dori_marry": {
+      "label": "The City",
+      "title": "Everybody's on the List",
+      "with": "dori",
+      "bg": "wedding",
+      "text": "It takes eleven minutes at the district office. They had to send out for a longer pen.\n@stage you dori:warm\nDori's not on the door. That's the first thing you see. Dori's in the *middle*, in white, with a very small duck on the lapel, not knowing what to do with those hands.\n[if partners >= 2] The rest of your lot are doing the door instead. They're awful at it. They've let in a man who's here to read the meter.\nMrs Ok's in the front row. She's still knitting. She's on the last arm.\nDori (soft): “Where do I stand?” says Dori.",
+      "choices": [
+        {
+          "text": "“Here. Next to me. Stay.”",
+          "effects": {
+            "level": {
+              "t": 4,
+              "e": 1
+            }
+          },
+          "reply": "Dori (warm): “Yes,” says Dori. They haven't asked the question yet. “Sorry. *Yes*. Go on. Yes.”\nMrs Ok casts off. She throws it over the pair of you, and there's a head hole each. It's got a duck on it, and another duck. They're looking at one another."
+        },
+        {
+          "text": "Get up on the crate. Be the same height, for once.",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 3
+            }
+          },
+          "reply": "Dori (surprised): You're nose to nose. Dori's never seen you from there.\nDori (soft): “You've got a freckle,” says Dori, and that's the vows. That's all of them. There isn't a dry eye as far as the gate. The man who came to read the meter's in *bits*."
+        }
+      ]
+    },
+    "r_bada_marry": {
+      "label": "The City",
+      "title": "Yes, Yes",
+      "with": "bada",
+      "bg": "wedding",
+      "text": "It takes eleven minutes at the district office. There's a form. It says *Party 1* and *Party 2*, and you spend nine of them on that.\n@stage you bada:warm\nThe courtyard's got four hundred people in it, and a crate.\n[if partners >= 2] The rest of the band's here too, all of them that you love, with a triangle each. You can hear the trouble coming.\nBada's in half a suit and half a dress. You look down. So are you. Nobody planned that. Nari's in the third row, looking *extremely* innocent.\nBada (soft): “You go,” says Bada. “No. I'll go. No— you.”",
+      "choices": [
+        {
+          "text": "Both at once.",
+          "effects": {
+            "level": {
+              "t": 3,
+              "e": 3
+            }
+          },
+          "reply": "Bada (laugh): “YES,” you both say, before anybody's asked. It comes back off the hill.\nIt's a chord. It's the *same* chord. Four hundred people find a note somewhere near it, and hold it, and the lanterns hum.\nBada (soft): “I'm home,” says Bada, right by your ear. “I think that's what this one is. I went away and came *back*.”"
+        },
+        {
+          "text": "“This is the last train,” you say. “All change.”",
+          "effects": {
+            "level": {
+              "t": 2,
+              "e": 4
+            }
+          },
+          "reply": "Bada (surprised): You say it quite quietly, the way you did the first time. All of them stop.\nBada (soft): Bada gets one note underneath it. You say every station that there is. When you get back round to the one that you started from, Bada puts the ring on you, and you do the doors.\n*The doors are closing,* you say. And they do. And you're both on the right side of them."
+        }
+      ]
+    },
+    "r_minseo_marry": {
+      "label": "The City",
+      "title": "No Further Questions",
+      "with": "minseo",
+      "bg": "wedding",
+      "text": "It takes eleven minutes at the district office. Minseo knows everybody there. They usually see Minseo with the *other* form.\n@stage you minseo:warm\nThe clerk's got it framed. “Four years,” says the clerk, “and it's the first time you've used the *front* door.”\n[if partners >= 2] The other parties are present. They've been served with cake.\nYour whole class is here. They've kept the third row empty. There's a radiator in it. Somebody's *brought* a radiator.\nMinseo (guarded): Minseo's got a speech. It's got tabs. The first word's yours, and it won't come out.",
+      "choices": [
+        {
+          "text": "Wait. Hold on to both hands, and wait.",
+          "effects": {
+            "level": {
+              "t": 1,
+              "e": 4
+            }
+          },
+          "reply": "Nobody moves. It's a G. You can see it, right behind the teeth.\nMinseo (soft): “G-Garam,” says Minseo. And then again, straight out, as if there'd never been anything in the way. “*Garam.*”\nThat's the speech. The rest of the tabs say the same thing."
+        },
+        {
+          "text": "“Objection,” you say. “Kiss me first.”",
+          "effects": {
+            "level": {
+              "t": 4,
+              "e": 1
+            }
+          },
+          "reply": "Minseo (surprised): “On what *grounds?*” says Minseo. It comes out perfectly.\nMinseo (laugh): “*Sustained!*” shouts your mum, who's been waiting all her life to do that.\nThere's a bell. It's the one from the gym. Somebody rings it, and both of you come out of your corners at a run."
+        }
+      ]
     }
   },
   "city": {
@@ -6678,6 +7893,14 @@
           "There's a queue. You ask what it's for. Nobody in it knows.",
           "A café with no sign, no menu and no chairs has closed, says a note on the wall. You're sorry to have missed it.",
           "Somebody's photographing a croissant. The croissant's had its hair done."
+        ],
+        "who": [
+          {
+            "who": "yul",
+            "expression": "neutral",
+            "when": "d",
+            "if": "seen.s_yul"
+          }
         ]
       },
       {
@@ -6741,6 +7964,14 @@
           "Somebody's left ninety kilos on the floor, the way you'd leave a sock.",
           "The mirrors go all the way round. There are forty of you, and they all look away at once.",
           "The music's a hundred and forty beats a minute. So's the man on the bicycle."
+        ],
+        "who": [
+          {
+            "who": "minseo",
+            "expression": "amused",
+            "when": "de",
+            "if": "seen.m_minseo"
+          }
         ]
       },
       {
@@ -6780,6 +8011,12 @@
         "open": "en",
         "who": [
           {
+            "who": "dori",
+            "expression": "neutral",
+            "when": "e",
+            "if": "seen.c_door"
+          },
+          {
             "who": "ok",
             "expression": "neutral"
           }
@@ -6803,14 +8040,14 @@
         "open": "n",
         "who": [
           {
-            "who": "bada",
-            "expression": "warm",
-            "if": "seen.p_grass"
-          },
-          {
             "who": "dori",
             "expression": "neutral",
             "if": "seen.c_door"
+          },
+          {
+            "who": "bada",
+            "expression": "warm",
+            "if": "seen.p_grass"
           }
         ],
         "about": "Two floors and a staircase. The door at the top reads your T. The one at the bottom reads your E. Nobody reads the stairs.",
@@ -7918,6 +9155,498 @@
         "gets": [
           "crown"
         ]
+      },
+      {
+        "id": "date",
+        "text": "Go out with somebody. *Out* out. Three times.",
+        "if": "dates >= 3",
+        "pay": 20000
+      },
+      {
+        "id": "official",
+        "text": "Tell me who it is. I won't say anything. (I'll say something.)",
+        "if": "partners >= 1",
+        "pay": 30000
+      },
+      {
+        "id": "marry",
+        "text": "MARRY somebody?? (Your mum wrote this one.)",
+        "if": "married",
+        "pay": 50000
+      }
+    ]
+  },
+  "romance": {
+    "needs": {
+      "date": 8,
+      "night": 25,
+      "steady": 45,
+      "official": 60,
+      "marry": 85
+    },
+    "rings": "rings",
+    "umbrella": "umbrellas",
+    "people": [
+      {
+        "who": "nari",
+        "age": 30,
+        "way": "leads",
+        "if": "seen.w4_stall",
+        "type": "level.t >= 55",
+        "likes": "T of 55 or more",
+        "fancies": "matching",
+        "about": "Decides things. Decides them quickly, with pins in her mouth. Likes somebody with a bit of shoulder to argue with.",
+        "where": "At the mall by day and in the evening, from week four",
+        "talk": {
+          "lead": [
+            "You tell her that you're taking her to lunch. “Are you,” says Nari. She's got her coat on already. It turns out that she's taking *you*.",
+            "You try to pin her sleeve for her. She watches, the way people watch a dog drive a car. “That's my *skin*,” she says, quite kindly."
+          ],
+          "follow": [
+            "“Arms,” says Nari. “Chin. Turn. Stop.” You do as you're told. When you look round, she's put the tape down some time ago.",
+            "She picks what you're having, and where you're sitting, and which of you gets the window. It's you. She'd decided that on Tuesday."
+          ],
+          "talk": [
+            "She tells you about her grandmother, who could tell from a hem if you were lying. You both look at your hem.",
+            "“Ask me something that isn't trousers,” says Nari. You ask what she's frightened of. She threads three needles. “Zips,” she says. Then she tells you."
+          ]
+        },
+        "dates": [
+          {
+            "id": "buttons",
+            "name": "Let her find you a button",
+            "at": "mall",
+            "when": "de",
+            "cost": 4000,
+            "scene": "r_nari_date",
+            "lines": [
+              "Another floor, another nine hundred drawers. She holds them to your face, one at a time, with one eye shut. “*No*,” she says. She's having a wonderful time.",
+              "You find one, on your own, at the back. She takes it out of your hand, and looks at it, and at you. It goes in the *good* pocket."
+            ]
+          },
+          {
+            "id": "standing",
+            "name": "Eat standing up, at her speed",
+            "at": "euljiro",
+            "when": "en",
+            "cost": 12000,
+            "lines": [
+              "Four stalls in eleven minutes. She orders for both of you, and she's right each time. It's infuriating. There's sauce on your chin, and she's dealt with it before you know.",
+              "“Faster,” says Nari, about the noodles. Then the rain starts, and there's one awning. After that she isn't in any hurry at all."
+            ]
+          },
+          {
+            "id": "lastferry",
+            "name": "Ride the last boat, both ways",
+            "at": "park",
+            "when": "n",
+            "cost": 8000,
+            "lines": [
+              "She falls asleep on your shoulder, with a pin still in her collar. You go to Jamsil and back without breathing out.",
+              "“That one,” she says, about every coat on the boat, “is wrong. That one's wrong. That one—” It's yours. She did it. She looks for quite some time. “That one's all right.”"
+            ]
+          }
+        ],
+        "nights": [
+          "She's brought her own pillow. She's brought *yours*, too. She's re-covered it.",
+          "“Lights,” says Nari, and there aren't any. In the morning there's a button on the floor that isn't from anything either of you owns.",
+          "You wake up at four, and she's sitting on the end of the bed in your shirt, taking it in. “Go back to sleep,” she says. “I'm nearly at the elbow.”"
+        ],
+        "over": "She hears you out, with the pins in. She takes them out one at a time. “All right,” says Nari. “You'll still need trousers.” She does your next hem herself, and it's perfect, and she doesn't look up.",
+        "after": {
+          "2": "Nari's still got your button. She says it's for *matching*.",
+          "3": "There's a pillow at Nari's with your name chalked on it, on the inside.",
+          "4": "Nari introduces you to customers as *mine*. She doesn't say her what.",
+          "5": "You married Nari. She made both coats. In the lining of yours there's a hem that only she knows how to let down."
+        },
+        "scenes": {
+          "night": "r_nari_night",
+          "official": "r_nari_official",
+          "marry": "r_nari_marry"
+        }
+      },
+      {
+        "who": "yul",
+        "age": 34,
+        "way": "leads",
+        "if": "seen.s_yul",
+        "type": "level.e >= 55",
+        "likes": "E of 55 or more",
+        "fancies": "silk",
+        "about": "Conducts forty amateurs in a laundry, on Sundays. Never raises his voice. Likes somebody who can wait for the end of a bar.",
+        "where": "In Seongsu by day, once you've met",
+        "talk": {
+          "lead": [
+            "You order for him. Yul lets you get right to the end. “That was very brave,” he says, and tells the waiter what he's having.",
+            "You take him by the elbow, and steer him over the road. He goes along with it, the way you'd go along with a parade."
+          ],
+          "follow": [
+            "He lifts one finger. You stop in the middle of a word. “There,” says Yul. “Hear that?” It's a fridge, in the flat upstairs. It's in *tune*.",
+            "“Wait,” he says, with your cup in his hand. You wait. He's counting something. “Now,” says Yul, and it's exactly the right heat."
+          ],
+          "talk": [
+            "You ask what a conductor's *for*. It's a rude question. He thinks about it all the way to the bridge. “Permission,” he says.",
+            "He tells you about the second oboe, who's eighty, and always late, and always sorry. “I write it in now,” says Yul. “A small gap. I've never told her.”"
+          ]
+        },
+        "dates": [
+          {
+            "id": "pages",
+            "name": "Turn the pages for him",
+            "at": "euljiro",
+            "when": "en",
+            "scene": "r_yul_date",
+            "lines": [
+              "You know when to turn by now. He breathes in through his nose. Forty people breathe in too. It's a horrible lot of power.",
+              "The dryers are in B flat tonight. Yul moves the whole symphony down to meet them. Nobody says anything. The tubas are thrilled."
+            ]
+          },
+          {
+            "id": "ordered",
+            "name": "Let him order",
+            "at": "seongsu",
+            "when": "de",
+            "cost": 14000,
+            "lines": [
+              "It comes in seven small cups. He tells you which, and when. You'd like to be annoyed. The fourth one's got a pear in it, and you make a noise.",
+              "He slides the menu over and says, “You.” It's a test. It's got to be a test. You choose the toast. “*Good*,” says Yul, and you're no use for the rest of the day."
+            ]
+          },
+          {
+            "id": "listen",
+            "name": "Sit still, and listen to one thing",
+            "at": "park",
+            "when": "en",
+            "lines": [
+              "He picks the third lamp from the left. It hums. You listen to a lamp for forty minutes, with your head on his coat, and it's got a *middle* bit.",
+              "Tonight it's your turn to choose. You choose the bridge. He listens to it with his whole face. You listen to that."
+            ]
+          }
+        ],
+        "nights": [
+          "“Slower,” says Yul, from somewhere, and that's about all that's anybody's business.",
+          "He folds everything. In the morning your clothes are on the chair in the order that you'll need them.",
+          "He can't sleep, and won't say so. You read him Line 2, all the way round. He's gone by Seolleung. He conducts in his sleep, with one hand."
+        ],
+        "over": "He listens to all of it, and leaves a bar's rest at the end, in case there's any more. “Thank you for telling me in person,” says Yul. He straightens your collar. It's the last thing that he does, and it's dead straight.",
+        "after": {
+          "2": "Yul sent a card. It's got one note on it. You hum it, sometimes.",
+          "3": "Yul's written you into the Sunday score. It's a small gap. He's never said so.",
+          "4": "On Sundays you sit by the third dryer, and Yul looks at you before he looks at the strings.",
+          "5": "You married Yul. Forty people played, and the second oboe came in *early*. He cried so much that he had to be conducted."
+        },
+        "scenes": {
+          "night": "r_yul_night",
+          "official": "r_yul_official",
+          "marry": "r_yul_marry"
+        }
+      },
+      {
+        "who": "taeo",
+        "age": 28,
+        "way": "follows",
+        "type": "level.e >= 55",
+        "likes": "E of 55 or more",
+        "fancies": "reds",
+        "about": "Tell him which way's up and he'll be there before you. Goes red. Likes somebody who's got the time to watch him do a thing properly.",
+        "where": "At home in the evening, or at the wall",
+        "talk": {
+          "lead": [
+            "“Come here,” you say. He comes there. He's got a saucepan in each hand, and he's forgotten why. “Yes?” says Taeo. “*Yes?*”",
+            "You tell him to sit down, and do nothing for ten minutes. He's terrible at it. You put your feet on him so that he can't get up. He's *marvellous* at it."
+          ],
+          "follow": [
+            "You wait for him to decide. So does he. You stand in front of the noodles for a quarter of an hour, being considerate.",
+            "“You choose,” says Taeo. “No, you,” you say. Somebody else has your table."
+          ],
+          "talk": [
+            "He shows you the list. There's a new bit. *Week whatever it is. Laughed at own joke. Then I did.*",
+            "He tells you about his first wall. He got to the top, and nobody was looking, so he came down and did it again. He tells you that you've got a *face* for it. For looking."
+          ]
+        },
+        "dates": [
+          {
+            "id": "rope",
+            "name": "Hold the other end of his rope",
+            "at": "wall",
+            "when": "de",
+            "scene": "r_taeo_date",
+            "lines": [
+              "“Left,” you call. “*Your* left.” He goes left. He'd go left off the edge of the world. You're very careful what you say.",
+              "He comes down slower than he has to. You let him. The rope goes through your hands an inch at a time."
+            ]
+          },
+          {
+            "id": "bathrooms",
+            "name": "Do all the hot rooms, in order",
+            "at": "bath",
+            "when": "den",
+            "cost": 12000,
+            "lines": [
+              "Salt, charcoal, clay, ice. He keeps the score on his arm in biro. By ice it's run, and it says that he loves *CHAY*.",
+              "He falls asleep on the big warm floor with his mouth open. You turn his head so he doesn't snore. Eleven grandmothers nod."
+            ]
+          },
+          {
+            "id": "fourbowls",
+            "name": "Cook, for once",
+            "at": "home",
+            "when": "e",
+            "cost": 9000,
+            "lines": [
+              "You cook. He's not allowed to help. He stands behind you with a spoon, like a man at a hospital. It comes out *fine*. He has four bowls.",
+              "You put him in charge of the egg. Only the egg. He's never been so happy. It's a very good egg."
+            ]
+          }
+        ],
+        "nights": [
+          "“Is this—” says Taeo. “Yes,” you say. “And can I—” “*Yes*,” you say. After that nobody has to ask.",
+          "He's carried you up three flights before you can point out that you live here, and you've got legs.",
+          "In the morning there's a line on the list, in very small writing. *Stayed. (!!!)* He says that it's about the cat."
+        ],
+        "over": "He nods all the way through it, a bit too fast. “No, that's— no. Yeah,” says Taeo. “I'll still do the noodles.” He does the noodles. There are four bowls. He's in the bath for two hours.",
+        "after": {
+          "2": "It's on the list, in very small writing. He won't let you read it.",
+          "3": "Your toothbrush has moved in with his. Nobody discussed it. It was the toothbrushes.",
+          "4": "The list on the fridge has two columns now, and one of them's yours.",
+          "5": "You married Taeo. He'd written his vows on his hand, and he'd been *climbing*. He knew them anyway."
+        },
+        "scenes": {
+          "night": "r_taeo_night",
+          "official": "r_taeo_official",
+          "marry": "r_taeo_marry"
+        }
+      },
+      {
+        "who": "dori",
+        "age": 29,
+        "way": "follows",
+        "if": "seen.c_door",
+        "type": "level.t >= 55",
+        "likes": "T of 55 or more",
+        "fancies": "harness",
+        "about": "Tells four hundred people a night what to do. Would like, just for once, to be told. By somebody who sounds as if they mean it.",
+        "where": "At Phase at night, or at Nineteen in the evening",
+        "talk": {
+          "lead": [
+            "“Sit,” you say. A hundred and ninety-four centimetres of Dori sits down on a beer crate, at once. “Oh,” says Dori. “*Oh*. That's nice.”",
+            "You tell Dori to take the rest of the night off. “I can't,” says Dori. You say it again, lower. Dori hangs up the rope."
+          ],
+          "follow": [
+            "“What do you want to do?” you say. Dori looks as if you'd handed over a baby, and gone.",
+            "You wait to be told. Dori tells people all night, for money. “Do you mind,” says Dori, “if we just stand here?”"
+          ],
+          "talk": [
+            "Dori's knitting. It's the first one, and it's meant to be a goose. “It's a duck that's *been* through something,” says Dori. You both respect it.",
+            "Dori tells you about being the tallest at seven. “Everybody asks if you can reach,” says Dori. “Nobody asks if you want to.”"
+          ]
+        },
+        "dates": [
+          {
+            "id": "ducks",
+            "name": "Feed the ducks, properly",
+            "at": "park",
+            "when": "de",
+            "cost": 5000,
+            "scene": "r_dori_date",
+            "lines": [
+              "Dori's got them in a queue. It's a proper queue. A goose tries it on, and gets *looked* at.",
+              "“That one,” says Dori, “is Kevin.” There's a long story. Kevin's been barred, and he's had to earn it back."
+            ]
+          },
+          {
+            "id": "shortest",
+            "name": "Take Dori where nobody has to reach",
+            "at": "seongsu",
+            "when": "de",
+            "cost": 14000,
+            "lines": [
+              "You've booked a table by the wall, with the long bench. Dori's knees fit. Dori keeps *checking*. You order. You order for both of you. Dori shuts both eyes and beams.",
+              "You buy Dori flowers. The florist has to stand on a box. Dori carries them right through Seongsu, held in front, like a candle."
+            ]
+          },
+          {
+            "id": "nightoff",
+            "name": "Dance with Dori, on the *inside*",
+            "at": "club",
+            "when": "n",
+            "lines": [
+              "Eleven years on that door, and Dori's never seen the ceiling. You go in with a hand flat in the middle of the duck. People make room. “Which way?” says Dori. You show Dori which way.",
+              "They play the slow one. You have to stand on the second stair. It's the right height. It's exactly the right height."
+            ]
+          }
+        ],
+        "nights": [
+          "“Mind your head,” you say. Dori's never been told that by anybody who'd thought of it first.",
+          "You tell Dori to stay put, and Dori does. It's quite a thing, to be trusted by that much person.",
+          "The bed gives up at ten past two. You finish the night on the floor, laughing, with a duck jumper for a pillow."
+        ],
+        "over": "Dori takes it standing up, with both hands behind. “Right,” says Dori. “Thanks for *saying* so.” The rope's still up for you, every time. Dori just doesn't look at who it is.",
+        "after": {
+          "2": "Dori holds the rope up, and winks. It takes the whole face.",
+          "3": "Mrs Ok's made you a jumper. It's got one very long arm. She says it's for *round* somebody.",
+          "4": "Dori's got the night off on Tuesdays. It's on a sign on the door. *DORI IS BUSY.*",
+          "5": "You married Dori. Mrs Ok had been knitting it since September. It fits both of you. It's *one* jumper."
+        },
+        "scenes": {
+          "night": "r_dori_night",
+          "official": "r_dori_official",
+          "marry": "r_dori_marry"
+        }
+      },
+      {
+        "who": "bada",
+        "age": 28,
+        "way": "turns",
+        "if": "seen.hd_busk",
+        "type": "lead.t <= 12 & lead.e <= 12",
+        "likes": "T and E within 12 of each other",
+        "fancies": "silk",
+        "about": "Has the tune, then you have it. If one of you keeps hold of it, it's only noise. Likes a voice that could go either way.",
+        "where": "In Hongdae in the evening and at night",
+        "talk": {
+          "lead": [
+            "You start it, and Bada comes in underneath. It's got a chorus by the time you get to the crossing.",
+            "“Go on, then,” says Bada, and holds out the melodica. You play the only thing you know. It's the door chime. Bada's got eleven people dancing to it."
+          ],
+          "follow": [
+            "Bada starts, and you fill in the gaps. You didn't know there were gaps. You're *good* at gaps.",
+            "Bada turns you round by the shoulders, and marches you off. “I've no idea where this goes,” says Bada. “Isn't it great?”"
+          ],
+          "talk": [
+            "You sit on the crate and don't do the trains. Bada doesn't do the melodica. It's like seeing each other without glasses.",
+            "“My mum calls me after the sea,” says Bada, “so that I'd go *away* and come back.” You ask which one this is. “I'm working on it.”"
+          ]
+        },
+        "dates": [
+          {
+            "id": "swap",
+            "name": "Swap jobs for the evening",
+            "at": "hongdae",
+            "when": "en",
+            "scene": "r_bada_date",
+            "lines": [
+              "You're on the crate, and Bada's doing the trains. “The next station is,” says Bada, “*honestly, who can say*.” Four people miss their stop.",
+              "You swap coats too, this time. Nobody in the crowd can tell. You can't tell either, by the end."
+            ]
+          },
+          {
+            "id": "record",
+            "name": "Record the river",
+            "at": "park",
+            "when": "n",
+            "lines": [
+              "Bada holds the microphone out over the water. You hold on to Bada. It's a very good recording of somebody saying *don't drop me*.",
+              "“Say something,” whispers Bada. “For the river.” You say something for the river. Bada doesn't stop recording for a long while."
+            ]
+          },
+          {
+            "id": "broken",
+            "name": "Buy something that doesn't work",
+            "at": "euljiro",
+            "when": "de",
+            "cost": 9000,
+            "lines": [
+              "It's half an accordion. Bada carries it on one side, and you carry it on the other. It breathes in every time you walk apart.",
+              "A radio, this time. It only gets one station. It's static, and under the static there's a man reading out *numbers*. Bada's in love."
+            ]
+          }
+        ],
+        "nights": [
+          "Neither of you can remember who started it. It goes on being nobody's turn for hours.",
+          "Bada hums in the dark. You hum the other half. There's a bang on the wall. It's in time.",
+          "At six, the light comes in, and Bada's got one ear on your ribs. “Shh,” says Bada. “It's the good bit.”"
+        ],
+        "over": "“Ah,” says Bada. It takes a moment. Then Bada finds one note, holds it, and lets go of it, and it isn't sad exactly. “That's how it goes,” says Bada. “I'll write it down.” It gets played in Hongdae for years.",
+        "after": {
+          "2": "There's a track called *Two*. It's four minutes long. Only you know what's under it.",
+          "3": "Bada's got a drawer at yours. It's full of reeds.",
+          "4": "On the posters now it says *BADA + THE DOORS*. You're the doors.",
+          "5": "You married Bada. The register asked who was which. You both said *yes*."
+        },
+        "scenes": {
+          "night": "r_bada_night",
+          "official": "r_bada_official",
+          "marry": "r_bada_marry"
+        }
+      },
+      {
+        "who": "minseo",
+        "age": 29,
+        "way": "turns",
+        "if": "seen.m_minseo",
+        "type": "level.min >= 45",
+        "likes": "both T and E of 45 or more",
+        "fancies": "matching",
+        "about": "Third row, by the radiator. Now does divorce by day, and boxing after it. Wants somebody who can hit, *and* hold the pads.",
+        "where": "At the gym, by day and in the evening",
+        "talk": {
+          "lead": [
+            "You say what you think. Minseo says that it's wrong. You say it louder. “*Objection*,” says Minseo, absolutely delighted.",
+            "You get in first with a jab. It's a good one. Minseo looks at the arm, and at you. “Third *row*,” says Minseo, with real respect."
+          ],
+          "follow": [
+            "Minseo's got a plan. It's got parts. You carry the bags for all of them, and by part four you see what it was for. It was for you.",
+            "“Guard up,” says Minseo, and moves your elbows. Then moves them again. They'd been fine the first time."
+          ],
+          "talk": [
+            "You go through the class photo, and say what everybody was *really* thinking. When you get to Minseo, Minseo goes quiet. “I was looking at you, that's all,” says Minseo.",
+            "“I tell people it's over, for a living,” says Minseo. “I'm quite good at it. I'd like to be bad at it for a bit.”"
+          ]
+        },
+        "dates": [
+          {
+            "id": "rounds",
+            "name": "Three rounds, then dumplings",
+            "at": "gym",
+            "when": "de",
+            "cost": 11000,
+            "scene": "r_minseo_date",
+            "lines": [
+              "You win one, Minseo wins one, and the third gets lost, because somebody made somebody laugh.",
+              "You hold the pads. Then you're held up by Minseo, because somebody forgot to eat. There are nineteen dumplings. It's a matter of law who gets the tenth."
+            ]
+          },
+          {
+            "id": "photo",
+            "name": "Take the school photo again",
+            "at": "mall",
+            "when": "den",
+            "cost": 4000,
+            "lines": [
+              "Third row, by the radiator. The radiator's played by a security guard. This time you're both looking the same way.",
+              "Four flashes. In the last one Minseo's brace is back. It's a gum shield. It's been in there *all day*, for this."
+            ]
+          },
+          {
+            "id": "swanboat",
+            "name": "Race the swan boats",
+            "at": "park",
+            "when": "de",
+            "cost": 10000,
+            "lines": [
+              "You take turns to steer. You take turns to blame. Between you you've sunk a swan. Minseo's got the paperwork filled in before it's under.",
+              "A dead heat. There's an appeal. It's heard on the grass, lying down, and it goes on till it's dark."
+            ]
+          }
+        ],
+        "nights": [
+          "You toss a coin for it. You toss it again. By the end you've lost the coin.",
+          "“For the record,” says Minseo, later, in the dark. There's a pause. “No. That's it. That's the record.”",
+          "Minseo steals the blanket, and denies it. The evidence is overwhelming. You settle out of court."
+        ],
+        "over": "“Grounds?” says Minseo, by habit, and then, “No. Sorry. Don't.” There's a handshake, and it turns into the other thing, just for a second. “No fee,” says Minseo.",
+        "after": {
+          "2": "Minseo's sent an invoice. It says *services rendered*, and *₩0*, and it's got a small heart in the VAT.",
+          "3": "You've got a locker at the gym. It's Minseo's. You take turns with the left half.",
+          "4": "Minseo's framed the class photo, and drawn a ring round the third row, and another round you.",
+          "5": "You married Minseo. There's no contract. Minseo wanted that written down."
+        },
+        "scenes": {
+          "night": "r_minseo_night",
+          "official": "r_minseo_official",
+          "marry": "r_minseo_marry"
+        }
       }
     ]
   }
