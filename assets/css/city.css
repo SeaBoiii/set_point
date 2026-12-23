@@ -311,6 +311,7 @@
   .cut { font-size: .9375rem; }
   .stamps li { grid-template-columns: 1fr; }
   .screen__page { padding: 1rem; }
+  .screen .mirror { margin: -1rem 0 0; padding-inline: 0; }
   .videos { grid-template-columns: 1fr 1fr; gap: 1rem .75rem; }
   .video { font-size: 1rem; }
   .is-hair .mirror__glass { aspect-ratio: 1; }

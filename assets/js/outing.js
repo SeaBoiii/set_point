@@ -189,7 +189,7 @@ export class Outing {
       const gift = Object.keys(state.owned).some((id) => itemOf(story, id)?.gift?.[who]) && !state.gave[who];
       if (!known && !gift) return null;
       return { glyph: h("span.tile__face", { svg: avatar(who, { expression: "warm" }), style: `--who:${story.characters.find(({ id }) => id === who)?.color}` }), text: this.#name(who),
-        note: known ? [hearts(heartOf(state, who)), state.talked[who] ? "" : h("span", "Talk")] : "You've got something for them", run: () => panel.person(who) };
+        note: known ? [hearts(heartOf(state, who)), state.talked[who] ? "" : h("span", "Talk")] : "Give something", run: () => panel.person(who) };
     });
 
     const shops = shopsAt(story, place, part).filter((shop) => !shop.post && passes(shop.if, state)).map((shop) => {
