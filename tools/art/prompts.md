@@ -338,3 +338,166 @@ Everything else stays exactly as it is in the attached picture, in every cell: t
 - bottom row, second: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
 - bottom row, third: hurt, and trying not to cry: the inner ends of the brows pulled up, glassy lowered eyes, the corners of the closed mouth turned down.
 - bottom row, fourth: tired: heavy, half-lowered eyelids, faint shadows under the eyes, a relaxed flat mouth.
+
+# Garam
+
+Garam is put together from layers: a body in one outfit, one of six heads with one of its expressions, one of nine haircuts, and whatever else is worn. So every layer is painted in the same place and at the same size. In order: `garam` (attach the looks sheet and the cast), `bare` (attach the looks sheet), then the rest, each with the finished picture that it's laid out on. `refs/clothes.webp` shows the design of everything that can be worn.
+
+## garam
+
+The first picture is an approved watercolour sheet of six portraits of one fictional person, Garam, 26. The second is the finished cast of the same visual novel, for the handling, the light and the scale.
+
+Paint Garam alone, as in the top middle portrait: the same quiet, androgynous face, features, mole, silver ring and skin tone. The hair is combed back flat and close to the skull and tied out of sight behind, so that the hairline, both ears, the whole neck and the shoulders are clear. Garam wears the plain pale grey-green crew-neck T-shirt, a little loose, with short sleeves, and dark trousers.
+
+Pose: facing us squarely, head upright and level, looking straight at us, shoulders relaxed, arms hanging straight and close to the body. Expression: at ease, mouth closed, the faintest friendliness.
+
+Framing: portrait 2:3, 1024 by 1536, one person, centred. The top of the head is about a tenth of the way down the picture, the head from crown to chin is about a quarter of the picture's height, and the bottom edge crops the body at the hips. The whole width of the shoulders and arms fits inside the picture with a margin on both sides.
+
+The background is one completely even, pure, flat chroma green, #00FF00, straight from edge to edge, with no paper texture, wash, gradient, shadow or glow in it. The figure has a clean, crisp silhouette against it, with none of that green on the person. Garam doesn't look like any real or famous person. An adult, tasteful, fully dressed.
+
+## bare
+
+The attached picture is an approved watercolour sheet of six portraits of one fictional person, Garam, 26, in a grid of three columns and two rows. Paint the same sheet again with two changes, and nothing else changed.
+
+First, the hair. In all six it's now combed back flat and close to the skull and tied out of sight behind, so that the same natural hairline, the whole forehead, both ears and the whole neck are clear, and no hair falls anywhere. The same smooth, neat, dark-brown combed-back hair in all six, with the same outline of the skull.
+
+Second, the background. Behind all six it's one completely even, pure, flat chroma green, #00FF00, with no texture, gradient, shadow or glow, and none of that green on the person.
+
+Everything else stays exactly as it is: the six different faces with their own jaws, brows, eyes, lips, skin, shadows and necks, the stubble in the last one, the mole, the silver ring, the T-shirt, the light, the watercolour handling, and the size, position and height of every head in its cell. The same grid, with no lines or gaps. Landscape 3:2, 1536 by 1024.
+
+## garam_more
+
+The attached picture is an expression sheet for a visual novel, still to be filled in: the head of one fictional adult, Garam, in five versions, painted in watercolour, in a grid of four columns and two rows. Some versions appear twice.
+
+Change only the facial expression in each cell, using the brows, eyelids, eyes, cheeks and mouth, as listed below. Make each one clear at a glance, but natural, truthful and flattering, never a caricature. Nobody is angry, cross or sulking. Everything else stays exactly as it is in the attached picture, in every cell: the features, the size, position and tilt of each head, the outline of the face, the hair, the ring, the clothes, the background, the watercolour handling, the colours, skin and light. The eight cells stay lined up on the same grid, with no lines or gaps between them. Landscape 3:2, 1536 by 1024.
+
+- top row, all four: tired: heavy, half-lowered eyelids, faint shadows under the eyes, a relaxed flat mouth.
+- bottom row, all four: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
+
+## wigs
+
+The attached picture shows one person with their hair combed back out of the way, repeated in a grid. It's only a guide to size and place.
+
+Paint haircuts for that person, one in each cell, as if the person wearing it were invisible: only the hair itself, exactly where it would sit on that head, at that size, seen from straight in front. Everything that isn't hair, which means the face, the ears, the neck, the shoulders, the clothes and the background, is one completely even, pure, flat chroma green, #00FF00. Where the face and neck would be, there's a clean green opening. The hair hides the whole of the combed-back hair in the guide and covers its hairline. No face, no skin, no head, no mannequin, no stand.
+
+Realistic watercolour hair with body, strand by strand at the edges, lit from the upper left, all in the same dark brown with warm brown lights and plum shadows, like the hair on the approved sheets. No green in the hair. Each cut stays inside its own cell, with no lines or gaps between cells. Landscape 3:2, 1536 by 1024.
+
+## wigs_1
+
+A grid of three columns and two rows.
+- top left: short and textured, swept across the top, falling a little over the forehead.
+- top middle: cropped very short all over, a centimetre long, neat at the temples.
+- top right: a two-block: long and full on top, parted and falling to the brows, shaved close at the sides.
+- bottom left: a round head of tight curls, down to the ears.
+- bottom middle: a sharp, glossy chin-length bob with a straight fringe.
+- bottom right: layered and parted off-centre, down to the jaw, flicking out at the ends.
+
+## wigs_2
+
+Three tall columns, one haircut in each.
+- left: a high ponytail: smooth to the head, with a few loose strands at the temples, the tail falling behind one shoulder and showing beside the neck.
+- middle: long loose waves, parted in the middle, falling in front of both shoulders to the chest.
+- right: long, straight and glossy, with a soft straight fringe, falling in front of both shoulders to the chest.
+
+## tops
+
+The first picture shows one fictional adult, Garam, twice, side by side. The second shows, in a flat cartoon, the design of the clothes; take only the design from it, not its style.
+
+Paint the first picture again with different clothes on each of the two, as listed below: real garments in real cloth, with believable seams, folds and weight, in the same realistic watercolour handling and light. Everything else stays exactly as it is, in both: the face, hair, neck and skin, the pose with both arms hanging straight and close to the body, the size and position of the figure, and the even, flat chroma green background, #00FF00. The clothes fit the body closely enough that its outline hardly grows, and nothing crosses into the other half. No green in the clothes that could be mistaken for the background. Any badge or label is left blank. Tasteful, fully dressed. Landscape 3:2, 1536 by 1024.
+
+## tops_1
+
+- left: a pale celadon hospital gown that wraps over like a jacket, with a tie at the side, a faint scattered pattern, and three-quarter sleeves.
+- right: a sharply cut navy tailored jacket with strong shoulders, worn open over a plain cream T-shirt, with a small line of orange stitching on one shoulder.
+
+## tops_2
+
+- left: a softly draped celadon jacket cut like a hanbok jeogori: a white collar band crossing over, soft sleeves, and one long persimmon-orange ribbon tied at the front.
+- right: one jacket in two halves: our left half is sharp navy tailoring with a lapel, our right half is soft celadon cut like a hanbok jeogori with a white collar band, joined down the middle by a line of orange stitching.
+
+## tops_3
+
+- left: a faded lavender-grey zip-less hooded sweatshirt, too big, with the hood down and two cream cords.
+- right: a cream boat-neck top with narrow navy stripes and long sleeves.
+
+## tops_4
+
+- left: an old rugby shirt in broad dark-green and mustard bands, with a white collar and a short buttoned placket. The green is dark and dull, a bottle green.
+- right: a chunky strawberry-pink cardigan with four embroidered strawberries, worn open over a cream vest.
+
+## tops_5
+
+- left: a waxed brown welder's jacket, scorched in places, with a bright orange lining showing at the open front, two chest pockets, and a dark T-shirt under it.
+- right: a black double-breasted suit jacket with small brass buttons, a white shirt, a dark orange tie and a white pocket square.
+
+## tops_6
+
+- left: a cream silk blouse with a high neck, a big soft bow tied at the throat, and full sleeves.
+- right: a bottle-green velvet dress with small pearl buttons, long sleeves and a wide white lace collar that lies on the shoulders.
+
+## tops_7
+
+- left: a coral-red party dress with a modest square neckline, a scatter of tiny stars, and short puffed sleeves in a paler coral.
+- right: a pale grey waterproof shell jacket, zipped to the neck, with a stand-up collar, a celadon zip and taped seams.
+
+## tops_8
+
+- left: a navy silk baeja, a sleeveless hanbok waistcoat with faint round patterns and a narrow edge of white fur, tied with one orange and one celadon ribbon, over a cream jeogori with full sleeves.
+- right: a worn dark-brown leather motorbike jacket with silver zips and one round enamel badge, open over a cream T-shirt.
+
+## pieces
+
+The first picture shows one person, repeated in a grid. It's only a guide to size and place. The second shows, in a flat cartoon, the design of the things to paint; take only the design from it, not its style.
+
+Paint one thing in each cell, as listed below, exactly where that person would wear it, at the right size, seen from straight in front, as if the person were invisible. Everything else, which means the face, the hair, the skin, the clothes and the background, is one completely even, pure, flat chroma green, #00FF00. No face, no head, no mannequin, no stand, and no shadow on the green. Each thing is a real object in a realistic watercolour, lit softly from the upper left, with crisp edges, and stays inside its own cell, with no lines or gaps between the cells. Landscape 3:2, 1536 by 1024.
+
+## pieces_1
+
+A grid of three columns and two rows. All six are hats, pulled well down over the crown, down to the middle of the forehead, and wide enough to go over thick hair.
+- top left: an orange baseball cap with a round blank white badge on the front.
+- top middle: a ribbed navy dock-worker's beanie with a turned-up edge.
+- top right: a big soft wine-red beret, tilted to one side.
+- bottom left: a soft plush hat like a frog's head, moss-green, much darker and yellower than the background, with two big round eyes on top and a stitched smile.
+- bottom middle: a white towel folded into a sheep's-head hat, as in a Korean bathhouse, with a tight roll at each side.
+- bottom right: a crown cut out of yellow paper covered in faint pencil lines, five points, a bit crumpled.
+
+## pieces_2
+
+A grid of four columns and two rows.
+- top row, first: a red satin ribbon tied in a bow, high on the head, on our right.
+- top row, second: a pink mugunghwa flower, the rose of Sharon, tucked in over the ear on our left.
+- top row, third: a white towelling headband with two thin red lines, across the top of the forehead.
+- top row, fourth: rounded orange-tortoiseshell glasses frames. The lenses are empty, and pure flat green.
+- bottom row, first: gold-rimmed sunglasses with dark smoky plum lenses that can't be seen through.
+- bottom row, second: a row of three tiny orange stones under the eye on our left and three tiny pale-turquoise ones under the eye on our right, and, on the edge of the ear on our right, two silver ear cuffs joined by a fine chain.
+- bottom row, third: a small beige sticking plaster across the bridge of the nose, and a pearl hanging from each ear on a short gold hook.
+- bottom row, fourth: a long silk tassel hanging from each ear, persimmon orange on our left and pale turquoise on our right.
+
+## pieces_3
+
+A grid of three columns and two rows, showing the person from the chin to the waist.
+- top left: a long, soft, blue-green wool scarf wound twice round the neck, with one end hanging down the front. The blue-green is greyish and dull, nothing like the background.
+- top middle: a steel chain close round the base of the neck with a small padlock at the front.
+- top right: a navy silk tie with thin gold stripes, loosely knotted, hung round a bare collar.
+- bottom left: a single string of pearls round the base of the neck.
+- bottom middle: big dark-blue headphones resting round the neck, one cup with an orange disc and the other with a pale-turquoise one.
+- bottom right: nothing at all, only the flat green.
+
+## things
+
+Paint a sheet of sixteen separate small objects for the shop in a game, in a grid of four columns and four rows, one in the middle of each cell, all about the same size, with plenty of room round each. Realistic watercolour studies of real, slightly worn, charming things, seen a little from above, lit softly from the upper left, with only a faint soft shadow under each. The background is one plain, even, pale cream, the same in every cell, with no lines or frames. Every label is blank. Nothing suggestive: closed boxes, bags and everyday things. Landscape 3:2, 1536 by 1024. Row by row, from left to right:
+
+## things_1
+
+- a small lilac paper shopping bag with ribbon handles; a small black paper shopping bag with a silver ring printed on it; a small wine-red paper shopping bag with a white heart; a folded set of red long johns.
+- a small fat yellow carton of banana milk with a green foil lid; a brown can of coffee with a blank cream label; a tall brown bottle of barley tea with a blank label; a triangle of kimbap with its strip of seaweed.
+- a black tub of powder with a yellow lid; a flat blue box with a white umbrella on it; a black box with a yellow lightning bolt on it; a lilac candle in a glass, lit.
+- one long purple feather; a pair of toy handcuffs covered in pink fluff; two big soft dice, one cream and one red, with blank faces; a jar of chocolate paint with a brush.
+
+## things_2
+
+- a thick old burgundy hardback book; a small plush frog, sitting, looking patient; a pink plastic toy ring with a big blue plastic stone; a plush cabbage with a small embroidered face.
+- a little gold trophy cup with a blank plate; a thick folded grey-blue blanket; an old brass bicycle horn with a black rubber bulb; a jigsaw box with a picture of nothing but blue sky.
+- two plain rings, one gold and one silver, side by side on a card; a small paper crown; a folded striped umbrella; a rolled tape measure.
+- a transit card in a clear case; a red envelope of money; a bunch of keys on a carabiner; a small white pill box.
+
