@@ -75,3 +75,169 @@ The place: an alley in Euljiro, Seoul, on a warm night in 2058. Old low metalwor
 Composition: eye-level camera, natural perspective, as if two adults could stand in the middle of the picture about three metres from us, seen from the waist up. Keep the middle and lower middle calm and uncluttered, a little softer than the sides. The horizon sits behind head height. Atmospheric, lived-in and beautiful, with true, specific details, painted right to all four edges.
 
 Landscape 3:2, 1536 by 1024.
+
+## looks_fix
+
+The attached picture is an approved watercolour sheet of six head-and-shoulders portraits of one fictional person, Garam, 26, in a grid of three columns and two rows. Two of the six, top middle and bottom middle, came out almost the same. Paint the sheet again with those two changed so that nobody could mix them up. The other four stay exactly as they are: the same faces, hair, expressions, sizes, positions, light and colours.
+
+- top middle, "even": quiet, natural and androgynous, somebody at rest in the middle. A smooth, gently tapering jaw that is neither square nor soft, medium straight brows, a medium mouth with natural colour, no make-up look, matt healthy skin, a slim neck. A small easy closed-mouth smile.
+- bottom middle, "both": the most striking face on the sheet, with a great deal of both at once. From high T: a clean, sharply cut jaw and strong chin, high sculpted cheekbones, bold full dark brows, a strong column of a neck, squarer shoulders. From high E: full, deeper rose-coloured lips, large luminous amber eyes with thick dark lashes, and glowing dewy skin with a warm flush high on the cheeks. Thicker, glossier hair, still layered to the collarbone, swept back off the forehead on one side so that the brow and cheekbone show. A slow, sure, closed-mouth smile and a level gaze. Magnetic, androgynous, plainly the same person.
+
+Both keep the amber-brown eye colour, the mole under the eye on the left of the picture, the single silver ring in the ear on the left of the picture, the dark-brown hair colour, the skin tone and the plain pale grey-green crew-neck T-shirt. The same grid, framing and head size, eyes at the same height, and the same plain pale warm-grey background, with no lines, gaps or labels. Garam doesn't look like any real or famous person. Tasteful, an adult in every one.
+
+Landscape 3:2, 1536 by 1024.
+
+## place
+
+The first attached picture is a finished watercolour background from a visual novel set in Seoul in 2058. The second is a flat drawing of another of its places. Paint that second place so that it plainly comes from the same painter as the first, on the same paper: the same realistic watercolour handling, detail, soft shadows and richness. From the first picture take only the way it's painted, not its contents or its colours. From the drawing take the layout and the things in it, but give them real architecture, materials, perspective and scale.
+
+Composition: eye-level camera, natural perspective, as if two adults could stand in the middle of the picture about three metres from us, seen from the waist up. Keep the middle and lower middle calm and uncluttered, a little softer than the sides. Atmospheric, lived-in and beautiful, with true, specific details, painted right to all four edges. Signs, posters, labels, screens and calendars are plain panels of soft colour, seen square on where possible, with no writing, letters or numbers. Landscape 3:2, 1536 by 1024.
+
+Nobody is in the picture, not even far away, unless the next lines say so.
+
+## again
+
+The attached picture is a finished watercolour background from a visual novel. Paint the same place again at another time. It's the same place from exactly the same camera: keep every object, its position, the layout, the perspective, the paper and the way it's painted. Change only the light, the sky, the colours and what the next lines say. No people. Signs, posters and screens stay plain, with no writing. Landscape 3:2, 1536 by 1024, painted right to all four edges.
+
+## map
+
+The first attached picture is a finished watercolour background from a visual novel set in Seoul in 2058. The second is a flat drawing of its city map. Paint the map as a beautiful hand-painted watercolour picture map, folded and unfolded many times, by the same painter on the same paper.
+
+Keep the geography of the drawing exactly: every bridge, the river's course and width, its islands, the ferry, the green hill with its tower, the green loop of the railway line, the clusters of little buildings, the groups of trees and the main roads all stay where they are, at the same size, because pins are placed on top of them later. Paint them with charm and care: tiny realistic roofs, brick, glass towers with garden terraces, loose dabs for trees, transparent blue-green washes for water, warm cream paper showing between them, soft fold creases. Light and airy, low contrast, so that labels can sit on top. Leave out the compass and every letter. No writing or numbers. Painted right to all four edges. Landscape 3:2, 1536 by 1024.
+
+## skyline
+
+Seoul seen from the south bank of the Han river, in late golden light. A wide calm river of pale green and gold in the lower half, with soft reflections. On the far bank, a long low bridge, then sage-green and dusty-rose towers of many heights, a few topped with ring-shaped garden terraces, and Namsan hill behind with its slender tower. A big pale sun low on the right in an apricot sky, thin drifting lines of tiny delivery drones, and blue-rose mountains far off. A dark grassy bank along the very bottom. Open, hopeful, spacious.
+
+## clinic
+
+A research clinic on the thirty-first floor in Yeouido, at noon in the monsoon. Floor-to-ceiling windows with slim white frames, streaked with rain, look out on a wide brown swollen river, bridges, grey-green towers with garden terraces, Namsan and its tower in cloud, and a few delivery drones with their lights on. Inside: a sage-green reclining clinic chair at the left, a pale curtain half drawn on a rail at the left edge, a slim white standing monitor at the right whose dark screen shows only two flat, level lines, one orange and one sea-green, a leafy plant in a white pot, and a pale polished floor. Cool, clean, hushed.
+
+## flat
+
+The kitchen of a small old flat on the third floor in Haebangchon, a steep hillside neighbourhood in Seoul, at a quarter to three in the morning. A wide four-paned window over the counter shows the dark hillside packed with small tiled and flat roofs, a few lit windows, Namsan tower and a small moon. An orange enamel pendant lamp at the left makes a warm pool of light. Along a worn wooden counter: three jars of pickles and pastes, a black wok, a white rice cooker with one tiny glowing light, a trailing plant. On the wall at the right, a poster of one plain green ring. Colours: dusky plum and indigo with warm amber.
+
+## mirror
+
+The small bathroom of an old flat in Seoul, in the morning, seen straight on. A large rounded mirror with a softly lit cream rim fills the middle of a wall of handmade sage and celadon tiles. In the mirror there's only the blurred reflection of an empty bathroom and a half-open door. Below it, a white ceramic shelf and basin edge with an orange cup holding two toothbrushes at the left, and a small jar and a lilac bottle at the right. Steam at the corners of the glass, clean pale daylight.
+
+## studio
+
+A small recording booth in a basement in Euljiro, seen from inside. Walls of worn wine-brown acoustic foam wedges. A good old studio microphone with a round pop filter on a curved black arm, a little right of the middle. At the left, a wide window into the dim control room next door, with an empty chair, a pair of orange headphones hung on it, and a mixing desk with small coloured lights. Above, one plain glowing red light box. At the right, a pinned cream poster with a single green ring of dots. A dark desk edge with a script and a pencil along the bottom. Intimate, warm, muffled.
+
+## stall
+
+A tailor's stall in the basement of an all-night clothes market in Dongdaemun. Tall shelves at the left packed with folded cloth in every colour. At the right, a rail of half-finished coats and jackets in charcoal, cream, sage, rust, mustard, violet and blush. In the middle at the back, a plain lit signboard and a green enamel pendant lamp over a wooden counter with a beautiful old black sewing machine, a row of thread reels, pins, chalk, shears and a spill of celadon cloth. A curtained changing corner in shadow. Colours: honey-brown and amber, warm lamplight, motes of lint.
+
+## wall
+
+A climbing hall in an old metalworks in Mullae, by day. Tall angular climbing walls of pale-grey painted plywood, fourteen metres high, dotted with holds of every colour and shape. Saw-tooth skylights and old steel trusses above, with bars of soft daylight coming down. Two hanging ropes, one rust-orange and one teal. A thick teal crash mat covers the floor, and a wooden box of chalk stands at the right. Chalk dust in the light. Airy and big.
+
+## table
+
+The room above a side-dish shop in Mangwon market, at the Chuseok holiday, in the afternoon. Three old Korean lattice windows of paper glow with sun along the left of the back wall. A white enamel lamp hangs low over a broad, low, dark wooden table that runs along the bottom of the picture, set with many small dishes: seasoned spinach, kimchi, braised beef, golden pancakes, bellflower root, and a plate of little half-moon rice cakes in white, pink and green. On the wall, a small framed snapshot too small to make out and a plain paper calendar. Floor cushions. Colours: honey, terracotta and warm cream.
+
+## roof
+
+A flat rooftop above a market in Mangwon, Seoul, on the night of the harvest moon. An enormous, luminous full moon at the upper right. A green-painted roof floor, a row of big brown glazed pickle jars at the left, a washing line with four cloths at the right, a black iron railing, a string of small bulbs. Beyond it, low roofs, then deep-blue towers with scattered yellow windows and ring-shaped garden terraces, and Namsan tower. Colours: deep indigo and violet with moonlight on every edge.
+
+## train
+
+Inside a carriage of Line 2 of the Seoul metro, late at night, crossing the river, seen straight across from one side to the other. Two wide windows with a pair of closed doors between them show the dark river, a bridge's girders, the city's lights and their long reflections, and a small moon. Below the windows, two long benches in deep green velvet. Pale-green metal walls, a row of orange ring-shaped hand straps along a rail, a dark plain panel above the doors, a clean grey floor. Empty and gently lit.
+
+## platform
+
+The platform of an underground station on Line 2 in Seoul, seen straight on. A row of tall glass platform screen doors with sage steel frames and small green lights. Above them, a long white sign band with a green stripe and one big plain white oval plate with a green rim in the middle. Old small cream and pale-green tiles on the wall, strip lights in the ceiling, and a line of yellow tactile paving along the floor. Faint reflections in the dark glass. Quiet and orderly, early evening.
+
+## board
+
+A boardroom on the sixtieth floor in Yeouido, in the pale morning. One enormous window, almost without frames, looks out over haze: a cream and rose sky, a white sun at the left, the tops of towers with garden terraces, the wide river going out to the sea at Incheon, and distant hills. One long, dark, polished stone table along the bottom, with a white paper cup, a sheet of paper and a pen. At the right, a floating pane of clear glass shows only two plain sliders, one orange and one sea-green. Expensive, empty, still.
+
+## bank
+
+The bank of the Han river in Seoul at the end of a warm evening. A wide river of rose and copper with long reflections. On the far bank, violet towers with yellow windows and ring-shaped garden terraces, a long bridge with a lit train crossing it, and the sun's last glow. In front, dark grass, tall silver-feathered reeds at the left and right, and an empty wooden bench at the right. Colours: plum, coral and rose-gold.
+
+## pier
+
+A small ferry moored at a wooden river pier at Yeouinaru, Seoul, on a misty morning. The ferry is old, loved and freshly painted: navy hull, one orange line, a cream cabin with seven windows, a glazed wheelhouse, a white and orange funnel and a small green pennant. A grey heron stands on the wheelhouse roof like a tax inspector. In front, worn planks, mooring posts with a slack white rope, a kettle on a crate at the side. Behind, a silver-green river, a bridge and pale towers and hills dissolving in mist.
+
+## stairs
+
+The long outdoor flight of steps that climbs the hill of Haebangchon, Seoul, late at night. The concrete stairs, with a handrail, rise from the bottom middle into the distance between small brick and plaster houses with a few lit windows, potted plants on the ledges, tangled cables overhead. One old street lamp at the right pours down a warm light. A tall plain orange-red signboard glows on a house at the left and a small plain green one at the right. At the very top, Namsan tower against a deep-blue sky with tiny drone lights. Quiet, steep, tender.
+
+## mall
+
+The atrium of a huge all-night fashion mall in Dongdaemun, Seoul. In the middle, a tall bright well of light with criss-crossing escalators climbing out of sight, and round paper lanterns in yellow, pink and blue hung at the top. On both sides, floor above floor of tiny shops with plain coloured fascias, crammed with socks, hats, shoes, umbrellas, wigs and glasses. On the ground floor, a red claw machine full of soft toys at the left, and a white photo booth with a violet curtain at the right. A pale polished floor. Colours: lilac, plum and cool white, with jewel-coloured shops.
+
+## seongsu
+
+A street of red-brick former shoe factories in Seongsu, Seoul, on a clear spring-like day. At the left, a saw-roofed brick workshop with black steel windows is now a coffee roastery, open to the street, with a wooden counter and a copper roaster. At the right, a brick building with a deep-crimson scalloped awning: a florist's buckets of peonies, tulips and wild flowers stand in front, and behind them two shop windows show one red silk dress and one dark-red coat on dressmaker's forms. A young tree in the middle distance, pale towers behind, a wide, clean paved street. Colours: brick, cream, leaf green and pale turquoise sky.
+
+## hongdae
+
+The walking street in Hongdae, Seoul, at night. Narrow buildings on both sides, stacked with glowing plain signs in pink, violet, blue and amber, strings of bulbs across the street, tall towers far behind. At the right, a wall of small square lit doors, like lockers, each glowing a different pale colour. In front, a busker's pitch waiting for its busker: a microphone on a stand, a small amplifier and an upturned wooden crate on wet paving. In the middle distance there's a soft, blurred crowd seen as faceless shapes in the glow, far enough away that nobody can be made out. Colours: violet, magenta and midnight blue with warm lights.
+
+## park
+
+The riverside park on the Han in Seoul on a bright, breezy morning. A broad lawn with a pale path across the bottom, two kites high in the sky, one red and yellow and one blue, a big plane tree at the left with a red picnic rug and a basket under it, and at the right a small white convenience store with a plain green fascia and bright bottles in the window. A line of white swan-shaped pedal boats moored on a sparkling pale-blue river, a long bridge, soft green hills and pale towers with garden terraces beyond. Fresh, green, wide open.
+
+## gym
+
+A small, old, well-loved neighbourhood gym in Huam-dong, Seoul. Slate-blue walls, worn wooden floorboards, a wide mirror that shows only the empty room, a window with Namsan and its tower. At the left, a rack of dumbbells and coloured weight plates. At the right, a cracked red leather punch bag on a chain, a rowing machine, and a cream poster with three simple curved shapes and no writing. In the middle, a teal exercise mat and a lilac ball. Strip lights, chalk marks, a towel over a bench. Honest and unglamorous, with soft window light.
+
+## bath
+
+The big warm common room of a Korean bathhouse. Honey-coloured timber walls with a row of low arched doorways to the hot rooms: one lined with pink salt blocks, one with black charcoal, one with golden clay, and one that's icy blue with frost. Between them, a glass-fronted fridge with trays of brown eggs and bottles of amber rice punch. A wide, heated, polished wooden floor with straw mats, small wooden block pillows, neatly rolled white towels and a few folded orange T-shirts. Wisps of steam, low golden light. Sleepy and kind.
+
+## nineteen
+
+A small, old-fashioned shop for grown-ups up one flight of stairs in Itaewon, painted like a fine old haberdashery or a tiny theatre. Heavy crimson velvet curtains drawn back at both sides, plum-striped wallpaper, dark wooden shelves with neat rows of plain, closed gift boxes, tissue-wrapped parcels, paper bags and ribboned bottles in dusty pink, cream, plum and tan. In the middle, a polished wooden counter with a brass till, a ball of pink wool with knitting needles in it and a half-knitted sleeve. A plain glowing pink sign above, one round lamp, a big fern. Discreet, cosy, a bit funny: nothing on show but boxes.
+
+## club
+
+A two-floor basement nightclub in Seoul, in full swing, seen from the back of the floor. A raised DJ booth in the middle with two turntables and a panel of glowing coloured bars, towers of loudspeakers at each side, a big mirror ball throwing flecks of light, and beams of violet, rose, blue and gold through haze. A checked floor. Along the lower part, well below the middle of the picture, a dancing crowd seen only from behind as soft dark shapes with a few raised arms. No faces. Colours: midnight blue, ultraviolet, rose and gold.
+
+## market
+
+A covered food market in Mangwon, Seoul, in the morning. A long arcade with a pitched glass and steel roof that runs away into golden light, hung with small paper lanterns in red, yellow, green and blue. At the left, a side-dish stall under a red and cream striped awning, with dozens of bowls heaped with kimchi, spinach, seaweed, lotus root and radish. At the right, a stall under a green and cream striped awning with golden pancakes and skewers frying on a wide griddle, and steam. A wet, clean, pale floor. Colours: cream, honey and tomato red, appetising and busy with things, but with nobody there yet.
+
+## room
+
+A quiet bedroom somewhere in Seoul, very late at night, seen as if from its doorway. A tall window with long violet curtains, half open on a view of dark rooftops, city lights, Namsan tower and a full moon. Moonlight lies across a wooden floor. At the left, a coat stand with a camel coat and a blue scarf. At the right, a little table with one lit candle, a cup and a folded pair of glasses. On the floor, two pairs of slippers side by side. No bed in view. Colours: deep indigo, violet and one small gold flame. Peaceful and private.
+
+## wedding
+
+The courtyard of an old hanok in Seoul in the late afternoon, dressed for a wedding. A long, low house with a curved grey-tiled roof, red-brown wooden pillars and glowing paper lattice doors along the back. Silk and paper lanterns in pink, yellow and pale blue strung across the courtyard. A rose-pink carpet runs from the bottom middle to the steps. At the right, a small red-draped table with stacked oranges, chestnuts, red dates and a pair of carved wooden ducks. Big blue-grey urns of peonies and chrysanthemums at both sides, fallen petals on pale sand. Colours: cream, coral, rose and gold. Joyful, waiting for everybody.
+
+## clinic_snow
+
+A still, white morning in November, during the first snow. The rain has gone. Outside, large soft flakes, a pale silver sky, snow on the bridges and on the garden terraces, and the river the colour of steel. The room is brighter and cooler: pearl, pale blue and soft sage. The two lines on the monitor's dark screen, orange and sea-green, now rise and dip across it like two long hills, crossing once.
+
+## flat_day
+
+Ten past seven on a bright morning. The lamp is off. The window shows a pale turquoise and cream sky, the hillside of terracotta, teal and cream roofs in the sun, and Namsan green with its tower. A slanting patch of sun falls from the window over the counter. The walls are warm cream, the wood honey-brown and the poster paper white. The moon has gone.
+
+## mirror_night
+
+Late at night. No daylight. The rim of the mirror gives the only light, warm and golden. The tiles are deep teal with small glints, the reflection in the glass is a dim dark-green blur with a half-open door, and the shelf is in soft shadow.
+
+## stall_closed
+
+After closing. The green lamp and the signboard are off, and the shutter has come half down across the top. Only one small, dim, warm light is left somewhere behind the counter. The cloth and the coats are deep brown, wine and slate shapes in the dark, with thin gold edges.
+
+## wall_night
+
+At night, after closing. The skylights are dark blue. One warm lamp hangs high at the left and lights part of the wall, and the rest falls away into slate-blue and charcoal shadow, with the coloured holds still glimmering.
+
+## train_dusk
+
+At dusk instead of night. The windows are full of a magenta, coral and violet sky over a rose-gold river, with plum-coloured towers and their first yellow lights. No moon. The carriage takes on a warm rosy light: the green seats glow and the floor turns mauve.
+
+## stairs_snow
+
+A quarter past eight on a November morning, after the first snow of the year. Soft, pale, pearl-blue daylight under a low white sky. Thick, clean, untouched snow lies on every step, roof, ledge, cable and flower pot. The lamp is still on, small and warm, a few windows glow, and the two plain signs are lit. Hushed. No falling flakes: the game adds them.
+
+## park_night
+
+Night. A deep-blue sky with a few stars and a full moon at the upper right, its light on the river, and the towers across the water dark with yellow windows. The kites have gone. One park lamp stands in the middle distance with a soft halo, and the convenience store is lit up and throws a warm light on the grass. The lawn and the tree are dark blue-green.
+
