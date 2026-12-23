@@ -48,6 +48,7 @@ export function townSettings(editor, { edit }) {
     const set = change(one, `place/${one.id}`);
     return h("div.card",
       h("div.pair", field("Name", text(one.name, set("name"))), field("Where", text(one.area, set("area")))),
+      field("What it's for, in a few words", text(one.for, set("for"))),
       field("About it", area(one.about, set("about"))),
       field("Open", parts(one.open, set("open"))),
       field("When nothing happens, one line each time", lines(one.quiet, set("quiet"))),

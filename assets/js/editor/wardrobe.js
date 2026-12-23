@@ -1,7 +1,8 @@
 // The shops, the clothes and the jobs, in the editor's settings.
 
 import { SLOTS } from "../wardrobe.js";
-import { isPainted } from "../art/clothes.js";
+import { HUES, isPainted } from "../art/clothes.js";
+import { LAYERS } from "../art/layers.js";
 import { tile } from "../art/portraits.js";
 import { SCENERY } from "../art/scenery.js";
 import { h } from "../dom.js";
@@ -50,6 +51,13 @@ export function wardrobeSettings(editor, { edit, reshape }) {
       h("div",
         h("div.pair", field("Name", text(item.name, set("name"))), item.shop ? field("Price", number(item.price, set("price"), { min: 0, step: 1000 })) : field("Price", h("p.field__note", "Not for sale. The story gives it."))),
         field("About it", area(item.about, set("about"))),
+        LAYERS.hues[item.id] ? field("Other colours it comes in", h("div.row", LAYERS.hues[item.id].map((hue) => h("label.check", h("input", {
+          type: "checkbox", checked: item.hues?.includes(hue),
+          onchange: (event) => edit(`${item.id}/hues`, () => {
+            const next = LAYERS.hues[item.id].filter((one) => (one === hue ? event.target.checked : item.hues?.includes(one)));
+            put(item, "hues", next.length ? next : undefined);
+          }),
+        }), h("span", HUES[hue].name))))) : null,
         h("p.field__label", "What it does while it's on"),
         h("div.effects", [["t", "Testosterone"], ["e", "Estrogen"]].map(([id, name]) => h("label", { class: `is-level is-${id}` }, h("span", name), number(item.lift?.[id], (amount) => edit(`${item.id}/lift${id}`, () => {
           const lift = { ...item.lift };
