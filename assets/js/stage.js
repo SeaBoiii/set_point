@@ -1,7 +1,7 @@
 // Shows the picture: the place, the cast, and the weather.
 // Used by the player and by the editor's preview.
 
-import { portrait, hasPortrait, FIGURE } from "./art/portraits.js";
+import { portrait, portraitFiles, hasPortrait, FIGURE } from "./art/portraits.js";
 import { scenery, hasScenery, framing, place, sketch } from "./art/scenery.js";
 import { YOU } from "./engine.js";
 import { h } from "./dom.js";
@@ -28,11 +28,17 @@ const BEHIND = 0.26; // how much higher the back row stands
 const SHOULDERS = 0.5; // how wide somebody is
 // All three are shares of the portrait's height.
 
-/** Resolves when a picture can be shown, or after a second on a slow connection. */
-function ready(file) {
-  const image = new Image();
-  image.src = file;
-  return Promise.race([image.decode().catch(() => {}), new Promise((done) => setTimeout(done, 1000))]);
+// Pictures of people, kept so that a new expression doesn't have to load them again.
+const loaded = new Map();
+
+/** Resolves when some pictures can be shown, or after a second on a slow connection. */
+function ready(...files) {
+  const images = files.map((file) => {
+    const image = loaded.get(file) || Object.assign(new Image(), { src: file });
+    if (file.includes("/people/")) loaded.set(file, image);
+    return image.decode().catch(() => {});
+  });
+  return Promise.race([Promise.all(images), new Promise((done) => setTimeout(done, 1000))]);
 }
 
 export class Stage {
@@ -129,7 +135,13 @@ export class Stage {
         this.actors.set(key, actor);
         this.cast.append(actor.node);
         if (!instant && this.lively) {
-          actor.node.animate([{ opacity: 0, translate: "0 6%" }, { opacity: 1, translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" });
+          const { node } = actor;
+          const enter = node.animate([{ opacity: 0, translate: "0 6%" }, { opacity: 1, translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
+          const files = portraitFiles(id);
+          if (files.length) {
+            enter.pause();
+            ready(...files).then(() => enter.play());
+          }
         }
       }
       const look = JSON.stringify([expression, outfit, id === YOU ? body : 0]);

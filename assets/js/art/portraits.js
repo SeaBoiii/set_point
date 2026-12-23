@@ -1,4 +1,5 @@
-// The people, drawn in code on the rig in rig.js.
+// The people. The ones in PAINTED are paintings, with a painted face laid over
+// for each expression. The rest are drawn in code, on the rig in rig.js.
 //
 //   portrait("taeo", { expression: "guarded" })          -> SVG, 800 x 1000
 //   portrait("you", { expression: "soft", body })        -> Garam, as they are now
@@ -107,6 +108,50 @@ export const inkOf = (id) => (id === YOU ? GARAM : CAST[id])?.ink;
 /** What the script can dress somebody in, whatever the reader has put on. */
 export const outfitsOf = (id) => (id === YOU ? TOPS : []);
 
+/* ---------------------------------------------------------------- paintings */
+
+// Made by tools/art/people.py, which prints `eyes` (left, right, how far down)
+// and `face` (left, top, width, height), in the 1024 x 1280 painting. `at` is how
+// far down the frame the eyes go, so that it says how tall somebody is.
+const PAINTED = {
+  taeo: { eyes: [467, 562, 292], at: 296, more: ["away", "tired"] },
+  nari: { eyes: [462, 564, 287], at: 304, more: ["away"] },
+  haneul: { eyes: [459, 562, 294], at: 302, more: ["away", "hurt"] },
+  bada: { eyes: [460, 562, 280], at: 302 },
+  ok: { eyes: [472, 564, 331], at: 322 },
+  dori: { eyes: [462, 562, 257], at: 284 },
+  minseo: { eyes: [450, 550, 335], at: 312 },
+};
+const SHEET = { width: 1024, height: 1280, zoom: 0.84 };
+
+// Four to a row in the painting of somebody's faces, then the ones in `more`.
+const FACES = ["warm", "laugh", "amused", "guarded", "surprised", "serious", "soft", "blink"];
+// What to show instead of a face that somebody doesn't have.
+const NEAREST = { away: "guarded", tired: "serious", hurt: "serious" };
+const NO_BLINK = ["laugh", "surprised"];
+
+const file = (id, part = "") => `assets/art/people/${id}${part}.webp`;
+
+/** The files that have to be in before somebody can be shown. */
+export const portraitFiles = (id) => (PAINTED[id] ? [file(id), ...(PAINTED[id].face ? [file(id, "-faces")] : [])] : []);
+
+function face(id, name) {
+  const { face: spot, more = [] } = PAINTED[id];
+  const all = [...FACES, ...more];
+  const at = all.indexOf(all.includes(name) ? name : NEAREST[name]);
+  if (!spot || at < 0) return "";
+  const [x, y, w, h] = spot;
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${(at % 4) * w} ${Math.floor(at / 4) * h} ${w} ${h}"><image href="${file(id, "-faces")}" width="${4 * w}" height="${Math.ceil(all.length / 4) * h}" decoding="sync"/></svg>`;
+}
+
+function paint(id, { expression = "neutral" }, box) {
+  const { eyes: [left, right, level], at } = PAINTED[id];
+  const { width, height, zoom } = SHEET;
+  return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${n(400 - ((left + right) / 2) * zoom)} ${n(at - level * zoom)}) scale(${zoom})">
+    <image href="${file(id)}" width="${width}" height="${height}" decoding="sync"/>${face(id, expression)}${NO_BLINK.includes(expression) ? "" : `<g class="blink">${face(id, "blink")}</g>`}
+  </g></svg>`;
+}
+
 /* ------------------------------------------------------------------- render */
 
 const PLAIN = { frame: "a", t: 20, e: 20, hair: "mid", worn: {} };
@@ -145,10 +190,12 @@ function draw(id, { expression = "neutral", outfit = "", body = PLAIN }, box) {
   </g></svg>`;
 }
 
-export const portrait = (id, options = {}) => (hasPortrait(id) ? draw(id, options, `0 0 ${FIGURE.width} ${FIGURE.height}`) : "");
+const show = (id, options, box) => (!hasPortrait(id) ? "" : (PAINTED[id] ? paint : draw)(id, options, box));
+
+export const portrait = (id, options = {}) => show(id, options, `0 0 ${FIGURE.width} ${FIGURE.height}`);
 
 /** Head and shoulders, for menus. */
-export const avatar = (id, options = {}) => (hasPortrait(id) ? draw(id, options, "210 116 380 380") : "");
+export const avatar = (id, options = {}) => show(id, options, "210 116 380 380");
 
 // Where to look, to see one thing that Garam's wearing.
 const CLOSE = { top: "120 440 560 560", head: "240 70 320 320", face: "270 210 260 260", ear: "230 260 340 340", neck: "210 400 380 380" };

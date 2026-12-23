@@ -45,6 +45,7 @@ Second person, present tense, dry and warm. Short lines: each is one tap. Britis
 - `tools/art/sheets/` has the approved cast, in two halves, and Garam's looks. Attach them, so that everything comes from one hand. The drawings that came before are in git at `f3ef84f`.
 - The owner has pictures made with Codex CLI, on their ChatGPT plan. Ask before starting. `npm i @openai/codex` in a temporary folder, then `codex login --device-auth`: the owner enters the code, which lasts 15 minutes. Never commit `~/.codex/auth.json`, and run `codex logout` at the end.
 - `tools/art/make.sh <prompt> <out.png> <pictures to attach>` paints one, with the prompts in `tools/art/prompts.md`. It takes about a minute, and four can run at once. Commit as you go.
+- `assets/art/people/<id>.webp` is somebody cut out, and `<id>-faces.webp` holds their expressions, to lay over it. `tools/art/people.py` makes both from the paintings in `tools/art/sheets/people/`, and prints the numbers for `PAINTED` in `portraits.js`. Whoever isn't in `PAINTED` is still drawn. All the portraits have heads of the same size: keep that framing.
 - Everyone's fictional. Never ask an image model for a real person's likeness, or for anything sexual.
 
 ## The look

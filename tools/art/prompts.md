@@ -241,3 +241,100 @@ A quarter past eight on a November morning, after the first snow of the year. So
 
 Night. A deep-blue sky with a few stars and a full moon at the upper right, its light on the river, and the towers across the water dark with yellow windows. The kites have gone. One park lamp stands in the middle distance with a soft halo, and the convenience store is lit up and throws a warm light on the grass. The lawn and the tree are dark blue-green.
 
+## person
+
+The first picture is the approved cast of a visual novel, seven fictional people painted in watercolour by one artist. The second is a close crop of one of them.
+
+Paint that one person alone, exactly as in the cast picture, as if the others had stepped out of it: the same face, features, age, skin tone, hair, clothes and character. Keep the same realistic watercolour handling, the same soft warm light from the upper left, the same cool violet shadows and the same muted, luminous palette. Now that there's more room, paint the face, the hair and the cloth in finer detail. Nobody looks like any real or famous person. An adult, tasteful, fully dressed.
+
+Pose: facing us, head upright and level, looking straight at us, shoulders relaxed, arms close to the body. Expression: at ease, mouth closed, the faintest friendliness.
+
+Framing: portrait 2:3, 1024 by 1536, one person, centred. The top of the head is about a tenth of the way down the picture, the head from crown to chin is about a quarter of the picture's height, and the bottom edge crops the body at the hips. The whole width of the shoulders and arms fits inside the picture with a margin on both sides.
+
+The background is one completely even, pure, flat colour, named at the end, straight from edge to edge, with no paper texture, wash, gradient, shadow, glow or splashes in it. The figure has a clean, crisp silhouette against it, with separate, clearly painted strands of hair, and none of that colour on the person.
+
+## taeo
+
+Taeo, the second from the left: a man of 28 who runs a climbing hall. Background: pure flat chroma green, #00FF00.
+
+## nari
+
+Nari, the third from the left: a tailor, a woman of 30 with the sharp black bob. Background: pure flat chroma green, #00FF00.
+
+## haneul
+
+Haneul, the fourth from the left: a young man of 22 with bleached blond hair. Background: pure flat chroma green, #00FF00.
+
+## mum
+
+Mum, the fifth from the left: a market trader in her late fifties. Background: pure flat chroma green, #00FF00.
+
+## baek
+
+Dr Baek, the sixth from the left: a doctor in her fifties. Background: pure flat magenta, #FF00FF.
+
+## nine
+
+Nine, on the far right: a woman of sixty-three who used to be a ferry captain. Background: pure flat chroma green, #00FF00.
+
+## cha
+
+Director Cha, on the far left: a man in his fifties. Background: pure flat chroma green, #00FF00.
+
+## bada
+
+Bada, the second from the left: a musician of 28 with lilac hair, androgynous. Background: pure flat chroma green, #00FF00.
+
+## ok
+
+Mrs Ok, the third from the left: a deadpan shopkeeper in her seventies. Background: pure flat chroma green, #00FF00.
+
+## dori
+
+Dori, the fourth from the left: 29, very tall, broad and strong, with soft, androgynous looks and a gentle face, in the green jumper with the yellow duck. Background: pure flat magenta, #FF00FF.
+
+## gu
+
+Mrs Gu, the fifth from the left: a tiny woman of eighty-one in the towel hat. Background: pure flat chroma green, #00FF00.
+
+## yul
+
+Yul, the sixth from the left: a conductor, a man of 34 in the camel coat. Background: pure flat chroma green, #00FF00.
+
+## minseo
+
+Minseo, on the far right: 26, a lawyer who boxes, with the high ponytail. Background: pure flat chroma green, #00FF00.
+
+## faces
+
+The attached picture is an expression sheet for a visual novel, still to be filled in: eight identical copies of the head of one fictional adult, painted in watercolour, in a grid of four columns and two rows.
+
+Change only the facial expression in each copy, using the brows, eyelids, eyes, cheeks and mouth, as listed below. Make each one clear at a glance and different from the others, but natural, truthful and flattering, never a caricature. Nobody is angry, cross or sulking.
+
+Everything else stays exactly as it is in the attached picture, in every copy: the same person and features, the same size, position and tilt of the head, the same outline of the face, the same hair, glasses, earrings, clothes and background colour, the same watercolour handling, colours, skin tone and light. The eight copies stay lined up on the same grid, with no lines or gaps between them. Landscape 3:2, 1536 by 1024.
+
+- top row, first: a warm closed-mouth smile that reaches the eyes: lower lids lifted, cheeks raised a little, a soft flush.
+- top row, second: laughing out loud: eyes squeezed into happy curves, an open smiling mouth with the upper teeth showing.
+- top row, third: amused: a lopsided closed-mouth smile, one eyebrow clearly raised, bright eyes.
+- top row, fourth: polite but closed off: smooth forehead, level brows, eyes glancing away to one side, lips lightly pressed together.
+- bottom row, first: surprised: brows raised high, eyes wide open, lips parted in a small round shape.
+- bottom row, second: sincere and serious, telling the truth: soft level brows, eyes open and steady on us, the mouth closed and calm, no smile at all.
+- bottom row, third: tender and fond: soft, slightly lowered eyelids, gentle eyes looking at us, relaxed brows, a small warm closed-mouth smile, a clear flush across the cheeks.
+- bottom row, fourth: exactly the resting face in the attached picture, but with both eyes gently and completely closed, lashes down, brows relaxed, the mouth unchanged.
+
+## faces_more
+
+The attached picture is an expression sheet for a visual novel, still to be filled in: the heads of five fictional adults, painted in watercolour, in a grid of four columns and two rows. Some of them appear twice.
+
+Change only the facial expression in each cell, using the brows, eyelids, eyes, cheeks and mouth, as listed below. Make each one clear at a glance, but natural, truthful and flattering, never a caricature. Nobody is angry, cross or sulking.
+
+Everything else stays exactly as it is in the attached picture, in every cell: the same people and features, the same size, position and tilt of each head, the same outline of the face, the same hair, glasses, earrings, clothes and background colours, the same watercolour handling, colours, skin tones and light. The eight cells stay lined up on the same grid, with no lines or gaps between them. Landscape 3:2, 1536 by 1024.
+
+- top row, first: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
+- top row, second: tired: heavy, half-lowered eyelids, faint shadows under the eyes, a relaxed flat mouth.
+- top row, third: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
+- top row, fourth: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
+- bottom row, first: hurt, and trying not to cry: the inner ends of the brows pulled up, glassy lowered eyes, the corners of the closed mouth turned down.
+- bottom row, second: far away, remembering something: smooth forehead, eyes clearly looking away to our left and slightly down, the mouth closed and soft.
+- bottom row, third: hurt, and trying not to cry: the inner ends of the brows pulled up, glassy lowered eyes, the corners of the closed mouth turned down.
+- bottom row, fourth: tired: heavy, half-lowered eyelids, faint shadows under the eyes, a relaxed flat mouth.
