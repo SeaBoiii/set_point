@@ -367,7 +367,7 @@ Everything else stays exactly as it is: the six different faces with their own j
 
 ## garam_more
 
-The attached picture is an expression sheet for a visual novel, still to be filled in: the head of one fictional adult, Garam, in five versions, painted in watercolour, in a grid of four columns and two rows. Some versions appear twice.
+The attached picture is an expression sheet for a visual novel, still to be filled in: the head of one fictional adult, Garam, in four versions, painted in watercolour, in a grid of four columns and two rows. Each version appears twice.
 
 Change only the facial expression in each cell, using the brows, eyelids, eyes, cheeks and mouth, as listed below. Make each one clear at a glance, but natural, truthful and flattering, never a caricature. Nobody is angry, cross or sulking. Everything else stays exactly as it is in the attached picture, in every cell: the features, the size, position and tilt of each head, the outline of the face, the hair, the ring, the clothes, the background, the watercolour handling, the colours, skin and light. The eight cells stay lined up on the same grid, with no lines or gaps between them. Landscape 3:2, 1536 by 1024.
 

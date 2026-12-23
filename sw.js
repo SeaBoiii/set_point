@@ -8,7 +8,7 @@ const PLACES = [
   "bank", "pier", "stairs", "stairs_snow", "map", "mall", "euljiro", "seongsu", "hongdae",
   "park", "park_night", "gym", "bath", "nineteen", "club", "market", "room", "wedding",
 ];
-const PEOPLE = ["taeo", "nari", "haneul", "bada", "ok", "dori", "minseo"];
+const PEOPLE = ["taeo", "nari", "haneul", "mum", "baek", "nine", "cha", "bada", "ok", "dori", "gu", "yul", "minseo"];
 const FILES = [
   "./",
   "index.html",
@@ -49,7 +49,7 @@ const FILES = [
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
-  ...PEOPLE.flatMap((id) => [`assets/art/people/${id}.webp`]),
+  ...PEOPLE.flatMap((id) => [`assets/art/people/${id}.webp`, `assets/art/people/${id}-faces.webp`]),
   ...PLACES.flatMap((id) => [`assets/art/places/small/${id}.webp`, `assets/art/places/${id}.webp`]),
 ];
 

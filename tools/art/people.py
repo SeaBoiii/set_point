@@ -31,6 +31,8 @@ MAGENTA = {"dori", "baek"}
 EYES = {
     "taeo": (467, 562, 292), "nari": (462, 564, 287), "haneul": (459, 562, 294), "bada": (460, 562, 280),
     "ok": (472, 564, 331), "dori": (462, 562, 257), "minseo": (450, 550, 335),
+    "mum": (470, 563, 288), "baek": (460, 566, 304), "nine": (457, 558, 236), "cha": (466, 567, 265),
+    "gu": (453, 562, 324), "yul": (466, 563, 291),
 }
 HEAD = {who: ((left + right - WIDE) // 2, max(0, level - 270)) for who, (left, right, level) in EYES.items()}
 
@@ -107,7 +109,7 @@ def lay(who, folder):
     solid = cv2.erode((keyed(head, magenta) <= 30).astype(np.uint8), np.ones((9, 9))) > 0
     grid = cv2.resize(cv2.imread(f"{folder}/{who}-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
     found = [(name, cell(grid, at)) for at, name in enumerate(NAMES)]
-    if any(one == who for one, _ in MORE):
+    if any(one == who for one, _ in MORE) and Path(f"{folder}/more-faces.png").exists():
         grid = cv2.resize(cv2.imread(f"{folder}/more-faces.png"), (4 * WIDE, 2 * TALL), interpolation=cv2.INTER_AREA)
         found += [(name, cell(grid, at)) for at, (one, name) in enumerate(MORE) if one == who]
     faces, notes = [], []
@@ -131,6 +133,7 @@ def lay(who, folder):
     shape = cv2.dilate(shape, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
     shape = np.minimum(shape, cv2.dilate(oval, np.ones((9, 9))))
     soft = blur((np.clip((blur(shape.astype(np.float32), 6) / 255 - .1) / .8, 0, 1) * solid).astype(np.float32), 1)
+    soft *= np.clip(np.minimum(np.arange(TALL), np.arange(TALL)[::-1]) / 16, 0, 1)[:, None]
 
     # A blink may land on any expression, so it only covers the eyes.
     lids = np.zeros((TALL, WIDE), np.uint8)
@@ -139,7 +142,7 @@ def lay(who, folder):
     lids = blur(lids.astype(np.float32), 3) / 255
 
     rows, columns = np.where(soft > .01)
-    l, r, t, b = columns.min() - 2, columns.max() + 3, rows.min() - 2, rows.max() + 3
+    l, r, t, b = max(0, columns.min() - 2), min(WIDE, columns.max() + 3), max(0, rows.min() - 2), min(TALL, rows.max() + 3)
     wide, high = r - l, b - t
     strip = np.zeros(((len(faces) + 3) // 4 * high, 4 * wide, 4), np.float32)
     for at, ((name, _), face) in enumerate(zip(found, faces)):

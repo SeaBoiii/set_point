@@ -114,13 +114,19 @@ export const outfitsOf = (id) => (id === YOU ? TOPS : []);
 // and `face` (left, top, width, height), in the 1024 x 1280 painting. `at` is how
 // far down the frame the eyes go, so that it says how tall somebody is.
 const PAINTED = {
-  taeo: { eyes: [467, 562, 292], at: 296, more: ["away", "tired"] },
-  nari: { eyes: [462, 564, 287], at: 304, more: ["away"] },
-  haneul: { eyes: [459, 562, 294], at: 302, more: ["away", "hurt"] },
-  bada: { eyes: [460, 562, 280], at: 302 },
-  ok: { eyes: [472, 564, 331], at: 322 },
-  dori: { eyes: [462, 562, 257], at: 284 },
-  minseo: { eyes: [450, 550, 335], at: 312 },
+  taeo: { eyes: [467, 562, 292], face: [395, 193, 218, 305], at: 296, more: ["away", "tired"] },
+  nari: { eyes: [462, 564, 287], face: [395, 205, 247, 292], at: 304, more: ["away"] },
+  haneul: { eyes: [459, 562, 294], face: [398, 197, 225, 320], at: 302, more: ["away", "hurt"] },
+  mum: { eyes: [470, 563, 288], face: [398, 187, 237, 318], at: 318, more: ["away"] },
+  baek: { eyes: [460, 566, 304], face: [380, 206, 261, 332], at: 308, more: ["hurt", "tired"] },
+  nine: { eyes: [457, 558, 236], face: [389, 153, 228, 294], at: 304 },
+  cha: { eyes: [466, 567, 265], face: [389, 178, 240, 317], at: 300 },
+  bada: { eyes: [460, 562, 280], face: [400, 196, 215, 305], at: 302 },
+  ok: { eyes: [472, 564, 331], face: [406, 248, 225, 294], at: 322 },
+  dori: { eyes: [462, 562, 257], face: [387, 152, 223, 306], at: 284 },
+  gu: { eyes: [453, 562, 324], face: [396, 240, 233, 326], at: 330 },
+  yul: { eyes: [466, 563, 291], face: [391, 207, 247, 291], at: 294 },
+  minseo: { eyes: [450, 550, 335], face: [389, 226, 238, 296], at: 312 },
 };
 const SHEET = { width: 1024, height: 1280, zoom: 0.84 };
 
