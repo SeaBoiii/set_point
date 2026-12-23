@@ -12,7 +12,7 @@ export const isPainted = ({ id, slot }) => (slot === "top" ? TOPS.includes(id) :
 /** Garam's haircuts, and the colours they come in: [base, dark, light]. garam.py reads these. */
 export const CUTS = Object.keys(LAYERS.hair);
 export const DYES = {
-  own: ["#3c2a31", "#20151b", "#a5838f"],
+  own: ["#4b3630", "#251a18", "#a5836f"],
   black: ["#23222c", "#0f0f16", "#7483a4"],
   chestnut: ["#6b4030", "#3a2019", "#c99a74"],
   honey: ["#c9975a", "#80552c", "#f6dea6"],

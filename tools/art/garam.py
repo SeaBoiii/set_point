@@ -383,8 +383,9 @@ def things(sheet):
         l, r, t, b = columns.min(), columns.max(), rows.min(), rows.max()
         side = max(r - l, b - t) * 1.12
         edge = np.ones((256, 384), np.float32)
-        edge[:5] = edge[-5:] = edge[:, :5] = edge[:, -5:] = 0
-        edge = people.blur(edge, 3)
+        off = 16 if name == "cuffs" else 8
+        edge[:off] = edge[-off:] = edge[:, :off] = edge[:, -off:] = 0
+        edge = people.blur(edge, 2)
         scale = 192 / side
         move = np.float32([[scale, 0, 96 - (l + r) / 2 * scale], [0, scale, 96 - (t + b) / 2 * scale]])
         edge = cv2.warpAffine(edge, move, (192, 192))[..., None]

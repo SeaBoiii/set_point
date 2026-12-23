@@ -103,7 +103,12 @@ const PLAIN = { frame: "a", t: 20, e: 20, hair: "mid", worn: {} };
 const GARAM_AT = { x: 509.5, y: 228, zoom: 0.88, at: 304 };
 const DEGREES = [["e", 0.12], ["soft", 0.3], ["even", 0.52], ["firm", 0.74]];
 
-const CAP = ["2", 510, 75, 60, "#d9632b"];
+// Small things that are lettered here, because the paintings come blank.
+const MARKS = {
+  cap: () => label(["2", 510, 75, 60, "#d9632b"]),
+  tee: () => `<g opacity=".78"><circle cx="510" cy="690" r="36" fill="none" stroke="#3f8f68" stroke-width="11"/>${label(["2", 510, 704, 42, "#3f8f68"])}</g>`,
+  crown: () => `<path d="M424 62q5 -8 9 0t9 0 9 0 12 -1M474 58q4 -8 8 0t8 0 13 -1 8 0M524 58q5 -9 9 0t9 1 14 0 8 0M428 84q5 -8 9 0t9 0 14 0M480 80q4 -8 8 0t8 0 8 0 13 0 8 -1M536 81q5 -8 9 0t9 1 13 1M452 102q5 -7 9 -1t9 0 12 -1M500 99q4 -7 8 0t8 0 13 1 8 0" fill="none" stroke="#6b4a1c" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`,
+};
 const BEHIND = { curls: [402, 618, 300], bob: [398, 622, 400], mid: [386, 640, 408], long: [396, 624, 520], straight: [396, 624, 520] }; // hair behind the neck: from, to, down to
 
 /** Which of the painted heads somebody's levels come to. */
@@ -153,8 +158,8 @@ function layers(options, box) {
   const hat = LAYERS.pieces[worn.head]?.[4];
   return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${n(400 - x * zoom)} ${n(at - y * zoom)}) scale(${zoom})">
     ${behind(cut, body.dye)}${layer(look, head)}${mood ? show(mood) : ""}${tint(mood)}${NO_BLINK.includes(mood) ? "" : `<g class="blink">${show("blink")}</g>`}
-    ${layer(`top-${worn.top}`, LAYERS.tops[worn.top], ` transform="translate(${n(x * (1 - wide))} 0) scale(${n(wide * 100) / 100} 1)"`)}${piece("neck")}
-    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}${piece("head")}${worn.head === "cap" ? label(CAP) : ""}
+    ${layer(`top-${worn.top}`, LAYERS.tops[worn.top], ` transform="translate(${n(x * (1 - wide))} 0) scale(${n(wide * 100) / 100} 1)"`)}${MARKS[worn.top]?.() || ""}${piece("neck")}
+    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}${piece("head")}${MARKS[worn.head]?.() || ""}
   </g></svg>`;
 }
 
@@ -171,11 +176,12 @@ export const avatar = (id, options = {}) => show(id, options, "210 116 380 380")
 const CLOSE = { top: "120 440 560 560", head: "240 70 320 320", face: "270 210 260 260", ear: "230 260 340 340", neck: "210 400 380 380" };
 
 // What it says on some of them: the words, across, down, size and colour.
-const LABELS = { coffee: ["커피", 96, 99, 27, "#5a3a2c"], tea: ["보리차", 96, 101, 15, "#7c4a1c"], shake: ["힘!", 92, 128, 44, "#f0c548"] };
+const LABELS = { coffee: ["커피", 82, 115, 29, "#5a3a2c"], tea: ["보리차", 85, 97, 16, "#7c4a1c"], shake: ["힘!", 104, 130, 40, "#f0c548"] };
+const BOLT = `<path d="M72 92L54 119H66L59 141L81 111H68L77 92Z" fill="#f0c548"/>`; // the tub promises lightning
 const label = ([words, x, y, size, color]) => `<text x="${x}" y="${y}" font-family="Do Hyeon, sans-serif" font-size="${size}" fill="${color}" text-anchor="middle">${words}</text>`;
 
 /** One thing from the wardrobe: a picture of it, or a close look at it on Garam as they are now. */
 export function piece({ id, slot }, body = PLAIN) {
   if (!THINGS.includes(id)) return show(YOU, { expression: "warm", body: { ...body, worn: { ...body.worn, [slot]: id } } }, CLOSE[slot]);
-  return `<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${garam(`thing-${id}`)}" width="192" height="192"/>${LABELS[id] ? label(LABELS[id]) : ""}</svg>`;
+  return `<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${garam(`thing-${id}`)}" width="192" height="192"/>${LABELS[id] ? label(LABELS[id]) : ""}${id === "shake" ? BOLT : ""}</svg>`;
 }

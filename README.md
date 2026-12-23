@@ -9,7 +9,7 @@ Your choices raise and lower your testosterone and your estrogen. So do your clo
 - **Six people to fall for.** Go out, stay the night, make it official. See as many of them as you like, and marry one.
 - **8 shops, 12 jobs, 63 things to buy, win or wear, 9 haircuts and 8 colours.**
 
-It runs on phones, tablets and computers, needs no build step and has no dependencies. The places are painted in watercolour, and the people are drawn in code.
+It runs on phones, tablets and computers, needs no build step and has no dependencies. Everything's painted in watercolour. Garam is put together from layers, so the face, the hair and the clothes all change on their own.
 
 It's for adults. People go to bed together, and the page turns before anything is shown or described.
 
@@ -195,13 +195,13 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
 }
 ```
 
-`d`, `e` and `n` are the day, the evening and the night. Slots are `top`, `head`, `face`, `ear`, `neck`, `under` and `bag`. What's `under` or in the bag is only ever drawn as a box. New clothes need a drawing with the same `id`, in `assets/js/art/clothes.js`.
+`d`, `e` and `n` are the day, the evening and the night. Slots are `top`, `head`, `face`, `ear`, `neck`, `under` and `bag`. What's `under` or in the bag is only ever shown as a box, a bag or a bottle. New clothes need a painting with the same `id`: `tools/art/garam.py` cuts it out and says where it goes.
 
 ## Check it
 
 ```bash
 node tools/check.mjs    # broken links, conditions and names; 2,400 playthroughs; contrast; missing paintings; offline files
-node --test             # the engine, the city, the romance, the clothes and the drawings
+node --test             # the engine, the city, the romance, the clothes and the pictures
 ```
 
 These need Node 20 or newer. Both run before every deploy, and a failure stops it. The check also fails if there's an ending that nobody reaches from one of the three starts, something that nobody can wear, a job that nobody can get, or somebody that nobody marries.
@@ -220,7 +220,7 @@ After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font
 | `assets/js/body.js` | What the two levels do to you: your shape, your voice, the words for it |
 | `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
 | `assets/js/outing.js`, `closet.js`, `hearts.js`, `games.js` | The map and the places; clothes, hair, bag, shops and the computer; the people; the small games |
-| `assets/js/art/` | The drawings: people, hair, clothes, signs, the chart. `scenery.js` lists the places. |
+| `assets/js/art/` | The people, the clothes, the signs and the chart. `scenery.js` lists the places, and `layers.js` says where Garam's layers go. |
 | `assets/art/places/` | The paintings of the places and the map, with a small copy of each in `small/` |
 | `tools/art/` | How the paintings were made: the prompts, and the scripts that prepare them |
 | `assets/js/editor/` | The editor |
