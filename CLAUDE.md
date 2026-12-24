@@ -65,3 +65,13 @@ Second person, present tense, dry and warm. Short lines: each is one tap. Britis
 ## The look
 
 Realistic watercolour, on paper, for everything but the interface. Persimmon (`#ff7d45`) is always T, and celadon (`#6fd9ba`) is always E, everywhere: tubes, chart, chips, the title. Don't use either for anything else that could be read as a level. Hearts are rose, and money is gold. Do Hyeon for names and buttons, Hahmlet for reading, Diphylleia for emphasis.
+
+The owner asked for a more polished interface, with better visuals, that's easy to use. So:
+
+- A picture runs out into the page along a painted edge. It's `assets/art/wash.webp`, made by `tools/art/wash.py`. It's a mask, filled with the page's own colour, so one does for day and night. `--edge` is how tall it is.
+- Anything that can be picked is a card. The colours are in `base.css`, and they're all worked out from the place's four inks: `--card`, `--soft` (quiet text on a card), `--tint` (a bit of the accent), `--lift` and `--high` (shadows), and `--round` (corners). Use those, and it works at night too.
+- One filled button to a screen: the thing that most people want next. The rest are quiet. An icon always has a word with it.
+- Somebody new gets a tip, one at a time, under what they're reading: `TIPS` in `player.js`. Each goes for good once they've done it a time or two. It never covers anything, and gives way to a long list of choices.
+- When the words need more room, the people step back so that their faces stay in view: `cover()` in `stage.js`.
+- Somebody's card on *People* says what comes next, and what it takes.
+- A portrait appears once all its layers have loaded: `draw()` in `dom.js`.

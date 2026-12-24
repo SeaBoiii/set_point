@@ -4,7 +4,7 @@
 import { portrait, portraitFiles, hasPortrait, FIGURE } from "./art/portraits.js";
 import { scenery, hasScenery, framing, place, sketch } from "./art/scenery.js";
 import { YOU } from "./engine.js";
-import { h } from "./dom.js";
+import { h, ready } from "./dom.js";
 
 export const DEFAULT_INKS = { band: "#1d1a33", ink: "#f6f0ff", accent: "#ffb35c", muted: "#a9a2cc" };
 
@@ -23,23 +23,11 @@ const HEADS = {
   tall: [0, 0.38, 0.31, 0.24, 0.22, 0.2],
 };
 const HEADROOM = 0.09;
+const EDGE = 14; // pixels of the picture that the painted edge hides
 const ABOVE = 0.1; // the empty part of a portrait, over the head
 const BEHIND = 0.26; // how much higher the back row stands
 const SHOULDERS = 0.5; // how wide somebody is
 // All three are shares of the portrait's height.
-
-// Pictures of people, kept so that a new expression doesn't have to load them again.
-const loaded = new Map();
-
-/** Resolves when some pictures can be shown, or after a second on a slow connection. */
-export function ready(...files) {
-  const images = files.map((file) => {
-    const image = loaded.get(file) || Object.assign(new Image(), { src: file });
-    if (!file.includes("/places/")) loaded.set(file, image);
-    return image.decode().catch(() => {});
-  });
-  return Promise.race([Promise.all(images), new Promise((done) => setTimeout(done, 1000))]);
-}
 
 export class Stage {
   /** `lively: false` gives a still picture, for reduced motion and previews. */
@@ -160,6 +148,13 @@ export class Stage {
     this.#arrange();
   }
 
+  /** The words have come up over this much of the picture: people step back, to stay in sight of them. */
+  cover(px) {
+    if (this.covered === px) return;
+    this.covered = px;
+    this.#arrange();
+  }
+
   /** Keep heads clear of this element, which lies over the top of the stage. */
   keepClear(element) {
     this.above = element;
@@ -174,10 +169,14 @@ export class Stage {
     const places = PLACES[shape][count];
     const front = places.filter((place) => typeof place === "number").length;
     const behind = front < count ? BEHIND : 0;
-    const from = this.above ? this.above.getBoundingClientRect().bottom - this.root.getBoundingClientRect().top + height * 0.02 : height * HEADROOM;
-    const tall = Math.min((HEADS[shape][count] * height) / FIGURE.head, (width * 1.2) / front / SHOULDERS, FIGURE.height);
+    const floor = height - (this.covered || 0);
+    const clear = floor - EDGE;
+    const wanted = HEADS[shape][count] * height;
+    const head = Math.max(Math.min(wanted, height * 0.17), Math.min(wanted, clear * 0.84));
+    const from = this.above ? this.above.getBoundingClientRect().bottom - this.root.getBoundingClientRect().top + height * 0.02 : Math.min(height * HEADROOM, Math.max(0, clear - head) * 0.6);
+    const tall = Math.min(head / FIGURE.head, (width * 1.2) / front / SHOULDERS, FIGURE.height);
     // Low enough to leave no gap below, or else with room above their heads.
-    const top = Math.max(height - tall * (1 - behind), from + tall * (behind - ABOVE));
+    const top = Math.max(floor - tall * (1 - behind), from + tall * (behind - ABOVE));
     this.order.forEach((id, i) => {
       const { node } = this.actors.get(id);
       const place = places[i] ?? 0.5;

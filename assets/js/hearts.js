@@ -2,7 +2,7 @@
 // for. The rules, and what everything's worth, are in romance.js.
 
 import { PARTS, PART_NAMES, openAt, partOf, placeOf } from "./city.js";
-import { DATED, MARRIED, NIGHT, OFFICIAL, STEADY, TIES, WAYS, heartOf, isKnown, isType, partnerOf, talkEffects, tieOf, wants } from "./romance.js";
+import { DATED, MARRIED, NIGHT, OFFICIAL, STEADY, TIES, WAYS, heartOf, isKnown, isType, partnerOf, spouse, talkEffects, tieOf, wants } from "./romance.js";
 import { itemOf, shopOf, won } from "./wardrobe.js";
 import { avatar, portrait } from "./art/portraits.js";
 import { icon } from "./art/icons.js";
@@ -42,6 +42,14 @@ export class Hearts {
     return h("div.heartbar", { role: "img", ariaLabel: `${points} points out of 100`, style: `--value:${points}` }, h("i"), Object.values(needs).map((need) => h("u", { class: points >= need ? "is-past" : "", style: `left:${need}%` })));
   }
 
+  /** The next step with somebody, and the hearts that it takes. */
+  #next(who) {
+    const { needs } = this.story.romance;
+    const tie = tieOf(this.state, who);
+    const [text, need] = tie < DATED ? ["go out together", needs.date] : tie < NIGHT ? ["a night", needs.night] : tie < OFFICIAL ? ["make it official", needs.official] : tie < MARRIED && !spouse(this.state) ? ["marry", needs.marry] : [];
+    return text ? h("p.person__next", `Next: ${text}`, heartOf(this.state, who) < need ? [", at ", hearts(need)] : ".") : null;
+  }
+
   /* ---------------------------------------------------------------- people */
 
   list() {
@@ -64,10 +72,10 @@ export class Hearts {
           const c = this.#cast(person.who);
           const tie = tieOf(state, person.who);
           return h("li.person", { style: `--who:${c.color}` }, face(c.id, tie >= NIGHT ? "warm" : "soft"),
-            h("div.person__about", h("h3", c.name), h("p.person__role", c.role),
+            h("div.person__about", h("h3", button(c.name, () => this.panel.person(person.who), { dataset: { key: `person-${c.id}` } })), h("p.person__role", tie ? `${c.role}. ${TIES[tie]}.` : c.role),
               h("div.person__heart", hearts(heartOf(state, person.who)), this.#bar(person.who)),
-              h("p.person__standing", tie ? `${TIES[tie]}.` : "Nothing yet."),
-              button(this.free ? "Get closer" : "Have a look", () => this.panel.person(person.who), { class: "small", dataset: { key: `person-${c.id}` }, ariaLabel: `${c.name}'s page` })));
+              this.#next(person.who)),
+            h("i.person__more", { svg: icon("more"), ariaHidden: "true" }));
         }))) : null,
       others.length ? h("section", lovable.length ? h("h2.panel__title", "Everybody else") : null, h("ul.people", others.map((c) => {
         const bond = state.meters.bond[c.id];

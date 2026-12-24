@@ -11,8 +11,7 @@ import { BAG, SLOTS, barsTo, dressed, fits, itemOf, liftOf, sells, shopOf, won }
 import { avatar, portrait, portraitFiles, tile } from "./art/portraits.js";
 import { DYES, HUES } from "./art/clothes.js";
 import { VIDEOS, icon } from "./art/icons.js";
-import { h, rich } from "./dom.js";
-import { ready } from "./stage.js";
+import { draw, h, ready, rich } from "./dom.js";
 
 const NAMES = { t: "T", e: "E" };
 const signed = (delta) => `${delta > 0 ? "+" : "−"}${Math.abs(delta)}`;
@@ -96,7 +95,7 @@ export class Closet {
       const body = { ...bodyOf(state), ...next, worn, ...look };
       const mood = look.hair || look.dye ? "amused" : !item || on ? "neutral" : carried || fits(story, state, item.id) ? "warm" : "guarded";
       const drawn = JSON.stringify([mood, body]);
-      if (glass.drawn !== drawn) glass.innerHTML = portrait(YOU, { expression: mood, body });
+      if (glass.drawn !== drawn) draw(glass, portrait(YOU, { expression: mood, body }));
       glass.drawn = drawn;
       glass.dataset.near = NEAR[item?.slot || near] || "body";
       held.hidden = !item || !isHeld(item);

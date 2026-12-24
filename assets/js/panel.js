@@ -172,7 +172,7 @@ export class Panel {
     this.tab = null;
     this.page = { title, render, back, kind };
     const heading = h("h1.panel__name", { id: "panel-name", tabIndex: -1, autofocus: true }, title);
-    this.#fill(title, [back ? h("button.panel__back", { type: "button", onclick: back }, "Back") : null, heading], h("div.panel__body", { id: "panel-body" }, render()), kind);
+    this.#fill(title, [back ? h("button.panel__back", { type: "button", onclick: back }, h("i", { svg: icon("back") }), "Back") : null, heading], h("div.panel__body", { id: "panel-body" }, render()), kind);
     this.top();
   }
 
@@ -298,11 +298,11 @@ export class Panel {
     const slot = (save, name, index) => {
       const mine = index !== null;
       return h("li.slot", { class: save ? "" : "is-empty" },
-        h("div.slot__art", save ? thumbnail(save.bg) : null, save?.who ? h("span.slot__who", { svg: avatar(save.who, { expression: "warm", body: bodyOf(save) }) }) : null),
+        h("div.slot__art", save ? thumbnail(save.bg) : { svg: icon("plus") }, save?.who ? h("span.slot__who", { svg: avatar(save.who, { expression: "warm", body: bodyOf(save) }) }) : null),
         h("div.slot__text", h("b", save ? save.title : "Empty"), h("span", save ? `${save.label}. ${when(save.time)}` : name)),
         h("div.slot__actions",
           save ? h("button", { type: "button", onclick: () => this.player.load(save) }, "Load") : null,
-          mine && playing ? h("button", { type: "button", onclick: () => this.#write(index, save) }, save ? "Replace" : "Save here") : null,
+          mine && playing ? h("button", { type: "button", class: "is-quiet", onclick: () => this.#write(index, save) }, save ? "Replace" : "Save here") : null,
           mine && save ? h("button.is-quiet", { type: "button", onclick: () => this.#erase(index) }, "Delete") : null));
     };
     return [
@@ -352,7 +352,7 @@ export class Panel {
           }), h("span", text)))),
         note ? h("p", note) : null);
     };
-    return [
+    return h("div.settings",
       choice("size", "Text size", [["s", "Small"], ["m", "Medium"], ["l", "Large"], ["xl", "Largest"]]),
       choice("speed", "Text speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"], ["instant", "Instant"]]),
       choice("auto", "Auto pace", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]], "How long Auto waits on each line."),
@@ -362,8 +362,7 @@ export class Panel {
       h("div.setting.is-actions",
         this.player.playing ? h("button", { type: "button", onclick: () => this.#leave() }, "Title screen") : null,
         document.fullscreenEnabled ? h("button", { type: "button", onclick: fullScreen }, "Full screen") : null,
-        h("button.is-quiet", { type: "button", onclick: () => this.#reset() }, "Erase everything")),
-    ];
+        h("button.is-quiet", { type: "button", onclick: () => this.#reset() }, "Erase everything")));
   }
 
   async #reset() {
@@ -382,12 +381,16 @@ export class Panel {
       ["Auto", "A"], ["Skip what you've read", "F"],
       ["Hide the text", "H"], ["Sound", "M"], ["Menu", "Esc"], ["This page", "?"],
     ];
+    const { wardrobe, city } = this.player.story;
+    const how = (glyph, title, text) => h("li", glyph, h("h3", title), h("p", text));
+    const sign = (id) => h("b.glyph", { svg: icon(id), ariaHidden: "true" });
     return [
-      h("p.panel__note", "Read a line, go on to the next. When there's a choice, make it: whatever would be a relief. The tube on the left is testosterone, and the one on the right is estrogen. Neither is the good one. You can go back as far as you like, from the log or line by line."),
-      this.player.story.wardrobe ? h("p.panel__note", "What you wear moves the levels too, for as long as it's on. You can get changed whenever you like. Shops read your levels at the door, and some clothes only fit some bodies, so a hat can be what gets you in. Your first haircut and your first colour are free, any time, in the wardrobe.") : null,
-      this.player.story.city ? [
-        h("p.panel__note", "Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Pick a place to see what's there, and who. Something might happen when you arrive. After that you can work, shop, dance, lift things or lie down: one big thing a visit, and any number of small ones. Some choices might not come off. They say how likely it is."),
-        h("p.panel__note", "Six people might turn into more. Talking, going out and presents earn hearts, and it goes further if you're their type that day, and if you know who likes to lead. 25 hearts for a night, 60 to make it official, 85 to marry. See as many of them as you like. You can marry one.")] : null,
+      h("ul.how",
+        how(sign("tap"), "Reading", "Tap to go on. When there's a choice, pick whatever would be a relief. You can go back as far as you like, a line at a time or from the log."),
+        how(h("b.glyph.is-te", { ariaHidden: "true" }, "TE"), "T and E", "T's on the left, and it's quick: it goes up when you act before you think. E's on the right, and it's long: it goes up when you stay with something. Neither's the good one."),
+        wardrobe ? how(sign("hanger"), "Clothes", "What you've got on moves your levels, for as long as it's on. Shops read them at the door, and some clothes only fit some bodies, so a hat can be what gets you in. Your first haircut and your first colour are free.") : null,
+        city ? how(sign("go"), "Days off", "Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. In a place you can do one big thing, and any number of small ones. Some choices might not come off. They say how likely it is.") : null,
+        city ? how(sign("people"), "People", "Six of them might turn into more. Talk, go out, and bring presents. It takes 25 hearts for a night, 60 to make it official and 85 to marry, and it goes further when you're their type. See as many as you like. You can marry one.") : null),
       h("div.help",
         h("section.help__touch", h("h3", "Touch"),
           h("dl", [["Tap", "Go on"], ["Swipe right", "Go back a line"], ["Swipe up on the picture", "Log"], ["Swipe down on the text", "Hide it, to see the picture"]]
