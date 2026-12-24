@@ -37,6 +37,15 @@ A visual novel: static site, vanilla ES modules, no build step, no dependencies.
 - Clothes count only while they're on. `state.base` is the body, `state.meters.level` is the body and the clothes, and everything that asks about a level gets the second.
 - Clothes come off by themselves only when the chapter changes, and the reader is told.
 - Back rereads. It undoes shopping and dressing only when it leaves the scene that they were done in.
+- The owner asked for better gameplay, a stronger story with better endings, and more fun. So:
+  - A choice can have a `pace`. A quick one goes in a few seconds, and only ever raises T. A long one comes to somebody who waits, and raises E. Never put a time on every way out of a scene, and never make a timed one the only way to something. *Timing* in the settings turns it off.
+  - A level goes up less, the higher it is: `answer()` in `engine.js`. Without it, anybody who went out was at 100 by week four, and nothing that they picked after that counted.
+  - Saem asks for three things each time there are days off (`city.wants`), and writes down what it got.
+  - Something's on in every pair of days off (`event`). Strangers come back (`back`), never on the same days off, and what they say depends on what the reader did.
+  - The trial's other people are a thread through the whole story: Two, Four, Five with his boy Siwoo, and Eleven. Helping one sets `ally_…`, and two of them open *Mid-River*.
+  - Each of the six can be rung in week eight and be waiting at the end, and so can all of them.
+  - Everything that the story sets up is paid off on the last page (`after`). A new flag that matters should have a line there.
+- Saves are replayed from their list of choices. So never reorder or take away choices in a scene: add new ones at the end. `lineUp()` decides the order that they're shown in.
 - Hair is hair. It doesn't move the levels. Nor does the colour of anything.
 - An outing is one of six in two days off. Each visit has one big thing and any number of small ones. A place says something when nothing happens.
 - Bada, Dori and Minseo are written without pronouns, on purpose.
@@ -57,6 +66,7 @@ Second person, present tense, dry and warm. Short lines: each is one tap. Britis
 - `tools/art/make.sh <prompt> <out.png> <pictures to attach>` paints one, with the prompts in `tools/art/prompts.md`. It takes about a minute, and four can run at once. Commit as you go.
 - `assets/art/people/<id>.webp` is somebody cut out, and `<id>-faces.webp` holds their expressions, to lay over it. `tools/art/people.py` makes both from the paintings in `tools/art/sheets/people/`, and prints the numbers for `PAINTED` in `portraits.js`. `people.py best` makes `<id>-best.webp`, the clothes that they get married in, from `tools/art/sheets/best/`. All the portraits have heads of the same size: keep that framing.
 - Garam comes in layers, in `assets/art/garam/`: a head with a neck, a face, lips for the lipstick, a body in one outfit, something round the neck, a coat, hair, and the rest. `tools/art/garam.py` makes them all from `tools/art/sheets/garam/`, and writes `assets/js/art/layers.js`, which says where each one goes. Don't edit that by hand. Copy the sheets to a folder as `.png` first. Then run `tools/art/hues.py`, which makes everything that's a different colour of the same painting.
+- `river` is the picture of `end_low`, in the first snow. `tools/art/snow.py` makes it.
 - To add an outfit, attach `garam.png` and ask for the same person in the same pose. To add a haircut or a hat, attach a guide from `garam.py guides`. Then give it a place in `OUTFITS`, `COATS`, `CUTS`, `PIECES` or `THINGS`, and in `sw.js`. `garam.py <folder> tops:linen,roll` makes only those. A coat is painted open over plain green, so that what's under it shows, and has an outline that the clothes have to stay inside. If the image generator blocks a picture, `make.sh` prints what it said. Don't keep trying: paint something else. Haircuts come out big and low, so `FIT` pulls them in, and `WORN` says where hats, glasses and earrings go.
 - Hair dyes are recoloured by the script, from `DYES` in `clothes.js`, and clothes and lipsticks from `HUES` and `LIPS`. An item's `hues` says which it comes in. Persimmon and celadon aren't among them. The number on the cap and the T-shirt, the writing on the crown and the labels on the cans are drawn over in `portraits.js`, because the paintings come blank.
 - Keep the words true to the pictures: the wardrobe says what things look like.

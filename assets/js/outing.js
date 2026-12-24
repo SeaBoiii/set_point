@@ -9,7 +9,7 @@ import { isFree, passes } from "./engine.js";
 import { ICONS, icon } from "./art/icons.js";
 import { locate, sceneryThumb } from "./art/scenery.js";
 import { avatar } from "./art/portraits.js";
-import { h, $, rich } from "./dom.js";
+import { h, $, phone, rich } from "./dom.js";
 import { store } from "./store.js";
 import { lifts, reason } from "./closet.js";
 import { hearts } from "./hearts.js";
@@ -45,10 +45,12 @@ export class Outing {
 
   /* ----------------------------------------------------------------- words */
 
+  get #said() { return this.said && this.said.at === this.state.at && this.said.clock === this.state.clock ? this.said.text : null; }
+
   /** What the band says: { title, note, text }. */
   words({ place, part, left, day }) {
     const { state, story } = this;
-    const said = this.said && this.said.at === state.at && this.said.clock === state.clock ? this.said.text : null;
+    const said = this.#said;
     const when = `${["First", "Second", "Third"][day] || "Last"} day, ${PART_NAMES[part].toLowerCase()}`;
     if (place) return { title: place.name, note: when, text: said || place.quiet[state.clock % place.quiet.length] };
     if (!left) return { title: "Seoul", note: "The days are over", text: said || "That's both days gone. All over the city, somebody's putting the chairs up." };
@@ -85,7 +87,8 @@ export class Outing {
     const fresher = places.filter((place) => place.id !== "home" && !this.state.tally[`been.${place.id}`]);
     const isNew = (place) => fresher.length * 2 <= places.length && fresher.includes(place);
     this.layer.replaceChildren(...[
-      h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text), store.tip("city") < 2 ? h("b", " Tap one to look.") : null), // on a phone, where the band's kept small
+      // On a phone, where the band's kept small. Once they know what to do, it's only there if there's something to say.
+      store.tip("city") < 2 || !free.left || this.#said ? h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text), store.tip("city") < 2 ? h("b", " Tap one to look.") : null) : null,
       free.left ? this.#asked(free) : null,
       h("ul.spots", now.map((place) => this.#spot(place, free, isNew(place)))),
       shut.length ? h("h2.city__shut", "Shut just now") : null,
@@ -111,8 +114,12 @@ export class Outing {
     });
     const asked = state.asked.map(({ id, met }) => ({ ...wantOf(story, id), met })).filter(({ text }) => text);
     const left = asked.filter(({ met }) => !met).length;
+    // On a phone, it's folded up after the first outing, so that the places come first.
+    const when = `${state.scene}, ${state.clock ? "later" : "first"}`;
+    const open = this.folded?.when === when ? this.folded.open : !state.clock || !phone.matches;
+    const note = !left ? "All of it. Thank you" : state.clock ? `${asked.length - left} of ${asked.length} done` : `${won(WORTH.one)} each, ${won(WORTH.one * asked.length + WORTH.all)} the lot`;
     return on.length || asked.length ? h("div.asked", on,
-      asked.length ? h("section.saem", h("h2", "Saem asks", h("small", left ? `${won(WORTH.one)} each, ${won(WORTH.one * asked.length + WORTH.all)} the lot` : "All of it. Thank you")),
+      asked.length ? h("details.saem", { open, ontoggle: ({ target }) => { this.folded = { when, open: target.open }; } }, h("summary", h("b", "Saem asks"), h("small", note)),
         h("ul", asked.map(({ text, met, at }) => h("li", { class: met ? "is-met" : "" }, h("button", { type: "button", ...(met ? { disabled: true } : pointer(this.#where(at, part))) },
           h("i", { svg: met ? icon("tick") : "" }), h("span", text), met ? h("span.unseen", "Done.") : null))))) : null) : null;
   }

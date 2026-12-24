@@ -860,6 +860,7 @@ class Player {
   /** Clear the text away to look at the picture. */
   bare(on = !app.classList.contains("is-bare")) {
     app.classList.toggle("is-bare", on);
+    this.moment.hold(on || document.hidden);
   }
 
   #controls() {

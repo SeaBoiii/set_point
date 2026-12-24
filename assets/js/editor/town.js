@@ -73,6 +73,21 @@ export function townSettings(editor, { edit }) {
       h("div.pair", field("Ticked off when", condition(one.if, set("if"))), field("Pays", number(one.pay, set("pay"), { min: 0, step: 1000 }))));
   };
 
+  const KINDS = { quick: "Quick", long: "Long", both: "Both", people: "Somebody else" };
+  const want = (one) => {
+    const set = change(one, `wants/${one.id}`);
+    return h("div.card",
+      field("What Saem asks for", text(one.text, set("text"))),
+      field("What it writes down, once they have", text(one.log, set("log"))),
+      h("div.pair", field("Done when", condition(one.done, set("done")), "Counted from the start of the days off."), field("Asked only if", condition(one.if, set("if")))),
+      field("What sort", h("select", { onchange: (event) => set("kind")(event.target.value) }, Object.entries(KINDS).map(([value, name]) => h("option", { value, selected: value === one.kind }, name))), "It never asks for two of a sort."),
+      whole(one, `wants/${one.id}`));
+  };
+  const became = (one, i) => h("div.card",
+    h("header", h("h3", one.name)),
+    h("p.part__note", one.lines.at(-1).text),
+    whole(one, `after/${i}`));
+
   const person = (one) => {
     const set = change(one, `heart/${one.who}`);
     return h("div.card",
@@ -93,7 +108,11 @@ export function townSettings(editor, { edit }) {
       h("p.part__note", "Where a day off can be spent. What might happen in a place is a scene like any other: open the scene, and look under “Out in the city”."),
       fold(`Places (${city.places.length})`, h("div.cards", city.places.map(place))),
       fold(`Things to do (${city.acts.length})`, [...byPlace].map(([at, acts]) => fold(`${where(at)} (${acts.length})`, h("div.cards", acts.map(act))))),
-      fold(`The list on the fridge (${city.list.length})`, h("div.cards", city.list.map(tick)))),
+      fold(`The list on the fridge (${city.list.length})`, h("div.cards", city.list.map(tick))),
+      city.wants ? fold(`What Saem asks for (${city.wants.length})`, h("div.cards", city.wants.map(want))) : null),
+    story.after ? h("section.part", h("h2", "The last page"),
+      h("p.part__note", "What became of everybody. Each has a few lines, and the first one that's true is shown."),
+      fold(`Everybody (${story.after.length})`, h("div.cards", story.after.map(became)))) : "",
     romance ? h("section.part", h("h2", "Romance"),
       h("p.part__note", "Everything between people is out of 100. These are the points at which something new can happen."),
       h("div.effects", Object.entries(romance.needs).map(([id, at]) => h("label", h("span", NEEDS[id] || id), number(at, (value) => edit(`needs/${id}`, () => { romance.needs[id] = value || 0; }), { min: 0, max: 100 })))),

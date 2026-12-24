@@ -4,8 +4,9 @@ A visual novel for the browser, with a city to get lost in. Seoul, 2058. Your bo
 
 Your choices raise and lower your testosterone and your estrogen. So do your clothes, what you lift, what you watch, and who you're with. The levels change your face, your voice, who calls you what, which shops will let you in, and who can't stop looking at you.
 
-- **3 starts, 13 endings.** Begin as a man, a woman, or neither. Each ending is a printout, and a blank one gives you a hint.
-- **A city.** Ten days off, 14 places, and 54 things that might happen when you get there: the mall, the park, the baths, the gym, a club, a shop for over-nineteens, and home, with the computer.
+- **3 starts, 19 endings.** Begin as a man, a woman, or neither. Each ending is a printout, and a blank one gives you a hint. The last page says what became of everybody.
+- **Choices that don't all wait.** Some are gone in a few seconds. Some only come to you if you say nothing for a while. The risky ones have a needle to stop.
+- **A city.** Ten days off, 14 places, and 70 things that might happen when you get there, five of them for two days only. People you've met come back, and remember what you did: the mall, the park, the baths, the gym, a club, a shop for over-nineteens, and home, with the computer.
 - **Six people to fall for.** Go out, stay the night, make it official. See as many of them as you like, and marry one.
 - **9 shops, 12 jobs, 117 things to buy, win or wear**, many of them in several colours, with 9 haircuts and 8 hair colours.
 
@@ -45,11 +46,13 @@ The first few times, a tip under the words says what to do next. Each one goes f
 
 On a phone, the back button goes back a step in the menus, and closes them. *Full screen*, on the title screen and in the settings, puts the browser's own bars away.
 
-Settings has text size, text speed, reduced motion, and whether choices show their effects before or after you pick them.
+Settings has text size, text speed, reduced motion, whether choices are timed, and whether they show their effects before or after you pick them.
 
 ## The rules
 
-**The levels.** Both run from 0 to 100, and both start low. Testosterone is *quick*: it moves when you act before you've thought. Estrogen is *long*: it moves when you stay with something. They aren't opposites. Eating, sleeping, telling the truth and letting people in raise both. Hiding lowers both. Neither is the good one, and neither decides what you are. Your brother asks you that, and you tell him.
+**The levels.** Both run from 0 to 100, and both start low. Testosterone is *quick*: it moves when you act before you've thought. Estrogen is *long*: it moves when you stay with something. They aren't opposites. Eating, sleeping, telling the truth and letting people in raise both. Hiding lowers both. Neither is the good one, and neither decides what you are. Your brother asks you that, and you tell him. The higher a level already is, the less a choice adds to it. Coming down is always the whole of it.
+
+**Quick and long.** A choice with a line running out along the bottom won't wait: it's something you'd only do without thinking. An empty one that says *Wait…* fills in if you do. Nothing's lost if you'd rather not hurry: turn *Timing* off in the settings, and everything's there from the start.
 
 **Clothes.** Each thing lifts or lowers the levels for as long as it's on, and not a minute longer. You can change whenever you like. In the wardrobe, tap a part of the body to see what you've got for it: head, face, lips, ears, a coat, clothes, neck and underneath. On a phone, that opens a page of its own, with an arrow back to all of Garam. Colours are free once a thing's yours, and don't move the levels.
 
@@ -59,7 +62,11 @@ Settings has text size, text speed, reduced motion, and whether choices show the
 
 **Hair.** Nine cuts and eight colours. The first cut and the first colour are free, any time, on the Hair page. After that it's ₩15,000 at the Mall. Hair doesn't move the levels.
 
-**Days off.** Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Something might happen when you arrive. After that you can do one big thing (a shift, a workout, a long video) and as many small ones as you like. Some choices might not come off: they say how likely it is, and which level helps.
+**Days off.** Five times, there are two days off. Each has a daytime, an evening and a night, and going anywhere uses one up. Something might happen when you arrive. After that you can do one big thing (a shift, a workout, a long video) and as many small ones as you like. Some choices might not come off: they say how likely it is, and which level helps. A needle goes across, and it's yours if you stop it in the coloured part.
+
+**What's on, and who's back.** Each pair of days off has something on that won't be there next time. A place says so, and it says when there's somebody there whom you've met before.
+
+**Saem asks.** The implant would like three things from you each time, and never two of the same sort. Each pays ₩8,000, and all three pay ₩20,000 more. Tap one to see where. It writes down everything that you do for it, and Dr Baek reads it.
 
 **The gym.** Weights and the punchbag are quick, so they raise T. Yoga and stretching are long, so they raise E. Rowing raises both. Walking on the machine while you look at your phone lowers both.
 
@@ -81,6 +88,8 @@ Settings has text size, text speed, reduced motion, and whether choices show the
 | Minseo | Both at 45 or more | Takes turns. So swap. |
 
 You have to be somebody's type for the first night, and to make it official. After that they've stopped looking.
+
+**The end.** At noon on the last day it closes, unless you'd rather that it didn't. If there's somebody you'd like to have waiting downstairs, say so. If there are several, so be it. Your clothes can come along to the next story, if you like.
 
 ## Edit the story
 
@@ -121,6 +130,7 @@ Say it, then. No *or*.
 | `@stage you:soft nari:amused` | Who's there: `person:expression`. On its own, it clears the stage. `you.gown` puts the reader in a gown for that scene, and `nari.best` puts her in her wedding clothes. |
 | `@bg place` | Move somewhere else, mid-scene. A painting that already has people in it, such as `@bg date_nari` or `@bg end_haneul`, is shown with nobody in front of it. |
 | `[if condition]` | Show the line only if the condition holds |
+| `@log 5` | The last five things that Saem wrote down |
 | `*words*` | Emphasis |
 
 A condition is made of these, joined with `&`, `|`, `!` and brackets:
@@ -128,6 +138,7 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
 - `start_m`: a flag that a choice has set
 - `seen.w10_pier`: the reader has been through that scene
 - `level.t >= 46`, `level.t > level.e`, `bond.nari >= 20`: a number, from 0 to 100. Use `sum`, `max` or `min` in place of a name for all of them together.
+- `relief >= 3`, `count.ally >= 2`: how much of what Saem asks for has been done, and how many flags begin with `ally_`
 - `corner.t`, `corner.e`, `corner.both`, `corner.low`, `corner.even`: where the two levels are, taken together. Exactly one of them holds.
 - `worn.beret`, `owned.candle`, `purse >= 50000`: what the reader has on, in the bag, and in the bank
 - `lead.t >= 15`: how far one level is above the other
@@ -176,27 +187,36 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
         "reply": "…",
         "needs": { "t": [50, 100] }, "cost": 10000,   // or it's there, but out of reach
         "odds": "t", "miss": { "reply": "…" },        // it might not come off. T helps.
-        "opens": "hair"                               // and then a page of the menu
-      }]
+        "opens": "hair",                              // and then a page of the menu
+        "pace": "quick",                              // it's gone in a few seconds. "long" only comes to somebody who waits.
+        "last": true                                  // always at the bottom
+      }],
+      "ordered": true             // choices as they're written. Otherwise they're shuffled, the same way every time.
       // or "next": "w4_hair", or "next": [{ "if": "…", "to": "…" }, { "to": "…" }]
       // or "free": 2, "next": "w6_shop" for two days off first
       // or "ending": { "hint": "…", "line": "…", "bg": "pier", "cast": "nine" }
     },
-    "hd_busk": { "at": "hongdae", "when": "en", "if": "…", "often": 2, "…": "…" }   // it might happen there
+    "hd_busk": { "at": "hongdae", "when": "en", "if": "…", "often": 2, "…": "…" },   // it might happen there
+    "z_swan": { "at": "park", "back": { "after": ["p_swan"], "name": "A swan you know" }, "…": "…" },   // it will, on a later day off
+    "ev_fire": { "at": "park", "event": { "on": ["d_nine"], "name": "The fireworks", "note": "…" }, "…": "…" }   // it's on, for these days only
   },
   "city": {
     "places": [{ "id": "mall", "name": "The Mall", "area": "…", "for": "Clothes and haircuts", "pin": [590, 120], "bg": "mall", "open": "den",
       "who": [{ "who": "nari", "when": "de" }], "about": "…", "quiet": ["When nothing happens"] }],
     "acts": [{ "id": "yoga", "at": "gym", "name": "…", "cost": 5000, "game": "beat",
       "grades": [{ "at": 0, "lines": ["…"], "effects": { "level": { "e": 1 } } }] }],
-    "list": [{ "id": "claw", "text": "Beat the claw.", "if": "claw_won", "pay": 15000 }]
+    "list": [{ "id": "claw", "text": "Beat the claw.", "if": "claw_won", "pay": 15000 }],
+    // what Saem asks for: never two of a kind. "done" counts from the start of the days off.
+    "wants": [{ "id": "run", "kind": "quick", "text": "Run till you can't.", "log": "Ran till it couldn't.", "done": "did.run", "at": "park" }]
   },
   "romance": {
     "needs": { "date": 8, "night": 25, "steady": 45, "official": 60, "marry": 85 },
     "people": [{ "who": "nari", "way": "leads", "type": "level.t >= 55", "talk": { "lead": ["…"], "follow": ["…"], "talk": ["…"] },
       "dates": [{ "id": "buttons", "at": "mall", "cost": 4000, "scene": "r_nari_date", "lines": ["…"] }],
       "nights": ["…"], "scenes": { "night": "…", "official": "…", "marry": "…" } }]
-  }
+  },
+  // the last page: the first line that's true of each. Somebody without a portrait has a "bg".
+  "after": [{ "who": "mum", "name": "Mum", "if": "…", "lines": [{ "if": "mum_story", "text": "…" }, { "text": "…" }] }]
 }
 ```
 
@@ -224,6 +244,7 @@ After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font
 | `assets/js/conditions.js` | The small language that conditions are written in |
 | `assets/js/body.js` | What the two levels do to you: your shape, your voice, the words for it |
 | `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
+| `assets/js/moment.js` | The choices that don't wait, the ones that take a while, and the needle |
 | `assets/js/outing.js`, `closet.js`, `hearts.js`, `games.js` | The map and the places; clothes, hair, bag, shops and the computer; the people; the small games |
 | `assets/js/art/` | The people, the clothes, the signs and the chart. `scenery.js` lists the places, and `layers.js` says where Garam's layers go. |
 | `assets/art/people/`, `assets/art/garam/` | The people, and the layers that Garam is made of |

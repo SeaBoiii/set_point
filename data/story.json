@@ -10396,7 +10396,7 @@
       "title": "Ward Twelve",
       "place": "The charcoal room, the baths",
       "at": "bath",
-      "when": "de",
+      "when": "d",
       "if": "seen.w8_quiet",
       "back": {
         "after": [

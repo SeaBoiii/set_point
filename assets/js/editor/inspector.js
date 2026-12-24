@@ -203,6 +203,7 @@ export class Inspector {
         this.#target(jump.to, (to) => this.reshape(() => { jump.to = to; keepJumps(jumps); })),
         field("Only if", condition(jump.if, (value) => this.edit(`next${i}`, () => { put(jump, "if", value); keepJumps(jumps); })), i < jumps.length - 1 ? "The first one that holds is taken." : null, { quiet: true })))) : null,
       this.story.wardrobe && !scene.ending && !choices.length ? h("div.pair", field("Days off, before going on", text(scene.free, (value) => this.edit("free", () => put(scene, "free", Math.max(0, Math.min(3, Math.round(Number(value)) || 0)) || "")), { type: "number", min: 0, max: 3, placeholder: "0" }), "Each one's a shift, if they want it. The shops are open too.")) : null,
+      choices.length > 1 ? h("label.check", h("input", { type: "checkbox", checked: Boolean(scene.ordered), onchange: (event) => this.edit("ordered", () => put(scene, "ordered", event.target.checked || "")) }), h("span", "Show the choices in this order. Otherwise they're shuffled, the same way every time.")) : null,
       scene.ending || scene.free ? null : h("div.row",
         button("Add a choice", () => this.reshape(() => { scene.choices = [...choices, { text: "", next: "" }]; })),
         button(jumps.length ? "Add another exit" : "Go straight on", () => this.reshape(() => { scene.next = jumps.length ? [{ to: "", if: "" }, ...jumps] : [{ to: "" }]; }))));
@@ -219,6 +220,9 @@ export class Inspector {
       this.#fold(`${id}/${i}`, touched || choice.if || choice.set ? `Changes and conditions (${[touched && `${touched} in numbers`, choice.set && `sets ${choice.set.join(", ")}`, choice.if && "conditional"].filter(Boolean).join(", ")})` : "Changes and conditions", false,
         effects(story, choice.effects, (value) => this.edit(`effects${i}`, () => put(choice, "effects", value))),
         field("Whose face is beside it", h("select", { onchange: (event) => this.edit(`who${i}`, () => put(choice, "who", event.target.value)) }, [["", "Nobody's"], ...story.characters.map((c) => [c.id, c.name])].map(([value, name]) => h("option", { value, selected: value === (choice.who || "") }, name)))),
+        h("div.pair",
+          field("How long it takes to say", h("select", { onchange: (event) => this.reshape(() => put(choice, "pace", event.target.value)) }, [["", "As long as they like"], ["quick", "It won't wait: gone in a few seconds"], ["long", "It only comes to somebody who waits"]].map(([value, name]) => h("option", { value, selected: value === (choice.pace || "") }, name)))),
+          h("label.check", h("input", { type: "checkbox", checked: Boolean(choice.last), onchange: (event) => this.edit(`last${i}`, () => put(choice, "last", event.target.checked || "")) }), h("span", "Always at the bottom"))),
         field("Remember", flags(choice.set, (value) => this.edit(`set${i}`, () => put(choice, "set", value))), "Words to check for later, such as word_hyung. Put ! in front of one to forget it."),
         story.wardrobe ? h("div.pair",
           field("Costs", text(choice.cost, (value) => this.edit(`cost${i}`, () => put(choice, "cost", Number(value) || "")), { type: "number", min: 0, step: 1000, placeholder: "0" })),
@@ -237,6 +241,15 @@ export class Inspector {
     const { city } = this.story;
     if (!city || scene.ending || (!scene.at && this.editor.model.arrivals(id).length)) return null;
     const known = new Set(city.places.map((place) => place.id));
+    const split = (value) => value.split(/[\s,]+/).filter(Boolean);
+    const event = (key, value) => this.edit(`event${key}`, () => {
+      const next = { ...scene.event, [key]: value };
+      put(scene, "event", next.name || next.note || next.on?.length ? next : "");
+    });
+    const back = (key, value) => this.edit(`back${key}`, () => {
+      const next = { ...scene.back, [key]: value };
+      put(scene, "back", next.name || next.after?.length ? next : "");
+    });
     const problem = h("p.field__problem", { role: "alert" });
     return this.#fold(`${id}/out`, `Out in the city${scene.at ? "" : " (no)"}`, Boolean(scene.at),
       field("It might happen at", h("div", flags([scene.at || []].flat(), (value) => {
@@ -247,7 +260,14 @@ export class Inspector {
       scene.at ? field("When", parts(scene.when || "den", (value) => this.edit("when", () => put(scene, "when", value)))) : null,
       scene.at ? h("div.pair",
         field("Only if", condition(scene.if, (value) => this.edit("if", () => put(scene, "if", value)))),
-        field("How often, next to the others", text(scene.often, (value) => this.edit("often", () => put(scene, "often", Number(value) || "")), { type: "number", min: 1, max: 9, placeholder: "1" }))) : null);
+        field("How often, next to the others", text(scene.often, (value) => this.edit("often", () => put(scene, "often", Number(value) || "")), { type: "number", min: 1, max: 9, placeholder: "1" }))) : null,
+      scene.at ? this.#fold(`${id}/back`, `Somebody who's back${scene.back ? "" : " (no)"}`, Boolean(scene.back), h("div.pair",
+        field("After any of these scenes", text([scene.back?.after || []].flat().join(" "), (value) => back("after", split(value))), "On an earlier day off, that is."),
+        field("What it says on the place", text(scene.back?.name, (value) => back("name", value)), "Such as “A swan you know”."))) : null,
+      scene.at ? this.#fold(`${id}/event`, `Something that's on${scene.event ? "" : " (no)"}`, Boolean(scene.event), h("div.pair",
+        field("In the days off at", text([scene.event?.on || []].flat().join(" "), (value) => event("on", split(value))), "The scene with the days off in it, such as d_three."),
+        field("Name", text(scene.event?.name, (value) => event("name", value)))),
+        field("What it says about it", text(scene.event?.note, (value) => event("note", value)))) : null);
   }
 
   #rules(scene) {
