@@ -1,7 +1,7 @@
 // The player: puts the engine, the stage and the panels on one page, and
 // listens for keys, taps and swipes.
 
-import { Game, YOU, lineUp } from "./engine.js";
+import { Game, YOU, afterwards, answer, lineUp } from "./engine.js";
 import { LEVEL_INKS, bodyOf, keeps } from "./body.js";
 import { avatar } from "./art/portraits.js";
 import { chart } from "./art/chart.js";
@@ -11,7 +11,7 @@ import { store } from "./store.js";
 import { sound } from "./audio.js";
 import { Panel, printout } from "./panel.js";
 import { WORTH } from "./city.js";
-import { itemOf, won } from "./wardrobe.js";
+import { FIRST as FIRST_ITEM, itemOf, won } from "./wardrobe.js";
 import { outcomes } from "./romance.js";
 import { Outing } from "./outing.js";
 import { Hearts } from "./hearts.js";
@@ -179,10 +179,20 @@ class Player {
     this.#enter({});
   }
 
-  async begin() {
-    if (store.autosave && !(await this.confirm("Start again from the beginning? Your place in this story will be lost. Saves and printouts are kept.", "Start again"))) return;
+  /** `over` is once a story's finished: there's no place in it to lose. */
+  async begin(over = false) {
+    const lost = store.autosave && !over ? " Your place in this story will be lost. Saves and printouts are kept." : "";
+    // Whatever they'd bought by the end of another story can come along.
+    const { owned, hues } = store.closet;
+    const more = owned.filter((id) => id !== FIRST_ITEM && itemOf(this.story, id)).length;
+    let brought;
+    if (more) {
+      const answer = await this.ask(`Start again from the beginning?${lost} There ${more === 1 ? "is one thing" : `are ${more} things`} in your wardrobe from last time.`, { bring: "Bring my clothes", none: "Start with nothing", "": "Cancel" });
+      if (!answer) return;
+      if (answer === "bring") brought = { owned, hues };
+    } else if (lost && !(await this.confirm(`Start again from the beginning?${lost}`, "Start again"))) return;
     this.#sound();
-    this.game.start();
+    this.game.start(undefined, { brought });
     this.#enter({ card: true });
   }
 
@@ -222,14 +232,19 @@ class Player {
     if (this.playing) this.#schedule();
   }
 
-  confirm(question, yes, no = "Cancel") {
+  async confirm(question, yes, no = "Cancel") {
+    return (await this.ask(question, no ? { yes, "": no } : { yes })) === "yes";
+  }
+
+  /** Ask something, with a button for each answer: { value: "What it says" }. Resolves to the value, or "". */
+  ask(question, answers) {
     const ask = $("#ask");
     return new Promise((resolve) => {
       ask.returnValue = "";
       ask.replaceChildren(h("form", { method: "dialog" },
         h("p", question),
-        h("div", h("button", { value: "yes", autofocus: true }, yes), no ? h("button.is-quiet", { value: "" }, no) : null)));
-      ask.onclose = () => resolve(ask.returnValue === "yes");
+        h("div", { class: Object.keys(answers).length > 2 ? "is-tall" : "" }, Object.entries(answers).map(([value, text], i) => h("button", { value, autofocus: !i, class: i ? "is-quiet" : "" }, text)))));
+      ask.onclose = () => resolve(ask.returnValue);
       ask.showModal();
     });
   }
@@ -604,7 +619,7 @@ class Player {
     const name = (id) => this.story.characters.find((c) => c.id === id)?.name || id;
     const signed = (what, delta) => (delta ? `${what} ${delta > 0 ? "+" : "−"}${Math.abs(delta)}` : "");
     return [
-      ...Object.keys(LEVELS).map((id) => signed(id.toUpperCase(), level[id])),
+      ...Object.keys(LEVELS).map((id) => signed(id.toUpperCase(), Math.round(answer(level[id] || 0, this.game.state.base?.[id] ?? 0)))),
       ...Object.entries(bond).map(([id, delta]) => signed(name(id), delta)),
       ...Object.entries(heart).map(([id, delta]) => signed(`${name(id)} ♥\uFE0E`, delta)),
     ].filter(Boolean);
@@ -768,6 +783,7 @@ class Player {
     this.auto = this.skipping = false;
     const love = outcomes(this.story, this.game.state);
     const isNew = store.found(id, { trace: this.game.state.trace, body: this.body, love });
+    store.keep(this.game.state);
     const all = Object.entries(this.story.scenes).filter(([, s]) => s.ending);
     const found = all.filter(([key]) => store.endings[key]).length;
 
@@ -782,12 +798,14 @@ class Player {
       h("div.finale__card", printout(scene, store.endings[id], true)),
       h("div.finale__text",
         h("h2", isNew ? "A new printout" : "You've been here before"),
-        h("p", `${found} of ${all.length} endings.`, found < all.length ? " Go back to any week, and let something else be a relief." : " That's all of them."),
-        Hearts.after(this.story, love),
+        h("p", `${found} of ${all.length} endings.`, found < all.length ? " Something else could be a relief." : " That's all of them."),
+        Hearts.after(this.story, love, afterwards(this.story, this.game.state)),
+        h("h3", "Go back to a week"),
         h("div.finale__chapters", starts.map((line) =>
           h("button", { type: "button", onclick: () => this.rewind(line.at) }, h("small", line.label), this.chapters.get(line.label).title))),
         h("div.finale__actions",
-          h("button", { type: "button", onclick: () => this.panel.open("printouts") }, "All printouts"),
+          h("button", { type: "button", onclick: () => this.begin(true) }, "Start again"),
+          h("button", { type: "button", onclick: () => this.panel.open("printouts") }, "Printouts"),
           h("button", { type: "button", onclick: () => this.title() }, "Title screen"))));
     this.playing = true;
     $("#finale").scrollTop = 0;

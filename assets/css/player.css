@@ -268,13 +268,14 @@ body { overflow: hidden; overscroll-behavior: none; }
 
 /* ----------------------------------------------------------------- finale */
 
-.finale { position: absolute; inset: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding: max(2rem, env(safe-area-inset-top)) clamp(1.5rem, 6vw, 7rem) max(2rem, env(safe-area-inset-bottom)); background: var(--band); outline: none; }
-.finale__card { max-width: 42rem; width: 100%; justify-self: end; }
+.finale { position: absolute; inset: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; padding: max(2rem, env(safe-area-inset-top)) clamp(1.5rem, 6vw, 7rem) max(2rem, env(safe-area-inset-bottom)); background: var(--band); outline: none; }
+.finale__card { position: sticky; top: 0; max-width: 42rem; width: 100%; justify-self: end; }
 :root[data-motion="full"] .finale__card { animation: deal .7s var(--out); }
 @keyframes deal { from { clip-path: inset(0 0 100%); transform: translateY(-1.5rem); } }
 .finale h2 { font: 400 clamp(2.25rem, 5vw, 3.75rem)/.95 var(--display); color: var(--accent); margin-bottom: .75rem; text-wrap: balance; }
 .finale__text > p { font-size: 1.125rem; }
-.finale__chapters { display: grid; gap: .375rem; margin: 1.5rem 0; }
+.finale h3 { margin: 1.75rem 0 .75rem; font: 400 1.5rem/1.15 var(--display); }
+.finale__chapters { display: grid; gap: .375rem; margin: 0 0 1.5rem; }
 .finale__chapters button { display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; width: 100%; min-height: 3rem; padding: .625rem 1rem; border-radius: .75rem; background: var(--card); box-shadow: var(--lift); text-align: left; font: 400 1.1875rem/1.2 var(--display); }
 .finale__chapters small { color: var(--muted); font-size: .9375rem; }
 @media (hover: hover) { .finale__chapters button:hover { background: var(--accent); color: var(--band); } }
@@ -540,6 +541,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
 :root[data-motion="full"] .ask[open] { animation: pop .26s var(--out); }
 .ask p { font-size: 1.1875rem; line-height: 1.45; text-wrap: pretty; margin-bottom: 1.25rem; }
 .ask form > div { display: flex; gap: .625rem; }
+.ask form > .is-tall { flex-direction: column; }
 .ask button { flex: 1 1 auto; min-height: 3rem; }
 .trouble { display: grid; place-content: center; justify-items: start; gap: 1rem; height: 100%; max-width: 34rem; margin: auto; padding: 1.5rem; opacity: 1 !important; }
 .trouble h1 { font: 400 2.5rem/1 var(--display); }
@@ -564,6 +566,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .band__controls i { width: 1.25rem; height: 1.25rem; }
   .band__controls kbd { display: none; }
   .finale { grid-template-columns: minmax(0, 34rem); justify-content: center; align-content: start; }
+  .finale__card { position: static; }
 }
 
 /* ------------------------------------------------------------------ phone */
@@ -744,6 +747,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .printouts { grid-template-columns: minmax(0, 1fr); }
   .help { grid-template-columns: minmax(0, 1fr); }
   .finale { padding-inline: 1.25rem; gap: 1.75rem; }
+  .finale__actions button { flex: 1 1 auto; }
+  .finale__actions button:first-child { flex-basis: 100%; }
   .finale__chapters button { grid-template-columns: 7.5rem 1fr; }
 }
 
@@ -786,7 +791,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--band) 55%, transparent);
   .title__menu small { display: none; }
   [data-screen="title"] .stage { right: 0; }
   [data-screen="finale"] .stage { right: 0; }
-  .finale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
+  .finale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; }
+  .finale__card { position: static; }
   .card__page { min-height: 52dvh; padding-top: .5rem; gap: .25rem; }
   .has-card .stage { inset: 0 0 calc(52dvh - 1px); }
   .card strong { font-size: min(9vw, 22dvh); }

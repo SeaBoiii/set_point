@@ -291,6 +291,10 @@ export function checkStory(story) {
       if (!scene.at || !scene.event.name || !scene.event.note) say("error", "Something that's on needs a place, a name, and a line about it.");
       for (const day of list(scene.event.on)) if (!story.scenes[day]?.free) say("error", `This is on during “${day}”, which isn't a day off.`);
     }
+    if (scene.back) {
+      if (!scene.at || !scene.back.name || !list(scene.back.after).length) say("error", "Somebody who comes back needs a place, a name, and the scene that they were in before.");
+      for (const before of list(scene.back.after)) if (!story.scenes[before]) say("error", `This comes back after “${before}”, which doesn't exist.`);
+    }
     for (const at of list(scene.at)) if (!placeOf(story, at)) say("error", `This happens at “${at}”, which isn't a place.`);
     if (scene.at) {
       if (scene.when && ![...scene.when].every((part) => PARTS.includes(part))) say("error", `“${scene.when}” isn't a time of day. Use d, e and n.`);
@@ -315,10 +319,11 @@ export function checkStory(story) {
   if (story.city) found.push(...checkCity(story).map((message) => ({ scene: null, level: "error", message })));
   const { shops = [], jobs = [], tailor = {}, hair = {} } = story.wardrobe || {};
   const { places = [], acts = [], list: tasks = [], wants = [] } = story.city || {};
-  for (const { who, name, lines = [] } of story.after || []) {
+  for (const { who, bg, name, if: when, lines = [] } of story.after || []) {
     if (!name || !lines.length) found.push({ scene: null, level: "error", message: `The last page needs a name and some lines for “${name || who}”.` });
     if (who && !hasPortrait(who)) found.push({ scene: null, level: "error", message: `“${who}” is on the last page, and has no portrait.` });
-    for (const line of lines) for (const { level, message } of doubts(story, line.if, flags, used)) found.push({ scene: null, level, message: `What became of ${name}${message}` });
+    if (!who && !hasScenery(bg)) found.push({ scene: null, level: "error", message: `“${name}” is on the last page, and has neither a portrait nor a place that's been painted.` });
+    for (const source of [when, ...lines.map((line) => line.if)]) for (const { level, message } of doubts(story, source, flags, used)) found.push({ scene: null, level, message: `What became of ${name}${message}` });
   }
   for (const { id, if: when, done } of wants) for (const source of [when, done]) for (const { level, message } of doubts(story, source, flags, used)) found.push({ scene: null, level, message: `What Saem asks for as “${id}”${message}` });
   for (const { who, if: when, type } of story.romance?.people || []) {

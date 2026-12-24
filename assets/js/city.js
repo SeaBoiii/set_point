@@ -41,6 +41,7 @@ export function possible(story, state) {
   return Object.entries(story.scenes).filter(([id, scene]) => scene.at
     && list(scene.at).includes(state.at)
     && (!scene.event || list(scene.event.on).includes(state.scene))
+    && (!scene.back || list(scene.back.after).some((before) => state.before?.[before]))
     && (!scene.when || scene.when.includes(part))
     && (scene.again || !state.seen[id])
     && passes(scene.if, state)).map(([id]) => id);
@@ -51,11 +52,20 @@ export const eventsOn = (story, state) => Object.entries(story.scenes)
   .filter(([id, scene]) => scene.event && list(scene.event.on).includes(state.home?.scene || state.scene) && !state.seen[id] && passes(scene.if, state))
   .map(([id, { at, when = "den", event }]) => ({ id, at: list(at)[0], when, ...event }));
 
-/** Which one it is. `roll` is any whole number. `often` on a scene makes it likelier than the rest, and an event comes before all of them. */
+/** Somebody you've met before these two days, who's back: what it says on the place where they are. */
+export function familiar(story, state, at) {
+  const id = possible(story, { ...state, at }).find((one) => story.scenes[one].back);
+  return id ? story.scenes[id].back.name : null;
+}
+
+/**
+ * Which one it is. `roll` is any whole number. `often` on a scene makes it likelier
+ * than the rest. What's on comes before all of them, and then whoever's back.
+ */
 export function encounter(story, state, roll) {
   const could = possible(story, state);
-  const event = could.find((id) => story.scenes[id].event);
-  if (event) return event;
+  const first = could.find((id) => story.scenes[id].event) || could.find((id) => story.scenes[id].back);
+  if (first) return first;
   const pot = could.flatMap((id) => Array(story.scenes[id].often || 1).fill(id));
   return pot.length ? pot[Math.abs(Math.floor(roll)) % pot.length] : null;
 }

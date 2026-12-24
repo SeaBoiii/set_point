@@ -33,7 +33,7 @@ export function liftOf(story, worn) {
 }
 
 /** The levels as the tubes show them: the body's own, and what the clothes do. */
-export const dressed = (base, lift) => ({ t: clamp(base.t + lift.t), e: clamp(base.e + lift.e) });
+export const dressed = (base, lift) => ({ t: clamp(Math.round(base.t + lift.t)), e: clamp(Math.round(base.e + lift.e)) });
 
 /**
  * What stands between these levels and a door, a zip or a job. `needs` is

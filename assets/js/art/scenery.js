@@ -64,6 +64,7 @@ const MOMENTS = {
   date_bada: ["The other way up", [760, 330], "hongdae"],
   date_minseo: ["Third row, by the radiator", [780, 440], "gym"],
   end_low: ["Mid-River, in the spring", [760, 580], "seongsu"],
+  river: ["Mid-River, in the first snow", [760, 580], "stairs_snow", "snow"],
   end_high: ["Where the tide comes up to", [780, 560], "park"],
   end_both: ["The roof, with everybody on it", [750, 420], "roof"],
   end_even: ["The doors on the left", [720, 560], "platform"],
@@ -77,7 +78,7 @@ const MOMENTS = {
   end_select: ["Two sliders, floor sixty", [780, 400], "board"],
   end_still: ["Outside your door", [860, 560], "flat"],
 };
-for (const [id, [name, focus, like]] of Object.entries(MOMENTS)) PLACES[id] = { name, focus, inks: PLACES[like].inks, peopled: true };
+for (const [id, [name, focus, like, weather]] of Object.entries(MOMENTS)) PLACES[id] = { name, focus, weather, inks: PLACES[like].inks, peopled: true };
 
 export const hasScenery = (id) => Object.hasOwn(PLACES, id);
 export const scenery = (id) => (hasScenery(id) ? { id, ...PLACES[id] } : null);

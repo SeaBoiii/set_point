@@ -2,7 +2,8 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Game, conditionNames, parseCondition, parseScript, passes } from "../assets/js/engine.js";
+import { Game, afterwards, answer, conditionNames, lineUp, parseCondition, parseScript, passes } from "../assets/js/engine.js";
+import { WORTH, asks, eventsOn, familiar, isMet, wantOf } from "../assets/js/city.js";
 import { checkStory } from "../assets/js/check.js";
 import { bodyOf, cornerOf, describe, shapeOf } from "../assets/js/body.js";
 import { chart } from "../assets/js/art/chart.js";
@@ -201,7 +202,7 @@ test("choices, replies and meters", () => {
   assert.deepEqual(game.view.choices.map(({ text }) => text), ["Answer now", "Leave"]);
   assert.equal(game.advance(), false, "a choice is in the way");
   assert.equal(game.choose(2), null, "that choice isn't on offer");
-  assert.deepEqual([...game.choose(0)], [{ id: "t", meter: "level", delta: 10 }, { id: "e", meter: "level", delta: -50 }, { id: "taeo", meter: "bond", delta: 10 }]);
+  assert.deepEqual([...game.choose(0)], [{ id: "t", meter: "level", delta: 10 }, { id: "e", meter: "level", delta: -20 }, { id: "taeo", meter: "bond", delta: 10 }]);
   assert.equal(game.state.meters.level.e, 0, "levels stop at 0");
   assert.equal(game.view.beat.text, "He grins.");
   game.advance();
@@ -494,6 +495,103 @@ test("a save from an edited story still opens at the right scene", () => {
   assert.equal(later.state.scene, "two");
   assert.equal(later.state.meters.bond.taeo, 40);
   assert.equal(later.load({ scene: "gone" }), false);
+});
+
+test("a level goes up less, the higher it is, and comes down all the way", () => {
+  assert.deepEqual([answer(4, 0), answer(4, 30), answer(-4, 90)], [4, 4, -4]);
+  assert.ok(answer(4, 60) < 4 && answer(4, 90) < answer(4, 60) && answer(4, 100) > 0);
+  const open = dressedUp();
+  open.meters.level = { t: 90, e: 30 };
+  const game = at(new Game(open).start());
+  const before = game.state.meters.level;
+  game.do("work", "haul", 3);
+  assert.equal(game.state.meters.level.t, before.t, "one more isn't enough to see");
+  assert.ok(game.state.base.t > 90, "but it's still there");
+});
+
+test("the slow answer's never first, and the last one's last", () => {
+  const choices = [{ text: "a", pace: "long" }, { text: "b", pace: "quick" }, { text: "c" }, { text: "d", last: true }, { text: "e" }];
+  const words = (scene, id = "x") => lineUp(id, scene, choices).map(({ text }) => text).join("");
+  assert.match(words({}), /^[bce]{3}ad$/);
+  assert.equal(words({}), words({}), "always the same way round");
+  assert.equal(words({ ordered: true }), "abced");
+  assert.equal(new Set(["one", "two", "three", "four", "five", "six"].map((id) => words({}, id))).size > 1, true, "but not in every scene");
+});
+
+test("Saem asks for three different things, and pays for them", () => {
+  const open = dressedUp();
+  open.city.wants = [
+    { id: "sat", kind: "long", text: "Sit", log: "Grass.", done: "did.act_sit >= 1", at: "park" },
+    { id: "earned", kind: "quick", text: "Earn", log: "Money.", done: "worked >= 1", at: "home" },
+    { id: "went", kind: "both", text: "Go", log: "Out.", done: "been.park >= 1", at: "park" },
+    { id: "also", kind: "both", text: "Go again", log: "Out.", done: "been.park >= 2", at: "park" },
+    { id: "never", kind: "people", if: "level.t > 200", text: "Fly", log: "No.", done: "met >= 1" },
+  ];
+  open.scenes.three.text = "The end.\n@log 5";
+  const game = at(new Game(open).start());
+  const { asked } = game.state;
+  assert.equal(asked.length, 3);
+  assert.equal(new Set(asked.map(({ id }) => wantOf(open, id).kind)).size, 3, "no two of a kind");
+  assert.ok(!asked.some(({ id }) => id === "never"));
+  const { purse } = game.state;
+  const { pay } = game.do("work", "haul", 2);
+  assert.ok(game.state.asked.find(({ id }) => id === "earned").met);
+  assert.equal(game.state.purse, purse + pay + WORTH.one);
+  assert.deepEqual(game.state.log, [["One", "earned"]]);
+  assert.ok(!isMet(wantOf(open, "sat"), game.state));
+  assert.ok(!asks(open, { ...game.state, asked: [] }, "x").some(({ id }) => id === "never"));
+  while (!game.view.end) if (game.view.free?.place) game.do("leave"); else if (game.view.choices) game.choose(0, 0); else game.advance();
+  assert.ok(game.state.play.beats.some(({ text }) => text === "*One. Money.*"), "and it's in the log");
+});
+
+test("something's on for two days, and then it's over", () => {
+  const open = dressedUp();
+  open.scenes.fair = { label: "The City", title: "A Fair", at: "park", when: "e", event: { on: ["one"], name: "A fair", note: "Bring a coat." }, text: "A fair.", choices: [{ text: "Go", reply: "" }] };
+  const game = at(new Game(open).start());
+  assert.deepEqual(eventsOn(open, game.state).map(({ id, when }) => [id, when]), [["fair", "e"]]);
+  game.do("leave");
+  assert.equal(game.do("go", "park", 0).met, "fair", "it comes before the cat");
+  through(game);
+  assert.deepEqual(eventsOn(open, game.state), []);
+});
+
+test("somebody who was met comes back, but not the same day", () => {
+  const open = dressedUp();
+  open.scenes.cat.when = "de";
+  open.scenes.again = { label: "The City", title: "The Cat", at: "park", back: { after: ["cat"], name: "A cat you know" }, text: "That cat.", choices: [{ text: "Go", reply: "" }] };
+  open.scenes.two.next = "later";
+  open.scenes.later = { label: "Three", text: "Another day off.", free: 1, next: "three" };
+  const game = at(new Game(open).start(), "park");
+  assert.equal(game.state.scene, "cat");
+  through(game);
+  assert.equal(familiar(open, game.state, "park"), null);
+  game.do("leave");
+  assert.equal(game.do("go", "park", 0).met, undefined);
+  while (game.state.scene !== "later" || !game.view.free) if (game.view.free?.place) game.do("leave"); else game.advance();
+  assert.equal(familiar(open, game.state, "park"), "A cat you know");
+  assert.equal(game.do("go", "park", 0).met, "again");
+  const copy = new Game(open);
+  assert.ok(copy.load(JSON.parse(JSON.stringify(game.save()))));
+  assert.deepEqual(copy.state.before, game.state.before);
+});
+
+test("what became of everybody is the first thing that's true of them", () => {
+  const open = { ...story(), after: [{ who: "taeo", name: "Taeo", lines: [{ if: "quick", text: "Quick." }, { text: "Slow." }] }, { name: "Nobody", if: "quick", bg: "flat", lines: [{ text: "Here." }] }, { name: "Neither", bg: "flat", lines: [{ if: "quick", text: "Here." }] }] };
+  const said = (flags) => afterwards(open, { flags, seen: {}, meters: {} }).map(({ name, text }) => `${name}: ${text}`);
+  assert.deepEqual(said({}), ["Taeo: Slow."]);
+  assert.deepEqual(said({ quick: 1 }), ["Taeo: Quick.", "Nobody: Here.", "Neither: Here."]);
+});
+
+test("a wardrobe can come along to another story, and a save knows it did", () => {
+  const open = dressedUp();
+  const game = new Game(open).start(undefined, { brought: { owned: ["tee", "beret", "chain", "coffee", "gone"], hues: { beret: "red" } } });
+  assert.deepEqual(Object.keys(game.state.owned).sort(), ["beret", "chain", "tee"], "the clothes, and not the shopping");
+  assert.deepEqual([game.state.worn, game.state.hues], [{ top: "tee" }, { beret: "red" }]);
+  at(game);
+  assert.ok(game.do("wear", "beret"));
+  const copy = new Game(open);
+  assert.ok(copy.load(JSON.parse(JSON.stringify(game.save()))));
+  assert.deepEqual([copy.state.owned, copy.state.worn, copy.history.length], [game.state.owned, game.state.worn, game.history.length]);
 });
 
 test("the checker finds what would break a story", () => {

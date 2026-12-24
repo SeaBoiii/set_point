@@ -130,19 +130,30 @@ function lifted(state, story) {
   return { ...state, lift };
 }
 
+/**
+ * What a change to a level comes to. The implant answers less, the more there is:
+ * up to 30 it's all there, and by 100 there's hardly any. Going down is always
+ * the whole of it. The body keeps the fractions, and the tubes show whole numbers.
+ */
+export const answer = (delta, now) => (delta > 0 && now > EASY ? delta * Math.max(LEAST, 1 - ((now - EASY) / (100 - EASY)) * (1 - LEAST)) : delta);
+const EASY = 30;
+const LEAST = 0.05;
+
 /** `gets` goes into the wardrobe, or the bag. `gives` goes straight on. */
 function applyEffects(state, { effects, set, pay, cost, gets, gives }, story) {
   let { meters, flags, base } = state;
+  const now = meters.level;
   const changes = [];
   if (effects) {
     meters = { ...meters };
     for (const [meter, deltas] of Object.entries(effects)) {
       if (!meters[meter]) continue;
-      const target = meter === "level" && base ? (base = { ...base }) : (meters[meter] = { ...meters[meter] });
+      const body = meter === "level" && base;
+      const target = body ? (base = { ...base }) : (meters[meter] = { ...meters[meter] });
       for (const [id, delta] of Object.entries(deltas || {})) {
         if (!(id in target)) continue;
-        target[id] = clamp(target[id] + Number(delta || 0));
-        if (delta) changes.push({ id, meter, delta: Number(delta) });
+        target[id] = body ? Math.max(0, Math.min(100, Math.round((target[id] + answer(Number(delta || 0), target[id])) * 100) / 100)) : clamp(target[id] + Number(delta || 0));
+        if (delta && !body) changes.push({ id, meter, delta: Number(delta) });
       }
     }
   }
@@ -157,7 +168,13 @@ function applyEffects(state, { effects, set, pay, cost, gets, gives }, story) {
   if (pay || cost) state.purse = Math.max(0, state.purse + (pay || 0) - (cost || 0));
   for (const id of [...(gets || []), ...(gives || [])]) state = keep(state, story, id);
   for (const id of gives || []) state = puton(state, story, id);
-  return { state: level(state), changes };
+  const next = level(state);
+  // What the tubes will show, and not what was asked for.
+  if (base) {
+    const moved = Object.keys(effects?.level || {}).map((id) => ({ id, meter: "level", delta: next.meters.level[id] - now[id] }));
+    changes.unshift(...moved.filter(({ delta }) => delta));
+  }
+  return { state: next, changes };
 }
 
 function puton(state, story, id) {
@@ -239,10 +256,12 @@ function perform(script, state, bg, stage, story) {
 /**
  * The order that a scene's choices are shown in. The quick one isn't always
  * first, or there'd be nothing to read. It's always the same for the same scene,
- * and one that takes its time comes last. `ordered` leaves them as they're written.
+ * and one that takes its time comes last. `ordered` leaves them as they're written,
+ * except that one that's marked `last` is.
  */
 export function lineUp(id, scene, choices) {
-  if (scene.ordered) return choices;
+  const end = ({ last, pace }) => (last ? 2 : pace === "long" ? 1 : 0);
+  if (scene.ordered) return [...choices].sort((a, b) => Number(Boolean(a.last)) - Number(Boolean(b.last)));
   let seed = [...id].reduce((sum, letter) => Math.imul(sum ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261);
   const mixed = [...choices];
   for (let at = mixed.length - 1; at > 0; at -= 1) {
@@ -250,12 +269,13 @@ export function lineUp(id, scene, choices) {
     const other = (seed >>> 8) % (at + 1);
     [mixed[at], mixed[other]] = [mixed[other], mixed[at]];
   }
-  return [...mixed.filter(({ pace }) => pace !== "long"), ...mixed.filter(({ pace }) => pace === "long")];
+  return mixed.sort((a, b) => end(a) - end(b));
 }
 
-/** What became of everybody, for the last page: the first line that's true of each of them. [{ who, name, text }] */
+/** What became of everybody, for the last page: the first line that's true of each of them. [{ who, bg, name, text }] */
 export const afterwards = (story, state) => (story.after || [])
-  .map(({ who, name, lines }) => ({ who, name, text: lines.find((line) => passes(line.if, state))?.text }))
+  .filter((one) => passes(one.if, state))
+  .map(({ who, bg, name, lines }) => ({ who, bg, name, text: lines.find((line) => passes(line.if, state))?.text }))
   .filter(({ text }) => text);
 
 // ---------------------------------------------------------------------- game
@@ -285,6 +305,8 @@ export class Game {
       clock: 0, days: 0, at: null, busy: false, home: null, buffs: {}, shifts: {}, gave: {}, tally: {}, done: {}, fresh: [], post: [], arrived: [],
       // Who's come along, who's been talked to on this visit, and what they all are to you by now.
       guest: null, talked: {}, ties: {}, turns: {},
+      // Everything that had been seen when these days off began. Nobody comes back the same day.
+      before: {},
       // What Saem's asked for, what had been counted when it asked, everything it's been given, and what's new.
       asked: [], mark: {}, log: [], glad: [],
       // What came along from the last time through.
@@ -362,7 +384,7 @@ export class Game {
       }
       state = level({ ...state, label: scene.label });
       if (scene.free) {
-        state = { ...state, days: scene.free, clock: 0, shifts: {}, gave: {}, mark: state.tally, glad: [] };
+        state = { ...state, days: scene.free, clock: 0, shifts: {}, gave: {}, before: state.seen, mark: state.tally, glad: [] };
         state.asked = asks(this.story, state, `${id}${state.path.map(([, index]) => index).join("")}`);
       }
       for (const entry of list(scene.enter)) {

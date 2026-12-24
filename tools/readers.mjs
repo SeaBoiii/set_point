@@ -39,7 +39,13 @@ for (let run = from; run < runs; run += step) {
     taken += 1;
     const begin = choices.find(({ set }) => set?.includes(start));
     if (begin) return begin;
-    if (closes && choices.some(({ next }) => next === "w12_lock")) return choices.find(({ next }) => next === "w12_lock");
+    if (closes && choices.some(({ next }) => next === "w12_down")) return choices.find(({ next }) => next === "w12_down");
+    // Somebody who's after somebody rings them, and has them wait. If there are two, sometimes it's both.
+    const both = sweethearts.length > 1 && roll() < 0.4 && choices.find(({ next }) => next === "end_all");
+    if (both) return both;
+    const loved = choices.filter(({ next }) => sweethearts.some((who) => next?.endsWith(`_${who}`)));
+    if (loved.length && roll() < 0.8) return loved[Math.floor(roll() * loved.length)];
+    if (sweethearts.length && choices.every(({ set }) => set?.some((flag) => /^(with|sure)_/.test(flag)))) return choices[Math.floor(roll() * choices.length)];
     const score = taken < 13 ? first : second;
     if (roll() > loyal || score === manners[4]) return choices[Math.floor(roll() * choices.length)];
     return choices.map((choice) => [score(choice) + roll() * 0.5, choice]).sort((a, b) => b[0] - a[0])[0][1];

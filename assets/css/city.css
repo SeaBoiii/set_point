@@ -34,6 +34,7 @@
 .saem li button:not(:disabled):active { color: var(--accent); }
 @media (hover: hover) { .saem li button:not(:disabled):hover, .asked .on:not(:disabled):hover b { color: var(--accent); } }
 .spot em.is-on { background: #f3c14b; }
+.spot em.is-back { background: var(--accent); color: var(--band); }
 .relief details { margin-top: .75rem; }
 .relief summary { font: 400 1.0625rem/2.5 var(--display); cursor: pointer; }
 .relief ol li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
@@ -249,12 +250,14 @@
 .stamps span { min-width: 2.25rem; padding: .3125rem .625rem; text-align: center; border-radius: 1rem; font-size: .9375rem; line-height: 1.35; color: var(--soft); box-shadow: inset 0 0 0 1.5px var(--line); }
 .stamps .is-met { background: var(--tint); color: var(--ink); box-shadow: none; }
 
-/* who came of it, on the last page */
-.after { margin: 1.25rem 0; display: grid; gap: .625rem; }
-.after li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .875rem; align-items: center; }
-.after i { width: 3.25rem; height: 3.25rem; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--who) 55%, var(--paper)); }
-.after b { font: 400 1.0625rem/1.2 var(--display); color: var(--rose); margin-right: .25rem; }
-.after p { line-height: 1.45; }
+/* what became of everybody, on the last page */
+.after ul { display: grid; gap: .625rem; }
+.after li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .125rem .875rem; align-items: center; padding: .75rem .875rem; border-radius: var(--round); background: var(--card); box-shadow: var(--lift); }
+.after i { width: 3.25rem; height: 3.25rem; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--who, var(--muted)) 55%, var(--paper)); }
+.after i .thumb, .after i svg { width: 100%; height: 100%; display: block; }
+.after b { display: block; font: 400 1.125rem/1.25 var(--display); color: var(--ink); }
+.after .is-love b { color: var(--rose); }
+.after p { line-height: 1.4; text-wrap: pretty; }
 
 /* ------------------------------------------------------------------ games */
 

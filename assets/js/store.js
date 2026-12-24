@@ -16,7 +16,7 @@ export const DEFAULTS = {
   volume: 0.6,
 };
 
-const blank = () => ({ settings: { ...DEFAULTS }, auto: null, slots: Array(SLOTS).fill(null), endings: {}, read: {}, tips: {} });
+const blank = () => ({ settings: { ...DEFAULTS }, auto: null, slots: Array(SLOTS).fill(null), endings: {}, closet: { owned: [], hues: {} }, read: {}, tips: {} });
 
 function open() {
   const empty = blank();
@@ -74,6 +74,13 @@ export const store = {
     data.endings[id] = print;
     write();
     return isNew;
+  },
+
+  // Everything that's hung in the wardrobe at the end of a story, to start another one with.
+  get closet() { return data.closet; },
+  keep({ owned, hues }) {
+    data.closet = { owned: [...new Set([...data.closet.owned, ...Object.keys(owned)])], hues: { ...data.closet.hues, ...hues } };
+    write();
   },
 
   // Lines are read in order, so the furthest one is all we need per passage.

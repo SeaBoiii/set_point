@@ -2,7 +2,7 @@
 // It fills the picture and the band. The pages that open over them are in
 // closet.js, computer.js and hearts.js, and the rules are in city.js.
 
-import { PARTS, PART_NAMES, WORTH, allows, eventsOn, openAt, shopsAt, sightOf, wantOf } from "./city.js";
+import { PARTS, PART_NAMES, WORTH, allows, eventsOn, familiar, openAt, shopsAt, sightOf, wantOf } from "./city.js";
 import { DATED, heartOf, isKnown, partnerOf, tieOf, wants } from "./romance.js";
 import { barsTo, itemOf, won } from "./wardrobe.js";
 import { isFree, passes } from "./engine.js";
@@ -124,14 +124,15 @@ export class Outing {
     const has = ({ at }) => [at || []].flat().includes(place.id);
     const isOn = open && eventsOn(this.story, state).some((event) => event.at === place.id && event.when.includes(free.part));
     const isAsked = open && state.asked.some(({ id, met }) => !met && has(wantOf(this.story, id) || {}));
+    const back = open && !isOn && familiar(this.story, state, place.id);
     const loves = about.filter(({ who }) => tieOf(state, who) >= DATED);
     return h("li", h("button.spot", {
       type: "button", disabled: !free.left, dataset: { spot: place.id }, ariaPressed: String(this.at === place.id),
-      ariaLabel: `${place.name}. ${place.for}${open ? "" : `. ${this.#hours(place)}`}${about.length ? `. ${about.map(({ who }) => this.#name(who)).join(" and ")} might be there` : ""}`,
+      ariaLabel: `${place.name}. ${place.for}${open ? "" : `. ${this.#hours(place)}`}${isOn ? ". Something's on" : ""}${back ? `. ${back}` : ""}${about.length ? `. ${about.map(({ who }) => this.#name(who)).join(" and ")} might be there` : ""}`,
       onclick: () => this.#point(place, free),
     },
     h("span.spot__art", { svg: sceneryThumb(sightOf(place, open ? free.part : PARTS.find((part) => openAt(place, part)))) },
-      open ? (isOn ? h("em.is-on", "On now") : isAsked ? h("em.is-asked", "Saem asks") : isNew ? h("em", "New") : null) : h("em", this.#hours(place)),
+      open ? (isOn ? h("em.is-on", "On now") : back ? h("em.is-back", back) : isAsked ? h("em.is-asked", "Saem asks") : isNew ? h("em", "New") : null) : h("em", this.#hours(place)),
       about.length ? h("span.spot__who", about.map(({ who }) => h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${this.#colour(who)}`, class: loves.some((one) => one.who === who) ? "is-love" : "" }))) : null),
     h("b", place.name), h("small", place.for)));
   }

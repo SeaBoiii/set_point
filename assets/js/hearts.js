@@ -6,6 +6,7 @@ import { DATED, MARRIED, NIGHT, OFFICIAL, STEADY, TIES, WAYS, heartOf, isKnown, 
 import { itemOf, shopOf, won } from "./wardrobe.js";
 import { avatar, portrait } from "./art/portraits.js";
 import { icon } from "./art/icons.js";
+import { sceneryThumb } from "./art/scenery.js";
 import { h, rich } from "./dom.js";
 import { lifts } from "./closet.js";
 
@@ -194,8 +195,16 @@ export class Hearts {
     if (await this.player.confirm(`Call it off with ${this.#cast(who).name}? It goes back to nearly nothing.`, "Call it off", "Don't")) this.#do("end", who);
   }
 
-  /** Who came of it, for the last page. */
-  static after(story, rows) {
-    return rows.length ? h("ul.after", rows.map(({ who, line, tie }) => h("li", h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${story.characters.find(({ id }) => id === who)?.color}` }), h("p", h("b", TIES[tie]), " ", rich(line))))) : null;
+  /** What came of it, and what became of everybody else, for the last page. */
+  static after(story, loves, others) {
+    const find = (who) => story.characters.find(({ id }) => id === who);
+    const row = ({ who, bg, name, line, love }) => h("li", { class: love ? "is-love" : "" },
+      h("i", { svg: who ? avatar(who, { expression: "warm" }) : sceneryThumb(bg), style: who ? `--who:${find(who)?.color}` : "" }),
+      h("p", h("b", name), " ", rich(line)));
+    const rows = [
+      ...loves.map(({ who, line, tie }) => ({ who, name: `${find(who).name}. ${TIES[tie]}`, line, love: true })),
+      ...others.map(({ who, bg, name, text }) => ({ who, bg, name, line: text })),
+    ];
+    return rows.length ? h("section.after", h("h3", "What became of everybody"), h("ul", rows.map(row))) : null;
   }
 }
