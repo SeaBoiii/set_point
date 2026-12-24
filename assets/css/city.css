@@ -14,6 +14,30 @@
 /* The band's a sheet of its own here, lying over the foot of the places. */
 .is-city .band { z-index: 3; border-radius: 1.25rem 1.25rem 0 0; background: var(--card); box-shadow: var(--high); }
 .is-city .band::before { content: none; }
+/* What's on, and what Saem would like: as little as will do, above the places. */
+.asked { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 36rem)); gap: .75rem; align-items: start; max-width: 96rem; margin: 0 auto 1rem; }
+.asked .on { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .75rem; align-items: center; padding: .75rem 1rem; border-radius: var(--round); background: var(--tint); box-shadow: var(--lift); text-align: left; }
+.asked .on:disabled { cursor: default; }
+.asked .on i { width: 1.5rem; height: 1.5rem; color: var(--accent); }
+.asked .on b { display: block; font: 400 1.1875rem/1.15 var(--display); color: var(--ink); }
+.asked .on small { display: block; margin-top: .1875rem; font-size: .9375rem; line-height: 1.35; color: var(--soft); }
+.asked .saem { padding: .625rem 1rem .5rem; border-radius: var(--round); box-shadow: 0 0 0 1px var(--line); }
+.saem h2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .75rem; font: 400 1.1875rem/1.2 var(--display); }
+.saem h2 small { font-size: .9375rem; color: var(--soft); }
+.saem li button, .relief .saem li { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: .625rem; align-items: center; width: 100%; min-height: 2.25rem; padding: .25rem 0; text-align: left; line-height: 1.3; color: var(--ink); }
+.saem li button:disabled { cursor: default; }
+.saem li + li { border-top: 1px solid var(--line); }
+.saem i { width: 1.125rem; height: 1.125rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--muted); }
+.saem .is-met { color: var(--soft); }
+.saem .is-met i { box-shadow: none; color: var(--accent); }
+.saem .is-met button { color: var(--soft); }
+.saem li button:not(:disabled):active { color: var(--accent); }
+@media (hover: hover) { .saem li button:not(:disabled):hover, .asked .on:not(:disabled):hover b { color: var(--accent); } }
+.spot em.is-on { background: #f3c14b; }
+.relief details { margin-top: .75rem; }
+.relief summary { font: 400 1.0625rem/2.5 var(--display); cursor: pointer; }
+.relief ol li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.relief ol b { font: 400 1rem/1.4 var(--display); color: var(--soft); }
 .spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; max-width: 96rem; margin: 0 auto; }
 .spots li { display: grid; }
 .spot { display: grid; align-content: start; width: 100%; padding-bottom: .75rem; border-radius: var(--round); background: var(--card); box-shadow: var(--lift); text-align: left; color: var(--ink); }
@@ -125,8 +149,8 @@
 .chip .hearts i { width: .9375rem; height: .9375rem; background: none; border-radius: 0; }
 .choice:active .hearts { color: inherit; }
 @media (hover: hover) { .choice:hover .hearts { color: inherit; } }
-.chip:is(.is-tick, .is-post, .is-hit, .is-miss) { padding: .5rem 1.125rem .5rem .875rem; max-width: min(26rem, 74vw); }
-.chip:is(.is-tick, .is-post, .is-hit, .is-miss)::before { content: "✓"; margin-right: -.125rem; font-size: 1.25rem; }
+.chip:is(.is-tick, .is-post, .is-hit, .is-miss, .is-glad) { padding: .5rem 1.125rem .5rem .875rem; max-width: min(26rem, 74vw); }
+.chip:is(.is-tick, .is-post, .is-hit, .is-miss, .is-glad)::before { content: "✓"; margin-right: -.125rem; font-size: 1.25rem; }
 .chip.is-post::before { content: "✉\FE0E"; }
 .chip.is-miss::before { content: "✗"; }
 .chip.is-hit { background: #1f2a2c; color: #fff; }
@@ -289,6 +313,13 @@
   .city { inset-block-start: calc(max(.875rem, env(safe-area-inset-top)) + 1.75rem); padding: .25rem .875rem 2.25rem; }
   .city__ask { display: block; margin: 0 .125rem .5rem; line-height: 1.3; }
   .city__shut { margin: 1.25rem 0 .625rem; }
+  .asked { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-bottom: .75rem; }
+  .asked .on { padding: .5rem .75rem; gap: .625rem; }
+  .asked .on b, .saem h2 { font-size: 1.125rem; }
+  .asked .on small { font-size: .875rem; line-height: 1.3; }
+  .asked .saem { padding: .5rem .75rem .25rem; }
+  .saem h2 small { font-size: .875rem; }
+  .saem li button { min-height: 2.125rem; font-size: .9375rem; }
   .spots { grid-template-columns: 1fr 1fr; gap: .75rem; }
   .spot { padding-bottom: .5rem; }
   .spot__art { aspect-ratio: 16 / 9; margin-bottom: .4375rem; }

@@ -3,6 +3,7 @@
 //   flag   !flag   seen.scene   level.t >= 60   level.t > level.e   corner.both
 //   worn.pearls   worn.count >= 3   owned.candle   purse >= 50000
 //   lead.t >= 15 (how far T is above E)   been.park   did.dance >= 2   from.musoe   met >= 10   ticks >= 5   part.n
+//   count.ally >= 5 (how many flags start with ally_)   relief >= 6 (how often they've done what Saem asked)
 //   heart.nari >= 25   with.nari >= 4 (1 been out, 2 one night, 3 more, 4 official, 5 married)   partners >= 2   married
 //   a & (b | !c)
 
@@ -79,7 +80,7 @@ export function conditionNames(source) {
 }
 
 /** What the city keeps count of: strangers met, doors that stayed shut, shifts worked, and so on. */
-export const TALLIES = ["met", "turned", "worked", "gifts", "looked", "danced", "claw_won", "dates", "nights"];
+export const TALLIES = ["met", "turned", "worked", "gifts", "looked", "danced", "claw_won", "dates", "nights", "relief", "dared"];
 /** The same, by name: been.park, did.dance, from.musoe */
 export const COUNTED = ["been", "did", "from"];
 
@@ -92,6 +93,7 @@ function lookup(token, state) {
   if (token.name === "worn.count") return Object.keys(state.worn || {}).length;
   if (head === "worn" && key) return Object.values(state.worn || {}).includes(key) ? 1 : 0;
   if (head === "owned" && key) return state.owned?.[key] || 0;
+  if (head === "count" && key) return Object.keys(state.flags).filter((flag) => flag.startsWith(`${key}_`)).length;
   if (head === "part" && key) return partOf(state.clock || 0) === key ? 1 : 0;
   if (head === "lead" && key) return (state.meters.level[key] - state.meters.level[key === "t" ? "e" : "t"]) || 0;
   if (head === "with" && key) return state.ties?.[key] || 0;

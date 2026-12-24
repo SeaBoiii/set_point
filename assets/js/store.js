@@ -10,6 +10,7 @@ export const DEFAULTS = {
   speed: "normal",
   auto: "normal",
   effects: "after",
+  timing: true,
   motion: "system",
   sound: false,
   volume: 0.6,

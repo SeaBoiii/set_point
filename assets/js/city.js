@@ -40,16 +40,52 @@ export function possible(story, state) {
   const part = partOf(state.clock);
   return Object.entries(story.scenes).filter(([id, scene]) => scene.at
     && list(scene.at).includes(state.at)
+    && (!scene.event || list(scene.event.on).includes(state.scene))
     && (!scene.when || scene.when.includes(part))
     && (scene.again || !state.seen[id])
     && passes(scene.if, state)).map(([id]) => id);
 }
 
-/** Which one it is. `roll` is any whole number. `often` on a scene makes it likelier than the rest. */
+/** What's on, these two days: [{ id, at, when, name, note }]. It happens once, to whoever goes there in time. */
+export const eventsOn = (story, state) => Object.entries(story.scenes)
+  .filter(([id, scene]) => scene.event && list(scene.event.on).includes(state.home?.scene || state.scene) && !state.seen[id] && passes(scene.if, state))
+  .map(([id, { at, when = "den", event }]) => ({ id, at: list(at)[0], when, ...event }));
+
+/** Which one it is. `roll` is any whole number. `often` on a scene makes it likelier than the rest, and an event comes before all of them. */
 export function encounter(story, state, roll) {
-  const pot = possible(story, state).flatMap((id) => Array(story.scenes[id].often || 1).fill(id));
+  const could = possible(story, state);
+  const event = could.find((id) => story.scenes[id].event);
+  if (event) return event;
+  const pot = could.flatMap((id) => Array(story.scenes[id].often || 1).fill(id));
   return pot.length ? pot[Math.abs(Math.floor(roll)) % pot.length] : null;
 }
+
+/* ------------------------------------------------------------------- wants */
+
+// Every time there are days off, Saem asks for three things. They're in the
+// story, under `city.wants`: { id, text, if, done, at, log }. `done` is a
+// condition, and what it counts starts again at nothing when the days off do.
+
+export const ASKED = 3;
+/** What it pays for each, and for all of them. */
+export const WORTH = { one: 8000, all: 20000 };
+export const wantOf = (story, id) => story.city?.wants?.find((want) => want.id === id);
+
+/** What to ask for this time: what hasn't been asked for lately, in an order that `seed` settles. */
+export function asks(story, state, seed) {
+  const before = [...state.asked.map(({ id }) => id), ...state.log.map(([, id]) => id)];
+  const could = (story.city?.wants || []).filter((want) => passes(want.if, state));
+  const mix = (id) => [...`${seed}${id}`].reduce((sum, letter) => Math.imul(sum ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const rank = ({ id }) => (before.includes(id) ? 2 : 0) + mix(id) / 2 ** 32;
+  // Not two of a kind: `kind` is quick, long, both or people.
+  const some = [];
+  for (const want of [...could].sort((a, b) => rank(a) - rank(b))) if (some.length < ASKED && !some.some(({ kind }) => kind === want.kind)) some.push(want);
+  return some.map(({ id }) => ({ id }));
+}
+
+/** Everything that's been counted since the days off began. */
+const since = ({ tally, mark }) => Object.fromEntries(Object.entries(tally).map(([name, times]) => [name, times - (mark[name] || 0)]));
+export const isMet = (want, state) => passes(want.done, { ...state, tally: since(state) });
 
 /** Everything that a place has to offer somebody, for the checker. */
 export const offers = (story, place) => [

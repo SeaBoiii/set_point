@@ -13,6 +13,7 @@ import { store } from "./store.js";
 import { Closet, lifts } from "./closet.js";
 import { Hearts } from "./hearts.js";
 import { plain, play } from "./games.js";
+import { wantOf } from "./city.js";
 import { shopOf, wage, won } from "./wardrobe.js";
 
 export const thumbnail = (bg) =>
@@ -107,6 +108,7 @@ export class Panel {
 
   /** Open at a page. Opening the page that is already showing closes the panel. */
   open(tab = "you") {
+    this.player.moment.hold(true);
     const open = this.#open;
     if (!open.includes(tab)) tab = open.includes("you") ? "you" : "saves";
     if (this.isOpen && this.tab === tab) return this.dialog.close();
@@ -280,7 +282,11 @@ export class Panel {
     const done = list.filter(({ id }) => state.done[id]).length;
     const meetings = Object.entries(story.scenes).filter(([, scene]) => scene.at);
     const met = meetings.filter(([id]) => state.seen[id]).length;
+    const asked = state.asked.map(({ id, met }) => ({ ...wantOf(story, id), met })).filter(({ text }) => text);
     return h("div.town",
+      asked.length || state.log.length ? h("section.relief", h("h3", "What Saem asks"), h("p", "Three things, whenever you've got days off. It writes down what was a relief."),
+        asked.length ? h("ul.saem", asked.map(({ text, met }) => h("li", { class: met ? "is-met" : "" }, h("i", { svg: met ? icon("tick") : "" }), h("span", text), met ? h("span.unseen", " Done.") : null))) : null,
+        state.log.length ? h("details", { open: state.log.length < 4 }, h("summary", `The relief log: ${state.log.length}`), h("ol", state.log.toReversed().map(([week, id]) => h("li", h("b", week), rich(wantOf(story, id)?.log || id))))) : null) : null,
       h("section.fridge", h("h3", "On the fridge"), h("p", `In Taeo's writing, mostly. ${done} of ${list.length} done. It pays, from the jar.`),
         h("ul", list.map(({ id, text, pay, gets }) => h("li", { class: state.done[id] ? "is-done" : "" }, h("i", { ariaHidden: "true" }), h("span", rich(text), state.done[id] ? h("span.unseen", " Done.") : null), h("b", pay ? won(pay) : gets ? "A prize" : ""))))),
       h("section", h("h3", `Things that have happened to you: ${met} of ${meetings.length}`),
@@ -357,6 +363,7 @@ export class Panel {
       choice("speed", "Text speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"], ["instant", "Instant"]]),
       choice("auto", "Auto pace", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]], "How long Auto waits on each line."),
       choice("effects", "How a choice lands", [["after", "Show it after"], ["before", "Show it before"], ["off", "Hide it"]], "“Before” prints the numbers under each choice. “Hide it” takes the two tubes away, and lets the mirror tell you."),
+      choice("timing", "Timing", [[true, "On"], [false, "Off"]], "Some choices don't wait, some take a while to come to you, and a needle decides what comes off. “Off” shows you everything at once, and leaves the rest to luck."),
       choice("sound", "Sound", [[false, "Off"], [true, "On"]], "Rain, trains and a slow tune."),
       choice("motion", "Movement", [["system", "Follow my device"], ["full", "On"], ["reduced", "Off"]]),
       h("div.setting.is-actions",

@@ -1,7 +1,7 @@
 // The player: puts the engine, the stage and the panels on one page, and
 // listens for keys, taps and swipes.
 
-import { Game, YOU } from "./engine.js";
+import { Game, YOU, lineUp } from "./engine.js";
 import { LEVEL_INKS, bodyOf, keeps } from "./body.js";
 import { avatar } from "./art/portraits.js";
 import { chart } from "./art/chart.js";
@@ -10,20 +10,24 @@ import { h, $, fullScreen, phone, prose, rich, plain } from "./dom.js";
 import { store } from "./store.js";
 import { sound } from "./audio.js";
 import { Panel, printout } from "./panel.js";
+import { WORTH } from "./city.js";
 import { itemOf, won } from "./wardrobe.js";
 import { outcomes } from "./romance.js";
 import { Outing } from "./outing.js";
 import { Hearts } from "./hearts.js";
 import { reason } from "./closet.js";
 import { icon } from "./art/icons.js";
+import { Moment, lasts, needle, takes } from "./moment.js";
 
 const WORD_MS = { slow: 75, normal: 38, fast: 16, instant: 0 };
 const AUTO_MS = { slow: 340, normal: 240, fast: 160 }; // per word, plus a breath
 const LEVELS = { t: "Testosterone", e: "Estrogen" };
+const HELPS = { t: "T helps", e: "E helps", both: "Both help", low: "Less of both helps" };
 /** A line of help for the first time, and how many times it takes to learn. */
 const TIPS = {
   go: [3, "tap", () => (hasKeyboard.matches ? "Click anywhere, or press Space." : "Tap anywhere to go on.")],
   choose: [2, "tap", () => "Pick whatever would be a relief."],
+  pace: [2, "tap", () => "Some things won't wait. Some only come to you if you do."],
   levels: [1, "you", () => "T and E moved. Neither's the good one."],
   city: [2, "tap", () => `${hasKeyboard.matches ? "Click" : "Tap"} a place to see what's there.`],
 };
@@ -44,6 +48,7 @@ class Player {
     $("#stage").append(h("div.tubes", this.tubes.t, this.tubes.e));
     this.panel = new Panel($("#panel"), this);
     this.outing = new Outing(this, $("#city"));
+    this.moment = new Moment();
     this.playing = false;
     this.auto = false;
     this.skipping = false;
@@ -60,6 +65,7 @@ class Player {
       if (height) app.style.setProperty("--title-band", `${height}px`);
     }).observe($(".title__band"));
     prefersStill.addEventListener("change", () => this.#applySettings());
+    document.addEventListener("visibilitychange", () => this.moment.hold(document.hidden || this.panel.isOpen));
     this.#applySettings();
   }
 
@@ -69,6 +75,9 @@ class Player {
     const { motion } = store.settings;
     return motion === "reduced" || (motion === "system" && prefersStill.matches);
   }
+
+  /** Whether anything's against the clock. */
+  get timed() { return store.settings.timing && !this.still; }
 
   #applySettings() {
     root.dataset.size = store.settings.size;
@@ -81,7 +90,7 @@ class Player {
     store.set(name, value);
     this.#applySettings();
     if (name === "sound") this.#sound();
-    if (name === "effects" && this.playing) this.#choices(this.game.view);
+    if (["effects", "timing", "motion"].includes(name) && this.playing && !this.typing) this.#choices(this.game.view);
   }
 
   toggleSound() {
@@ -209,6 +218,7 @@ class Player {
 
   /** The panel has closed: pick up where we were. */
   resume() {
+    this.moment.hold(document.hidden);
     if (this.playing) this.#schedule();
   }
 
@@ -314,12 +324,18 @@ class Player {
   #forget() {
     this.kept = null;
     this.fresh = this.game.state?.fresh;
+    this.glad = this.game.state?.glad;
     this.arrived = this.game.state?.arrived;
   }
 
   /** What's come of it: things ticked off the list on the fridge, and what's come in the post. */
   #news() {
-    const { fresh, arrived } = this.game.state;
+    const { fresh, arrived, glad, asked } = this.game.state;
+    if (glad.length && glad !== this.glad) {
+      for (const id of glad) this.#say(`Saem's got that down. ${won(WORTH.one)}`, null, "", "is-glad");
+      if (asked.every(({ met }) => met)) this.#say(`That's all three. ${won(WORTH.all)} more`, null, "", "is-glad");
+    }
+    this.glad = glad;
     if (fresh.length && fresh !== this.fresh) {
       for (const id of fresh) {
         const { text, pay, gets = [] } = this.story.city.list.find((one) => one.id === id);
@@ -471,7 +487,7 @@ class Player {
     const { view } = this.game;
     const before = $("#band").offsetHeight;
     $("#text").classList.add("is-whole");
-    this.#tip(view.free ? (view.free.place || this.outing.at ? "" : "city") : view.choices ? "choose" : this.moved ? "levels" : "go");
+    this.#tip(view.free ? (view.free.place || this.outing.at ? "" : "city") : view.choices ? (this.timed && view.choices.some(({ pace }) => pace) ? "pace" : "choose") : this.moved ? "levels" : "go");
     if (view.choices || view.free) {
       this.#choices(view);
       this.#grow(before);
@@ -507,6 +523,7 @@ class Player {
   }
 
   #choices({ choices, free }) {
+    this.moment.clear();
     const box = $("#choices");
     box.classList.toggle("is-tiles", Boolean(free?.place));
     box.classList.toggle("is-errands", Boolean(free && !free.place));
@@ -522,21 +539,65 @@ class Player {
       return;
     }
     const numbers = store.settings.effects === "before";
-    box.replaceChildren(...choices.map((choice, at) => {
+    const { scene, state } = this.game;
+    const { timed } = this;
+    const words = choices.reduce((sum, { text }) => sum + text.split(/\s+/).length, 0);
+    // Somebody who hasn't seen this before needs longer to see what it is.
+    const patience = store.tip("pace") ? 1 : 1.5;
+    box.replaceChildren(...lineUp(state.scene, scene, choices).map((choice, at) => {
       const { bars, dear, chance, cost, odds } = choice;
       const effects = numbers ? this.#sums(choice.effects) : [];
       const locked = bars.length || dear;
+      const pace = timed && !locked ? choice.pace : null;
       const notes = [
         bars.length ? h("em", reason(bars)) : null,
-        dear ? h("em", `${won(cost)}. You've got ${won(this.game.state.purse)}.`) : cost ? h("em", won(cost)) : null,
-        !locked && chance !== null ? h("em.odds", { class: `is-${odds}`, style: `--chance:${chance}` }, h("u"), `${chance}% it comes off`) : null,
+        dear ? h("em", `${won(cost)}. You've got ${won(state.purse)}.`) : cost ? h("em", won(cost)) : null,
+        !locked && chance !== null ? h("em.odds", { class: `is-${odds}`, style: `--chance:${chance}` }, h("u"), `${chance}% chance. ${HELPS[odds] || ""}`) : null,
         ...effects.map((line) => h("em", line)),
       ].filter(Boolean);
-      return h("button.choice", { type: "button", class: `${choice.who ? "has-face" : ""} ${locked ? "is-no" : ""}`, disabled: Boolean(locked), onclick: () => this.choose(choice.index), style: `--i:${at}` },
+      const button = h("button.choice", { type: "button", class: `${choice.who ? "has-face" : ""} ${locked ? "is-no" : ""}`, disabled: Boolean(locked), onclick: () => this.#pick(choice), style: `--i:${at}` },
         h("i", { ariaHidden: "true" }, String(at + 1)),
         choice.who ? h("span.choice__face", { svg: avatar(choice.who), style: `--who:${this.story.characters.find((c) => c.id === choice.who)?.color}`, ariaHidden: "true" }) : null,
         h("span", rich(choice.text), notes.length ? h("small", notes) : null));
+      if (pace === "quick") {
+        button.classList.add("is-paced");
+        button.append(this.moment.clock("quick", lasts(words, state.meters.level) * patience, () => {
+          button.disabled = true;
+          button.classList.add("is-gone");
+        }));
+      }
+      if (pace === "long") {
+        // It keeps its place while it's on its way, so that nothing moves under a thumb.
+        button.disabled = true;
+        button.classList.add("is-paced", "is-coming");
+        button.append(this.moment.clock("long", takes(words, state.meters.level), () => {
+          button.disabled = false;
+          button.classList.remove("is-coming");
+        }));
+      }
+      return button;
     }));
+    if (this.panel.isOpen || document.hidden) this.moment.hold(true);
+  }
+
+  /** What's picked happens, unless it mightn't come off. Then there's a needle to stop. */
+  #pick(choice) {
+    if (performance.now() - this.shownAt < 280) return;
+    if (choice.chance === null || !this.timed) {
+      this.choose(choice.index);
+      return;
+    }
+    this.moment.clear();
+    const before = $("#band").offsetHeight;
+    this.#tip();
+    const pad = needle(choice, (roll) => this.choose(choice.index, roll));
+    $("#choices").replaceChildren(h("div.try",
+      h("p", rich(choice.text), h("small", "Stop the needle on the mark.")), pad,
+      h("div", h("button", { type: "button", onclick: () => this.choose(choice.index) }, "Leave it to luck"),
+        h("button", { type: "button", onclick: () => { this.#choices(this.game.view); this.#grow(0); } }, "Think again"))));
+    this.shownAt = performance.now();
+    this.#grow(before);
+    pad.focus({ preventScroll: true, focusVisible: false });
   }
 
   #sums({ level = {}, bond = {}, heart = {} } = {}) {
@@ -568,12 +629,12 @@ class Player {
     this.rising = band.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
 
-  choose(index) {
+  choose(index, roll = Math.floor(Math.random() * 100)) {
     // A double tap meant for the last line shouldn't land on a choice.
     if (performance.now() - this.shownAt < 280) return;
-    this.#tipped("choose");
+    this.#tipped("choose", "pace");
     const { opens } = this.game.scene.choices[index];
-    const changes = this.game.choose(index, Math.floor(Math.random() * 100));
+    const changes = this.game.choose(index, roll);
     if (!changes) return;
     navigator.vibrate?.(8);
     if (store.settings.effects !== "off") this.#land(changes);
@@ -736,6 +797,7 @@ class Player {
   /* ------------------------------------------------ auto, skip, bare view */
 
   #stopTimers() {
+    this.moment.clear();
     clearTimeout(this.timer);
     clearTimeout(this.typing);
     this.typing = null;

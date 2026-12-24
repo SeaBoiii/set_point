@@ -10,7 +10,7 @@
 //   { level: { t: 20, e: 20 }, bond: { taeo: 40 } }
 
 import { passes } from "./conditions.js";
-import { PARTS, actOf, allows, chanceOf, encounter, openAt, partOf, placeOf, sightOf } from "./city.js";
+import { PARTS, WORTH, actOf, allows, asks, chanceOf, encounter, isMet, openAt, partOf, placeOf, sightOf, wantOf } from "./city.js";
 import { DATED, MARRIED, NIGHT, OFFICIAL, STEADY, dateOf, dateWorth, heartOf, isKnown, nightWorth, partnerOf, talkEffects, talkWorth, tieOf, wants } from "./romance.js";
 import { BAG, FIRST, SLOTS, barsTo, dressed, fits, itemOf, jobOf, liftOf, sells, shopOf, wage, won } from "./wardrobe.js";
 
@@ -55,6 +55,7 @@ export function parseScript(text, story) {
       const [, name, rest] = direction;
       if (name === "bg") add({ kind: "bg", bg: rest.trim() });
       else if (name === "stage") add({ kind: "stage", stage: parseStage(rest) });
+      else if (name === "log") add({ kind: "log", most: Number(rest) || 5 });
       else add({ kind: "unknown", text: line });
       continue;
     }
@@ -178,8 +179,25 @@ function asleep(state, story) {
   return state.post.reduce((next, id) => keep(next, story, id), { ...state, post: [], arrived: state.post });
 }
 
+/** Give Saem what it asked for, if they have. The last of the three pays best. */
+function relieved(state, story) {
+  const day = state.home?.scene || state.scene;
+  if (!story.scenes[day]?.free) return state;
+  let next = state;
+  for (const { id, met } of state.asked) {
+    const want = wantOf(story, id);
+    if (met || !want || !isMet(want, state)) continue;
+    const asked = next.asked.map((one) => (one.id === id ? { ...one, met: 1 } : one));
+    const all = asked.every((one) => one.met);
+    next = applyEffects({ ...next, asked, log: [...next.log, [state.label, id]], tally: more(next.tally, "relief"), glad: [...(next === state ? [] : next.glad), id] },
+      { pay: WORTH.one + (all ? WORTH.all : 0), effects: { bond: { baek: 1 } } }, story).state;
+  }
+  return next;
+}
+
 /** Tick off anything on the list that's been done, and pay for it. */
 function ticked(state, story) {
+  state = relieved(state, story);
   let next = state;
   for (const { id, if: when, pay, gets } of story.city?.list || []) {
     if (next.done[id] || !passes(when, next)) continue;
@@ -189,7 +207,7 @@ function ticked(state, story) {
 }
 
 /** Resolve script + state into the beats a reader will actually see. */
-function perform(script, state, bg, stage) {
+function perform(script, state, bg, stage, story) {
   const beats = [];
   for (const line of script) {
     if (!passes(line.if, state)) continue;
@@ -202,6 +220,11 @@ function perform(script, state, bg, stage) {
       continue;
     }
     if (line.kind === "unknown") continue;
+    if (line.kind === "log") {
+      // What Saem's heard them be glad about, on their days off.
+      for (const [week, id] of state.log.slice(-line.most)) beats.push({ kind: "narration", text: `*${week}. ${story.city.wants.find((want) => want.id === id)?.log || id}*`, bg, stage });
+      continue;
+    }
     if (line.who && line.expression) {
       const known = stage.some((actor) => actor.id === line.who);
       stage = known
@@ -213,9 +236,31 @@ function perform(script, state, bg, stage) {
   return { beats, bg, stage };
 }
 
+/**
+ * The order that a scene's choices are shown in. The quick one isn't always
+ * first, or there'd be nothing to read. It's always the same for the same scene,
+ * and one that takes its time comes last. `ordered` leaves them as they're written.
+ */
+export function lineUp(id, scene, choices) {
+  if (scene.ordered) return choices;
+  let seed = [...id].reduce((sum, letter) => Math.imul(sum ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const mixed = [...choices];
+  for (let at = mixed.length - 1; at > 0; at -= 1) {
+    seed = (Math.imul(seed ^ (seed >>> 15), 2246822519) + 1) >>> 0;
+    const other = (seed >>> 8) % (at + 1);
+    [mixed[at], mixed[other]] = [mixed[other], mixed[at]];
+  }
+  return [...mixed.filter(({ pace }) => pace !== "long"), ...mixed.filter(({ pace }) => pace === "long")];
+}
+
+/** What became of everybody, for the last page: the first line that's true of each of them. [{ who, name, text }] */
+export const afterwards = (story, state) => (story.after || [])
+  .map(({ who, name, lines }) => ({ who, name, text: lines.find((line) => passes(line.if, state))?.text }))
+  .filter(({ text }) => text);
+
 // ---------------------------------------------------------------------- game
 
-const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "hues", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post", "ties", "turns", "guest", "talked"];
+const SAVED = ["scene", "pick", "i", "meters", "flags", "seen", "path", "trace", "base", "owned", "worn", "hues", "altered", "purse", "clock", "at", "busy", "home", "buffs", "shifts", "gave", "tally", "done", "post", "ties", "turns", "guest", "talked", "asked", "mark", "log", "brought"];
 
 export class Game {
   constructor(story) {
@@ -240,6 +285,10 @@ export class Game {
       clock: 0, days: 0, at: null, busy: false, home: null, buffs: {}, shifts: {}, gave: {}, tally: {}, done: {}, fresh: [], post: [], arrived: [],
       // Who's come along, who's been talked to on this visit, and what they all are to you by now.
       guest: null, talked: {}, ties: {}, turns: {},
+      // What Saem's asked for, what had been counted when it asked, everything it's been given, and what's new.
+      asked: [], mark: {}, log: [], glad: [],
+      // What came along from the last time through.
+      brought: null,
     };
   }
 
@@ -248,7 +297,10 @@ export class Game {
     return this.scripts.get(key);
   }
 
-  /** `assume` starts as if things had happened already: { flags, meters: { level: { t: 80 } } }. */
+  /**
+   * `assume` starts as if things had happened already: { flags, meters: { level: { t: 80 } } }.
+   * `brought` is a wardrobe from another time through: { owned: ["beret"], hues }.
+   */
   start(sceneId = this.story.start, assume = {}) {
     const state = Game.blank(this.story);
     for (const flag of assume.flags || []) state.flags[flag] = 1;
@@ -263,6 +315,12 @@ export class Game {
       state.owned[id] = 1;
     }
     if (assume.worn?.length) Object.assign(state, level(state, true));
+    if (assume.brought) {
+      const owned = assume.brought.owned.filter((id) => SLOTS[itemOf(this.story, id)?.slot]);
+      state.brought = { owned, hues: assume.brought.hues || {} };
+      state.owned = { ...Object.fromEntries(owned.map((id) => [id, 1])), ...state.owned };
+      state.hues = { ...state.brought.hues };
+    }
     this.history = [];
     // An encounter needs somewhere to happen, and a day off to go back to: the first there is.
     const { at = this.story.scenes[sceneId]?.with && "home", when } = this.story.scenes[sceneId] || {};
@@ -303,11 +361,14 @@ export class Game {
         }
       }
       state = level({ ...state, label: scene.label });
-      if (scene.free) state = { ...state, days: scene.free, clock: 0, shifts: {}, gave: {} };
+      if (scene.free) {
+        state = { ...state, days: scene.free, clock: 0, shifts: {}, gave: {}, mark: state.tally, glad: [] };
+        state.asked = asks(this.story, state, `${id}${state.path.map(([, index]) => index).join("")}`);
+      }
       for (const entry of list(scene.enter)) {
         if (passes(entry.if, state)) state = applyEffects(state, entry, this.story).state;
       }
-      const play = perform(this.script(id, scene.text), state, scene.bg || (here && scene.at ? sightOf(here, partOf(state.clock)) : ""), []);
+      const play = perform(this.script(id, scene.text), state, scene.bg || (here && scene.at ? sightOf(here, partOf(state.clock)) : ""), [], this.story);
       // A day off ends in front of the map, with nothing left to read.
       if (scene.free && this.story.city) play.beats.push({ kind: "city", text: "", bg: "map", stage: [] });
       state = { ...state, scene: id, pick: null, i: play.beats.length ? 0 : -1, play };
@@ -427,9 +488,9 @@ export class Game {
     const { cost, next: to } = choice;
     const outcome = missed ? { ...choice.miss, cost } : choice;
     const applied = applyEffects(state, outcome, this.story);
-    const next = { ...applied.state, path: [...state.path, choice.chance === null ? [state.scene, index] : [state.scene, index, roll]] };
+    const next = { ...applied.state, path: [...state.path, choice.chance === null ? [state.scene, index] : [state.scene, index, roll]], tally: choice.chance === null ? applied.state.tally : more(applied.state.tally, "dared") };
     const reply = this.script(`${state.scene}#${index}${missed ? "!" : ""}`, outcome.reply);
-    const play = perform(reply, next, state.play.bg, state.play.stage);
+    const play = perform(reply, next, state.play.bg, state.play.stage, this.story);
     if (play.beats.length) {
       this.#push({ ...next, pick: index, i: 0, play });
     } else {
@@ -704,7 +765,7 @@ export class Game {
     save = { ...save, worn: Object.fromEntries(Object.entries(save.worn || {}).map(([slot, id]) => [itemOf(this.story, id)?.slot || slot, id])), hues: save.hues || {} };
     const route = [...(save.path || [])];
     try {
-      this.start();
+      this.start(undefined, { brought: save.brought });
       for (let steps = 0; steps < 20000; steps += 1) {
         const { state } = this;
         const [mark, verb, id, n, ...at] = route[0] || [];
@@ -744,7 +805,9 @@ export class Game {
       for (const meter of Object.keys(blank.meters)) meters[meter] = { ...blank.meters[meter], ...save.meters?.[meter] };
       const trace = [...(save.trace || [])];
       const state = { ...blank, meters, flags: { ...save.flags }, seen: { ...save.seen }, trace };
-      for (const key of ["base", "owned", "worn", "hues", "altered", "buffs", "tally", "done", "ties", "turns"]) if (save[key]) state[key] = { ...save[key] };
+      for (const key of ["base", "owned", "worn", "hues", "altered", "buffs", "tally", "done", "ties", "turns", "mark"]) if (save[key]) state[key] = { ...save[key] };
+      for (const key of ["asked", "log"]) if (save[key]) state[key] = [...save[key]];
+      state.brought = save.brought || null;
       const purse = save.purse ?? state.purse;
       state.post = [...(save.post || [])];
       this.history = [];
@@ -754,6 +817,7 @@ export class Game {
       if (this.scene.free && (save.home || save.clock || save.at || save.i >= this.state.play.beats.length - 1)) {
         const { play } = this.state;
         Object.assign(this.state, { i: play.beats.length - 1, clock: save.clock || 0, at: save.home?.at || save.at || null, guest: save.home?.guest || save.guest || null, busy: Boolean(save.busy), shifts: { ...save.shifts }, gave: { ...save.gave }, talked: { ...save.talked } });
+        for (const key of ["asked", "mark"]) if (save[key]) this.state[key] = save[key];
         if (save.home?.wake) this.state = this.#morning(this.state);
       }
       return true;

@@ -2,7 +2,7 @@
 // It fills the picture and the band. The pages that open over them are in
 // closet.js, computer.js and hearts.js, and the rules are in city.js.
 
-import { PARTS, PART_NAMES, allows, openAt, shopsAt, sightOf } from "./city.js";
+import { PARTS, PART_NAMES, WORTH, allows, eventsOn, openAt, shopsAt, sightOf, wantOf } from "./city.js";
 import { DATED, heartOf, isKnown, partnerOf, tieOf, wants } from "./romance.js";
 import { barsTo, itemOf, won } from "./wardrobe.js";
 import { isFree, passes } from "./engine.js";
@@ -86,6 +86,7 @@ export class Outing {
     const isNew = (place) => fresher.length * 2 <= places.length && fresher.includes(place);
     this.layer.replaceChildren(...[
       h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text), store.tip("city") < 2 ? h("b", " Tap one to look.") : null), // on a phone, where the band's kept small
+      free.left ? this.#asked(free) : null,
       h("ul.spots", now.map((place) => this.#spot(place, free, isNew(place)))),
       shut.length ? h("h2.city__shut", "Shut just now") : null,
       shut.length ? h("ul.spots.is-shut", shut.map((place) => this.#spot(place, free))) : null,
@@ -93,10 +94,36 @@ export class Outing {
     if (fresh) this.layer.scrollTop = 0;
   }
 
+  /** Where something could be done now: the first of its places that's open. */
+  #where(at, part) {
+    return [at || []].flat().map((id) => this.story.city.places.find((place) => place.id === id)).find((place) => place && openAt(place, part) && passes(place.if, this.state));
+  }
+
+  /** What's on, and what Saem would like. Tapping either picks out the place. */
+  #asked({ part }) {
+    const { state, story } = this;
+    const pointer = (place) => (place ? { onclick: () => this.#point(place, this.game.view.free, true) } : { disabled: true });
+    const on = eventsOn(story, state).map((event) => {
+      const place = this.#where(event.at, part);
+      const now = place && event.when.includes(part);
+      const { name } = story.city.places.find(({ id }) => id === event.at);
+      return h("button.on", { type: "button", ...pointer(place) }, h("i", { svg: icon("star") }), h("span", h("b", event.name), h("small", `${rich(event.note).textContent} ${name}, ${now ? "now" : event.when.split("").map((one) => PART_NAMES[one].toLowerCase()).join(" or ")}.`)));
+    });
+    const asked = state.asked.map(({ id, met }) => ({ ...wantOf(story, id), met })).filter(({ text }) => text);
+    const left = asked.filter(({ met }) => !met).length;
+    return on.length || asked.length ? h("div.asked", on,
+      asked.length ? h("section.saem", h("h2", "Saem asks", h("small", left ? `${won(WORTH.one)} each, ${won(WORTH.one * asked.length + WORTH.all)} the lot` : "All of it. Thank you")),
+        h("ul", asked.map(({ text, met, at }) => h("li", { class: met ? "is-met" : "" }, h("button", { type: "button", ...(met ? { disabled: true } : pointer(this.#where(at, part))) },
+          h("i", { svg: met ? icon("tick") : "" }), h("span", text), met ? h("span.unseen", "Done.") : null))))) : null) : null;
+  }
+
   #spot(place, free, isNew = false) {
     const { state } = this;
     const open = openAt(place, free.part);
     const about = open ? this.#company(place, free.part) : [];
+    const has = ({ at }) => [at || []].flat().includes(place.id);
+    const isOn = open && eventsOn(this.story, state).some((event) => event.at === place.id && event.when.includes(free.part));
+    const isAsked = open && state.asked.some(({ id, met }) => !met && has(wantOf(this.story, id) || {}));
     const loves = about.filter(({ who }) => tieOf(state, who) >= DATED);
     return h("li", h("button.spot", {
       type: "button", disabled: !free.left, dataset: { spot: place.id }, ariaPressed: String(this.at === place.id),
@@ -104,7 +131,7 @@ export class Outing {
       onclick: () => this.#point(place, free),
     },
     h("span.spot__art", { svg: sceneryThumb(sightOf(place, open ? free.part : PARTS.find((part) => openAt(place, part)))) },
-      open ? (isNew ? h("em", "New") : null) : h("em", this.#hours(place)),
+      open ? (isOn ? h("em.is-on", "On now") : isAsked ? h("em.is-asked", "Saem asks") : isNew ? h("em", "New") : null) : h("em", this.#hours(place)),
       about.length ? h("span.spot__who", about.map(({ who }) => h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${this.#colour(who)}`, class: loves.some((one) => one.who === who) ? "is-love" : "" }))) : null),
     h("b", place.name), h("small", place.for)));
   }
@@ -115,9 +142,9 @@ export class Outing {
     return { d: "Opens in the daytime", e: "Opens in the evening", n: "Opens at night" }[first];
   }
 
-  /** Choose a place, or none. Choosing the same one again goes there. */
-  #point(place, free) {
-    if (place && this.at === place.id && openAt(place, free.part)) {
+  /** Choose a place, or none. Choosing the same one again goes there, unless it's only being pointed out. */
+  #point(place, free, only = false) {
+    if (place && !only && this.at === place.id && openAt(place, free.part)) {
       this.#go(place);
       return;
     }

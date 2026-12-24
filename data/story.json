@@ -2791,7 +2791,8 @@
           ],
           "reply": "@stage you.gown:tired\n“Zero,” she says, and types it, and doesn't look twice.\nYou've been asked *which* since nursery school, mostly by people deciding which toilet to be annoyed about. Eight months of nothing has sanded off the few clues there were. You're twenty-six."
         }
-      ]
+      ],
+      "ordered": true
     },
     "p_cubicle": {
       "label": "Prologue",
@@ -3142,7 +3143,8 @@
           "set": [
             "queue_quick"
           ],
-          "reply": "He looks at the foot. He looks at you. Your heart's going like a road drill, and it's *wonderful*.\nHe walks to the back. It takes him a long time, in that coat.\nGrandfather: “Ha,” says the man with the fish."
+          "reply": "He looks at the foot. He looks at you. Your heart's going like a road drill, and it's *wonderful*.\nHe walks to the back. It takes him a long time, in that coat.\nGrandfather: “Ha,” says the man with the fish.",
+          "pace": "quick"
         },
         {
           "text": "“Did you want to go in front of *her* as well?” Warmly. So that everyone can hear.",
@@ -3156,7 +3158,8 @@
           "set": [
             "queue_long"
           ],
-          "reply": "You step aside, to give him a good view of the pushchair. Nine people wait, with great interest, to hear his answer.\nYou watch it arrive on his face, a bit at a time, like a lift coming down. You wouldn't have missed any of it.\nGrandfather: “Ha,” says the man with the fish."
+          "reply": "You step aside, to give him a good view of the pushchair. Nine people wait, with great interest, to hear his answer.\nYou watch it arrive on his face, a bit at a time, like a lift coming down. You wouldn't have missed any of it.\nGrandfather: “Ha,” says the man with the fish.",
+          "pace": "long"
         },
         {
           "text": "Say nothing. Stand exactly the way he's standing.",
@@ -3464,7 +3467,8 @@
           "next": "w4_wall",
           "reply": "Nari (soft): “Also an answer,” says Nari, and brushes a thread off your collar."
         }
-      ]
+      ],
+      "ordered": true
     },
     "w4_wall": {
       "label": "Week Four",
@@ -3488,7 +3492,8 @@
           "set": [
             "climb_quick"
           ],
-          "reply": "There's a moment with nothing in it. No wall, no floor, no Tuesday.\nThen your hand's *on* it, and your arm's shouting, and fourteen metres down a lot of small children are losing their minds.\nTaeo (laugh): “You can't *do* it like that!” Taeo yells. You've done it like that."
+          "reply": "There's a moment with nothing in it. No wall, no floor, no Tuesday.\nThen your hand's *on* it, and your arm's shouting, and fourteen metres down a lot of small children are losing their minds.\nTaeo (laugh): “You can't *do* it like that!” Taeo yells. You've done it like that.",
+          "pace": "quick"
         },
         {
           "text": "Sit on the mat. Read the whole wall before you touch it.",
@@ -3505,7 +3510,8 @@
           "set": [
             "climb_long"
           ],
-          "reply": "You sit there for half an hour. Taeo brings you a barley tea and doesn't ask.\nThere's a tiny edge out to the left that everyone climbs past. If you give it your foot *early*, the last hold isn't far away at all.\nTaeo (surprised): You go up it like somebody reading aloud. When you come down he says, “I *built* that wall,” as if it had been unfaithful."
+          "reply": "You sit there for half an hour. Taeo brings you a barley tea and doesn't ask.\nThere's a tiny edge out to the left that everyone climbs past. If you give it your foot *early*, the last hold isn't far away at all.\nTaeo (surprised): You go up it like somebody reading aloud. When you come down he says, “I *built* that wall,” as if it had been unfaithful.",
+          "pace": "long"
         },
         {
           "text": "Fall off. Laugh. Do it again. Fall off.",
@@ -3686,7 +3692,8 @@
           "set": [
             "table_quick"
           ],
-          "reply": "It's out before you've looked at it. It lands on the table like a dropped pan.\nHaneul (laugh): Haneul laughs so hard that he has to go and stand on the stairs.\nYour aunt swallows. It seems to take her until Thursday."
+          "reply": "It's out before you've looked at it. It lands on the table like a dropped pan.\nHaneul (laugh): Haneul laughs so hard that he has to go and stand on the stairs.\nYour aunt swallows. It seems to take her until Thursday.",
+          "pace": "quick"
         },
         {
           "text": "“Which one would you like to apologise to?”",
@@ -3764,7 +3771,8 @@
           "set": [
             "mum_lift"
           ],
-          "reply": "Mum (surprised): “*Put me down!*” she shrieks. “My *back*! Garam! My *flour*!”\nMum (laugh): She weighs nothing. She's hitting you on the shoulder with a wet hand, and laughing like somebody a third of her age. You've got two floury handprints on you all day, and you don't brush them off."
+          "reply": "Mum (surprised): “*Put me down!*” she shrieks. “My *back*! Garam! My *flour*!”\nMum (laugh): She weighs nothing. She's hitting you on the shoulder with a wet hand, and laughing like somebody a third of her age. You've got two floury handprints on you all day, and you don't brush them off.",
+          "pace": "quick"
         },
         {
           "text": "“What were you like, when you were twenty-six?”",
@@ -3780,7 +3788,8 @@
           "set": [
             "mum_story"
           ],
-          "reply": "Mum (surprised): She stops. In twenty-six years, you don't think you've ever asked.\nMum (amused): “I had a motorbike,” says your mother.\nIt takes her an hour and forty rice cakes, and she does all the voices. There was a man called Dong-su. There was a *lake*. You don't say a word, in case she remembers who you are."
+          "reply": "Mum (surprised): She stops. In twenty-six years, you don't think you've ever asked.\nMum (amused): “I had a motorbike,” says your mother.\nIt takes her an hour and forty rice cakes, and she does all the voices. There was a man called Dong-su. There was a *lake*. You don't say a word, in case she remembers who you are.",
+          "pace": "long"
         },
         {
           "text": "Cry. Not much. Mostly into the sesame.",
@@ -3905,7 +3914,8 @@
           ],
           "reply": "Haneul (guarded): “Sure,” says Haneul. “Yeah. It's not a thing.”\nFor the rest of the evening he starts every sentence with *hey*."
         }
-      ]
+      ],
+      "ordered": true
     },
     "w6_sea": {
       "label": "Week Six",
@@ -4193,7 +4203,8 @@
           "text": "Put it away, and ride round by yourself.",
           "next": "w8_alone"
         }
-      ]
+      ],
+      "ordered": true
     },
     "w8_taeo": {
       "label": "Week Eight",
@@ -4219,7 +4230,8 @@
           "set": [
             "with_taeo"
           ],
-          "reply": "It's like holding a warm brick. There's chalk all over you.\nTaeo (surprised): He looks at your hand. He looks at the river. He eats a chestnut, very carefully, with the other one.\nTaeo (warm): “*Week eight*,” he says, to nobody. He doesn't let go until City Hall."
+          "reply": "It's like holding a warm brick. There's chalk all over you.\nTaeo (surprised): He looks at your hand. He looks at the river. He eats a chestnut, very carefully, with the other one.\nTaeo (warm): “*Week eight*,” he says, to nobody. He doesn't let go until City Hall.",
+          "pace": "quick"
         },
         {
           "text": "“Read me all of it. From the beginning.”",
@@ -4238,7 +4250,8 @@
           "set": [
             "with_taeo"
           ],
-          "reply": "Taeo (surprised): “It's really long.”\nYou: “It's a circle.”\nHe reads it to you all the way round. Some of it's from before the implant. Some of it's from the winter, when you'd thought that nobody was looking. *Didn't eat. Made soup. Left it by the door. Bowl empty!!*\nTaeo (soft): At *bowl empty* he has to stop for a minute, and so do you."
+          "reply": "Taeo (surprised): “It's really long.”\nYou: “It's a circle.”\nHe reads it to you all the way round. Some of it's from before the implant. Some of it's from the winter, when you'd thought that nobody was looking. *Didn't eat. Made soup. Left it by the door. Bowl empty!!*\nTaeo (soft): At *bowl empty* he has to stop for a minute, and so do you.",
+          "pace": "long"
         },
         {
           "text": "Lean on him. Laugh about the lift.",
@@ -4297,7 +4310,8 @@
           "set": [
             "with_nari"
           ],
-          "reply": "Nari (surprised): She drops the thimble. It rolls the whole length of the carriage, and comes all the way back.\nNari (laugh): “*Hold still*,” says Nari, “I hadn't finished,” and pulls you back by the lapel. She hadn't."
+          "reply": "Nari (surprised): She drops the thimble. It rolls the whole length of the carriage, and comes all the way back.\nNari (laugh): “*Hold still*,” says Nari, “I hadn't finished,” and pulls you back by the lapel. She hadn't.",
+          "pace": "quick"
         },
         {
           "text": "“What are they? My numbers?”",
@@ -4369,7 +4383,8 @@
           "set": [
             "mid_river"
           ],
-          "reply": "You're through the doors before you've thought about how you'll get home.\nThe train goes. It's you, and a lot of cold black wind, and the whole city lying on its back in the water.\nYou (laugh): You shout your own name at it. It takes a second, and then it shouts it back."
+          "reply": "You're through the doors before you've thought about how you'll get home.\nThe train goes. It's you, and a lot of cold black wind, and the whole city lying on its back in the water.\nYou (laugh): You shout your own name at it. It takes a second, and then it shouts it back.",
+          "pace": "quick"
         },
         {
           "text": "Stay on. Say the next stop along with yourself.",
@@ -4382,7 +4397,8 @@
           "set": [
             "mid_river"
           ],
-          "reply": "You wait for it. You've got the breath ready.\n*This stop is Hapjeong*, you both say. One of you's in the ceiling and one of you's on the seat. For the length of four words, you can't tell which of you started it.\nYou (warm): You do all of them, right round to City Hall."
+          "reply": "You wait for it. You've got the breath ready.\n*This stop is Hapjeong*, you both say. One of you's in the ceiling and one of you's on the seat. For the length of four words, you can't tell which of you started it.\nYou (warm): You do all of them, right round to City Hall.",
+          "pace": "long"
         },
         {
           "text": "Lie down on the seat. Watch the lights go over.",
@@ -4441,7 +4457,8 @@
           "set": [
             "cha_no"
           ],
-          "reply": "It goes the whole length of the table, and it doesn't stop.\nCha (surprised): You both listen to it land.\nCha (amused): “Take a fortnight,” says the Director. “People do.”\nYou've got your hand on the door of the lift before you find out that you're shaking. It's not the bad sort."
+          "reply": "It goes the whole length of the table, and it doesn't stop.\nCha (surprised): You both listen to it land.\nCha (amused): “Take a fortnight,” says the Director. “People do.”\nYou've got your hand on the door of the lift before you find out that you're shaking. It's not the bad sort.",
+          "pace": "quick"
         },
         {
           "text": "Read the contract. All of it. Make the Director sit there.",
@@ -4455,7 +4472,8 @@
           "set": [
             "cha_read"
           ],
-          "reply": "It's ninety-one pages long. The Director has two meetings moved. Then a third.\nYou: “Page sixty-one,” you say. “*The Voice may be adjusted to suit the Listener.* What's that one mean?”\nCha (guarded): “It means that everybody hears the one they'd believe.”\nYou turn over to page sixty-two, and lick your thumb first."
+          "reply": "It's ninety-one pages long. The Director has two meetings moved. Then a third.\nYou: “Page sixty-one,” you say. “*The Voice may be adjusted to suit the Listener.* What's that one mean?”\nCha (guarded): “It means that everybody hears the one they'd believe.”\nYou turn over to page sixty-two, and lick your thumb first.",
+          "pace": "long"
         },
         {
           "text": "“Can I have a go on it?”",
@@ -4682,7 +4700,8 @@
               "nine": 10
             }
           },
-          "reply": "You do the rail until it's too dark to see it. Nine tells you what it's like to know a river: not where the rocks are, but where they've *been*.\nNine (soft): “It's not the same water from one day to the next,” says Nine. “People say that as if it's sad. It's the only reason there's a river.”\nYou've got a river's name. You paint very carefully round the heron."
+          "reply": "You do the rail until it's too dark to see it. Nine tells you what it's like to know a river: not where the rocks are, but where they've *been*.\nNine (soft): “It's not the same water from one day to the next,” says Nine. “People say that as if it's sad. It's the only reason there's a river.”\nYou've got a river's name. You paint very carefully round the heron.",
+          "pace": "long"
         },
         {
           "text": "Shout at the heron. Together. On three.",
@@ -4758,7 +4777,8 @@
           "set": [
             "sure_taeo"
           ],
-          "reply": "Taeo (surprised): He says “*mmf*,” which goes in the minutes.\nYou've got two white handprints on your back the whole way home. Everyone on the bus is delighted for you."
+          "reply": "Taeo (surprised): He says “*mmf*,” which goes in the minutes.\nYou've got two white handprints on your back the whole way home. Everyone on the bus is delighted for you.",
+          "pace": "quick"
         },
         {
           "text": "“Say it again. I wasn't being polite. I was getting it all down.”",
@@ -5172,7 +5192,8 @@
           },
           "reply": "Haneul (soft): “Okay,” he says. He doesn't hang up. You listen to each other's kitchens for a bit."
         }
-      ]
+      ],
+      "ordered": true
     },
     "w12_mirror": {
       "label": "Week Twelve",
@@ -5247,7 +5268,8 @@
           "who": "cha",
           "if": "!cha_no"
         }
-      ]
+      ],
+      "ordered": true
     },
     "w12_lock": {
       "label": "Week Twelve",
@@ -5618,7 +5640,8 @@
               "e": 2
             }
           },
-          "reply": "You make yourself into a comma. It's a cold comma.\nAbout three o'clock it changes its mind, and puts its whole back against yours, and *sighs*."
+          "reply": "You make yourself into a comma. It's a cold comma.\nAbout three o'clock it changes its mind, and puts its whole back against yours, and *sighs*.",
+          "pace": "long"
         },
         {
           "text": "Tell it all about the implant.",
@@ -5729,7 +5752,8 @@
                 "e": 1
               }
             }
-          }
+          },
+          "pace": "quick"
         },
         {
           "text": "“Have they got names?”",
@@ -5886,7 +5910,8 @@
               "e": 2
             }
           },
-          "reply": "It takes two hours. You hold the lamp.\nAt the end he turns it round in the light, and looks at it as if it were a tooth. Then he blows on it.\nMan: “There,” he says. You've got no idea what it's for. You're so proud of it."
+          "reply": "It takes two hours. You hold the lamp.\nAt the end he turns it round in the light, and looks at it as if it were a tooth. Then he blows on it.\nMan: “There,” he says. You've got no idea what it's for. You're so proud of it.",
+          "pace": "long"
         },
         {
           "text": "“Couldn't you just print it?”",
@@ -5917,7 +5942,8 @@
           "reply": "It goes round the block. You go round the block. It goes round the block.\nThat's when you understand the name.\nThe fourth time, it stops, and lets you have it, like a relay. An old man's coming up the steps in his slippers, with his hand on his heart.",
           "set": [
             "dog"
-          ]
+          ],
+          "pace": "quick"
         },
         {
           "text": "Sit down on the steps till it's finished.",
@@ -5929,7 +5955,8 @@
           "reply": "It comes past twice. The third time it puts its front half in your lap. The back half gets there later.\nYou ring the number. You can hear an old man putting his shoes on the wrong feet. “Is he *warm*?” he says. You say that you both are.",
           "set": [
             "dog"
-          ]
+          ],
+          "pace": "long"
         },
         {
           "text": "Lie down flat on the pavement.",
@@ -6049,7 +6076,8 @@
           "reply": "It goes up, and then it goes *out*, and then you're holding on to it with your knees.\nIt weighs four kilos. She walks all the way round it. “Well, that's got something to *say*,” she says. She fires it. She has to use the big kiln.",
           "gets": [
             "cup"
-          ]
+          ],
+          "pace": "quick"
         },
         {
           "text": "Hold still, and let it come up.",
@@ -6061,7 +6089,8 @@
           "reply": "It comes up between your hands on its own, like something getting out of bed.\nYou breathe out, and it breathes in. It's as thin as a shell, for a second. Then it sits down, with great dignity, and it's a cup.",
           "gets": [
             "cup"
-          ]
+          ],
+          "pace": "long"
         },
         {
           "text": "“I'm not in this class.”",
@@ -6197,7 +6226,8 @@
                 "e": 1
               }
             }
-          }
+          },
+          "pace": "quick"
         },
         {
           "text": "Pull somebody in with you.",
@@ -6321,7 +6351,8 @@
                 "e": 1
               }
             }
-          }
+          },
+          "pace": "quick"
         },
         {
           "text": "Look which way the string's going, and walk there.",
@@ -6433,7 +6464,8 @@
               "t": 2
             }
           },
-          "reply": "You win. You're already in it, with your feet up, when you see his face.\n“*Get in*,” you say. He pedals as if somebody were after him. You do the bridge and back in eleven minutes. It's a park record. You've got no idea who keeps them."
+          "reply": "You win. You're already in it, with your feet up, when you see his face.\n“*Get in*,” you say. He pedals as if somebody were after him. You do the bridge and back in eleven minutes. It's a park record. You've got no idea who keeps them.",
+          "pace": "quick"
         },
         {
           "text": "“Shall we share?”",
@@ -6479,7 +6511,8 @@
               "e": 2
             }
           },
-          "reply": "She has one. You have one. The river goes by with the lights on it.\nAfter twenty minutes she says, “Thanks,” and you say, “That's all right,” and she puts her lipstick on in the dark, without a mirror, perfectly, and goes. She's left you the third one."
+          "reply": "She has one. You have one. The river goes by with the lights on it.\nAfter twenty minutes she says, “Thanks,” and you say, “That's all right,” and she puts her lipstick on in the dark, without a mirror, perfectly, and goes. She's left you the third one.",
+          "pace": "long"
         },
         {
           "text": "Look very hard at your phone.",
@@ -6530,7 +6563,8 @@
               "bada": 8
             }
           },
-          "reply": "Your heads end up next to each other, with your feet in different districts.\nBada: “You sound different from the last time,” says Bada. “Lower. Or slower. I'm not asking. I just *listen* to things.”\nYou lie there and get listened to. You can hear the grass."
+          "reply": "Your heads end up next to each other, with your feet in different districts.\nBada: “You sound different from the last time,” says Bada. “Lower. Or slower. I'm not asking. I just *listen* to things.”\nYou lie there and get listened to. You can hear the grass.",
+          "pace": "long"
         },
         {
           "text": "“I should be going.”",
@@ -6573,7 +6607,8 @@
                 "e": 1
               }
             }
-          }
+          },
+          "pace": "quick"
         },
         {
           "text": "Kneel down. “Breathe out. All of it. Now tip it to your left.”",
@@ -6609,7 +6644,8 @@
               "e": 2
             }
           },
-          "reply": "It isn't about anything. It's just what was in there. It's like clearing out a drawer, and finding a whole summer.\nWhen you sit up, you've got the pattern of the mat on your cheek. The woman's got it as well. She gives you half of her tissue."
+          "reply": "It isn't about anything. It's just what was in there. It's like clearing out a drawer, and finding a whole summer.\nWhen you sit up, you've got the pattern of the mat on your cheek. The woman's got it as well. She gives you half of her tissue.",
+          "pace": "long"
         },
         {
           "text": "Get up, and go and hit something.",
@@ -6618,7 +6654,8 @@
               "t": 2
             }
           },
-          "reply": "You hit the bag for as long as it takes. It takes three songs.\nWhen you turn round the woman from the next mat's behind you, with her hands already wrapped. “Is there a *queue*?” she says."
+          "reply": "You hit the bag for as long as it takes. It takes three songs.\nWhen you turn round the woman from the next mat's behind you, with her hands already wrapped. “Is there a *queue*?” she says.",
+          "pace": "quick"
         },
         {
           "text": "“It's the hips,” you tell her. “It's one in five.”",
@@ -6750,7 +6787,8 @@
                 "e": 1
               }
             }
-          }
+          },
+          "pace": "quick"
         },
         {
           "text": "Stop. Hold out one hand.",
@@ -6903,7 +6941,8 @@
               "bada": 8
             }
           },
-          "reply": "Bada (amused): Bada pulls you up by the wrist, and holds the microphone where you can't get away from it.\nYou do all of it. You do the interchanges. When you get to *mind the gap*, they *do*: the whole floor jumps back. It comes up through your feet, all of them landing."
+          "reply": "Bada (amused): Bada pulls you up by the wrist, and holds the microphone where you can't get away from it.\nYou do all of it. You do the interchanges. When you get to *mind the gap*, they *do*: the whole floor jumps back. It comes up through your feet, all of them landing.",
+          "pace": "quick"
         },
         {
           "text": "Stay at the back, and hear it from there.",
@@ -7110,7 +7149,8 @@
               "e": 2
             }
           },
-          "reply": "It isn't your shoulder, for a minute. It's the corridor, and the light on the ceiling, and lying *very still* so that nobody would be worried. You'd been holding that up with your shoulder. You'd no idea.\nOk (soft): “Shoulders,” says Mrs Ok, and gives you the corner of whatever she's knitting, for your face."
+          "reply": "It isn't your shoulder, for a minute. It's the corridor, and the light on the ceiling, and lying *very still* so that nobody would be worried. You'd been holding that up with your shoulder. You'd no idea.\nOk (soft): “Shoulders,” says Mrs Ok, and gives you the corner of whatever she's knitting, for your face.",
+          "pace": "long"
         },
         {
           "text": "“Is it meant to be *smoking*?”",
@@ -7219,7 +7259,8 @@
           ],
           "set": [
             "egg"
-          ]
+          ],
+          "pace": "quick"
         },
         {
           "text": "The forehead, not the top. Bring your head to the egg.",
@@ -7332,7 +7373,8 @@
               "e": 2
             }
           },
-          "reply": "By four you can't feel your hand. By five you've stopped missing it.\nHe wakes up at six. He looks at you. He looks at the arm. He gets up on his knees and bows, not to you, but to the *arm*, and goes to work."
+          "reply": "By four you can't feel your hand. By five you've stopped missing it.\nHe wakes up at six. He looks at you. He looks at the arm. He gets up on his knees and bows, not to you, but to the *arm*, and goes to work.",
+          "pace": "long"
         },
         {
           "text": "Roll him gently on to the next one.",
@@ -7428,7 +7470,8 @@
               "taeo": 2
             }
           },
-          "reply": "You go. There's half a second that belongs to no one.\nTaeo (amused): Then the rope has you, and you're swinging about over Mullae like a lamp, and it's *you* that's making that noise. “AGAIN,” you shout. He's got you there till ten."
+          "reply": "You go. There's half a second that belongs to no one.\nTaeo (amused): Then the rope has you, and you're swinging about over Mullae like a lamp, and it's *you* that's making that noise. “AGAIN,” you shout. He's got you there till ten.",
+          "pace": "quick"
         },
         {
           "text": "“Have you got me?”",
@@ -7654,7 +7697,8 @@
               "e": 2
             }
           },
-          "reply": "It doesn't stop. She gets the cello out, in the end, because it's there.\nShe plays something that sounds like the rain, but on purpose. People go by with their coats over their heads, and slow down. It's twenty minutes before you notice that it's stopped."
+          "reply": "It doesn't stop. She gets the cello out, in the end, because it's there.\nShe plays something that sounds like the rain, but on purpose. People go by with their coats over their heads, and slow down. It's twenty minutes before you notice that it's stopped.",
+          "pace": "long"
         },
         {
           "text": "Put it up, and walk on.",
@@ -7694,7 +7738,8 @@
               "e": 2
             }
           },
-          "reply": "It's four thousand words. No one's ever stood there for so long. Near the bottom it stops being small print.\n*If you've got this far,* it says, *my name's Yuri, I write these, I'm on the fourteenth floor, and I've got a cold.* You leave her some lemons at the desk."
+          "reply": "It's four thousand words. No one's ever stood there for so long. Near the bottom it stops being small print.\n*If you've got this far,* it says, *my name's Yuri, I write these, I'm on the fourteenth floor, and I've got a cold.* You leave her some lemons at the desk.",
+          "pace": "long"
         },
         {
           "text": "Put your hood up.",
@@ -7770,7 +7815,8 @@
             }
           },
           "reply": "A hundred and forty steps. The door's opened by a man who's got every cushion in the house on the floor.\nHe hugs you so hard that your feet come off the ground. He gives you some of the money, and he shows you the *horse*. It's his. It's on the roof. That's a whole other story.",
-          "pay": 25000
+          "pay": 25000,
+          "pace": "quick"
         },
         {
           "text": "Sit down next to where it was, and wait.",
@@ -7780,7 +7826,8 @@
             }
           },
           "reply": "It's an hour. Then there's a man coming along bent double, with a torch, saying “*No. No. No.*”\n“Here,” you say.\nHe sits down on the kerb next to you, all in one go. He buys you soup. He tells you about the horse. You've still got the soup spoon.",
-          "pay": 12000
+          "pay": 12000,
+          "pace": "long"
         },
         {
           "text": "Keep forty of it, and hand in the rest.",
@@ -7827,7 +7874,8 @@
               "yul": 9
             }
           },
-          "reply": "He makes you wait. It goes on for so long that people start to lean.\nYul (soft): The spoon comes down. There's one note, from the last machine on the left, very high, and it goes on for ever. You both listen until it's finished.\n“Most people cough,” says Yul. He's here every day until five."
+          "reply": "He makes you wait. It goes on for so long that people start to lean.\nYul (soft): The spoon comes down. There's one note, from the last machine on the left, very high, and it goes on for ever. You both listen until it's finished.\n“Most people cough,” says Yul. He's here every day until five.",
+          "pace": "long"
         },
         {
           "text": "Pay, and look at your phone.",
@@ -8668,7 +8716,8 @@
               "e": 4
             }
           },
-          "reply": "Nobody coughs. There's a lantern creaking, and somebody's baby.\nYul (warm): Then the second oboe comes in. She's *early*. She's never been early in her life. He laughs so much that he says *yes* in the wrong place, and *I will* in another, and it's the best thing that he's ever conducted."
+          "reply": "Nobody coughs. There's a lantern creaking, and somebody's baby.\nYul (warm): Then the second oboe comes in. She's *early*. She's never been early in her life. He laughs so much that he says *yes* in the wrong place, and *I will* in another, and it's the best thing that he's ever conducted.",
+          "pace": "long"
         }
       ]
     },
@@ -8774,7 +8823,8 @@
               "e": 4
             }
           },
-          "reply": "Nobody moves. It's a G. You can see it, right behind the teeth.\nMinseo (soft): “G-Garam,” says Minseo. And then again, straight out, as if there'd never been anything in the way. “*Garam.*”\nThat's the speech. The rest of the tabs say the same thing."
+          "reply": "Nobody moves. It's a G. You can see it, right behind the teeth.\nMinseo (soft): “G-Garam,” says Minseo. And then again, straight out, as if there'd never been anything in the way. “*Garam.*”\nThat's the speech. The rest of the tabs say the same thing.",
+          "pace": "long"
         },
         {
           "text": "“Objection,” you say. “Kiss me first.”",
@@ -10213,6 +10263,270 @@
         "text": "MARRY somebody?? (Your mum wrote this one.)",
         "if": "married",
         "pay": 50000
+      }
+    ],
+    "wants": [
+      {
+        "id": "run",
+        "kind": "quick",
+        "text": "Run till you can't. We'd like to see where that is.",
+        "at": "park",
+        "done": "did.run",
+        "log": "Ran till it couldn't. It was further than we'd guessed."
+      },
+      {
+        "id": "heavy",
+        "kind": "quick",
+        "text": "Pick up something heavier than you'd like.",
+        "at": "gym",
+        "done": "did.lift",
+        "log": "Picked it up. Put it down. Said “ha” to nobody."
+      },
+      {
+        "id": "hit",
+        "kind": "quick",
+        "text": "Hit something that's been hung up for the purpose.",
+        "at": "gym",
+        "done": "did.bag",
+        "log": "Hit a bag. The bag's fine."
+      },
+      {
+        "id": "cold",
+        "kind": "quick",
+        "text": "The cold pool. All at once, please. No toes.",
+        "at": "bath",
+        "done": "did.cold",
+        "log": "Went in all at once. A word was said."
+      },
+      {
+        "id": "loud",
+        "kind": "quick",
+        "text": "Go somewhere loud, and be part of it.",
+        "at": "club",
+        "done": "did.loud | did.slow | did.stairs",
+        "log": "Was one of four hundred people who were all jumping."
+      },
+      {
+        "id": "dare",
+        "kind": "quick",
+        "text": "Try something that mightn't come off.",
+        "done": "dared",
+        "log": "Tried something that mightn't have come off. It hardly mattered whether it did."
+      },
+      {
+        "id": "useless",
+        "kind": "quick",
+        "text": "Win something that you don't need.",
+        "at": "mall",
+        "done": "claw_won",
+        "log": "Won something. Doesn't need it. Won't be parted from it."
+      },
+      {
+        "id": "shy",
+        "kind": "quick",
+        "text": "Buy something that you'd rather not be seen buying.",
+        "at": [
+          "nineteen",
+          "mall"
+        ],
+        "done": "from.nineteen | from.ssok",
+        "log": "Bought it. Wasn't seen. Rather wished it had been."
+      },
+      {
+        "id": "no",
+        "kind": "quick",
+        "text": "Get turned away by a door. Stand up straight while it happens.",
+        "at": [
+          "euljiro",
+          "seongsu",
+          "hongdae"
+        ],
+        "if": "level.t > 46 | level.e > 46",
+        "done": "turned",
+        "log": "Was turned away by a door. Stood up very straight."
+      },
+      {
+        "id": "river",
+        "kind": "long",
+        "text": "Watch the river till it's finished.",
+        "at": "park",
+        "done": "did.sit",
+        "log": "Watched the river. It wasn't finished. Went on watching."
+      },
+      {
+        "id": "coffee",
+        "kind": "long",
+        "text": "Make one coffee last.",
+        "at": "seongsu",
+        "done": "did.coffee",
+        "log": "One coffee. Two hours and ten minutes."
+      },
+      {
+        "id": "hold",
+        "kind": "long",
+        "text": "Hold something till it stops hurting, or you do.",
+        "at": "gym",
+        "done": "did.yoga | did.stretch",
+        "log": "Held it. Breathed. Something let go, and it wasn't the hamstring."
+      },
+      {
+        "id": "hot",
+        "kind": "long",
+        "text": "Sit somewhere hot till you've nothing left to say.",
+        "at": "bath",
+        "done": "did.kiln",
+        "log": "Sat in the heat until there was nothing left to say. It took nine minutes."
+      },
+      {
+        "id": "slow",
+        "kind": "long",
+        "text": "Watch something in which hardly anything happens.",
+        "at": "home",
+        "done": "did.watch_train | did.watch_clock",
+        "log": "Watched hardly anything happen. Was sorry when it stopped."
+      },
+      {
+        "id": "wonder",
+        "kind": "long",
+        "text": "Look up two things that you've always wondered.",
+        "at": "home",
+        "done": "looked >= 2",
+        "log": "Looked something up. Then looked up something in that."
+      },
+      {
+        "id": "mend",
+        "kind": "long",
+        "text": "Read, sew, or carry something for somebody, till it's done.",
+        "done": "did.night | did.pins | did.dishes | did.stops",
+        "log": "Stayed till it was done. Was thanked. Kept the thanks."
+      },
+      {
+        "id": "noodles",
+        "kind": "both",
+        "text": "Eat by the river. Slurp.",
+        "at": "park",
+        "done": "did.ramyeon",
+        "log": "Slurped. Two people looked round. One of them joined in."
+      },
+      {
+        "id": "floor",
+        "kind": "both",
+        "text": "Lie on the floor. We'll wait.",
+        "at": "home",
+        "done": "did.floor",
+        "log": "Lay on the floor. We waited."
+      },
+      {
+        "id": "sing",
+        "kind": "both",
+        "text": "Three songs. Badly, if possible.",
+        "at": "hongdae",
+        "done": "did.sing",
+        "log": "Three songs. It was possible."
+      },
+      {
+        "id": "row",
+        "kind": "both",
+        "text": "Row to Incheon. You needn't arrive.",
+        "at": "gym",
+        "done": "did.row",
+        "log": "Rowed as far as Gimpo."
+      },
+      {
+        "id": "sleep",
+        "kind": "both",
+        "text": "Sleep somewhere with ninety other people.",
+        "at": "bath",
+        "done": "did.sleep",
+        "log": "Slept on a floor, next to eighty-nine strangers and a man who said he was a prawn."
+      },
+      {
+        "id": "lunch",
+        "kind": "both",
+        "text": "Eat whatever you're given.",
+        "at": "market",
+        "if": "seen.w6_table",
+        "done": "did.lunch",
+        "log": "Ate what it was given. Was given more."
+      },
+      {
+        "id": "climb",
+        "kind": "both",
+        "text": "Get to the top of something, and look down.",
+        "at": "wall",
+        "if": "seen.w4_wall",
+        "done": "did.climb",
+        "log": "Got to the top. Looked down. Waved."
+      },
+      {
+        "id": "photo",
+        "kind": "both",
+        "text": "Have your photograph taken four times, by nobody.",
+        "at": "mall",
+        "done": "did.booth",
+        "log": "Four photographs. In the last one it's stopped trying."
+      },
+      {
+        "id": "table",
+        "kind": "both",
+        "text": "Have a beer at somebody else's table.",
+        "at": "euljiro",
+        "done": "did.hof",
+        "log": "Sat at the wrong table. It turned out to be the right one."
+      },
+      {
+        "id": "wheel",
+        "kind": "both",
+        "text": "Steer something bigger than you.",
+        "at": "pier",
+        "if": "seen.w10_deck",
+        "done": "did.steer",
+        "log": "Steered a ferry. Only a bit. Only in a straight line."
+      },
+      {
+        "id": "two",
+        "kind": "people",
+        "text": "Meet two people that you've never met.",
+        "done": "met >= 2",
+        "log": "Met two strangers. Neither of them is one now."
+      },
+      {
+        "id": "three",
+        "kind": "people",
+        "text": "Let three things happen to you.",
+        "done": "met >= 3",
+        "log": "Let three things happen. A fourth was turned away at the door."
+      },
+      {
+        "id": "give",
+        "kind": "people",
+        "text": "Give something to somebody, for no reason.",
+        "done": "gifts",
+        "log": "Gave it away. Walked home lighter by more than it weighed."
+      },
+      {
+        "id": "out",
+        "kind": "people",
+        "text": "Go out with somebody. We don't need to know who.",
+        "if": "heart.max >= 8",
+        "done": "dates",
+        "log": "Went out. We don't need to know who. We'd rather like to."
+      },
+      {
+        "id": "wake",
+        "kind": "people",
+        "text": "Wake up somewhere that isn't your own bed.",
+        "if": "heart.max >= 25",
+        "done": "nights | did.sleep",
+        "log": "Woke up somewhere else. Lay there a bit, being pleased."
+      },
+      {
+        "id": "doctor",
+        "kind": "people",
+        "text": "Have lunch with a doctor. She never gets any.",
+        "at": "clinic",
+        "done": "did.elevenses",
+        "log": "Had lunch with a doctor. (This entry was made by the doctor.)"
       }
     ]
   },
