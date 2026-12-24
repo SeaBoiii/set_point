@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-8";
+const CACHE = "set-point-9";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",

@@ -72,11 +72,11 @@ export class Outing {
     const fresh = open && this.layer.hidden;
     this.layer.hidden = !open;
     $("#app").classList.toggle("is-city", open);
-    if (!open) {
-      this.at = null;
-      return;
-    }
-    if (!free.left) this.at = null;
+    $("#app").classList.toggle("is-place", Boolean(free?.place));
+    if (!open || !free.left) this.at = null;
+    $("#app").classList.toggle("is-picked", Boolean(this.at));
+    this.#watch();
+    if (!open) return;
     const places = this.story.city.places.filter((place) => passes(place.if, this.state));
     const now = places.filter((place) => openAt(place, free.part));
     const shut = places.filter((place) => !now.includes(place));
@@ -84,6 +84,7 @@ export class Outing {
     const fresher = places.filter((place) => place.id !== "home" && !this.state.tally[`been.${place.id}`]);
     const isNew = (place) => fresher.length * 2 <= places.length && fresher.includes(place);
     this.layer.replaceChildren(...[
+      h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text)), // on a phone, where the band's kept small
       h("ul.spots", now.map((place) => this.#spot(place, free, isNew(place)))),
       shut.length ? h("h2.city__shut", "Shut just now") : null,
       shut.length ? h("ul.spots.is-shut", shut.map((place) => this.#spot(place, free))) : null,
@@ -128,6 +129,21 @@ export class Outing {
     chosen?.focus({ preventScroll: true });
     // The details take up some of the room, once they're there.
     requestAnimationFrame(() => chosen?.scrollIntoView({ block: "nearest", behavior: this.player.still ? "auto" : "smooth" }));
+  }
+
+  /** On a phone, the back button puts a place back before it does anything else. */
+  #watch() {
+    if (Boolean(this.at) === Boolean(this.watcher) || !window.CloseWatcher || !matchMedia("(pointer: coarse)").matches) return;
+    if (!this.at) {
+      this.watcher.destroy();
+      this.watcher = null;
+      return;
+    }
+    this.watcher = new CloseWatcher();
+    this.watcher.onclose = () => {
+      this.watcher = null;
+      if (this.at) this.#point(null);
+    };
   }
 
   #go(place) {

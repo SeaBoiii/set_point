@@ -242,8 +242,12 @@ export function tile({ id, slot }, body = PLAIN) {
   if (THINGS.includes(id)) return shot("0 0 192 192", `<image href="${garam(`thing-${id}`)}" width="192" height="192"/>${LABELS[id] ? label(LABELS[id]) : ""}${id === "shake" ? BOLT : ""}`);
   if (slot === "lips") return show(YOU, { expression: "warm", body: { ...body, worn: { top: body.worn?.top, lips: id } } }, "345 340 110 110");
   if (slot === "top" || slot === "over") return shot("120 390 780 780", layer(`${slot}-${hued(id)}`, LAYERS[`${slot}s`][id]) + (MARKS[id]?.() || ""));
-  // A square round the middle of it, with some room.
+  // A square round the middle of it, with some room. Of a pair of earrings, one's enough.
   const [x, y, w, h] = LAYERS.pieces[id];
-  const size = Math.max(w, h) * 1.12;
-  return shot(`${n(x + (w - size) / 2)} ${n(y + (h - size) / 2)} ${n(size)} ${n(size)}`, layer(hued(id), LAYERS.pieces[id]) + (MARKS[id]?.() || ""));
+  const wide = slot === "ear" && w > h * 2 ? h : w;
+  const size = Math.max(wide, h) * (wide < w ? 1.3 : 1.12);
+  // A hat's painted with the shadow that it throws on a face. There's no face here.
+  const bare = slot === "head" ? `tile-${++pins}` : "";
+  return shot(`${n(x + (wide - size) / 2)} ${n(y + (h - size) / 2)} ${n(size)} ${n(size)}`,
+    `${bare ? `<filter id="${bare}" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="2.6" intercept="-1.6"/></feComponentTransfer></filter><g filter="url(#${bare})">` : ""}${layer(hued(id), LAYERS.pieces[id])}${bare ? "</g>" : ""}${MARKS[id]?.() || ""}`);
 }

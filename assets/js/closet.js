@@ -1,12 +1,13 @@
 // The dressing room, the shops and the computer. The dressing room is one page:
 // Garam in the middle, a button for each part to change, and pictures to tap.
+// On a phone it's two: Garam and the buttons, and then the pictures for one part.
 // The shops are the same room, with prices. The rules are in wardrobe.js, and
 // every change goes through the engine's do().
 
 import { YOU, isFree, passes } from "./engine.js";
 import { allows } from "./city.js";
 import { bodyOf } from "./body.js";
-import { BAG, FIRST, SLOTS, barsTo, dressed, fits, itemOf, liftOf, sells, shopOf, won } from "./wardrobe.js";
+import { BAG, SLOTS, barsTo, dressed, fits, itemOf, liftOf, sells, shopOf, won } from "./wardrobe.js";
 import { avatar, portrait, portraitFiles, tile } from "./art/portraits.js";
 import { DYES, HUES } from "./art/clothes.js";
 import { VIDEOS, icon } from "./art/icons.js";
@@ -30,6 +31,8 @@ const button = (text, onclick, props = {}) => h("button", { type: "button", oncl
 const SIDES = [["head", "hair", "face", "lips", "ear"], ["over", "top", "neck", "under", BAG]];
 const PARTS_OF = { ...SLOTS, hair: "Hair", [BAG]: "Bag" };
 const BARE = { over: "No coat on.", head: "Nothing on your head.", face: "Nothing on your face.", lips: "Nothing on your lips.", ear: "Nothing in your ears.", neck: "Nothing round your neck.", under: "Something sensible. Nobody'd write home about it." };
+/** Which part of Garam to look at, for each thing. On a phone the glass is too small for all of it. */
+const NEAR = { head: "head", hair: "head", face: "face", lips: "face", ear: "face", neck: "neck" };
 /** What's only ever shown in its bag or its box. */
 const isHeld = ({ slot }) => slot === BAG || slot === "under";
 
@@ -47,6 +50,7 @@ export class Closet {
     this.trying = {};
     this.found = null;
     this.look = null; // the thing that's been picked out, to read about or to buy
+    this.picking = false; // on a phone: whether the pictures for one part are open
   }
 
   get state() { return this.player.game.state; }
@@ -58,6 +62,8 @@ export class Closet {
     const at = document.activeElement?.dataset?.key;
     this.panel.refresh();
     if (at) this.panel.dialog.querySelector(`[data-key="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
+    // What's said about a thing can take up some of the room that it was in.
+    this.panel.dialog.querySelector('.pick[aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
   }
 
   #act(verb, id, n) {
@@ -75,7 +81,7 @@ export class Closet {
   /* --------------------------------------------------------------- the room */
 
   /** Garam, in whatever you're looking at, and what it would do to the levels. */
-  #mirror() {
+  #mirror(near = "top") {
     const glass = h("div.room__glass");
     const held = h("div.room__held");
     const levels = h("dl.room__levels");
@@ -92,6 +98,7 @@ export class Closet {
       const drawn = JSON.stringify([mood, body]);
       if (glass.drawn !== drawn) glass.innerHTML = portrait(YOU, { expression: mood, body });
       glass.drawn = drawn;
+      glass.dataset.near = NEAR[item?.slot || near] || "body";
       held.hidden = !item || !isHeld(item);
       held.innerHTML = held.hidden ? "" : tile(item);
       levels.replaceChildren(...["t", "e"].map((id) => {
@@ -106,13 +113,23 @@ export class Closet {
   /**
    * The room: Garam on one side, and what there is to pick from on the other.
    * `slots` puts the parts of the body round the mirror. `detail` says more about
-   * what's been picked, and `rack` is everything there is.
+   * what's been picked, `intro` is what there is to say before that, and `rack` is
+   * everything there is.
    */
-  #room({ mirror, slots = false, sign = null, detail, rack, kind = "" }) {
-    return h("div.room", { class: kind },
+  #room({ mirror, slots = false, sign = null, way = null, detail = null, intro = null, rack, kind = "" }) {
+    const { lift } = this.state;
+    const all = SIDES.flat();
+    const next = all[(all.indexOf(this.slot) + 1) % all.length];
+    return h("div.room", { class: `${kind} ${slots ? "has-slots" : ""} ${slots && !this.picking ? "" : "is-picking"}` },
       h("div.room__stage", mirror.glass, mirror.held, sign,
-        slots ? SIDES.map((side, at) => h("div.room__slots", { class: at ? "is-right" : "is-left", role: "group", ariaLabel: "What to change" }, side.map((slot) => this.#slot(slot)))) : null),
-      h("div.room__side", mirror.levels, h("div.room__detail", { role: "status" }, detail), h("div.room__rack", { dataset: { scroll: "" } }, rack)));
+        slots ? SIDES.map((side, at) => h("div.room__slots", { class: at ? "is-right" : "is-left", role: "group", ariaLabel: "What to change" }, side.map((slot) => this.#slot(slot)))) : null,
+        slots ? h("div.room__way",
+          h("button", { type: "button", dataset: { key: "way-back" }, ariaLabel: `${PARTS_OF[this.slot]}. Back to all of you`, onclick: () => this.home() }, h("i", { svg: icon("back") }), PARTS_OF[this.slot]),
+          h("button", { type: "button", dataset: { key: "way-next" }, ariaLabel: `Next: ${PARTS_OF[next]}`, onclick: () => this.open(next) }, PARTS_OF[next], h("i", { svg: icon("go") }))) : way ? h("div.room__way.is-low", way) : null),
+      h("div.room__side", mirror.levels,
+        slots ? h("p.room__sum", h("span", "Tap a part to change it."), lift.t || lift.e ? h("span", "Clothes: ", lifts(lift)) : null) : null,
+        h("div.room__detail", { role: "status", class: detail ? "" : "is-intro" }, detail || intro),
+        h("div.room__rack", { dataset: { scroll: "" } }, intro ? h("div.room__intro", intro.map((one) => one?.cloneNode(true))) : null, rack)));
   }
 
   /** One part of Garam: what's there now, and a way to change it. */
@@ -131,29 +148,44 @@ export class Closet {
     this.slot = slot;
     this.trying = {};
     this.look = null;
+    this.picking = true;
     this.panel.moved({ hair: "hair", [BAG]: "bag" }[slot] || "clothes");
     this.#again();
     this.panel.top();
   }
 
+  /** On a phone, from the pictures back to all of Garam. */
+  home() {
+    const from = this.slot;
+    this.trying = {};
+    this.look = null;
+    this.picking = false;
+    this.panel.moved("clothes");
+    this.#again();
+    this.panel.dialog.querySelector(`[data-key="slot-${from}"]`)?.focus({ preventScroll: true, focusVisible: false });
+  }
+
   room(slot) {
-    if (slot !== "clothes") this.slot = slot === "bag" ? BAG : slot;
+    if (slot !== "clothes") {
+      this.slot = slot === "bag" ? BAG : slot;
+      this.picking = true;
+    }
     else if (["hair", BAG].includes(this.slot)) this.slot = "top";
     return this.slot === "hair" ? this.#hair() : this.slot === BAG ? this.#bag() : this.#clothes(this.slot);
   }
 
   /** A picture to tap, with its name. */
-  #tile(item, { on = false, no = false, note = "", count = 0, label = "", onclick, mirror }) {
+  #tile(item, { on = false, no = false, note = "", lift = null, count = 0, label = "", onclick, mirror }) {
     return h("li", h("button.pick", {
       type: "button", class: `${on ? "is-on" : ""} ${no ? "is-no" : ""}`, ariaPressed: String(this.look === item.id || (!this.look && on)), ariaLabel: [item.name, label || (on ? "on" : ""), no ? "doesn't fit" : "", note].filter(Boolean).join(", "), dataset: { key: item.id },
       onclick, onpointerenter: (event) => event.pointerType === "mouse" && mirror.show(item), onpointerleave: (event) => event.pointerType === "mouse" && mirror.show(...mirror.rest),
     }, h("span.pick__art", { svg: tile(item, bodyOf(this.state)) }, on ? h("i", { svg: icon("tick") }) : null, count > 1 ? h("em", `×${count}`) : null),
-    h("b", item.name), note ? h("small", note) : null));
+    h("b", item.name), note ? h("small", note) : lift?.t || lift?.e ? h("small", lifts(lift)) : null));
   }
 
   /** What a thing is, what it does, and whatever can be done with it. */
-  #about(item, { lift = item.lift, note, actions = [], more = null }) {
-    return [h("h2", item.name, " ", lifts(lift)), h("p", note), h("div.room__row", more, h("div.room__do", actions))];
+  #about(item, { lift = item.lift, note, tail = "", actions = [], more = null }) {
+    return [h("h2", h("span", item.name), " ", lifts(lift)), h("p", note, tail ? h("small", " ", tail) : null), h("div.room__row", more, h("div.room__do", actions))];
   }
 
   #misfit(item) {
@@ -179,7 +211,7 @@ export class Closet {
   #clothes(slot) {
     const { state, story } = this;
     const { tailor, items } = story.wardrobe;
-    const mirror = this.#mirror();
+    const mirror = this.#mirror(slot);
     const mine = items.filter((item) => item.slot === slot && state.owned[item.id]);
     const worn = itemOf(story, state.worn[slot]);
     const item = (this.look && mine.find(({ id }) => id === this.look)) || worn;
@@ -198,7 +230,6 @@ export class Closet {
         note: ok || on ? [rich(one.about), state.altered[one.id] ? " Let out by Nari." : ""] : [this.#misfit(one), !loosen && passes(tailor.if, state) ? " Nari could let it out, at the Mall." : ""],
         more: this.#hues(one),
         actions: [
-          on && one.id !== FIRST ? button("Take it off", () => { this.look = null; this.#act("off", slot); }, { class: "quiet", dataset: { key: "off" } }) : null,
           loosen ? button(`Let it out, ${won(tailor.fee)}`, () => this.#act("alter", one.id), { dataset: { key: "alter" }, disabled: state.purse < tailor.fee }) : null,
         ],
       });
@@ -208,7 +239,9 @@ export class Closet {
     return this.#room({
       mirror, slots: true,
       detail: item ? about(item) : [h("h2", PARTS_OF[slot]), h("p", BARE[slot])],
-      rack: mine.length ? h("ul.picks", mine.map((one) => this.#tile(one, { on: state.worn[slot] === one.id, no: !fits(story, state, one.id), onclick: pick(one), mirror })))
+      rack: mine.length ? h("ul.picks",
+        slot === "top" ? null : h("li", h("button.pick.is-none", { type: "button", dataset: { key: "off" }, ariaPressed: String(!item), onclick: () => { this.look = null; if (worn) this.#act("off", slot); else this.#again(); } }, h("span.pick__art", { svg: icon("none") }), h("b", "Nothing"))),
+        mine.map((one) => this.#tile(one, { on: state.worn[slot] === one.id, no: !fits(story, state, one.id), lift: one.lift, onclick: pick(one), mirror })))
         : h("p.room__none", `You haven't got anything for here yet. ${this.#sellers(slot)}`),
     });
   }
@@ -225,7 +258,7 @@ export class Closet {
   #hair() {
     const { state, story, trying } = this;
     const { hair } = story.wardrobe;
-    const mirror = this.#mirror();
+    const mirror = this.#mirror("hair");
     const body = bodyOf(state);
     const pays = { hair: !isFree(state, "hair"), dye: !isFree(state, "dye") };
     const there = this.free?.place?.id === hair.at && passes(hair.if, state);
@@ -251,12 +284,13 @@ export class Closet {
     mirror.show(...mirror.rest);
     return this.#room({
       mirror, slots: true, kind: "is-hair",
-      detail: [h("h2", ["hair", "dye"].map((kind) => names[kind][chosen(kind)]).join(". ")),
-        h("p", wanted.length ? (far ? "The follicle bar's at the Mall, on a day off." : fee ? `${won(fee)}. You've got ${won(state.purse)}.` : "Free, this time.") : `${gratis} It does nothing to your levels. It's hair.`),
-        h("div.room__do", wanted.length ? [far ? null : button("Have that", commit, { disabled: fee > state.purse, dataset: { key: "commit" } }), button("Leave it as it was", () => { this.trying = {}; this.#again(); }, { class: "quiet", dataset: { key: "leave" } })] : null)],
+      intro: [h("h2", ["hair", "dye"].map((kind) => names[kind][body[kind]]).join(". ")), h("p", `${gratis} It does nothing to your levels. It's hair.`)],
+      detail: wanted.length && [h("h2", ["hair", "dye"].map((kind) => names[kind][chosen(kind)]).join(". ")),
+        h("p", far ? "The follicle bar's at the Mall, on a day off." : fee ? `${won(fee)}. You've got ${won(state.purse)}.` : "Free, this time."),
+        h("div.room__do", far ? null : button("Have that", commit, { disabled: fee > state.purse, dataset: { key: "commit" } }), button("Leave it", () => { this.trying = {}; this.#again(); }, { class: "quiet", dataset: { key: "leave" } }))],
       rack: [
-        h("h3", "Colour"),
-        h("div.dyes", { role: "group", ariaLabel: "Colour" }, Object.entries(hair.dyes).map(([id, name]) => h("button.dye", { type: "button", dataset: { key: `dye-${id}` }, ariaPressed: String(id === chosen("dye")), onclick: pick("dye", id) },
+        h("h3.room__dyed", "Colour"),
+        h("div.dyes", { role: "group", ariaLabel: "Colour" }, Object.entries(hair.dyes).map(([id, name]) => h("button.dye", { type: "button", title: name, dataset: { key: `dye-${id}` }, ariaPressed: String(id === chosen("dye")), onclick: pick("dye", id) },
           h("i", { style: `--dye:${DYES[id][0]}` }), h("span", name)))),
         h("h3", "Cut"),
         h("ul.picks.is-faces", Object.entries(hair.cuts).map(([id, name]) => h("li", h("button.pick", { type: "button", dataset: { key: `hair-${id}` }, class: id === body.hair ? "is-on" : "", ariaPressed: String(id === chosen("hair")), onclick: pick("hair", id) },
@@ -271,7 +305,7 @@ export class Closet {
     const { state, story, free } = this;
     const mine = story.wardrobe.items.filter((item) => item.slot === BAG && (state.owned[item.id] || state.buffs[item.id]));
     const item = mine.find(({ id }) => id === this.look);
-    const mirror = this.#mirror();
+    const mirror = this.#mirror(BAG);
     const post = state.post.map((id) => itemOf(story, id).name);
     const name = (who) => story.characters.find(({ id }) => id === who).name;
     const about = (one) => {
@@ -279,10 +313,10 @@ export class Closet {
       const on = state.buffs[one.id];
       return this.#about(one, {
         lift: one.use?.lift, note: rich(on ? one.use.line : one.about),
+        tail: on ? "Working till bedtime." : !free && one.use ? "You can use it on a day off." : !one.use && !given.length ? (one.id === story.romance?.rings ? "It's for when you ask somebody." : "It's a present.") : "",
         actions: [
           one.use && !on ? button("Use it", () => this.#act("use", one.id), { dataset: { key: "use" }, disabled: !free }) : null,
           ...given.slice(0, 1).map((who) => button(`Give it to ${name(who)}`, () => { const done = this.player.deed("give", one.id, 0, { quiet: true }); this.panel.dialog.close(); if (done) this.player.after(done); }, { dataset: { key: "give" } })),
-          on ? h("span", "Working till bedtime.") : !free && one.use ? h("span", "You can use it on a day off.") : !one.use && !given.length ? h("span", one.id === story.romance?.rings ? "It's for when you ask somebody." : "It's a present.") : null,
         ],
       });
     };
@@ -290,7 +324,8 @@ export class Closet {
     mirror.show(...mirror.rest);
     return this.#room({
       mirror, slots: true,
-      detail: item ? about(item) : [h("h2", "Your bag"), h("p", "Things to eat, drink, light, throw and give away. Whatever they do to your levels, it's gone by bedtime."), post.length ? h("p", `In the post: ${post.join(", ")}. It comes in the night.`) : null],
+      detail: item && about(item),
+      intro: [h("h2", "Your bag"), h("p", "Things to eat, drink, light, throw and give away. Whatever they do to your levels, it's gone by bedtime."), post.length ? h("p", `In the post: ${post.join(", ")}. It comes in the night.`) : null],
       rack: mine.length ? h("ul.picks", mine.map((one) => this.#tile(one, { on: Boolean(state.buffs[one.id]), label: state.buffs[one.id] ? "working" : "", count: state.owned[one.id], onclick: () => { this.look = one.id; this.#again(); }, mirror })))
         : h("p.room__none", "There's nothing in it but a receipt."),
     });
@@ -307,6 +342,7 @@ export class Closet {
     const item = stock.find((one) => one.id === this.look);
     const price = (one) => one.price + (shop.post ? shop.fee : 0);
     const has = (one) => one.slot !== BAG && state.owned[one.id];
+    const { back } = this.panel.page || {};
     const about = (one) => {
       const on = state.worn[one.slot] === one.id;
       const ok = fits(story, state, one.id);
@@ -314,9 +350,10 @@ export class Closet {
       return this.#about(one, {
         lift: one.slot === BAG ? one.use?.lift : one.lift,
         note: ok ? rich(one.about) : this.#misfit(one),
-        actions: coming ? h("span", "In the post. It comes in the night.")
-          : has(one) ? (on ? button("Take it off", () => this.#act("off", one.slot), { class: "quiet", dataset: { key: "off" } }) : ok ? button("Put it on", () => this.#act("wear", one.id), { dataset: { key: "wear" } }) : h("span", "It's yours already."))
-            : [button(`${shop.post ? "Order it" : ok ? "Buy it" : "Buy it for later"}, ${won(price(one))}`, () => this.#act(shop.post ? "order" : "buy", one.id), { class: "is-price", dataset: { key: "buy" }, disabled: state.purse < price(one) }), state.purse < price(one) ? h("span", `You're ${won(price(one) - state.purse)} short.`) : null],
+        tail: coming ? "In the post. It comes in the night." : has(one) ? (ok || on ? "" : "It's yours already.") : state.purse < price(one) ? `You're ${won(price(one) - state.purse)} short.` : "",
+        actions: coming ? null
+          : has(one) ? (on ? button("Take it off", () => this.#act("off", one.slot), { class: "quiet", dataset: { key: "off" } }) : ok ? button("Put it on", () => this.#act("wear", one.id), { dataset: { key: "wear" } }) : null)
+            : button([h("span", shop.post ? "Order it" : ok ? "Buy it" : "Buy for later"), " ", h("b", won(price(one)))], () => this.#act(shop.post ? "order" : "buy", one.id), { class: "is-price", dataset: { key: "buy" }, disabled: state.purse < price(one) }),
       });
     };
     const pick = (one) => async () => {
@@ -328,7 +365,9 @@ export class Closet {
     mirror.show(...mirror.rest);
     return this.#room({
       mirror, kind: "is-shop", sign: h("strong.room__sign", { lang: "ko", ariaHidden: "true", style: `--sign:${shop.color}` }, shop.sign),
-      detail: item ? about(item) : [h("h2", shop.name), h("p", open ? rich(shop.about) : [rich(shop.shut || "It's shut."), " ", h("small", reason(barsTo(shop.door, state.meters.level)))]), open ? h("p.room__hint", shop.post ? `${won(shop.fee)} for the post, and it's on the mat in the morning.` : "Tap anything to try it on.") : null],
+      way: back && h("button", { type: "button", dataset: { key: "way-back" }, onclick: back }, h("i", { svg: icon("back") }), "The computer"),
+      detail: item && about(item),
+      intro: [h("h2", shop.name), h("p", open ? rich(shop.about) : [rich(shop.shut || "It's shut."), " ", h("small", reason(barsTo(shop.door, state.meters.level)))]), open ? h("p.room__hint", shop.post ? `${won(shop.fee)} for the post, and it's on the mat in the morning.` : "Tap anything to try it on.") : null],
       rack: h("ul.picks", stock.map((one) => this.#tile(one, { on: state.worn[one.slot] === one.id, no: !has(one) && !fits(story, state, one.id), note: has(one) ? "Yours" : state.post.includes(one.id) ? "In the post" : won(price(one)), count: one.slot === BAG ? state.owned[one.id] : 0, onclick: pick(one), mirror }))),
     });
   }

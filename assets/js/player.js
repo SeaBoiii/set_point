@@ -6,7 +6,7 @@ import { LEVEL_INKS, bodyOf, keeps } from "./body.js";
 import { avatar } from "./art/portraits.js";
 import { chart } from "./art/chart.js";
 import { Stage, inksFor } from "./stage.js";
-import { h, $, prose, rich, plain } from "./dom.js";
+import { h, $, fullScreen, phone, prose, rich, plain } from "./dom.js";
 import { store } from "./store.js";
 import { sound } from "./audio.js";
 import { Panel, printout } from "./panel.js";
@@ -47,6 +47,7 @@ class Player {
 
     this.#controls();
     this.#input();
+    document.addEventListener("fullscreenchange", () => app.dataset.screen === "title" && this.title());
     new ResizeObserver(([entry]) => {
       const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight;
       if (height) app.style.setProperty("--title-band", `${height}px`);
@@ -136,7 +137,10 @@ class Player {
       autosave || store.slots.some(Boolean) ? item("Saves", () => this.panel.open("saves")) : null,
       item("Printouts", () => this.panel.open("printouts"), `${found} of ${endings}`),
       item("Settings", () => this.panel.open("settings")),
-      item("Sound", () => this.toggleSound(), store.settings.sound ? "On" : "Off"),
+      // On a phone, the browser's own bars take up a fifth of the page. Sound's in the settings too.
+      phone.matches && document.fullscreenEnabled && !matchMedia("(display-mode: standalone)").matches
+        ? item("Full screen", fullScreen, document.fullscreenElement ? "On" : "Off")
+        : item("Sound", () => this.toggleSound(), store.settings.sound ? "On" : "Off"),
     ].filter(Boolean));
     $("#title-menu button").focus({ focusVisible: false, preventScroll: true });
   }
@@ -461,8 +465,19 @@ class Player {
       h("i", { ariaHidden: "true", svg: icon(sign) }), h("span", text, note ? h("small", note) : null));
   }
 
-  #tile({ glyph, text, note, no, run, dead }, at) {
-    return h("button.choice.tile", { type: "button", class: no ? "is-no" : "", disabled: dead, style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 200 || run() },
+  /** On a phone, two things share a line if there's little to say about them, and the rest have one each. */
+  #paired(things) {
+    const long = ({ text, note, no }) => text.length > 15 || String(no || (typeof note === "string" ? note : "")).length > 22;
+    let half = false;
+    return things.map((thing, at) => {
+      const second = half;
+      half = !half && !long(thing) && at + 1 < things.length && !long(things[at + 1]);
+      return { ...thing, side: second ? "" : half ? "is-half" : "is-wide" };
+    });
+  }
+
+  #tile({ glyph, text, note, no, run, dead, side }, at) {
+    return h("button.choice.tile", { type: "button", class: `${side} ${no ? "is-no" : ""}`, disabled: dead, style: `--i:${at}`, onclick: () => performance.now() - this.shownAt < 200 || run() },
       glyph, h("span", h("b", text), h("small", no || note)));
   }
 
@@ -470,8 +485,9 @@ class Player {
     const box = $("#choices");
     box.classList.toggle("is-tiles", Boolean(free?.place));
     box.classList.toggle("is-errands", Boolean(free && !free.place));
+    app.classList.toggle("is-choosing", Boolean(choices && !free));
     if (free) {
-      const things = free.place ? this.outing.things(free) : [];
+      const things = this.#paired(free.place ? this.outing.things(free) : []);
       const rows = free.place ? [this.outing.leaving(free)] : this.outing.errands(free);
       box.replaceChildren(...things.map((thing, at) => this.#tile(thing, at)), ...rows.map((row, at) => this.#row(row, things.length + at)));
       return;
@@ -517,7 +533,7 @@ class Player {
     // How far it reaches over the picture, so that the tubes can stand on it.
     const { bottom } = $("#stage").getBoundingClientRect();
     $("#stage").style.setProperty("--covered", `${Math.max(0, bottom - app.offsetHeight + after)}px`);
-    if (this.still || !before || Math.abs(after - before) < 4) return;
+    if (this.still || phone.matches || !before || Math.abs(after - before) < 4) return;
     band.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
 

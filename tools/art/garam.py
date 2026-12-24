@@ -233,6 +233,9 @@ def tops(name):
     return name, save(picture, f"top-{name}")
 
 
+FURRY = ["fluff"]
+
+
 def overs(name):
     """One coat, open at the front, and the outline that whatever's under it has to stay in."""
     number = COATS.index(name)
@@ -240,6 +243,8 @@ def overs(name):
     if sheet is None:
         return name, None
     picture = lined_up(sheet, number % 2, name)
+    if name in FURRY:  # every hair has some of the green round it
+        picture = clean_edge(picture, 10)
     cloth = coat_of(picture)
     picture[..., 3] = (picture[..., 3] * people.blur(cv2.dilate(cloth, np.ones((3, 3))).astype(np.float32), 1)).round()
     solid = (picture[..., 3] > 128).astype(np.uint8)

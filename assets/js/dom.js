@@ -24,6 +24,11 @@ export function h(tag, props = {}, ...children) {
   return node;
 }
 
+/** The style sheet's phone, for the few things that it can't do by itself. */
+export const phone = matchMedia("(max-width: 640px)");
+
+export const fullScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => {});
+
 export const $ = (selector, root = document) => root.querySelector(selector);
 
 /** Typed apostrophes are straight. Printed ones aren't. */

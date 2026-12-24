@@ -44,6 +44,7 @@ export const ICONS = {
   settings: `${stroke("M4 7h8M18 7h2M4 17h2M12 17h8")}<circle cx="15" cy="7" r="2.8"/><circle cx="9" cy="17" r="2.8"/>`,
   close: stroke("M6 6l12 12M18 6 6 18"),
   tick: stroke("M5 12.5l4.5 4.5L19 7.5"),
+  none: stroke("M5.700 18.300 18.300 5.700M12 3a9 9 0 1 0 .1 0z"),
   slot_head: `${stroke("M5.5 15.500V13a6.5 6.5 0 0 1 13 0v2.5M2.5 15.500h19v2.500h-19z")}`,
   slot_hair: stroke("M4 8.500h16M5 8.500V5h14v3.500M6 8.500V19M9 8.500V19M12 8.500V19M15 8.500V19M18 8.500V19"),
   slot_face: `<circle cx="6.8" cy="13" r="3.8"/><circle cx="17.2" cy="13" r="3.8"/>${stroke("M10.500 12.200a2 2 0 0 1 3 0M3 12l1-4M21 12l-1-4")}`,

@@ -8,7 +8,7 @@ import { avatar, portrait } from "./art/portraits.js";
 import { byChapter, chart } from "./art/chart.js";
 import { icon } from "./art/icons.js";
 import { sceneryThumb, scenery, hasScenery } from "./art/scenery.js";
-import { h, $, rich } from "./dom.js";
+import { h, $, fullScreen, phone, rich } from "./dom.js";
 import { store } from "./store.js";
 import { Closet, lifts } from "./closet.js";
 import { Hearts } from "./hearts.js";
@@ -81,6 +81,13 @@ export class Panel {
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
+    // On a phone, the back button goes back one step, if there's a step to go back.
+    dialog.addEventListener("cancel", (event) => {
+      const back = this.tab ? this.closet.picking && (() => this.closet.home()) : this.page?.back;
+      if (event.target !== dialog || !back || !phone.matches) return;
+      event.preventDefault();
+      back();
+    });
     dialog.addEventListener("close", () => {
       this.closet.leave();
       this.page = null;
@@ -141,7 +148,11 @@ export class Panel {
     const bar = h("nav.menu", { ariaLabel: "Menu" },
       go.map(([sign, name, ids]) => {
         const here = ids.includes(this.tab);
-        return h("button", { type: "button", id: `menu-${sign}`, ariaCurrent: here ? "page" : null, autofocus: here, onclick: () => (here ? this.top() : this.open(ids[0])) }, h("i", { svg: icon(sign) }), h("span", name));
+        return h("button", { type: "button", id: `menu-${sign}`, ariaCurrent: here ? "page" : null, autofocus: here, onclick: () => {
+          if (here) return sign === "wardrobe" && this.closet.picking ? this.closet.home() : this.top();
+          this.closet.leave();
+          return this.open(ids[0]);
+        } }, h("i", { svg: icon(sign) }), h("span", name));
       }),
       h("button.menu__close", { type: "button", onclick: () => this.dialog.close() }, h("i", { svg: icon("close") }), h("span", "Close")));
     bar.addEventListener("keydown", (event) => {
@@ -350,7 +361,7 @@ export class Panel {
       choice("motion", "Movement", [["system", "Follow my device"], ["full", "On"], ["reduced", "Off"]]),
       h("div.setting.is-actions",
         this.player.playing ? h("button", { type: "button", onclick: () => this.#leave() }, "Title screen") : null,
-        document.fullscreenEnabled ? h("button", { type: "button", onclick: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()) }, "Full screen") : null,
+        document.fullscreenEnabled ? h("button", { type: "button", onclick: fullScreen }, "Full screen") : null,
         h("button.is-quiet", { type: "button", onclick: () => this.#reset() }, "Erase everything")),
     ];
   }

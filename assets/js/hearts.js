@@ -121,13 +121,15 @@ export class Hearts {
 
     const type = isType(person, state);
     const { t, e } = state.meters.level;
+    const talk = this.#talk(person, here);
     return h("div.lover", head,
+      here ? [talk, give] : null, // what there's to do now comes before what there is to know
       h("p", rich(person.about)),
       h("dl.lover__likes",
         h("div", { class: `is-${person.way}` }, h("dt", WAYS[person.way]), h("dd", { leads: "Let them, and it goes further.", follows: "Go first, and it goes further.", turns: "Swap over each time, and it goes further." }[person.way])),
         h("div", { class: type ? "is-yes" : "" }, h("dt", `Likes ${person.likes}`), h("dd", type ? "That's you, just now." : `You're at T ${t} and E ${e}.`)),
         tie >= NIGHT && person.fancies ? h("div", { class: state.worn.under === person.fancies ? "is-yes" : "" }, h("dt", `Likes: ${itemOf(story, person.fancies).name.toLowerCase()}`), h("dd", state.worn.under === person.fancies ? "You've got it on." : state.owned[person.fancies] ? "You own that." : `${shopOf(story, itemOf(story, person.fancies).shop).name} has it.`)) : null),
-      this.#talk(person, here), give, this.#dates(person, here), this.#steps(person, here, tie),
+      here ? null : talk, this.#dates(person, here), this.#steps(person, here, tie),
       tie >= DATED && tie < MARRIED && free && (here || !free.place) ? button("Call it off", () => this.#end(person), { class: "quiet" }) : null);
   }
 

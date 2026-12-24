@@ -41,13 +41,15 @@ The editor is at <http://localhost:8000/editor.html>.
 | Saves, printouts | <kbd>S</kbd>, <kbd>C</kbd> | Menu |
 | Sound, help, menu | <kbd>M</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd> | Menu |
 
+On a phone, the back button goes back a step in the menus, and closes them. *Full screen*, on the title screen and in the settings, puts the browser's own bars away.
+
 Settings has text size, text speed, reduced motion, and whether choices show their effects before or after you pick them.
 
 ## The rules
 
 **The levels.** Both run from 0 to 100, and both start low. Testosterone is *quick*: it moves when you act before you've thought. Estrogen is *long*: it moves when you stay with something. They aren't opposites. Eating, sleeping, telling the truth and letting people in raise both. Hiding lowers both. Neither is the good one, and neither decides what you are. Your brother asks you that, and you tell him.
 
-**Clothes.** Each thing lifts or lowers the levels for as long as it's on, and not a minute longer. You can change whenever you like. In the wardrobe, tap a part of the body to see what you've got for it: head, face, lips, ears, a coat, clothes, neck and underneath. Colours are free once a thing's yours, and don't move the levels.
+**Clothes.** Each thing lifts or lowers the levels for as long as it's on, and not a minute longer. You can change whenever you like. In the wardrobe, tap a part of the body to see what you've got for it: head, face, lips, ears, a coat, clothes, neck and underneath. On a phone, that opens a page of its own, with an arrow back to all of Garam. Colours are free once a thing's yours, and don't move the levels.
 
 **Doors and zips.** Shops read your levels before they open, clothes and all. Musoe won't have you above E 44. Dahong won't have you above T 44. Zero wants the two within 12 of each other. The Printer and Ssok, the underwear shop, don't care. Some clothes only do up between certain levels. So getting dressed can be how you get in.
 
