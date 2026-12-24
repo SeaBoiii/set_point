@@ -3,12 +3,16 @@
 // `trace` is what the engine keeps: [["Prologue", 20, 20], ["Prologue", 25, 19], …]
 
 const COLOURS = { day: ["#c9460f", "#0f8570"], night: ["#ee6a35", "#3fb598"] };
+const WEEKS = ["Prologue", "Week Two", "Week Four", "Week Six", "Week Eight", "Week Ten", "Week Twelve"];
 const n = (v) => Math.round(v * 10) / 10;
+
+/** Older saves have points from days off that don't say which week it was. It was the last one named. */
+const dated = (trace) => trace.reduce((all, [label, ...levels]) => [...all, [WEEKS.includes(label) ? label : all.at(-1)?.[0] || label, ...levels]], []);
 
 /** The last level in each chapter: [["Prologue", 30, 19], ["Week Two", 41, 18], …] */
 export function byChapter(trace) {
   const last = new Map();
-  for (const [label, t, e] of trace) last.set(label, [t, e]);
+  for (const [label, t, e] of dated(trace)) last.set(label, [t, e]);
   return [...last].map(([label, [t, e]]) => [label, t, e]);
 }
 
@@ -16,7 +20,7 @@ export function byChapter(trace) {
 export function chart(trace, { mode = "day", width = 640, height = 220, labels = true, size = 15 } = {}) {
   if (!trace?.length) return "";
   const [orange, green] = COLOURS[mode];
-  const weeks = ["Prologue", "Week Two", "Week Four", "Week Six", "Week Eight", "Week Ten", "Week Twelve"];
+  const weeks = WEEKS;
   const [left, right, top, bottom] = labels ? [size * 1.9, size * 3.4, size * 0.8, size * 1.9] : [6, 10, 8, 8];
   const wide = width - left - right;
   const tall = height - top - bottom;
@@ -24,7 +28,7 @@ export function chart(trace, { mode = "day", width = 640, height = 220, labels =
   // Two weeks to a chapter, with its choices spread evenly along them.
   const counts = {};
   const step = wide / weeks.length;
-  const points = trace.map(([label, t, e]) => {
+  const points = dated(trace).map(([label, t, e]) => {
     const week = Math.max(0, weeks.indexOf(label));
     counts[week] = (counts[week] ?? -1) + 1;
     return { week, at: counts[week], t, e };

@@ -160,6 +160,25 @@ test("the chart draws what it's given", () => {
     assert.match(drawing, /^<svg/);
     assert.ok(!/NaN|undefined|Infinity/.test(drawing));
   }
+  // An old save's day off didn't say which week it was, and the line doubled back to August.
+  const across = chart([...trace, ["The City", 58, 14]], { width: 300, height: 150 }).match(/<path d="M(\d[^"]*L[^"]*)"/)[1].split("L").map((point) => parseFloat(point));
+  assert.deepEqual(across, [...across].sort((x, y) => x - y));
+});
+
+test("what happens on a day off goes on the chart in the week that it happened", () => {
+  const real = loadStory();
+  const weeks = new Set(Object.values(real.scenes).filter((scene) => !scene.at && !scene.with).map(({ label }) => label));
+  const [aside] = Object.values(real.scenes).filter((scene) => scene.at);
+  assert.ok(!weeks.has(aside.label), "a chance meeting has a label of its own");
+  // The levels are worked out again on the way in, so start with them out of date.
+  const game = new Game(real).start(Object.keys(real.scenes).find((id) => real.scenes[id].free));
+  while (!game.view.free) if (game.view.choices) game.choose(game.view.choices[0].index, 0); else game.advance();
+  Object.assign(game.state, { owned: { tee: 1 }, worn: { top: "tee" }, lift: { t: 9, e: 9 } });
+  const { length } = game.state.trace;
+  for (const { id } of real.city.places) if (game.do("go", id, 0)) break;
+  assert.ok(game.state.home, "something happens");
+  assert.ok(game.state.trace.length > length, "the levels move");
+  for (const [label] of game.state.trace) assert.ok(weeks.has(label), label);
 });
 
 test("every script can be read", () => {

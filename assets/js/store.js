@@ -1,5 +1,6 @@
 // Everything the player keeps on the device: settings, saves, printouts found,
-// and which lines have been read. Works, without remembering, in private mode.
+// which lines have been read, and which tips aren't needed any more. Works,
+// without remembering, in private mode.
 
 const KEY = "set-point/1";
 export const SLOTS = 6;
@@ -14,7 +15,7 @@ export const DEFAULTS = {
   volume: 0.6,
 };
 
-const blank = () => ({ settings: { ...DEFAULTS }, auto: null, slots: Array(SLOTS).fill(null), endings: {}, read: {} });
+const blank = () => ({ settings: { ...DEFAULTS }, auto: null, slots: Array(SLOTS).fill(null), endings: {}, read: {}, tips: {} });
 
 function open() {
   const empty = blank();
@@ -81,6 +82,10 @@ export const store = {
     data.read[passage] = i;
     later();
   },
+
+  /** How many times a tip has done its job. */
+  tip(id) { return data.tips[id] || 0; },
+  tipped(id) { data.tips[id] = store.tip(id) + 1; later(); },
 
   reset() {
     Object.assign(data, blank());

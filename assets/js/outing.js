@@ -10,6 +10,7 @@ import { ICONS, icon } from "./art/icons.js";
 import { locate, sceneryThumb } from "./art/scenery.js";
 import { avatar } from "./art/portraits.js";
 import { h, $, rich } from "./dom.js";
+import { store } from "./store.js";
 import { lifts, reason } from "./closet.js";
 import { hearts } from "./hearts.js";
 
@@ -84,7 +85,7 @@ export class Outing {
     const fresher = places.filter((place) => place.id !== "home" && !this.state.tally[`been.${place.id}`]);
     const isNew = (place) => fresher.length * 2 <= places.length && fresher.includes(place);
     this.layer.replaceChildren(...[
-      h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text)), // on a phone, where the band's kept small
+      h("p.city__ask", { ariaHidden: "true" }, rich(this.words(free).text), store.tip("city") < 2 ? h("b", " Tap one to look.") : null), // on a phone, where the band's kept small
       h("ul.spots", now.map((place) => this.#spot(place, free, isNew(place)))),
       shut.length ? h("h2.city__shut", "Shut just now") : null,
       shut.length ? h("ul.spots.is-shut", shut.map((place) => this.#spot(place, free))) : null,
@@ -121,6 +122,7 @@ export class Outing {
       return;
     }
     this.at = place?.id || null;
+    if (place) store.tipped("city");
     for (const spot of this.layer.querySelectorAll(".spot")) spot.ariaPressed = String(spot.dataset.spot === this.at);
     const { scrollTop } = this.layer;
     this.player.redraw();

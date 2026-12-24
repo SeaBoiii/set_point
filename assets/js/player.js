@@ -20,6 +20,13 @@ import { icon } from "./art/icons.js";
 const WORD_MS = { slow: 75, normal: 38, fast: 16, instant: 0 };
 const AUTO_MS = { slow: 340, normal: 240, fast: 160 }; // per word, plus a breath
 const LEVELS = { t: "Testosterone", e: "Estrogen" };
+/** A line of help for the first time, and how many times it takes to learn. */
+const TIPS = {
+  go: [3, "tap", () => (hasKeyboard.matches ? "Click anywhere, or press Space." : "Tap anywhere to go on.")],
+  choose: [2, "tap", () => "Pick whatever would be a relief."],
+  levels: [1, "you", () => "T and E moved. Neither's the good one."],
+  city: [2, "tap", () => `${hasKeyboard.matches ? "Click" : "Tap"} a place to see what's there.`],
+};
 const app = $("#app");
 const root = document.documentElement;
 const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
@@ -96,6 +103,7 @@ class Player {
     $("#band").hidden = name !== "story";
     $("#finale").hidden = name !== "finale";
     app.classList.remove("is-bare");
+    app.classList.remove("has-card");
     if (name !== "story") this.outing.show(null);
     this.stage.keepClear(name === "title" ? $("#title-name") : null);
   }
@@ -130,17 +138,18 @@ class Player {
     const endings = Object.values(this.story.scenes).filter((scene) => scene.ending).length;
     const found = Object.keys(store.endings).filter((id) => this.story.scenes[id]?.ending).length;
     const { autosave } = store;
-    const item = (text, onclick, note) => h("button", { type: "button", onclick }, h("span", text), note ? h("small", note) : null);
+    const item = (sign, text, onclick, { note, main, on } = {}) => h("button", { type: "button", class: main ? "is-main" : "", ariaPressed: on === undefined ? null : String(on), onclick },
+      h("i", { svg: icon(sign) }), h("span", text), note ? h("small", note) : null);
     $("#title-menu").replaceChildren(...[
-      autosave ? item("Continue", () => this.load(autosave), autosave.title) : null,
-      item(autosave ? "New story" : "Begin", () => this.begin()),
-      autosave || store.slots.some(Boolean) ? item("Saves", () => this.panel.open("saves")) : null,
-      item("Printouts", () => this.panel.open("printouts"), `${found} of ${endings}`),
-      item("Settings", () => this.panel.open("settings")),
+      autosave ? item("begin", "Continue", () => this.load(autosave), { note: autosave.title, main: true }) : null,
+      autosave ? item("again", "New story", () => this.begin()) : item("begin", "Begin", () => this.begin(), { main: true }),
+      autosave || store.slots.some(Boolean) ? item("saves", "Saves", () => this.panel.open("saves")) : null,
+      item("printouts", "Printouts", () => this.panel.open("printouts"), { note: `${found} of ${endings}` }),
+      item("settings", "Settings", () => this.panel.open("settings")),
       // On a phone, the browser's own bars take up a fifth of the page. Sound's in the settings too.
       phone.matches && document.fullscreenEnabled && !matchMedia("(display-mode: standalone)").matches
-        ? item("Full screen", fullScreen, document.fullscreenElement ? "On" : "Off")
-        : item("Sound", () => this.toggleSound(), store.settings.sound ? "On" : "Off"),
+        ? item("full", "Full screen", fullScreen, { on: Boolean(document.fullscreenElement) })
+        : item(store.settings.sound ? "sound" : "mute", store.settings.sound ? "Sound on" : "Sound off", () => this.toggleSound()),
     ].filter(Boolean));
     $("#title-menu button").focus({ focusVisible: false, preventScroll: true });
   }
@@ -257,6 +266,7 @@ class Player {
 
     const before = $("#band").offsetHeight;
     this.#choices({ choices: null });
+    if (this.tipping !== "go") this.#tip();
     const passage = this.#passage();
     const seen = free || store.isRead(passage, this.game.state.i);
     this.#beat({ beat, free }, settled || this.skipping || !beat || WORD_MS[store.settings.speed] === 0);
@@ -277,7 +287,8 @@ class Player {
     this.metaKey = key;
     $("#meta").replaceChildren(
       h("button.me", { type: "button", title: "Your body (B)", ariaLabel: "Your body", svg: avatar(YOU, { body: this.body }), onclick: () => this.panel.open("you") }),
-      h("div", h("strong", plain(title || scene.title)), where ? h("span", plain(where)) : ""),
+      // Where it's too long for the line, whole parts of it go, and not half a word.
+      h("div", h("strong", plain(title || scene.title)), where ? h("span.band__where", plain(where).split(" · ").map((part) => h("span", part))) : ""),
       free ? this.outing.meter(free) : "");
   }
 
@@ -440,6 +451,19 @@ class Player {
     ];
   }
 
+  /** What somebody new needs to know just now, until they've shown that they know it. */
+  #tip(id) {
+    const tip = $("#tip");
+    const [times, sign, text] = TIPS[id] || [];
+    this.tipping = id && store.tip(id) < times ? id : null;
+    tip.hidden = !this.tipping;
+    if (this.tipping) tip.replaceChildren(h("i", { svg: icon(sign) }), h("span", text()));
+  }
+
+  #tipped(...ids) {
+    if (ids.includes(this.tipping)) store.tipped(this.tipping);
+  }
+
   /** The current line has finished appearing. */
   #settled() {
     clearTimeout(this.typing);
@@ -447,6 +471,7 @@ class Player {
     const { view } = this.game;
     const before = $("#band").offsetHeight;
     $("#text").classList.add("is-whole");
+    this.#tip(view.free ? (view.free.place || this.outing.at ? "" : "city") : view.choices ? "choose" : this.moved ? "levels" : "go");
     if (view.choices || view.free) {
       this.#choices(view);
       this.#grow(before);
@@ -528,18 +553,25 @@ class Player {
   #grow(before) {
     const band = $("#band");
     const page = $("#page");
+    this.rising?.cancel(); // or it's measured half way up
     app.classList.toggle("is-long", page.scrollHeight > page.clientHeight + 2);
     const after = band.offsetHeight;
     // How far it reaches over the picture, so that the tubes can stand on it.
-    const { bottom } = $("#stage").getBoundingClientRect();
-    $("#stage").style.setProperty("--covered", `${Math.max(0, bottom - app.offsetHeight + after)}px`);
+    // On a phone, it doesn't: they're side by side, or the picture stops where a place's band starts.
+    const { bottom, right } = $("#stage").getBoundingClientRect();
+    const apart = band.offsetLeft >= right - 1 || (phone.matches && app.classList.contains("is-place"));
+    const covered = apart ? 0 : Math.max(0, bottom - app.offsetHeight + after);
+    $("#stage").style.setProperty("--covered", `${covered}px`);
+    this.stage.cover(covered);
+    this.#clear();
     if (this.still || phone.matches || !before || Math.abs(after - before) < 4) return;
-    band.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
+    this.rising = band.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
 
   choose(index) {
     // A double tap meant for the last line shouldn't land on a choice.
     if (performance.now() - this.shownAt < 280) return;
+    this.#tipped("choose");
     const { opens } = this.game.scene.choices[index];
     const changes = this.game.choose(index, Math.floor(Math.random() * 100));
     if (!changes) return;
@@ -560,6 +592,7 @@ class Player {
       this.tubes[id].append(flash);
       setTimeout(() => flash.remove(), 2600);
     }
+    this.moved = Object.keys(levels).length > 0;
     sound.level(levels.t, levels.e);
     $("#levels").textContent = Object.entries(levels).map(([id, delta]) => `${LEVELS[id]} ${delta > 0 ? "up" : "down"} ${Math.abs(delta)}`).join(", ");
     for (const { id, delta } of changes.filter(({ meter, delta }) => meter === "heart" && delta)) {
@@ -580,10 +613,18 @@ class Player {
     if (who) for (const old of chips.querySelectorAll(`[data-who="${who}"]`)) old.remove();
     if (who) chip.dataset.who = who;
     chips.append(chip);
-    while (chips.children.length > ($("#stage").clientWidth < 640 ? 2 : 3)) chips.firstElementChild.remove();
+    this.#clear();
     const stay = 2900 + Math.max(0, chip.textContent.length - 30) * 45;
     setTimeout(() => chip.classList.add("is-going"), stay);
     setTimeout(() => chip.remove(), stay + 400);
+  }
+
+  /** As many messages as there's picture for, so that they don't lie on the words. */
+  #clear() {
+    const stage = $("#stage");
+    const room = stage.clientHeight - (this.stage.covered || 0);
+    const most = room < 130 ? 1 : stage.clientWidth < 640 ? 2 : 3;
+    for (const old of [...$("#chips").children].slice(0, -most)) old.remove();
   }
 
   advance() {
@@ -598,6 +639,8 @@ class Player {
       return undefined;
     }
     if (view.end) return this.#ending();
+    this.#tipped("go", "levels");
+    this.moved = false;
     this.game.advance();
     this.#news();
     return this.#render();
@@ -623,9 +666,11 @@ class Player {
     const card = $("#card");
     const { trace } = this.game.state;
     this.#inks(this.game.view.bg);
-    card.replaceChildren(h("div", h("span", chapter.label), h("strong", chapter.title), chapter.note ? h("em", chapter.note) : null),
-      trace.length > 3 && store.settings.effects !== "off" ? h("div.card__chart", { svg: chart(trace, { mode: this.light ? "day" : "night", width: innerWidth, height: 170, labels: false }) }) : "");
+    card.replaceChildren(h("div.card__page",
+      h("span", chapter.label), h("strong", chapter.title), chapter.note ? h("em", chapter.note) : null,
+      trace.length > 3 && store.settings.effects !== "off" ? h("div.card__chart", { svg: chart(trace, { mode: this.light ? "day" : "night", width: Math.min(880, Math.round(innerWidth * 0.84)), height: 96, labels: false }) }) : null));
     card.hidden = false;
+    app.classList.add("has-card");
     card.classList.remove("is-going");
     // Set the scene up behind the card, so that it's there when the card lifts.
     const { view } = this.game;
@@ -643,6 +688,7 @@ class Player {
     if (card.hidden || card.classList.contains("is-going")) return;
     clearTimeout(this.timer);
     card.classList.add("is-going");
+    app.classList.remove("has-card");
     setTimeout(() => {
       card.hidden = true;
       card.classList.remove("is-going");
@@ -743,7 +789,7 @@ class Player {
         run();
         if (event.detail) event.currentTarget.blur(); // so that Space goes on with the story
       },
-    }, h("span", text), h("kbd", key));
+    }, h("i", { svg: icon(id) }), h("span", text), h("kbd", key));
     $("#controls").replaceChildren(
       make("back", "Back", "←", () => this.back()),
       make("log", "Log", "L", () => this.panel.open("log")),

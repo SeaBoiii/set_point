@@ -1,7 +1,7 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-9";
+const CACHE = "set-point-10";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",
@@ -104,6 +104,7 @@ const FILES = [
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
+  "assets/art/wash.webp",
   ...PEOPLE.flatMap((id) => [`assets/art/people/${id}.webp`, `assets/art/people/${id}-faces.webp`]),
   ...DRESSED.map((id) => `assets/art/people/${id}-best.webp`),
   ...GARAM.map((name) => `assets/art/garam/${name}.webp`),

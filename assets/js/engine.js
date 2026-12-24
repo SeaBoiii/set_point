@@ -353,7 +353,9 @@ export class Game {
   #aside(state, id, home) {
     const { clock, days, shifts, gave, label } = state;
     const inside = this.#enter({ ...state, label: this.story.scenes[id].label }, id);
-    return { ...inside, label, clock, days, shifts, gave, home: { scene: state.scene, play: state.play, ...home } };
+    // Whatever it's done to the levels goes on the chart in the week that it happened.
+    const trace = inside.trace.map((point, at) => (at < state.trace.length ? point : [label, ...point.slice(1)]));
+    return { ...inside, label, trace, clock, days, shifts, gave, home: { scene: state.scene, play: state.play, ...home } };
   }
 
   #push(next) {

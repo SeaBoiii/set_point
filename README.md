@@ -41,6 +41,8 @@ The editor is at <http://localhost:8000/editor.html>.
 | Saves, printouts | <kbd>S</kbd>, <kbd>C</kbd> | Menu |
 | Sound, help, menu | <kbd>M</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd> | Menu |
 
+The first few times, a tip under the words says what to do next. Each one goes for good once you've done it.
+
 On a phone, the back button goes back a step in the menus, and closes them. *Full screen*, on the title screen and in the settings, puts the browser's own bars away.
 
 Settings has text size, text speed, reduced motion, and whether choices show their effects before or after you pick them.
@@ -226,6 +228,8 @@ After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font
 | `assets/js/art/` | The people, the clothes, the signs and the chart. `scenery.js` lists the places, and `layers.js` says where Garam's layers go. |
 | `assets/art/people/`, `assets/art/garam/` | The people, and the layers that Garam is made of |
 | `assets/art/places/` | The paintings of the places and the map, with a small copy of each in `small/` |
+| `assets/art/wash.webp` | The painted edge between a picture and the page |
+| `assets/css/` | `base.css` has the colours, shadows and type that everything shares. `player.css` is the story, the menus and the wardrobe. `city.css` is days off. |
 | `tools/art/` | How the paintings were made: the prompts, and the scripts that prepare them |
 | `assets/js/editor/` | The editor |
 | `assets/js/check.js` | What the editor and `tools/check.mjs` warn about |
