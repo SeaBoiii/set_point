@@ -75,6 +75,7 @@ const MOMENTS = {
   end_taeo: ["The last hold", [800, 480], "wall"],
   end_nari: ["The bottom of the tower, in the snow", [760, 430], "stairs_snow"],
   end_select: ["Two sliders, floor sixty", [780, 400], "board"],
+  end_still: ["Outside your door", [860, 560], "flat"],
 };
 for (const [id, [name, focus, like]] of Object.entries(MOMENTS)) PLACES[id] = { name, focus, inks: PLACES[like].inks, peopled: true };
 

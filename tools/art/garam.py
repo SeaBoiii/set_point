@@ -79,7 +79,7 @@ SEAM = (416, 452)  # the neck passes from the head to the body between these
 SHOWN = 1280
 OUTFITS = ["gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker",
            "durumagi", "slip", "dungarees", "track", "linen", "meadow", "roll", "evening", "smith", "cable"]
-COATS = ["camel", "denim", "puffer", "chalk", "oatmeal", "fluff"]
+COATS = ["camel", "denim", "oatmeal", "fluff"]
 CUTS = {"wigs_1": ["short", "crop", "block", "curls", "bob", "mid"], "wigs_2": ["tail", "long", "straight"]}
 PIECES = {
     "pieces_1": [["cap"], ["beanie"], ["beret"], ["froghat"], ["sheep"], ["crown"]],
@@ -195,6 +195,28 @@ def cloth_of(picture, down=500):
     return np.isin(labels, [i for i in range(1, parts) if stats[i][4] > 1500]).astype(np.uint8)
 
 
+def coat_of(picture):
+    """What's coat, and not neck. Some coats are nearly the colour of skin, so go by where the
+    neck is in garam.png, and then by whether each pixel is more like the neck or the lapels."""
+    known = people.cut(read("garam"), False)
+    rows, columns = np.mgrid[:1536, :1024]
+    neck = (skin_like(known) & (known[..., 3] > 128) & (np.abs(columns - MIDDLE) < 130) & (rows < 520)).astype(np.uint8)
+    neck = cv2.dilate(neck, np.ones((15, 15))) > 0
+    seen = cv2.cvtColor(cv2.GaussianBlur(picture[..., :3], (0, 0), 1.5), cv2.COLOR_RGB2LAB).astype(np.float32)
+    there = picture[..., 3] > 200
+    # Light and dark don't count for much, because there's a shadow under the chin.
+    like = lambda where: np.linalg.norm((seen - np.median(seen[where & there], axis=0)) * [.35, 1, 1], axis=2)
+    skin = like(neck & (np.abs(columns - MIDDLE) < 45) & (rows > 400) & (rows < 480))
+    wool = like((np.abs(columns - MIDDLE) > 90) & (np.abs(columns - MIDDLE) < 150) & (rows > 500) & (rows < 640))
+    cloth = ((picture[..., 3] > 128) & (rows > 372) & ~(neck & (skin < wool)) & ~((np.abs(columns - MIDDLE) < 72) & (rows < 530))).astype(np.uint8)
+    cloth = cv2.morphologyEx(cloth, cv2.MORPH_OPEN, np.ones((5, 9)))
+    # Fill in any small holes.
+    parts, labels, stats, _ = cv2.connectedComponentsWithStats(1 - cloth)
+    cloth[np.isin(labels, [i for i in range(1, parts) if stats[i][4] < 300])] = 1
+    parts, labels, stats, _ = cv2.connectedComponentsWithStats(cloth)
+    return np.isin(labels, [i for i in range(1, parts) if stats[i][4] > 4000]).astype(np.uint8)
+
+
 def tops(name):
     """One outfit: the body, without the head, and with a hole where the neck goes."""
     if name == "tee":
@@ -218,7 +240,7 @@ def overs(name):
     if sheet is None:
         return name, None
     picture = lined_up(sheet, number % 2, name)
-    cloth = cloth_of(picture, 760)
+    cloth = coat_of(picture)
     picture[..., 3] = (picture[..., 3] * people.blur(cv2.dilate(cloth, np.ones((3, 3))).astype(np.float32), 1)).round()
     solid = (picture[..., 3] > 128).astype(np.uint8)
     # From one side of the coat to the other, but not the gaps between the arms and the body.
@@ -228,7 +250,7 @@ def overs(name):
     front = gaps == np.bincount(middle, weights=middle > 0).argmax()
     inside = cv2.morphologyEx((solid | front).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9)))
     top = np.where(solid.any(1))[0].min()
-    inside[top - 60:top + 40, int(MIDDLE) - 150:int(MIDDLE) + 150] = 1
+    inside[top - 60:top + 40, int(MIDDLE) - 80:int(MIDDLE) + 80] = 1
     inside = cv2.erode(inside, np.ones((7, 7)))[:SHOWN + 20]
     outline = max(cv2.findContours(inside, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
     points = cv2.approxPolyDP(outline, 2, True)[:, 0]
@@ -400,12 +422,16 @@ WORN = {
     "ribbon": (600, 100, 112), "flower": (384, 200, 86), "headband": (509, 134, 270), "frames": (509, 240, 252), "shades": (509, 242, 248),
     "gems": [(443, 266, 46), (575, 264, 46)], "cuff": (633, 244, 46), "plaster": (510, 270, 74),
     "drops": [(391, 306, 22), (631, 302, 22)], "tassels": [(391, 340, 30), (631, 336, 30)],
-    "bucket": (509, 214, 352), "gat": (509, 172, 560), "bandana": (509, 150, 312), "cat": (509, 128, 300), "muffs": (509, 176, 400), "straw": (509, 190, 600),
-    "round": (509, 242, 236), "hearts": (509, 246, 256), "catseye": (509, 238, 262), "mask": (509, 330, 236),
-    "hoops": [(389, 322, 62), (633, 318, 62)], "bolts": [(391, 298, 24), (631, 294, 24)], "clips": (600, 130, 76), "moth": (390, 190, 72),
+    "bucket": (509, 224, 388), "gat": (509, 164, 500), "bandana": (509, 218, 330), "cat": (509, 128, 300), "muffs": (509, 176, 400), "straw": (509, 176, 560),
+    "round": (509, 238, 218), "hearts": (509, 244, 246), "catseye": (509, 236, 252), "mask": (509, 330, 236),
+    "hoops": [(389, 326, 68), (624, 322, 68)], "bolts": [(394, 294, 21), (627, 290, 21)], "clips": (600, 130, 76), "moth": (390, 190, 72),
 }
 HATS = ["cap", "beanie", "beret", "froghat", "sheep", "bucket", "gat", "bandana", "straw"]
 SNUG = {"tie": .8, "chain": .92}  # drawn in towards the neck
+# These were painted for a thicker neck: how much smaller to make them, and where to put what was at some height.
+NECK = {"choker": (.63, 415, 408), "bowtie": (.56, 484, 452), "foulard": (.62, 400, 410), "beads": (.6, 362, 400), "locket": (.49, 362, 404), "jabot": (.68, 362, 396)}
+THIN = ["gat", "jabot"]  # the green shows through all over
+LOW = ["bucket", "bandana"]  # hats that come down at the sides
 # Which part of its cell each thing is in, where a cell has more than one: left, top, right, bottom.
 PART = {"gems": [(50, 240, 125, 275), (145, 240, 215, 275)], "cuff": (228, 195, 352, 305), "plaster": (120, 222, 252, 275), "drops": [(68, 275, 120, 350), (252, 275, 300, 350)], "tassels": [(66, 258, 145, 450), (238, 258, 317, 450)],
         "hoops": [(30, 230, 160, 480), (224, 230, 354, 480)], "bolts": [(30, 230, 160, 420), (224, 230, 354, 420)]}
@@ -435,6 +461,15 @@ def put(part, spot, by_edge):
     return done.clip(0, 255)
 
 
+def see_through(image):
+    """Cut out something that the green shows through all over: take out as much of it as there is."""
+    b, g, r = (image[..., i].astype(np.float32) for i in range(3))
+    solid = 1 - np.clip((g - np.maximum(r, b)) / 235, 0, 1)
+    left = lambda channel, green: ((channel - (1 - solid) * green) / np.maximum(solid, .05)).clip(0, 255)
+    r, g, b = left(r, 0), left(g, 250), left(b, 0)
+    return np.dstack([r, np.minimum(g, (r + b) / 2 + 6), b, np.where(solid > .06, solid, 0) * 255]).round().astype(np.uint8)
+
+
 def pieces(sheet):
     spots, picture = {}, read(sheet)
     if picture is None:
@@ -445,12 +480,24 @@ def pieces(sheet):
     crop = people.blur(cv2.erode(wig_of("wigs_1", 1, "crop")[..., 3], np.ones((9, 9))) / 255, 2)
     lift = lambda mask: shift(mask, [[1, 0, 0], [0, 1, ABOVE]], fill=0)
     above, body = lift(np.maximum(skin, crop)), np.maximum(skin, body_mask())
-    whole = people.cut(cv2.resize(picture, (1536, 1024), interpolation=cv2.INTER_AREA), False)
+    small = cv2.resize(picture, (1536, 1024), interpolation=cv2.INTER_AREA)
+    whole, thin = people.cut(small, False), see_through(small)
     for at, names in enumerate(PIECES[sheet]):
         x, y = at % (1536 // wide) * wide, at // (1536 // wide) * tall
         for name in names:
             if name not in WORN:  # round the neck, these are already in place
-                done = people.cut(back(picture, sheet, at), False)
+                done = back(picture, sheet, at)
+                done = see_through(done) if name in THIN else people.cut(done, False)
+                if name in NECK:
+                    scale, was, now = NECK[name]
+                    done = shift(cv2.GaussianBlur(done, (0, 0), .5), [[scale, 0, MIDDLE * (1 - scale)], [0, scale, now - was * scale]], fill=0)
+                if name == "bowtie":  # it needs something to hold it on: the choker, made thin
+                    band = np.array(Image.open(OUT / "choker.webp").convert("RGBA"))[:34]
+                    band = cv2.resize(band, None, fx=1, fy=.42, interpolation=cv2.INTER_AREA)
+                    left, top = spots["choker"][0], 428
+                    under = np.zeros_like(done)
+                    under[top:top + band.shape[0], left:left + band.shape[1]] = band
+                    done = np.where(done[..., 3:] > 100, done, under)
                 if name in SNUG:
                     done = shift(done, [[SNUG[name], 0, MIDDLE * (1 - SNUG[name])], [0, 1, 0]], fill=0)
                 spots[name] = save(shaded(done, body, (4, 10), 7, .38), name)
@@ -459,16 +506,27 @@ def pieces(sheet):
             pairs = zip(boxes, where) if isinstance(where, list) else [(boxes, where)]
             done = np.zeros((1536, 1024, 4), np.float32)
             for (l, t, r, b), spot in pairs:
-                one = put(whole[y + t:y + b, x + l:x + r], spot, name in HATS or name == "crown")
+                one = put((thin if name in THIN else whole)[y + t:y + b, x + l:x + r], spot, name in HATS or name == "crown")
                 done = np.where(one[..., 3:] > 0, one, done)
             if name in ("headband", "crown"):
                 done[..., :3] *= round_the_head(done)[None, :, None]
+            if name == "cat":  # the ends of the band go under the hair
+                rows = np.where(done[..., 3].max(1) > 60)[0]
+                done[..., 3] *= 1 - np.clip((np.arange(1536) - rows.min() - .5 * np.ptp(rows)) / (.28 * np.ptp(rows)), 0, 1)[:, None]
             low = (3, 6) if name in SMALL else (4, 13)
             done = shaded(done, above, low, low[1] * .7, .4 if low[1] == 6 else .49)
             left, top, *size = save(done, name)
             spots[name] = [left, top - ABOVE, *size]
             if name in HATS:  # hair shows below here only
                 spots[name].append(int(np.where(done[:, int(MIDDLE), 3] > 128)[0].max()) - ABOVE - 14)
+            if name in LOW:  # and further down than that on either side of the hat
+                ends = [np.where((done[:, columns, 3] > 190).any(1))[0].max() for columns in (slice(left, left + 60), slice(left + size[0] - 60, left + size[0]))]
+                spots[name].append(int(min(ends)) - ABOVE - 10)
+                # The gap between its two ends, where the hair under it can show higher up.
+                gap = np.where(done[int(min(ends)) - 12, left:left + size[0], 3] < 128)[0] + left
+                gap = gap[np.abs(gap - MIDDLE) < size[0] * .42]
+                hat = np.where(done[spots[name][4] + ABOVE, :, 3] > 200)[0]
+                spots[name] += [int(gap.min()), int(gap.max()), int(hat.min()) + 6, int(hat.max()) - 6]
     return "", spots
 
 

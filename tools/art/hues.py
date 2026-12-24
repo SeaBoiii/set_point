@@ -23,8 +23,10 @@ OUT = ROOT / "assets/art/garam"
 # the layer's own picture), and how far from that colour still counts: [all of it, none of it].
 # `skip` is somewhere that never changes. `warm` leaves alone anything as pink as that,
 # `skin` anything that many times yellower than it's pink, and `pale` anything lighter
-# than its first number that isn't as green as its second, and `grey` anything with less
-# colour in it than that.
+# than its first number that isn't as green as its second, `grey` anything with less colour
+# in it than that, and `cool` anything yellower than that. `neck` is
+# how far down the skin comes, inside a round collar that's nearly the same colour. `cast` is how much of the light's
+# own colour stays.
 CLOTH = {
     "tee": {"at": (300, 250, 450, 420), "near": [10, 16], "warm": 3, "skip": [(0, 452, 118, 863), (632, 452, 749, 863)]},
     "hide": {"at": (300, 330, 450, 420), "near": [11, 17], "skip": [(296, 0, 440, 92)]},
@@ -40,6 +42,17 @@ CLOTH = {
     "beret": {"at": (100, 70, 240, 140), "near": [34, 46]},
     "ribbon": {"at": (15, 15, 45, 45), "near": [34, 46]},
     "scarf": {"at": (150, 200, 230, 400), "near": [28, 40]},
+    "linen": {"at": (250, 300, 450, 560), "near": [20, 28], "warm": 8, "skip": [(0, 528, 110, 863), (590, 528, 695, 863)]},
+    "track": {"at": (200, 450, 480, 700), "near": [34, 48], "skin": .95, "cast": .15},
+    "cable": {"at": (250, 200, 600, 700), "near": [20, 30], "neck": 112},
+    "roll": {"at": (200, 300, 450, 700), "near": [34, 48], "range": .62, "cast": .2},
+    "camel": {"at": (60, 300, 200, 700), "near": [28, 40], "cast": .12},
+    "denim": {"at": (100, 300, 260, 800), "near": [22, 32], "skip": [(160, 0, 350, 105), (480, 0, 660, 105)], "cool": 9, "cast": .2},
+    "oatmeal": {"at": (60, 300, 200, 700), "near": [18, 28]},
+    "fluff": {"at": (60, 200, 200, 700), "near": [26, 38], "cast": .1, "range": .75},
+    "bucket": {"at": (120, 40, 280, 120), "near": [44, 60], "cast": .1},
+    "bandana": {"at": (60, 40, 270, 130), "near": [32, 46], "grey": 16, "cast": .1},
+    "muffs": {"at": (20, 150, 80, 230), "near": [22, 32]},
 }
 
 
@@ -62,7 +75,7 @@ def smooth(low, high, x):
     return x * x * (3 - 2 * x)
 
 
-def turned(picture, colour, at=None, near=(12, 20), dark=None, skip=(), warm=None, skin=None, pale=None, grey=None, range=1):
+def turned(picture, colour, at=None, near=(12, 20), dark=None, skip=(), warm=None, skin=None, pale=None, grey=None, cool=None, neck=None, range=1, cast=.4):
     """The same cloth in another colour, with its own light and folds."""
     seen = lab(picture[..., :3])
     solid = picture[..., 3] > 200
@@ -86,6 +99,13 @@ def turned(picture, colour, at=None, near=(12, 20), dark=None, skip=(), warm=Non
         much *= 1 - smooth(warm, warm + 2, calm[..., 1])
     if skin is not None:
         much *= 1 - smooth(skin, skin * 1.15, calm[..., 2] / np.maximum(calm[..., 1], 1))
+    if cool is not None:
+        much *= 1 - smooth(cool, cool + 5, calm[..., 2])
+    if neck:
+        bare = np.argwhere((calm[:neck, :, 1] > 8) & solid[:neck] & (np.abs(np.arange(solid.shape[1]) - solid.shape[1] / 2) < 115))[:, ::-1]
+        bare = np.vstack([bare, [(x, 0) for x in (bare[:, 0].min(), bare[:, 0].max())]])
+        hole = cv2.fillConvexPoly(np.zeros(solid.shape, np.uint8), cv2.convexHull(bare.astype(np.int32)), 1)
+        much[cv2.dilate(hole, np.ones((5, 5))) > 0] = 0
     if pale:
         much[(seen[..., 0] > pale[0]) & (seen[..., 1] > pale[1])] = 0
     if dark is not None:
@@ -96,7 +116,7 @@ def turned(picture, colour, at=None, near=(12, 20), dark=None, skip=(), warm=Non
     # Dark cloth has less light and shade in it than pale cloth has.
     light = now[0] + (seen[..., 0] - was[0]) * np.clip((now[0] / max(was[0], 1)) ** .45, .55, 1.5) * range
     fade = np.clip(light / max(now[0], 1), .4, 1.3) ** .7
-    new = np.dstack([light.clip(2, 99), now[1] * fade + (seen[..., 1] - was[1] * lit) * .4, now[2] * fade + (seen[..., 2] - was[2] * lit) * .4]).astype(np.float32)
+    new = np.dstack([light.clip(2, 99), now[1] * fade + (seen[..., 1] - was[1] * lit) * cast, now[2] * fade + (seen[..., 2] - was[2] * lit) * cast]).astype(np.float32)
     done = picture.astype(np.float32).copy()
     done[..., :3] = rgb(new) * much + done[..., :3] * (1 - much)
     return done.clip(0, 255).round().astype(np.uint8)

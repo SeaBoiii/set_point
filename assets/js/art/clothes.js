@@ -5,7 +5,8 @@ import { LAYERS } from "./layers.js";
 
 export const TOPS = Object.keys(LAYERS.tops);
 /** What goes in the bag, or underneath. Anything for underneath is painted as the bag that it comes in, and never on Garam. */
-export const THINGS = ["silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather", "cuffs", "dice", "chocolate", "book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings"];
+export const THINGS = ["silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather", "cuffs", "dice", "chocolate", "book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings",
+  "lace", "vests", "ducks", "trunks", "ivory", "corset", "stockings", "squash", "bralette", "sports", "pyjamas", "garters", "duet", "velvet", "lavender", "parcel"];
 /** Lipsticks: what each one does to the red that was painted. garam.py reads these. */
 export const LIPS = {
   tint: "#b4343c",

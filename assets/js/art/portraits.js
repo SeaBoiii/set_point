@@ -137,10 +137,15 @@ const SEATS = {
   headband: (cut) => stretch("headband", LAYERS.hair[cut].slice(6, 8)),
   ribbon: (cut) => (cut === "tail" ? "translate(-96 -66) rotate(-8 600 100)" : `translate(${LAYERS.hair[cut][5] - 52 - 600} 0) rotate(18 600 100)`),
   flower: (cut) => `translate(${Math.max(LAYERS.hair[cut][8], 345) + 34 - 384} 0)`,
-  moth: (cut) => `translate(${Math.max(LAYERS.hair[cut][8], 345) + 40 - 390} 0)`,
-  clips: (cut) => `translate(${LAYERS.hair[cut][7] - 40 - 600} 0)`,
+  moth: (cut) => `translate(${Math.max(LAYERS.hair[cut][6], 345) + 34} 146) rotate(-24) translate(-390 -190)`,
+  clips: (cut) => `translate(${LAYERS.hair[cut][7] - 54 - 600} 0)`,
   cat: (cut) => stretch("cat", LAYERS.hair[cut].slice(6, 8)),
-  muffs: (cut) => stretch("muffs", [LAYERS.hair[cut][8] - 26, LAYERS.hair[cut][9] + 26]),
+  // Over the top of the hair, and down to the ears.
+  muffs: (cut) => {
+    const [x, y, w, h] = LAYERS.pieces.muffs, hair = LAYERS.hair[cut];
+    const from = Math.min(hair[8], 380) - 34, to = Math.max(hair[9], 636) + 34, top = Math.max(hair[1], 18) - 4, tall = (344 - top) / (h - 20);
+    return `translate(${from} ${top}) scale(${n(((to - from) / (w - 6)) * 1000) / 1000} ${n(tall * 1000) / 1000}) translate(${-x - 3} ${-y - 3})`;
+  },
 };
 // Round the head, from one edge of the hair to the other. What's painted is as wide as it is without its shadow.
 function stretch(name, [from, to], tall = 1) {
@@ -158,6 +163,8 @@ function pinned(name, cut, hair) {
   return `<clipPath id="pin-${pins}"><path transform="${SEATS[name](cut)} translate(${x + w / 2} ${y + h / 2})" d="${STRANDS[name]}"/></clipPath><g clip-path="url(#pin-${pins})">${layer(hair, LAYERS.hair[cut])}</g>`;
 }
 
+/** Glasses as wide as the face, which go on over the hair at the sides. */
+const WIDE = ["hearts", "catseye"];
 /** What goes round the neck outside a coat. The rest goes under it. */
 const ON_TOP = ["scarf", "phones"];
 
@@ -201,14 +208,16 @@ function layers(options, box) {
   // A coat goes over the clothes, and nothing sticks out from under it.
   const coat = LAYERS.overs?.[worn.over];
   const dressed = `${garment("top", worn.top)}${MARKS[worn.top]?.() || ""}`;
-  if (coat) pins += 1;
+  const coatPin = (pins += 1);
   // Hair goes flat under a hat, and none of it shows above the edge.
-  const hat = LAYERS.pieces[worn.head]?.[4];
+  const [, , , , hat, low, from, to, left, right] = LAYERS.pieces[worn.head] || [];
+  const hatPin = (pins += 1);
+  const flat = layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`);
   const seat = SEATS[worn.head]?.(cut);
   return `<svg class="portrait" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${n(400 - x * zoom)} ${n(at - y * zoom)}) scale(${zoom})">
     ${behind(cut, body.dye)}${layer(look, head)}${mood ? show(mood) : ""}${tint(mood)}${NO_BLINK.includes(mood) ? "" : `<g class="blink">${show("blink")}</g>`}
-    ${coat ? `<clipPath id="pin-${pins}"><path${spread} d="${coat[4]}"/></clipPath><g clip-path="url(#pin-${pins})">${dressed}</g>` : dressed}${ON_TOP.includes(worn.neck) ? "" : piece("neck")}${coat ? garment("over", worn.over) : ""}${ON_TOP.includes(worn.neck) ? piece("neck") : ""}
-    ${piece("face")}${hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${layer(hair, LAYERS.hair[cut], ` transform="translate(${n(x * 0.07)} 0) scale(0.93 1)"`)}</svg>` : layer(hair, LAYERS.hair[cut])}${piece("ear")}<g${seat ? ` transform="${seat}"` : ""}>${piece("head")}${MARKS[worn.head]?.() || ""}</g>${pinned(worn.head, cut, hair)}
+    ${coat ? `<clipPath id="pin-${coatPin}"><path${spread} d="${coat[4]}"/></clipPath><g clip-path="url(#pin-${coatPin})">${dressed}</g>` : dressed}${ON_TOP.includes(worn.neck) ? "" : piece("neck")}${coat ? garment("over", worn.over) : ""}${ON_TOP.includes(worn.neck) ? piece("neck") : ""}
+    ${WIDE.includes(worn.face) ? "" : piece("face")}${low ? `<clipPath id="pin-${hatPin}"><path d="M0 ${low}H${from}L${left} ${hat}H${right}L${to} ${low}H1024V1280H0Z"/></clipPath><g clip-path="url(#pin-${hatPin})">${flat}</g>` : hat ? `<svg y="${hat}" width="1024" height="1280" viewBox="0 ${hat} 1024 1280">${flat}</svg>` : layer(hair, LAYERS.hair[cut])}${WIDE.includes(worn.face) ? piece("face") : ""}${piece("ear")}<g${seat ? ` transform="${seat}"` : ""}>${piece("head")}${MARKS[worn.head]?.() || ""}</g>${pinned(worn.head, cut, hair)}
   </g></svg>`;
 }
 

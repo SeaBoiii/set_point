@@ -107,7 +107,8 @@
     "Boy",
     "Girl",
     "Student",
-    "Trainer"
+    "Trainer",
+    "Ms Geum"
   ],
   "chapters": [
     {
@@ -219,6 +220,17 @@
         "when": "den"
       },
       {
+        "id": "ssok",
+        "name": "Ssok",
+        "sign": "쏙",
+        "place": "The Mall, third floor, behind a curtain",
+        "at": "mall",
+        "when": "den",
+        "color": "#6b4a7d",
+        "about": "Underwear and nightclothes, for anybody. *Ssok*'s the noise that a thing makes when it goes in exactly where it should. Ms Geum looked at you once, from the escalator, and she's got your size. She's never going to say it out loud.",
+        "door": {}
+      },
+      {
         "id": "musoe",
         "name": "Musoe",
         "sign": "무쇠",
@@ -321,7 +333,17 @@
           "dice",
           "silk",
           "harness",
-          "rings"
+          "rings",
+          "camel",
+          "denim",
+          "hoops",
+          "moth",
+          "berry",
+          "cherry",
+          "lace",
+          "duet",
+          "trunks",
+          "pyjamas"
         ]
       }
     ],
@@ -1844,6 +1866,839 @@
         "shop": "mart",
         "note": "Turned on a lathe in Euljiro, from the same bit of rail. They keep them behind the kimbap, for emergencies.",
         "about": "Off a card by the till, between the lighters and the plasters. They fit most people, says the card. You can't use them by yourself."
+      },
+      {
+        "id": "linen",
+        "slot": "top",
+        "name": "White linen shirt",
+        "shop": "printer",
+        "price": 26000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "It's creased already. It's supposed to be. You can't lose.",
+        "color": "#ebe6de",
+        "hues": [
+          "sky",
+          "rose",
+          "moss",
+          "coal"
+        ]
+      },
+      {
+        "id": "dungarees",
+        "slot": "top",
+        "name": "Dungarees",
+        "shop": "printer",
+        "price": 32000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "You put your hands in the bib, and start telling people about soil."
+      },
+      {
+        "id": "track",
+        "slot": "top",
+        "name": "Red tracksuit top",
+        "shop": "printer",
+        "price": 34000,
+        "lift": {
+          "t": 2
+        },
+        "about": "Two stripes down each arm. You've only ever run for a train. The train doesn't know.",
+        "color": "#9c3238",
+        "hues": [
+          "navy",
+          "moss",
+          "plum",
+          "coal"
+        ]
+      },
+      {
+        "id": "cable",
+        "slot": "top",
+        "name": "The enormous jumper",
+        "shop": "printer",
+        "price": 38000,
+        "lift": {
+          "e": 2
+        },
+        "about": "There's room in there for you, and whatever you're worried about.",
+        "color": "#e6dac6",
+        "hues": [
+          "sky",
+          "rose",
+          "moss",
+          "coal"
+        ]
+      },
+      {
+        "id": "denim",
+        "slot": "over",
+        "name": "Denim jacket, sheepskin collar",
+        "shop": "musoe",
+        "price": 68000,
+        "lift": {
+          "t": 3
+        },
+        "about": "It smells very slightly of a sheep that went places.",
+        "color": "#6f8bab",
+        "hues": [
+          "coal",
+          "rose"
+        ]
+      },
+      {
+        "id": "bucket",
+        "slot": "head",
+        "name": "Bucket hat",
+        "shop": "printer",
+        "price": 14000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Mustard corduroy. Nobody can see you thinking.",
+        "color": "#c98a2d",
+        "hues": [
+          "coal",
+          "navy",
+          "moss",
+          "rose"
+        ]
+      },
+      {
+        "id": "muffs",
+        "slot": "head",
+        "name": "Earmuffs",
+        "shop": "printer",
+        "price": 11000,
+        "lift": {
+          "e": 1
+        },
+        "about": "“What?” you say, all day, very happily.",
+        "color": "#efe1cc",
+        "hues": [
+          "rose",
+          "sky",
+          "coal"
+        ]
+      },
+      {
+        "id": "round",
+        "slot": "face",
+        "name": "Little round glasses",
+        "shop": "printer",
+        "price": 14000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "You look as if you've read it. Nobody asks what."
+      },
+      {
+        "id": "mask",
+        "slot": "face",
+        "name": "Black mask",
+        "shop": "printer",
+        "price": 3000,
+        "lift": {
+          "t": -1,
+          "e": -1
+        },
+        "about": "From the nose down, you're nobody's business."
+      },
+      {
+        "id": "smith",
+        "slot": "top",
+        "name": "Work shirt and leather apron",
+        "shop": "musoe",
+        "price": 74000,
+        "lift": {
+          "t": 5
+        },
+        "about": "The apron's riveted, and burnt in a few places. None of them's you. Give it time.",
+        "needs": {
+          "t": [
+            46,
+            100
+          ]
+        },
+        "loose": "The apron stands in front of you like a door."
+      },
+      {
+        "id": "bandana",
+        "slot": "head",
+        "name": "Red bandana",
+        "shop": "musoe",
+        "price": 12000,
+        "lift": {
+          "t": 2
+        },
+        "about": "Tied at the back. You could be about to paint a ceiling, or take a ship.",
+        "color": "#9e2a35",
+        "hues": [
+          "navy",
+          "moss",
+          "plum",
+          "coal"
+        ]
+      },
+      {
+        "id": "bolts",
+        "slot": "ear",
+        "name": "Two bolts",
+        "shop": "musoe",
+        "price": 15000,
+        "lift": {
+          "t": 1
+        },
+        "about": "Yellow enamel. One for each idea."
+      },
+      {
+        "id": "bowtie",
+        "slot": "neck",
+        "name": "Black bow tie",
+        "shop": "musoe",
+        "price": 18000,
+        "lift": {
+          "t": 1
+        },
+        "about": "It's really tied. You learned it from a film, in four hours, with the sound off."
+      },
+      {
+        "id": "brick",
+        "slot": "lips",
+        "name": "Brick",
+        "shop": "musoe",
+        "price": 16000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "For lips. It goes with the lathes. Two welders have asked you what *number* it is."
+      },
+      {
+        "id": "slip",
+        "slot": "top",
+        "name": "Slip dress, over a T-shirt",
+        "shop": "dahong",
+        "price": 56000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "It's a dress that's mostly a rumour. The T-shirt's there to see fair play.",
+        "needs": {
+          "e": [
+            36,
+            100
+          ]
+        },
+        "loose": "The straps won't stay up. They've got nothing to believe in."
+      },
+      {
+        "id": "meadow",
+        "slot": "top",
+        "name": "Dress with a meadow on",
+        "shop": "dahong",
+        "price": 68000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "Hundreds of small flowers, on dark blue. People tell you about their grandmothers.",
+        "needs": {
+          "e": [
+            40,
+            100
+          ],
+          "t": [
+            0,
+            68
+          ]
+        },
+        "loose": "It's waiting for a breeze. You aren't one.",
+        "tight": "It's got a row of little buttons, and the third one's had enough."
+      },
+      {
+        "id": "oatmeal",
+        "slot": "over",
+        "name": "Long oatmeal cardigan",
+        "shop": "dahong",
+        "price": 62000,
+        "lift": {
+          "e": 3
+        },
+        "about": "It's got pockets for both hands and a biscuit.",
+        "color": "#cbb89d",
+        "hues": [
+          "coal",
+          "sky",
+          "moss",
+          "rose"
+        ]
+      },
+      {
+        "id": "fluff",
+        "slot": "over",
+        "name": "Pink fake fur",
+        "shop": "dahong",
+        "price": 84000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "Nothing died for it, except your chances of being overlooked.",
+        "needs": {
+          "e": [
+            44,
+            100
+          ]
+        },
+        "loose": "It looks as if it's got hold of you, and not the other way round.",
+        "color": "#c0808a",
+        "hues": [
+          "cream",
+          "sky",
+          "plum",
+          "coal"
+        ]
+      },
+      {
+        "id": "cat",
+        "slot": "head",
+        "name": "Cat's ears",
+        "shop": "dahong",
+        "price": 13000,
+        "lift": {
+          "e": 2
+        },
+        "about": "Velvet. They don't move. People swear that they did."
+      },
+      {
+        "id": "straw",
+        "slot": "head",
+        "name": "Straw hat",
+        "shop": "dahong",
+        "price": 24000,
+        "lift": {
+          "e": 2
+        },
+        "about": "It brings its own weather. You're always in the shade of something nice."
+      },
+      {
+        "id": "clips",
+        "slot": "head",
+        "name": "Three pearl clips",
+        "shop": "dahong",
+        "price": 12000,
+        "lift": {
+          "e": 1
+        },
+        "about": "One would've done it. That's not why you've got three."
+      },
+      {
+        "id": "hearts",
+        "slot": "face",
+        "name": "Heart-shaped glasses",
+        "shop": "dahong",
+        "price": 16000,
+        "lift": {
+          "e": 2
+        },
+        "about": "Everything's pink. You keep buying things."
+      },
+      {
+        "id": "hoops",
+        "slot": "ear",
+        "name": "Big gold hoops",
+        "shop": "dahong",
+        "price": 24000,
+        "lift": {
+          "e": 2
+        },
+        "about": "A parakeet could use them. One's tried."
+      },
+      {
+        "id": "choker",
+        "slot": "neck",
+        "name": "Velvet choker",
+        "shop": "dahong",
+        "price": 16000,
+        "lift": {
+          "e": 1
+        },
+        "about": "There's a small silver heart on it. It jumps when you swallow."
+      },
+      {
+        "id": "foulard",
+        "slot": "neck",
+        "name": "Silk neckerchief",
+        "shop": "dahong",
+        "price": 18000,
+        "lift": {
+          "e": 1
+        },
+        "about": "Cream and dusty blue, knotted at the side. Any minute now, somebody's going to ask you where the gate is."
+      },
+      {
+        "id": "locket",
+        "slot": "neck",
+        "name": "A gold locket",
+        "shop": "dahong",
+        "price": 42000,
+        "lift": {
+          "e": 2
+        },
+        "about": "It came empty. You've put a bus ticket in it, for now."
+      },
+      {
+        "id": "nude",
+        "slot": "lips",
+        "name": "Good News",
+        "shop": "dahong",
+        "price": 14000,
+        "lift": {
+          "e": 1
+        },
+        "about": "For lips. They're your own, but somebody's just told them something nice."
+      },
+      {
+        "id": "berry",
+        "slot": "lips",
+        "name": "Berry",
+        "shop": "dahong",
+        "price": 18000,
+        "lift": {
+          "t": -1,
+          "e": 2
+        },
+        "about": "For lips. It's the colour of having eaten all of them."
+      },
+      {
+        "id": "roll",
+        "slot": "top",
+        "name": "Black roll-neck",
+        "shop": "zero",
+        "price": 42000,
+        "lift": {
+          "t": 2,
+          "e": 1
+        },
+        "about": "You look as if you're about to say something about a building.",
+        "color": "#34333a",
+        "hues": [
+          "navy",
+          "plum",
+          "moss"
+        ]
+      },
+      {
+        "id": "durumagi",
+        "slot": "top",
+        "name": "Black durumagi",
+        "shop": "zero",
+        "price": 98000,
+        "lift": {
+          "t": 3,
+          "e": 3
+        },
+        "about": "A coat for the street, crossed over and tied. The cord's red, for nerve.",
+        "needs": {
+          "t": [
+            28,
+            100
+          ],
+          "e": [
+            28,
+            100
+          ]
+        },
+        "loose": "It's cut for somebody who's *decided* something. On you it's a curtain."
+      },
+      {
+        "id": "evening",
+        "slot": "top",
+        "name": "The ivory jacket",
+        "shop": "zero",
+        "price": 116000,
+        "lift": {
+          "t": 4,
+          "e": 4
+        },
+        "about": "Black satin lapels. Somebody's always about to hand you an award, or a tray.",
+        "needs": {
+          "t": [
+            44,
+            100
+          ],
+          "e": [
+            44,
+            100
+          ]
+        },
+        "loose": "It wants an occasion. It's looked at you, and it's going to wait."
+      },
+      {
+        "id": "camel",
+        "slot": "over",
+        "name": "Camel coat",
+        "shop": "zero",
+        "price": 124000,
+        "lift": {
+          "t": 2,
+          "e": 2
+        },
+        "about": "People move their bags off the seat for it.",
+        "color": "#c08f5f",
+        "hues": [
+          "coal",
+          "navy",
+          "plum"
+        ]
+      },
+      {
+        "id": "gat",
+        "slot": "head",
+        "name": "A gat",
+        "shop": "zero",
+        "price": 86000,
+        "lift": {
+          "t": 3,
+          "e": 1
+        },
+        "about": "Horsehair, so fine that you can see the weather through it. It was a gentleman's, once. It isn't fussy now."
+      },
+      {
+        "id": "moth",
+        "slot": "head",
+        "name": "A moth",
+        "shop": "zero",
+        "price": 26000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "Brass and blue enamel. It's always facing the light. So are you, now."
+      },
+      {
+        "id": "catseye",
+        "slot": "face",
+        "name": "White cat's-eye glasses",
+        "shop": "zero",
+        "price": 26000,
+        "lift": {
+          "t": 1,
+          "e": 2
+        },
+        "about": "You lower them to look at people. It's what the hinges are for."
+      },
+      {
+        "id": "beads",
+        "slot": "neck",
+        "name": "Glass beads, all different",
+        "shop": "zero",
+        "price": 28000,
+        "lift": {
+          "t": 1,
+          "e": 2
+        },
+        "about": "Somebody threaded them in the dark, and was right."
+      },
+      {
+        "id": "jabot",
+        "slot": "neck",
+        "name": "Lace at the throat",
+        "shop": "zero",
+        "price": 34000,
+        "lift": {
+          "t": 2,
+          "e": 2
+        },
+        "about": "Three frills and a blue stone. You could pass sentence on somebody, or a cake."
+      },
+      {
+        "id": "cherry",
+        "slot": "lips",
+        "name": "Black cherry",
+        "shop": "zero",
+        "price": 20000,
+        "lift": {
+          "t": 2,
+          "e": 1
+        },
+        "about": "For lips. It's nearly black. People answer you in full sentences."
+      },
+      {
+        "id": "vests",
+        "slot": "under",
+        "name": "Three white vests",
+        "shop": "ssok",
+        "price": 14000,
+        "lift": {
+          "t": 1,
+          "e": 1
+        },
+        "about": "Cotton, tied up with string. They're the best thing in the shop, says Ms Geum, and nobody ever believes her."
+      },
+      {
+        "id": "ducks",
+        "slot": "under",
+        "name": "Boxers with ducks on",
+        "shop": "ssok",
+        "price": 12000,
+        "lift": {
+          "t": 2
+        },
+        "about": "Eleven yellow ducks, all going the same way. You find that you are, too."
+      },
+      {
+        "id": "trunks",
+        "slot": "under",
+        "name": "Grey trunks",
+        "shop": "ssok",
+        "price": 16000,
+        "lift": {
+          "t": 3
+        },
+        "about": "There's nothing to say about them. That's what they cost sixteen thousand won for."
+      },
+      {
+        "id": "garters",
+        "slot": "under",
+        "name": "Sock garters",
+        "shop": "ssok",
+        "price": 12000,
+        "lift": {
+          "t": 2
+        },
+        "about": "Your socks have never known such discipline. It spreads upwards."
+      },
+      {
+        "id": "stockings",
+        "slot": "under",
+        "name": "Stockings, with a bow",
+        "shop": "ssok",
+        "price": 22000,
+        "lift": {
+          "t": -1,
+          "e": 3
+        },
+        "about": "They come rolled up, in tissue. You're not to rush them, says Ms Geum. You're not to rush anything."
+      },
+      {
+        "id": "bralette",
+        "slot": "under",
+        "name": "A soft one, cream",
+        "shop": "ssok",
+        "price": 28000,
+        "lift": {
+          "e": 3
+        },
+        "about": "No wires, no hooks and no opinions."
+      },
+      {
+        "id": "sports",
+        "slot": "under",
+        "name": "The ribbed set",
+        "shop": "ssok",
+        "price": 32000,
+        "lift": {
+          "t": 2,
+          "e": 1
+        },
+        "about": "Grey, for running in. You could run in it. You sit down in it extremely well."
+      },
+      {
+        "id": "squash",
+        "slot": "under",
+        "name": "The flat one",
+        "shop": "ssok",
+        "price": 38000,
+        "lift": {
+          "t": 3,
+          "e": -1
+        },
+        "about": "It keeps your chest flat, and it keeps its word. “Eight hours,” says Ms Geum. “Then it comes *off*, and you breathe. Never in bed.”"
+      },
+      {
+        "id": "velvet",
+        "slot": "under",
+        "name": "Velvet shorts",
+        "shop": "ssok",
+        "price": 44000,
+        "lift": {
+          "t": 1,
+          "e": 3
+        },
+        "about": "Wine red, with a satin edge. They're for the sofa. The sofa's noticed."
+      },
+      {
+        "id": "pyjamas",
+        "slot": "under",
+        "name": "Silk pyjamas",
+        "shop": "ssok",
+        "price": 52000,
+        "lift": {
+          "t": 1,
+          "e": 3
+        },
+        "about": "Navy, with white piping. You wear them under your coat to the shop, and feel like a count."
+      },
+      {
+        "id": "lace",
+        "slot": "under",
+        "name": "Black lace, folded",
+        "shop": "ssok",
+        "price": 58000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "It weighs less than the tissue that it's wrapped in. You haven't stopped knowing about it since the till.",
+        "needs": {
+          "e": [
+            32,
+            100
+          ]
+        },
+        "loose": "It lies there on you, being polite."
+      },
+      {
+        "id": "ivory",
+        "slot": "under",
+        "name": "Ivory silk slip",
+        "shop": "ssok",
+        "price": 66000,
+        "lift": {
+          "t": -1,
+          "e": 4
+        },
+        "about": "It pours. You've got it on for a full minute before it's finished arriving.",
+        "needs": {
+          "e": [
+            38,
+            100
+          ]
+        },
+        "loose": "It goes straight past you to the floor."
+      },
+      {
+        "id": "duet",
+        "slot": "under",
+        "name": "The orange and turquoise set",
+        "shop": "ssok",
+        "price": 78000,
+        "lift": {
+          "t": 3,
+          "e": 3
+        },
+        "about": "“It's one or the other, for most people,” says Ms Geum. She'd already got it out.",
+        "needs": {
+          "t": [
+            36,
+            100
+          ],
+          "e": [
+            36,
+            100
+          ]
+        },
+        "loose": "One half of it fits. It's not even the half that you thought."
+      },
+      {
+        "id": "corset",
+        "slot": "under",
+        "name": "The rose corset",
+        "shop": "ssok",
+        "price": 98000,
+        "lift": {
+          "t": 2,
+          "e": 4
+        },
+        "about": "It takes two people, or one and a door handle. Nobody'll see it. They'll only wonder why you're so *tall*.",
+        "needs": {
+          "e": [
+            44,
+            100
+          ],
+          "t": [
+            0,
+            74
+          ]
+        },
+        "loose": "It meets at the back, and there's still a draught.",
+        "tight": "The laces have done all that laces can do."
+      },
+      {
+        "id": "lavender",
+        "slot": "bag",
+        "name": "A lavender bag",
+        "shop": "ssok",
+        "price": 6000,
+        "lift": {},
+        "about": "For the drawer. Use it as often as you like.",
+        "keeps": true,
+        "use": {
+          "lift": {
+            "e": 2
+          },
+          "line": "You put it in with your socks. You open the drawer again, to check. You do that eleven times."
+        },
+        "gift": {
+          "mum": {
+            "bond": 2,
+            "line": "“That's *moths*,” says Mum, and puts it in the till. All the money smells of France."
+          },
+          "baek": {
+            "line": "Dr Baek keeps it in the pocket of her white coat. The whole of floor thirty-one's a bit calmer."
+          },
+          "minseo": {
+            "bond": 3,
+            "line": "Minseo puts it in with the gloves. It's hopeless. “It's the *thought*,” says Minseo, breathing through one side."
+          }
+        }
+      },
+      {
+        "id": "parcel",
+        "slot": "bag",
+        "name": "A parcel, already wrapped",
+        "shop": "ssok",
+        "price": 45000,
+        "lift": {},
+        "about": "She asked you who it was for, looked at your face while you told her, and went into the back. You don't know what's in it. It's for giving to somebody.",
+        "gift": {
+          "nari": {
+            "bond": 4,
+            "line": "She undoes the seal without breaking it, and looks inside, and shuts it again. “Who *chose* this?” says Nari. Her ears have gone pink. “She's got my seams right.”"
+          },
+          "yul": {
+            "bond": 4,
+            "line": "Yul unwraps it as if it were asleep. He takes one look, folds the paper back over, and finds that he can't remember what bar he's in."
+          },
+          "taeo": {
+            "bond": 4,
+            "line": "Taeo opens it in the kitchen, says “*Oh*,” and shuts it in the fridge. He comes back for it later. He thinks that you didn't hear."
+          },
+          "dori": {
+            "bond": 4,
+            "line": "Dori holds up a corner of it. It's *Dori's size*. It's never been Dori's size. “How did she know?” says Dori. You never told her how big. You only told her how kind."
+          },
+          "bada": {
+            "bond": 4,
+            "line": "Bada looks, and plays one very low chord, and looks again. “I'm not going to be able to sit down on stage,” says Bada, “for *smiling*.”"
+          },
+          "minseo": {
+            "bond": 4,
+            "line": "“I'd like it noted,” says Minseo, looking into the paper, “that I'm perfectly calm.” The bag's still swinging. Nobody's hit it for a minute."
+          },
+          "mum": {
+            "bond": 1,
+            "line": "It's a very good nightdress, down to the floor, with pockets. How did she *know*? “Pockets,” says your mum, and has to sit down."
+          }
+        }
       }
     ]
   },
@@ -4487,9 +5342,9 @@
       "title": "Still Water",
       "place": "Haebangchon, in the spring",
       "bg": "mirror_night",
-      "text": "It closes. The two lines are lying nearly flat, one on top of the other, like a made bed.\nBaek [text]: You can still come and have it taken out, says Dr Baek's message. Any day. I'm here till seven.\nYou thank her. You mean it. You put it with the others.\n@stage you:away\nThat was in November. It's April now, and it's quiet. You like the quiet, mostly. You've got your breath to look at on cold mornings. You've got a chair by the window that you fit.\nYou'd thought that keeping still was the same as being safe. It's very *like* it. You can't always tell them apart, from the inside.\n[if fit_hide] You've still got the hood. There's a ticket at the back of Nari's drawer, with your ears on it, that says *to come*.\nTaeo's gone on making noodles for four.\nTonight, there's a bowl outside your door, with a plate on top to keep the heat in. You stand there with it. It smells of anchovies, and kelp, and the good paste.\nIt's a long time since you noticed what a thing smelled of. You stay where you are. You don't want to frighten it.\nYou (soft): On the inside of your collarbone, a small orange light comes on. And then a small green one.\nIt's twelve minutes to seven. You could still make it, if you ran.",
+      "text": "It closes. The two lines are lying nearly flat, one on top of the other, like a made bed.\nBaek [text]: You can still come and have it taken out, says Dr Baek's message. Any day. I'm here till seven.\nYou thank her. You mean it. You put it with the others.\n@stage you:away\nThat was in November. It's April now, and it's quiet. You like the quiet, mostly. You've got your breath to look at on cold mornings. You've got a chair by the window that you fit.\nYou'd thought that keeping still was the same as being safe. It's very *like* it. You can't always tell them apart, from the inside.\n[if fit_hide] You've still got the hood. There's a ticket at the back of Nari's drawer, with your ears on it, that says *to come*.\nTaeo's gone on making noodles for four.\n@bg end_still\nTonight, there's a bowl outside your door, with a plate on top to keep the heat in. You stand there with it. It smells of anchovies, and kelp, and the good paste.\nIt's a long time since you noticed what a thing smelled of. You stay where you are. You don't want to frighten it.\nYou (soft): On the inside of your collarbone, a small orange light comes on. And then a small green one.\nIt's twelve minutes to seven. You could still make it, if you ran.",
       "ending": {
-        "bg": "mirror_night",
+        "bg": "end_still",
         "hint": "Let it close, with both lines low.",
         "line": "It settled low on both. The clinic's open until seven."
       }
@@ -7932,6 +8787,43 @@
           "reply": "Minseo (surprised): “On what *grounds?*” says Minseo. It comes out perfectly.\nMinseo (laugh): “*Sustained!*” shouts your mum, who's been waiting all her life to do that.\nThere's a bell. It's the one from the gym. Somebody rings it, and both of you come out of your corners at a run."
         }
       ]
+    },
+    "m_geum": {
+      "label": "The City",
+      "title": "By Eye",
+      "at": "mall",
+      "when": "de",
+      "text": "On three, there's a shop with nothing in the window but tissue paper. It's beautifully folded.\n@stage you\nMs Geum: “I don't need the tape,” says the woman at the counter. She hasn't looked up. “I saw you on the escalator. It's quite enough.”\nShe writes something on a card, and puts it down on its face. “That's you,” she says. “I never say them out loud. People go on hearing it for *years*.”",
+      "choices": [
+        {
+          "text": "Turn the card over.",
+          "effects": {
+            "level": {
+              "t": 2
+            }
+          },
+          "reply": "It isn't a number. It says *stands well. Buys too small.*\nMs Geum: “Everybody does,” says Ms Geum. She finds you the one that fits. You'd no idea. You've been holding your breath since you were about fourteen."
+        },
+        {
+          "text": "“What do people come in for?”",
+          "effects": {
+            "level": {
+              "e": 2
+            }
+          },
+          "reply": "Ms Geum: “To be nice to the part that nobody sees,” she says, and squares off a pile. “There's a judge, on Thursdays. There's a bus driver, when it rains. We had a bride in, and then we had her dad.”\nShe lets you fold one. You do it badly. She does it again, without a word, so slowly that you can see how."
+        },
+        {
+          "text": "“I'm just looking for the escalator.”",
+          "effects": {
+            "level": {
+              "t": -1,
+              "e": -1
+            }
+          },
+          "reply": "Ms Geum: “It's behind you,” says Ms Geum. “It's what you came in on.”\nYou ride it all the way down. You'd swear that the tissue paper was *looking* at you."
+        }
+      ]
     }
   },
   "city": {
@@ -7984,7 +8876,7 @@
             "if": "seen.w4_stall"
           }
         ],
-        "about": "It's never shut. The Printer's on nine, there are claw machines on two, and there's a woman with a needle in the basement.",
+        "about": "It's never shut. The Printer's on nine, there's a shop full of tissue paper on three, there are claw machines on two, and there's a woman with a needle in the basement.",
         "quiet": [
           "Eleven floors of escalators, and one man asleep on the longest.",
           "They're playing a song you know, on pan pipes, to make you buy a coat.",
@@ -9233,6 +10125,12 @@
         "id": "claw",
         "text": "Beat the claw. Nobody beats the claw.",
         "if": "claw_won >= 1",
+        "pay": 15000
+      },
+      {
+        "id": "inside",
+        "text": "Buy something nobody's ever going to see. For YOU.",
+        "if": "from.ssok >= 1",
         "pay": 15000
       },
       {

@@ -1,40 +1,66 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-7";
+const CACHE = "set-point-8";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",
   "bank", "pier", "stairs", "stairs_snow", "map", "mall", "euljiro", "seongsu", "hongdae",
   "park", "park_night", "gym", "bath", "nineteen", "club", "market", "room", "wedding",
   "date_nari", "date_yul", "date_taeo", "date_dori", "date_bada", "date_minseo",
-  "end_low", "end_high", "end_both", "end_even", "end_long", "end_hand", "end_open", "end_nine", "end_record", "end_taeo", "end_nari", "end_select",
+  "end_low", "end_high", "end_both", "end_even", "end_long", "end_hand", "end_open", "end_nine", "end_record", "end_taeo", "end_nari", "end_select", "end_still",
 ];
 const PEOPLE = ["taeo", "nari", "haneul", "mum", "baek", "nine", "cha", "bada", "ok", "dori", "gu", "yul", "minseo"];
 const DRESSED = ["nari", "yul", "taeo", "dori", "bada", "minseo"];
 const LOOKS = ["low", "e", "soft", "even", "firm", "t", "beard", "both"];
-const TOPS = ["tee", "gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker"];
+const TOPS = ["tee", "gown", "sharp", "drape", "split", "hide", "stripes", "rugby", "knit", "welder", "black", "bow", "collar", "party", "shell", "vest", "biker",
+  "durumagi", "slip", "dungarees", "track", "linen", "meadow", "roll", "evening", "smith", "cable",];
+const OVERS = ["camel", "denim", "oatmeal", "fluff"];
 const CUTS = ["short", "crop", "block", "curls", "bob", "mid", "tail", "long", "straight"];
 const DYES = ["own", "black", "chestnut", "honey", "silver", "rose", "ink", "wine"];
 const PIECES = [
   "cap", "beanie", "beret", "froghat", "sheep", "crown", "ribbon", "flower", "headband", "frames", "shades",
   "gems", "cuff", "plaster", "drops", "tassels", "scarf", "chain", "tie", "pearls", "phones",
+  "bucket", "gat", "bandana", "cat", "muffs", "straw", "round", "hearts", "catseye", "mask", "hoops", "bolts", "clips", "moth", "choker", "bowtie", "foulard", "beads", "locket", "jabot",
 ];
 const THINGS = [
   "silk", "harness", "matching", "reds", "banana", "coffee", "tea", "kimbap", "shake", "umbrellas", "thunder", "candle", "feather",
   "cuffs", "dice", "chocolate", "book", "frog", "ring", "cabbage", "cup", "blanket", "horn", "puzzle", "rings",
+  "lace", "vests", "ducks", "trunks", "ivory", "corset", "stockings", "squash", "bralette", "sports", "pyjamas", "garters", "duet", "velvet", "lavender", "parcel",
 ];
 const LIPS = ["nude", "berry", "brick", "cherry"];
 const HUES = {
-  "top-tee": ["cream", "coal", "sky", "rose"], "top-hide": ["coal", "cream", "moss", "rose"], "top-stripes": ["moss", "rust", "plum"],
-  "top-rugby": ["navy", "plum", "coal"], "top-knit": ["cream", "sky", "moss", "plum"], "top-bow": ["rose", "sky", "coal"],
-  "top-collar": ["plum", "navy", "coal"], "top-party": ["navy", "plum", "moss"], "top-shell": ["coal", "moss", "rose"],
-  cap: ["navy", "moss", "coal"], beanie: ["rust", "cream", "moss"], beret: ["navy", "moss", "coal"], ribbon: ["navy", "coal", "cream"], scarf: ["navy", "plum", "rust"],
+  "top-tee": ["cream", "coal", "sky", "rose"],
+  "top-hide": ["coal", "cream", "moss", "rose"],
+  "top-stripes": ["moss", "rust", "plum"],
+  "top-rugby": ["navy", "plum", "coal"],
+  "top-knit": ["cream", "sky", "moss", "plum"],
+  cap: ["navy", "moss", "coal"],
+  beret: ["navy", "moss", "coal"],
+  scarf: ["navy", "plum", "rust"],
+  beanie: ["rust", "cream", "moss"],
+  "top-bow": ["rose", "sky", "coal"],
+  "top-collar": ["plum", "navy", "coal"],
+  "top-party": ["navy", "plum", "moss"],
+  ribbon: ["navy", "coal", "cream"],
+  "top-shell": ["coal", "moss", "rose"],
+  "top-linen": ["sky", "rose", "moss", "coal"],
+  "top-track": ["navy", "moss", "plum", "coal"],
+  "top-cable": ["sky", "rose", "moss", "coal"],
+  "over-denim": ["coal", "rose"],
+  bucket: ["coal", "navy", "moss", "rose"],
+  muffs: ["rose", "sky", "coal"],
+  bandana: ["navy", "moss", "plum", "coal"],
+  "over-oatmeal": ["coal", "sky", "moss", "rose"],
+  "over-fluff": ["cream", "sky", "plum", "coal"],
+  "top-roll": ["navy", "plum", "moss"],
+  "over-camel": ["coal", "navy", "plum"],
 };
 const GARAM = [
   ...LOOKS.flatMap((look) => [look, `${look}-faces`, `${look}-lips`, ...LIPS.map((shade) => `${look}-lips-${shade}`)]),
   ...Object.entries(HUES).flatMap(([name, hues]) => hues.map((hue) => `${name}-${hue}`)),
   ...TOPS.map((top) => `top-${top}`),
+  ...OVERS.map((over) => `over-${over}`),
   ...CUTS.flatMap((cut) => DYES.map((dye) => `hair-${cut}-${dye}`)),
   ...PIECES,
   ...THINGS.map((thing) => `thing-${thing}`),

@@ -661,11 +661,6 @@ Real garments in real cloth, with believable seams, folds and weight, in the sam
 
 ## overs_2
 
-- left: a short, shiny, silver-lilac quilted puffer jacket with a high collar.
-- right: an oversized charcoal blazer with a thin chalk stripe and padded shoulders.
-
-## overs_3
-
 - left: a long, chunky, oatmeal-coloured knitted cardigan with a shawl collar and patch pockets.
 - right: a short, fluffy fake-fur jacket in dusty rose, with a round collar.
 

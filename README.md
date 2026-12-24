@@ -5,9 +5,9 @@ A visual novel for the browser, with a city to get lost in. Seoul, 2058. Your bo
 Your choices raise and lower your testosterone and your estrogen. So do your clothes, what you lift, what you watch, and who you're with. The levels change your face, your voice, who calls you what, which shops will let you in, and who can't stop looking at you.
 
 - **3 starts, 13 endings.** Begin as a man, a woman, or neither. Each ending is a printout, and a blank one gives you a hint.
-- **A city.** Ten days off, 14 places, and 53 things that might happen when you get there: the mall, the park, the baths, the gym, a club, a shop for over-nineteens, and home, with the computer.
+- **A city.** Ten days off, 14 places, and 54 things that might happen when you get there: the mall, the park, the baths, the gym, a club, a shop for over-nineteens, and home, with the computer.
 - **Six people to fall for.** Go out, stay the night, make it official. See as many of them as you like, and marry one.
-- **8 shops, 12 jobs, 63 things to buy, win or wear, 9 haircuts and 8 colours.**
+- **9 shops, 12 jobs, 117 things to buy, win or wear**, many of them in several colours, with 9 haircuts and 8 hair colours.
 
 It runs on phones, tablets and computers, needs no build step and has no dependencies. Everything's painted in watercolour. Garam is put together from layers, so the face, the hair and the clothes all change on their own.
 
@@ -33,7 +33,7 @@ The editor is at <http://localhost:8000/editor.html>.
 | Go on | <kbd>Space</kbd>, <kbd>Enter</kbd> or <kbd>→</kbd> | Tap, or swipe left |
 | Go back, even past a choice | <kbd>←</kbd> or <kbd>Backspace</kbd> | Swipe right |
 | Choose | <kbd>1</kbd>–<kbd>9</kbd>, or <kbd>↑</kbd> <kbd>↓</kbd> then <kbd>Enter</kbd> | Tap |
-| Your body, clothes, hair | <kbd>B</kbd>, <kbd>W</kbd>, <kbd>I</kbd> | Menu |
+| Your body, clothes, hair | <kbd>B</kbd>, <kbd>W</kbd>, <kbd>I</kbd> | Menu, then the bar at the bottom |
 | Bag, people, the list on the fridge | <kbd>G</kbd>, <kbd>P</kbd>, <kbd>T</kbd> | Menu |
 | Log | <kbd>L</kbd> | Swipe up on the picture |
 | Hide the words | <kbd>H</kbd> | Swipe down on the words |
@@ -47,9 +47,9 @@ Settings has text size, text speed, reduced motion, and whether choices show the
 
 **The levels.** Both run from 0 to 100, and both start low. Testosterone is *quick*: it moves when you act before you've thought. Estrogen is *long*: it moves when you stay with something. They aren't opposites. Eating, sleeping, telling the truth and letting people in raise both. Hiding lowers both. Neither is the good one, and neither decides what you are. Your brother asks you that, and you tell him.
 
-**Clothes.** Each thing lifts or lowers the levels for as long as it's on, and not a minute longer. You can change whenever you like.
+**Clothes.** Each thing lifts or lowers the levels for as long as it's on, and not a minute longer. You can change whenever you like. In the wardrobe, tap a part of the body to see what you've got for it: head, face, lips, ears, a coat, clothes, neck and underneath. Colours are free once a thing's yours, and don't move the levels.
 
-**Doors and zips.** Shops read your levels before they open, clothes and all. Musoe won't have you above E 44. Dahong won't have you above T 44. Zero wants the two within 12 of each other. The Printer doesn't care. Some clothes only do up between certain levels. So getting dressed can be how you get in.
+**Doors and zips.** Shops read your levels before they open, clothes and all. Musoe won't have you above E 44. Dahong won't have you above T 44. Zero wants the two within 12 of each other. The Printer and Ssok, the underwear shop, don't care. Some clothes only do up between certain levels. So getting dressed can be how you get in.
 
 **What stops fitting** comes off at the start of the next chapter. Once you've met Nari, she can let anything out for ₩12,000, and then it always fits.
 
@@ -114,8 +114,8 @@ Say it, then. No *or*.
 | `Name (expression): “…”` | Someone speaks. Without quotation marks, it's something they do. |
 | `You (expression): “…”` | The reader speaks, and is seen |
 | `Name [text]:` and `Name [voice]:` | A message, or a voice note |
-| `@stage you:soft nari:amused` | Who's there: `person:expression`. On its own, it clears the stage. `you.gown` puts the reader in a gown for that scene. |
-| `@bg place` | Move somewhere else, mid-scene |
+| `@stage you:soft nari:amused` | Who's there: `person:expression`. On its own, it clears the stage. `you.gown` puts the reader in a gown for that scene, and `nari.best` puts her in her wedding clothes. |
+| `@bg place` | Move somewhere else, mid-scene. A painting that already has people in it, such as `@bg date_nari` or `@bg end_haneul`, is shown with nobody in front of it. |
 | `[if condition]` | Show the line only if the condition holds |
 | `*words*` | Emphasis |
 
@@ -148,6 +148,7 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
     "items": [{ "id": "party", "slot": "top", "name": "The party dress", "about": "…",
       "shop": "dahong", "price": 96000,           // leave both out if the story gives it
       "lift": { "t": -2, "e": 5 },
+      "color": "#c5503f", "hues": ["navy", "plum"], // its own colour, and the others it comes in
       "needs": { "e": [50, 100], "t": [0, 60] },  // or "apart": 12
       "loose": "Said when a level is too low", "tight": "Said when one's too high" },
       { "id": "candle", "slot": "bag", "…": "…",
@@ -180,7 +181,7 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
     "hd_busk": { "at": "hongdae", "when": "en", "if": "…", "often": 2, "…": "…" }   // it might happen there
   },
   "city": {
-    "places": [{ "id": "mall", "name": "The Mall", "area": "…", "pin": [590, 120], "bg": "mall", "open": "den",
+    "places": [{ "id": "mall", "name": "The Mall", "area": "…", "for": "Clothes and haircuts", "pin": [590, 120], "bg": "mall", "open": "den",
       "who": [{ "who": "nari", "when": "de" }], "about": "…", "quiet": ["When nothing happens"] }],
     "acts": [{ "id": "yoga", "at": "gym", "name": "…", "cost": 5000, "game": "beat",
       "grades": [{ "at": 0, "lines": ["…"], "effects": { "level": { "e": 1 } } }] }],
@@ -195,12 +196,12 @@ A condition is made of these, joined with `&`, `|`, `!` and brackets:
 }
 ```
 
-`d`, `e` and `n` are the day, the evening and the night. Slots are `top`, `head`, `face`, `ear`, `neck`, `under` and `bag`. What's `under` or in the bag is only ever shown as a box, a bag or a bottle. New clothes need a painting with the same `id`: `tools/art/garam.py` cuts it out and says where it goes.
+`d`, `e` and `n` are the day, the evening and the night. Slots are `top`, `over`, `head`, `face`, `lips`, `ear`, `neck`, `under` and `bag`. What's `under` or in the bag is only ever shown as a box, a bag or a bottle. New clothes need a painting with the same `id`: `tools/art/garam.py` cuts it out and says where it goes. Other colours are made by `tools/art/hues.py`.
 
 ## Check it
 
 ```bash
-node tools/check.mjs    # broken links, conditions and names; 2,400 playthroughs; contrast; missing paintings; offline files
+node tools/check.mjs    # broken links, conditions and names; 2,400 playthroughs, shared between the processor's cores; contrast; missing paintings; offline files
 node --test             # the engine, the city, the romance, the clothes and the pictures
 ```
 
@@ -221,6 +222,7 @@ After adding Korean to a sign or a scene, run `python3 tools/fonts.py`: the font
 | `assets/js/player.js`, `stage.js`, `panel.js` | The game, its picture, and its menus |
 | `assets/js/outing.js`, `closet.js`, `hearts.js`, `games.js` | The map and the places; clothes, hair, bag, shops and the computer; the people; the small games |
 | `assets/js/art/` | The people, the clothes, the signs and the chart. `scenery.js` lists the places, and `layers.js` says where Garam's layers go. |
+| `assets/art/people/`, `assets/art/garam/` | The people, and the layers that Garam is made of |
 | `assets/art/places/` | The paintings of the places and the map, with a small copy of each in `small/` |
 | `tools/art/` | How the paintings were made: the prompts, and the scripts that prepare them |
 | `assets/js/editor/` | The editor |
