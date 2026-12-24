@@ -323,6 +323,7 @@
   .asked .on { padding: .5rem .75rem; gap: .625rem; }
   .asked .on b, .saem summary { font-size: 1.125rem; }
   .asked .on small { font-size: .875rem; line-height: 1.3; }
+  .on__note { display: none; } /* it's in the place's own card */
   .asked .saem { padding: .5rem .75rem .25rem; }
   .saem summary small { font-size: .875rem; }
   .saem li button { min-height: 2.125rem; font-size: .9375rem; }

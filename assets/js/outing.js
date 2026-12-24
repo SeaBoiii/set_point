@@ -110,7 +110,7 @@ export class Outing {
       const place = this.#where(event.at, part);
       const now = place && event.when.includes(part);
       const { name } = story.city.places.find(({ id }) => id === event.at);
-      return h("button.on", { type: "button", ...pointer(place) }, h("i", { svg: icon("star") }), h("span", h("b", event.name), h("small", `${rich(event.note).textContent} ${name}, ${now ? "now" : event.when.split("").map((one) => PART_NAMES[one].toLowerCase()).join(" or ")}.`)));
+      return h("button.on", { type: "button", ...pointer(place) }, h("i", { svg: icon("star") }), h("span", h("b", event.name), h("small", h("span.on__note", rich(event.note), " "), `${name}, ${now ? "now" : event.when.split("").map((one) => PART_NAMES[one].toLowerCase()).join(" or ")}.`)));
     });
     const asked = state.asked.map(({ id, met }) => ({ ...wantOf(story, id), met })).filter(({ text }) => text);
     const left = asked.filter(({ met }) => !met).length;
@@ -205,10 +205,12 @@ export class Outing {
     const shops = shopsAt(story, place, part).filter((shop) => !shop.post && passes(shop.if, state));
     const jobs = story.wardrobe.jobs.filter((job) => allows(job, place, part) && passes(job.if, state) && !state.shifts[job.id] && !barsTo(job.needs, state.meters.level).length);
     const open = openAt(place, part);
+    const on = open && eventsOn(story, state).find((event) => event.at === place.id && event.when.includes(part));
     return h("div.where",
       h("div.where__map", { svg: locate(...place.pin), ariaHidden: "true" }),
       h("h2", place.name, h("small", place.area)),
-      h("p.where__about", open ? "" : `${this.#hours(place)}. `, rich(place.about)),
+      // What's on there now says more than what the place is always like.
+      on ? h("p.where__on", h("b", `${on.name}.`), " ", rich(on.note)) : h("p.where__about", open ? "" : `${this.#hours(place)}. `, rich(place.about)),
       open ? h("ul.where__tags",
         this.#company(place, part).map(({ who }) => h("li.is-face", h("i", { svg: avatar(who, { expression: "warm" }), style: `--who:${this.#colour(who)}` }), this.#name(who))),
         shops.map((shop) => h("li", h("b", { lang: "ko", style: `--sign:${shop.color}`, ariaHidden: "true" }, shop.sign), shop.name)),
