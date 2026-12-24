@@ -1,14 +1,14 @@
 // Lets the story open without a connection. Always tries the network first, so
 // a new version is never hidden behind an old copy.
 
-const CACHE = "set-point-13";
+const CACHE = "set-point-14";
 const PLACES = [
   "skyline", "clinic", "clinic_snow", "flat", "flat_day", "mirror", "mirror_night", "studio", "stall",
   "stall_closed", "wall", "wall_night", "table", "roof", "train", "train_dusk", "platform", "board",
   "bank", "pier", "stairs", "stairs_snow", "map", "mall", "euljiro", "seongsu", "hongdae",
   "park", "park_night", "gym", "bath", "nineteen", "club", "market", "room", "wedding",
   "date_nari", "date_yul", "date_taeo", "date_dori", "date_bada", "date_minseo",
-  "end_low", "river", "end_high", "end_both", "end_even", "end_long", "end_hand", "end_open", "end_nine", "end_record", "end_taeo", "end_nari", "end_select", "end_still",
+  "end_low", "river", "end_high", "end_both", "end_even", "end_long", "end_hand", "end_open", "end_nine", "end_record", "end_taeo", "end_nari", "end_yul", "end_dori", "end_bada", "end_minseo", "end_all", "end_select", "end_still",
 ];
 const PEOPLE = ["taeo", "nari", "haneul", "mum", "baek", "nine", "cha", "bada", "ok", "dori", "gu", "yul", "minseo"];
 const DRESSED = ["nari", "yul", "taeo", "dori", "bada", "minseo"];
